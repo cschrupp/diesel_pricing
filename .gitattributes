@@ -1,0 +1,9 @@
+* text=auto
+*.py text eol=lf
+*.toml text eol=lf
+.python-version text eol=lf
+# Preserve original design package bytes and checksum manifests.
+docs/design/R1/** -text
+docs/design/R2/** -text
+docs/communications/** -text
+docs/prototype/** -text

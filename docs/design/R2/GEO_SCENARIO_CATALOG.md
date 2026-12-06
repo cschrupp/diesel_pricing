@@ -1,0 +1,34 @@
+# External geopolitical stress catalogue — R2
+
+Status: proposed research specification, not calibrated risk forecast. All magnitudes below are illustrative test envelopes (not probability estimates or observed historical impacts), to be reviewed by a commodity risk expert. Unit changes refer to a pre-shock baseline and affected exposures only. Use a common initial state, calendar and event tape for each comparison; realized procurement, demand and fulfillment may differ endogenously. No event likelihood implied by inclusion or ordering. R25–R39 refer to REFERENCES.md; source vintage, permissions, mapping and coefficients must be acquired in S01/S08-GEO. No operational route-specific data or current conflict forecasts are implied.
+
+| ID | Scenario family | Primary and secondary channels | Candidate severity and duration sweep | Evidence leads | Evaluations |
+|---|---|---|---|---|---|
+| GS01 | Global crude supply shock / Gulf conflict | Crude, risk premium, refined prices, FX | Crude +10/30/60%; 1/3/6/12 months; variable crack | R25,R26,R31,R38 | GEO-01,02,06 |
+| GS02 | Hormuz or equivalent major transit disruption | Global flows, freight, insurance, lead time, price | Affected transit reduction 20/50/100%; 14/30/90 days; alternative capacity uncertain | R28,R29,R39 | GEO-04,07 |
+| GS03 | Red Sea or other shipping disruption | Route-specific freight, insurance, delay, diversion | Freight +25/50/100%; delay 7/14/30 days; 1/3/6 months | R28,R29 | GEO-04,07 |
+| GS04 | Sanctions or trade restrictions | Legal supplier eligibility, payment channels, substitution premiums | 10/30/60% of *mapped* eligible supply unavailable; 30/90/180 days; no unauthorized substitute | R34,R31 | GEO-05,09 |
+| GS05 | Refined-product supply/refinery shock | Distillate crack, product stocks, quality basis; crude separately controlled | Crack +0.10/0.25/0.50 USD/L; 1/3/6 months | R27,R30,R31,R38 | GEO-03,08 |
+| GS06 | Coordinated production restraint | Persistent crude supply and demand response | Crude +10/20/40%; 6/12/24 months, partial or no reversion | R26,R33 | GEO-06,11 |
+| GS07 | Regional export restrictions | Eligible supply, substitute costs, quality, lead time | Mapped regional capacity −20/50/100%; 15/60/180 days | R30,R31, local contracts and legal records | GEO-05,09 |
+| GS08 | Bolivian import corridor or supplier disruption | Delivery, stocks, route capacity, prepayment/credit | Mapped capacity −25/50/100%; 7/30/90 days; finite substitution | Actual route and contract evidence pending | GEO-04,05,09 |
+| GS09 | Global recession/demand collapse | Diesel −20/40/60%, demand decline, surplus recovery | 1/3/6/12 months; demand sensitivity and uncertain rebound | R26,R30,R31 | GEO-01,06,11 |
+| GS10 | Global financial/FX liquidity shock | USD price of BOB imports, actual FX convertibility, collateral | USD/BOB +10/20/50%; FX quota −25/50/100%; 7/30/90 days | R20,R35, actual FX data pending | GEO-02,09 |
+| GS11 | Compound overlapping/escalating crisis | Diesel, FX, freight, premium, stocks, hedging and delays | Hand fixture below; alternative severity levels, overlapping onsets, escalation and persistent regime | R25–R39, local evidence pending | GEO-02,06,07,08,12 |
+| GS12 | Recovery and renewed disruption | Partial recovery, delayed settlement, replenishment, repeated crisis | Reversion 0/50/100%; second shock after 1/3/6 months, delayed receipt 0/30/90 days | R26,R31, local evidence pending | GEO-06,07,11,12 |
+
+## Common experiment protocol
+
+1. Freeze a scenario contract: event ID, external family, affected geography/exposure, units, initial state, onset and information cutoff, severity/duration, ramp/recovery, covariance/dependence, overlap rules, evidence grade, seed and scenario weights if independently justified. Missing probability = null; no forced weight normalization for unweighted stress sets.
+2. Build time-stamped exogenous tape at settlement granularity; no future realized prices, event duration or latent labels accessible to controller. Use historical replay *or* incremental overlays on a non-duplicating baseline. Distinguish global indirect price effects from directly exposed physical lots. Do not assume Bolivia imports through a specific chokepoint absent verified origin/route mapping.
+3. Run all eligible comparators against the same tape, initial assets/obligations, laws/taxes and physical demand model, with equal information. Include unhedged and no-anchor controls. Trace direct/decomposed benchmark equivalence, embedded costs, currency conversion and cash clearing; report missed supply and insolvency explicitly.
+4. Report price changes and cap violations, budget envelopes, cumulative stabilization transfers and unrecovered claims, minimum unrestricted BOB/USD, funding breaches, unserved litres and stockout days, hedge payouts/collateral/basis, net fiscal cost, convergence and recovery time (right-censored if horizon ends). Preserve path-level denominators, source status and failure cases. Do not interpret stress grid frequency as a probability.
+5. Evaluate finite stress grid, dependence sensitivity, model ambiguity and reverse stress; report smallest tested severity/duration causing failure under each constraint, not mathematically exact minimum unless established. Independently freeze novel compound scenarios and seeds before final evaluation. Evidence from familiar historical crises is retrospective, not blind qualification.
+
+## Hand fixture: GS11 / GEO-02
+
+Use gross starting tariff 18.86 Bs/L; imported benchmark 11.67, premium 1.96, freight 1.62, other imports 0.36, local margin 0.80 Bs/L at baseline FX. Shock benchmark +30%, premium +25%, freight +50%, FX +20%. Net cost 25.29320 Bs/L; gross 25.29320/0.87 = 29.0726436781609… Bs/L (no early rounding). Monthly gross tariff sequence 19.46, 20.06, 20.66 with +0.60 cap at each boundary. Eligible volume 210,000,000 L each month. Net gaps are 8.3630, 7.8410, 7.3190 Bs/L respectively (net benchmark minus 0.87×tariff); cumulative 4,939,830,000 Bs before levy, hedge, finance costs, demand response and timing differences. VAT treatment is a fixture convention, not a legal settlement finding. Independent Decimal oracle must reproduce; actual legal rounding may change result. This is not a prediction or recommended fund capitalization.
+
+## Gate ownership
+
+G3: scenario registry, all twelve family fixtures, GEO-01–07/10/11 source/engine evidence; provisional GEO-08/09/12 interfaces. G4: complete hedge, cash and robust frontier integration, GEO-08/09/11. G5: independent unseen GEO-12 and complete cross-slice verification; cannot omit mandatory family. A research evaluation can return a negative result without engineering failure; insufficient calibrated data prevents national claims. D15 records approval of severity sets, risk criteria and claim restrictions; Q4 requires separate stakeholder decisions. No live trading, policy decision or geopolitical prediction authorized.

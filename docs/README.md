@@ -1,0 +1,16 @@
+# Documentation index
+
+- [R2 review package](design/R2/README.md): candidate design, not accepted.
+- [R2 main proposal (English)](design/R2/DESIGN_PROPOSAL_R2.md).
+- [R2 main proposal (Spanish)](design/R2/PROPUESTA_DISENO_R2_ES.md).
+- [R2 change register](design/R2/R2_CHANGELOG.md).
+- [R2 geopolitical stress catalogue](design/R2/GEO_SCENARIO_CATALOG.md).
+- [R1 review package](design/R1/README.md): historical.
+- [Bilingual elevator pitch](communications/BDPL_Elevator_Pitch_EN_ES.md).
+- [Prototype v0.1 README](prototype/README.md): historical documentation only.
+
+The R1 and R2 review payloads are preserved byte for byte. Their original
+SHA256SUMS files cover only the respective original review payloads. The
+Spanish full translation is an additional companion and is not part of the
+original R2 manifest. Prototype source, data and generated outputs are not
+imported by this scaffold; custody of the prototype is reserved for S00.

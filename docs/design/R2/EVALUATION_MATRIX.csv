@@ -1,0 +1,93 @@
+slice_id,evaluation_id,category,fixture_or_challenge,acceptance_or_reporting_rule,evidence,gate_type,status
+S00,E01,Regression,Frozen v0.1 archive + environment,"9 legacy tests pass; eight unique policy rows, 90 grid rows; reproduced metrics within declared tolerance",Replay report + numeric diff,Hard,PROPOSED
+S00,E02,Registry mutation,Duplicate policy ID,Reject duplicate; no silent dictionary collapse,Negative test,Hard,PROPOSED
+S00,E03,Custody,Modify one input byte or config,Different digest; old run immutable; missing manifest rejected,Manifest diff,Hard,PROPOSED
+S01,E04,Data reconciliation,Machine EIA snapshot vs transcription,Each difference reconciled and documented; no silently changed original,Data quality report,Hard,PROPOSED
+S01,E05,Unit/schema,"Invalid units, missing dates, duplicated rows, NaN",Reject or explicitly flag; no fabricated observation,Schema test,Hard,PROPOSED
+S01,E06,As-of,"Publication after decision, revised observations","As-of query excludes future release, preserves revision",Time fixture,Hard,PROPOSED
+S01,E07,License,Restricted quote in export,No restricted raw value published without permission,Export negative test,Hard,PROPOSED
+S01,E08,Legal completeness,Missing RAN 0050 or Argus,"Exact replay unavailable, proxy label visible",Completeness report,Hard,PROPOSED
+S02,E09,Arithmetic,Government breakdown 16.41 net,16.41/0.87=18.8620689655; rounded gross 18.86 under assumed tax,Hand oracle,Hard,PROPOSED
+S02,E10,Alternative,11.32+1.67+1.83+.08+.40/.90 margins,15.30–15.80 net; 17.5862–18.1609 gross at 13% inclusive,Hand oracle,Hard,PROPOSED
+S02,E11,Units,"USD/gal, USD/m3, BOB/USD","1 gal=3.785411784 L, 1 m3=1000 L; inverse FX rejected/mapped explicitly",Conversion tests,Hard,PROPOSED
+S02,E12,Cost classification,Premium includes freight/FX spread,Reject double-counting or explicit exclusion; independent sum,Matched cost worksheet,Hard,PROPOSED
+S02,E13,Shock/mix,"Commodity +30%, FX +20%; local unchanged",Benchmark +56%; total separately calculated; weighted mix conserved,Hand oracle,Hard,PROPOSED
+S02,E14,Legal rounding,"Tie, missing IEHD, exact/proxy legal fixture",Effective rule rounding or explicitly blocked exact claim,Regulatory review,Hard,PROPOSED
+S03,E15,Journal,"Known sale, tax, settlement, lag",Every currency journal balances; claims reconcile to payables/cash,Independent ledger,Hard,PROPOSED
+S03,E16,Levy,Levy included in pump price,No second receipt; tax treatment explicit,Hand oracle,Hard,PROPOSED
+S03,E17,Liquidity,"Insufficient BOB cash, no credit",Cash cannot go negative; explicit unpaid claim and days outstanding,Failure trace,Hard,PROPOSED
+S03,E18,FX,Convert USD/BOB incl fee and mark rate,Linked legs; valuation not a cash receipt,Independent ledger,Hard,PROPOSED
+S03,E19,Collateral,Same USD reserved for margin and invoices,No double spending; unrestricted cash correctly reduced,Stress trace,Hard,PROPOSED
+S03,E20,Tax,"Gross VAT, credits and treasury cash lag",Separate model gross VAT and actual net fiscal assumption,Tax bridge,Hard,PROPOSED
+S03,E21,Timing,Midmonth payment shortfall followed by cash receipt,Shortfall retained despite positive month-end NAV,Daily ladder,Hard,PROPOSED
+S04,E22,Mass balance,"Stock, arrivals, losses, domestic supply, sales",Zero unexplained residual; no negative stock or double sales,Hand inventory,Hard,PROPOSED
+S04,E23,FX rationing,BOB surplus but USD unavailable,Blocked procurement and USD gap recorded,Event trace,Hard,PROPOSED
+S04,E24,Disruption,"Route outage, delayed cargo","Lead time, stockout and unserved litres visible",Challenge trace,Hard,PROPOSED
+S04,E25,Volume,"Zero demand, separate imported and eligible sales",No division by zero; quantities match segment and hedge exposure,Boundary tests,Hard,PROPOSED
+S04,E26,Payment,Prepayment/default/quality rejection,"Cash, liabilities and physical supply reflect event",Independent replay,Hard,PROPOSED
+S05,E27,No leakage,Perturb future cost and FX,Prior prices and notices unchanged,Metamorphic test,Hard,PROPOSED
+S05,E28,Calendar,"Leap February, holidays, cutoff, notice",Actual day counts and approved notice rule,Calendar oracle,Hard,PROPOSED
+S05,E29,Missing data,Stale price/FX beyond approved limit,Block exact decision or logged limited fallback,Negative test,Hard,PROPOSED
+S05,E30,Legal replay,Trigger exactly ±5% and beyond; effective versions,"Apply approved dated rule, rounding and notice, not cap",Legal fixture,Hard,PROPOSED
+S05,E31,Manipulation,Change averaging window retrospectively; oracle,Reject unapproved retroactive rule; oracle isolated,Audit trace,Hard,PROPOSED
+S06,E32,Persistent shock,"+4 gross, .60 gross cap, 210M L/month, 13% VAT",Gross gap 2.394B; net 2.08278B before other flows with immediate first adjustment,Independent analytic oracle,Hard,PROPOSED
+S06,E33,Temporary shock,3-month +4 gross with same assumptions,Gross peak gap 1.764B; net 1.53468B; recovery tracked,Hand oracle,Hard,PROPOSED
+S06,E34,Cap,"Levy, tax, rounding, upward/downward adjustment",Total tariff ordinary cap respected or explicit approved exception,Property test,Hard,PROPOSED
+S06,E35,Reserve,"Start zero, depleted cash, no facility",No hidden bailout; infeasible/arrears/shortage explicit; emergency bounded,Challenge trace,Hard,PROPOSED
+S06,E36,Recovery,"Flat/downward/repeated shock, above target","Symmetric collection, finite recovery and surplus treatment",Multi-cycle ledger,Hard,PROPOSED
+S06,E37,Closure,Persistent shock and fund wind-down,"Liabilities settled or unmet, no silent write-off; report convergence/fiscal viability",Closure report,Research,PROPOSED
+S07,E38,Forecast,Known 243 vintage dataset and expanding window,183 origins for legacy fixture; baseline scoring reproducible,Forecast report,Hard,PROPOSED
+S07,E39,Leakage,Future feature/revision perturbation,Earlier forecasts unchanged,Metamorphic test,Hard,PROPOSED
+S07,E40,Scoring,"Hand distributions, quantiles and realized values",CRPS/pinball/coverage and MAE/RMSE agree with independent oracle,Score tests,Hard,PROPOSED
+S07,E41,Curve,"Maturities, basis, missing futures",Only available quotes; missing curve disables measured-curve claim,Anchor report,Hard,PROPOSED
+S07,E42,Calibration,Rolling origins by regime and horizon,Report calibration and baseline comparisons; no mandatory challenger win,Model card,Research,PROPOSED
+S07,E43,Ablation,Controller with/without anchor,Identical tapes and other parameters; report incremental benefit or rejection,Paired comparison,Research,PROPOSED
+S08,E44,Seed,Repeat same tape and policy permutations,"Reproducible IDs, same exogenous shocks regardless of order",Seed manifest,Hard,PROPOSED
+S08,E45,Scenario,Known synthetic marginal/joint fixtures,"Distribution/dependence within predeclared MC tolerance, positive valid prices",Statistical checks,Hard,PROPOSED
+S08,E46,Regime stress,"Jump, tail dependence, conversion quota",No omitted FX risk; extreme paths retained and labeled,Stress atlas,Hard,PROPOSED
+S08,E47,Metrics,Known 0/1 failure vector and tail magnitudes,"Path denominator, quantiles, binomial interval, CVaR independently verified",Metric oracle,Hard,PROPOSED
+S08,E48,Holdout,Tuning tries to access reviewer seed/tape,Reject or invalidate selection; locked test untouched,Custody audit,Hard,PROPOSED
+S08,E49,Uncertainty,"Vary block length, model class, regime, demand","Conditional estimates + sensitivity and MC uncertainty, no calibrated claim from synthetic FX",Scientific report,Research,PROPOSED
+S08-GEO,GEO-01,Historical replay,Known event windows with dated observed/proxy data,"Report coverage, benchmark/spread, freight, FX and volume residuals; no causal or blind-holdout claim",Replay and provenance report,Research,PROPOSED
+S08-GEO,GEO-02,Compound arithmetic,+30% diesel/+20% FX/+50% freight/+25% premium,"Decimal oracle 25.2932 net, 29.072643678 gross, 4.93983B net gap under specified fixture; FX and embedded cost applied once",Independent hand ledger,Hard,PROPOSED
+S08-GEO,GEO-03,Refinery shock,"Crude unchanged, diesel crack rises; direct diesel vs decomposed equivalent",Same landed cost for equivalent benchmark; direct mode rejects duplicate crack increment,Metamorphic test,Hard,PROPOSED
+S08-GEO,GEO-04,Maritime shock,"Affected route capacity, freight/insurance, delayed arrival","Only mapped lots impacted directly; conservation, no duplicated delivered costs; unmet demand visible",Lot/stock trace,Hard,PROPOSED
+S08-GEO,GEO-05,Supplier/region disruption,"Dated eligibility change, default and alternative capacity",No unauthorized eligible lot; missed deliveries and obligations visible; no invented substitution,Eligibility and inventory trace,Hard,PROPOSED
+S08-GEO,GEO-06,Persistence and recovery,"Common initial shock, temporary vs permanent vs escalation","No future duration available; compare convergence, cumulative loss and recovery without assuming mean reversion",Paired paths,Hard,PROPOSED
+S08-GEO,GEO-07,Overlap and escalation,"Two events share driver and overlap, one compound independent channel",Shared incremental driver applied once; independent shocks compose per declared rule; reject ambiguous overlap,Mutation and tape diff,Hard,PROPOSED
+S08-GEO,GEO-08,Hedge basis failure,"Gulf vs hedge basis blowout, delayed payout, volume mismatch",Cash/hedge oracle reconciles; basis residual and physical shortfall visible; G4 integrated evidence,Hedge and cash ledger,Hard,PROPOSED
+S08-GEO,GEO-09,USD exhaustion,"BOB surplus, FX freeze and invoice/collateral due",No unapproved conversion or cash creation; explicit USD shortfall despite BOB balance; G4 integration,Daily currency trace,Hard,PROPOSED
+S08-GEO,GEO-10,Predictive value,"GPR and other vintage indicators on/off, matched rolling origins",Report CRPS/Brier/calibration and paired policy impact; baseline retained if no benefit; missing vintage flagged,Forecast ablation,Research,PROPOSED
+S08-GEO,GEO-11,Ambiguity and reverse stress,"Unweighted events, alternative weights and severity grid",Unweighted set has no probability/CVaR; conditional metrics labeled; report smallest tested breach and nonmonotonicity,Robust frontier and stress map,Hard,PROPOSED
+S08-GEO,GEO-12,Unseen compound stress,"Reviewer-custodied event tapes after freeze, common policies",G5 independent replay; all failures retained; no tuning or national optimality claim; approved limits separate,Independent qualification report,Research,PROPOSED
+S09,E50,Payoff,"Call/futures/collar hand examples, lot rounding",Payoff matches contract units and strike; sold leg obligation captured,Hand oracle,Hard,PROPOSED
+S09,E51,Timing,"Premium paid upfront, delayed settlement",USD cash and hedge P&L reflect clearing dates,Journal trace,Hard,PROPOSED
+S09,E52,Collateral,Margin call and collateral encumbrance,Correct liquidity and limits; no double use,Stress trace,Hard,PROPOSED
+S09,E53,Exposure,Actual import volume declines; basis divergence,Hedge cap and overhedge flags; basis loss visible,Exposure audit,Hard,PROPOSED
+S09,E54,Comparison,Matched hedge/no hedge and USD reserve,Net cost and tail cash benefit; hypothetical quotes explicitly labeled,Risk report,Research,PROPOSED
+S10,E55,Normalization,Governor/government same reference FX and grade,Cost changes not tax or benchmark effect; no duplicate margins,Cost bridge,Hard,PROPOSED
+S10,E56,Tax expiry,"12 months zero IVA, unchanged net, month 13",14.9425% gross increase under simple full pass-through; credit sensitivity separate,Hand oracle,Hard,PROPOSED
+S10,E57,Pass-through,"0/50/100% tax benefit capture, public/private variants",Explicit price/margin incidence and fiscal assumptions,Sensitivity table,Research,PROPOSED
+S10,E58,Budget,Voucher oversubscription and duplicate redemption,"Finite appropriation, eligible limits, unmet claims recorded",Entitlement ledger,Hard,PROPOSED
+S10,E59,Equity,"Synthetic groups, unequal uptake, leakage","Equal-budget comparison and distributional caveats, no invented household data",Incidence report,Research,PROPOSED
+S10,E60,Procurement,"Capacity, route and supplier stress","Feasible quantities, service and cost matched; unverifiable savings labeled",Procurement report,Research,PROPOSED
+S11,E61,Dominance,"Known dominated, equal and invalid candidates",Feasible nondominated set correct; deduplicate,Independent frontier oracle,Hard,PROPOSED
+S11,E62,Constraints,All candidates violate one hard limit,No feasible winner; show violation and feasible boundary alternatives,Failure report,Hard,PROPOSED
+S11,E63,Optimization custody,"Training selection, locked evaluation",No holdout tuning; report candidate freeze and full results,Manifest audit,Hard,PROPOSED
+S11,E64,Sensitivity,Change stakeholder weights/limits and model class,No hidden composite rank; trace changed feasible set,Frontier comparison,Research,PROPOSED
+S11,E65,Risk gate,Conditional target <1% over 36m,Compute upper CI and severity; unmet target not promoted as feasible,Qualification matrix,Policy,PROPOSED
+S12,E66,Numerical,Small deterministic LP/QP fixture,Optimal result/residual matches independent solution,Solver oracle,Hard,PROPOSED
+S12,E67,Nonanticipativity,Two paths same history then diverge,Same prior actions until observed divergence,Scenario-tree test,Hard,PROPOSED
+S12,E68,Failure,"Infeasible, timeout, NaN or invalid solver result",Bounded fallback or explicit infeasible; never hidden constraint relaxation,Fault injection,Hard,PROPOSED
+S12,E69,First action,Receding horizon vs realized events,"Only first action effective, future action not precommitted; constraints checked in settlement",Decision trace,Hard,PROPOSED
+S12,E70,Promotion,MPC vs best simple policy held out,Paired evidence improvement without other breaches; otherwise defer/reject,Challenger report,Research,PROPOSED
+S13,E71,Browser,End-to-end valid comparison,Same run ID across every view and export,Browser evidence,Hard,PROPOSED
+S13,E72,Invalid inputs,"Negative levy, invalid FX, missing sources","Clear validation, no misleading output",Negative browser test,Hard,PROPOSED
+S13,E73,Presentation,"Infeasible result, negative claim, proxy, forecast vintage","Warnings and status visible, Spanish labels/units, accessible keyboard",Visual walkthrough,Hard,PROPOSED
+S13,E74,Security,Untrusted formula/input/path or oversized run,No arbitrary code or file access; bounded run; no restricted disclosure,Security tests,Hard,PROPOSED
+S13,E75,Export,Report/CSV rerun manifest,"Results match engine, permitted data only, reproducible config",Export diff,Hard,PROPOSED
+S14,E76,Independent oracle,Cash/tax/stock/cap fixtures without engine imports,All hard identities independently verified,Qualification log,Hard,PROPOSED
+S14,E77,Mutation,"Leakage, doubled levy, omitted FX, unbounded cap, hidden bailout",Tests kill specified mutants; surviving mutant investigated,Mutation report,Hard,PROPOSED
+S14,E78,Rebuild,Clean environment and frozen data/code,"Declared tolerance, same metrics and reports; failures preserved",Independent reproduction,Hard,PROPOSED
+S14,E79,Scientific review,"Known crises, independent seeds and residuals","All claims mapped to evidence level, no unsupported national optimality",Reviewer report,Research,PROPOSED
+S14,E80,Publication,Policy and demo acceptance separately,"Human approval, no release of restricted data, failed policy outcomes visible, Q4 not inferred",Acceptance record,Hard,PROPOSED

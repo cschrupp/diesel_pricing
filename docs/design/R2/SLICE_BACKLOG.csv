@@ -1,0 +1,17 @@
+design_id,title,depends_on,effort_low_hours,effort_high_hours,gate,status,test_ids,source
+S00,Reproducible baseline and experiment custody,—,6,10,G1,PROPOSED_NOT_AUTHORIZED,"E01,E02,E03",SLICES.md
+S01,Data and legal evidence catalogue,S00,12,18,G1,PROPOSED_NOT_AUTHORIZED,"E04,E05,E06,E07,E08",SLICES.md
+S02,Price reference & normalized cost comparison,S01,12,18,G1,PROPOSED_NOT_AUTHORIZED,"E09,E10,E11,E12,E13,E14",SLICES.md
+S03,Settlement and dual-currency cash,S02,16,24,G1,PROPOSED_NOT_AUTHORIZED,"E15,E16,E17,E18,E19,E20,E21",SLICES.md
+S04,Supply/inventory and FX constraint,S03,12,20,G2,PROPOSED_NOT_AUTHORIZED,"E22,E23,E24,E25,E26",SLICES.md
+S05,Calendar and implementable baseline policy replay,"S02,S03,S04",10,16,G2,PROPOSED_NOT_AUTHORIZED,"E27,E28,E29,E30,E31",SLICES.md
+S06,"Capped, adaptive, corridor and launch controllers",S05,12,18,G2,PROPOSED_NOT_AUTHORIZED,"E32,E33,E34,E35,E36,E37",SLICES.md
+S07,Point-in-time forecasts and anchors,"S01,S05",14,22,G3,PROPOSED_NOT_AUTHORIZED,"E38,E39,E40,E41,E42,E43",SLICES.md
+S08,Joint scenario generator and risk experiment,"S06,S07",16,24,G3,PROPOSED_NOT_AUTHORIZED,"E44,E45,E46,E47,E48,E49",SLICES.md
+S08-GEO,External geopolitical risk and stress laboratory,"S01,S02,S04,S07,S08",16,24,G3,PROPOSED_NOT_AUTHORIZED,"GEO-01,GEO-02,GEO-03,GEO-04,GEO-05,GEO-06,GEO-07,GEO-08,GEO-09,GEO-10,GEO-11,GEO-12",SLICES.md
+S09,Hedge lifecycle and reserve risk,"S08-GEO,S03,S04,S08",12,20,G3,PROPOSED_NOT_AUTHORIZED,"E50,E51,E52,E53,E54",SLICES.md
+S10,"Fiscal, procurement and targeted policy comparison","S08-GEO,S02,S04,S08",12,20,G3,PROPOSED_NOT_AUTHORIZED,"E55,E56,E57,E58,E59,E60",SLICES.md
+S11,Constrained frontier and feasibility diagnostics,"S08-GEO,S08,S09,S10",12,20,G4,PROPOSED_NOT_AUTHORIZED,"E61,E62,E63,E64,E65",SLICES.md
+S12,MPC challenger (conditional),"S08-GEO,S07,S11",16,26,G4,PROPOSED_NOT_AUTHORIZED,"E66,E67,E68,E69,E70",SLICES.md
+S13,Stakeholder experience and evidence export,"S08-GEO,S11; S12 optional",10,16,G4,PROPOSED_NOT_AUTHORIZED,"E71,E72,E73,E74,E75",SLICES.md
+S14,Independent qualification and publication package,"S08-GEO,S13; all included slices",14,20,G5,PROPOSED_NOT_AUTHORIZED,"E76,E77,E78,E79,E80",SLICES.md
