@@ -1,5 +1,7 @@
 # Documentation index
 
+- [R2-A1 candidate amendment](design/R2-A1/README.md): Chávez benchmark, R40, consolidated evaluation and staging inventories. Read alongside unchanged R2.
+
 - [R2 review package](design/R2/README.md): candidate design, not accepted.
 - [R2 main proposal (English)](design/R2/DESIGN_PROPOSAL_R2.md).
 - [R2 main proposal (Spanish)](design/R2/PROPUESTA_DISENO_R2_ES.md).

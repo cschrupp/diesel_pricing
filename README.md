@@ -23,6 +23,8 @@ Python 3.14.10 is the initial interpreter pin; the project targets the 3.14 seri
 
 ## Documentation
 
+- [R2-A1 benchmark amendment (EN/ES)](docs/design/R2-A1/README.md) — additional candidate requirements; G0 pending.
+
 - [Design R2 (English)](docs/design/R2/DESIGN_PROPOSAL_R2.md) — current candidate.
 - [Diseño R2 (español)](docs/design/R2/PROPUESTA_DISENO_R2_ES.md) — translation of the main proposal.
 - [R2 review index](docs/design/R2/README.md) — slices, evaluations, references, decisions and stress catalogue.

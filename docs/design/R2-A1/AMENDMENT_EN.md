@@ -1,0 +1,15 @@
+# R2-A1 — Chávez 2026 benchmark
+
+## Scope and evidence (§2, §6)
+Add R40 and P06-CHV as a configuration of P06, not a new slice. The article uses 22 selected quotes and six per tail. Its wide, intermediate and narrow corridors are respectively 0.581–1.274, 0.65–1.10 and 0.70–0.95 USD/L. Annual volume assumption: 2 billion L; horizon 23 months; coverage 100% and 50%. Reported net financing in USD millions: 17.4, 96.4, 224.4 (half coverage: 8.7, 48.2, 112.2). These are reported targets, not verified results. Wide-band rounded gross flows 28 and 10.5 imply 17.5, not 17.4; retain discrepancy pending unrounded inputs. Six high quotes average 1.274333..., six low quotes 0.581333...; distinguish rounded from unrounded thresholds.
+
+## Policy contract (§4–6)
+For observed reference x in USD/L, bounds L <= U and eligible volume q >= 0, protected component = min(U,max(L,x)); payment = q*max(x-U,0); collection = q*max(L-x,0). At boundaries flows are zero. Uncovered volume receives no corridor transfer. This is a component-level benchmark, not a cap on total BOB pump tariff. Use R2 cost, FX, tax and settlement contracts; no double counting. Same-period realized reference is retrospective unless available at decision time. Exact replay blocked without original dated observations, weights and quote definition; proxy replay explicitly labeled.
+
+Compare fixed corridor, rate cap alone and hybrid corridor + rate cap + reserve-aware feasibility constraint. Apply rate cap to total published BOB tariff including levy/tax; settle only the net economic gap once, preserve cost recovery, report emergency exceptions and infeasibility. Long-term anchor/recovery remains mandatory. Measure planning-horizon changes and within-band jumps independently of price levels.
+
+## Estimation and stress (§7–10)
+Compare tail means, quantiles, rolling/EW estimates, volatility-adjusted and forward-anchored bands with rolling-origin information sets. Full-sample fitted corridor is descriptive only. Common random paths, persistent shifts, geopolitical shocks and reverse stress remain mandatory. Report peak liquidity by currency and settlement time, terminal net flow, debt service, reserve depletion, recovery, shortages and consumer stability. Compare internally collected reserves, contingent multilateral credit and USD fiscal contributions separately; external transfers and borrowing are not self-financing. Credit terms, legal feasibility, fiscal opportunity cost and FX availability remain unverified. Test 50% and 100% coverage; segmentation and leakage must follow R2.
+
+## Delivery (§12–14)
+CHV-01–08 in consolidated matrix and staging backlog; no new slice or gate. S01 source acquisition may report BLOCKED; do not substitute invented quotes. S06 deterministic benchmark can proceed with explicitly synthetic fixtures after authorization. S09 funding and S11 frontier use existing ledger and constraints. Added 4–8 hours provisionally allocated across affected slices; fractional hours are estimates. Total 206–324 hours. G0 reviewer must disposition evidence gaps, funding assumptions and benchmark eligibility; no scientific implementation authorized.
