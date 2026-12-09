@@ -1,0 +1,20 @@
+# Recovery-first development protocol (DEQ candidate)
+
+Source of truth: GitHub commits, approved design, and (after qualification) a separately approved Beads remote. No local session is authoritative. Work branch: infra/deq-recovery. Main remains the design baseline.
+
+## Start after reset
+1. Read AGENTS.md and this directory's CHECKPOINT.md. Inspect remote branch head, open PRs, and CI results; use exact commit SHAs. Do not assume previous local paths exist.
+2. With network: git clone https://github.com/cschrupp/diesel_pricing.git; cd diesel_pricing; git fetch origin; git switch --track origin/infra/deq-recovery (for a fresh clone). Confirm git rev-parse HEAD.
+3. Without network: use GitHub connector to read the recursive tree at the selected commit and fetch files by immutable blob/ref. Reconstruct only needed files, verifying their Git blob SHA (SHA1 of "blob "+byte length+NUL+bytes). For full checkout use a network-enabled runner; connector read/write is not shell authentication.
+4. Run scripts/bootstrap.sh on Linux with uv. Lockfile absence is a blocker for locked qualification, not permission to silently generate a different lock on every run. The initial lock must be generated on an isolated branch and reviewed.
+5. Run scripts/qualify_environment.sh; retain the exit status and logs. Run the separate synthetic Beads probe only in disposable repositories. No real Beads init before human approval.
+6. Recover authorized task and evidence. After Beads qualification: read pinned skill, bd prime, verify workspace/remote, pull, inspect ready/active tasks, then claim only authorized work. A ready issue is not authorization to bypass G0.
+
+## Durable checkpoints
+Commit every coherent increment (including partial infrastructure changes), push without force, verify remote head, record status and next action. For Beads, commit and synchronize separately only after the approved remote exists; a Git commit does not persist Dolt state. Do not force a conflict resolution. Retain candidate SHA, commands, observed output, environment fingerprints and CI run URLs; CI artifacts expire, so retain sanitized essential summaries in Git. Never claim an unobserved CI result. Do not store private data in public Git or Dolt history.
+
+## Pinned upstream
+Beads candidate v1.3.4, release 2026-11-04. Linux amd64 archive SHA256 175c26904bde3ff9168d2282ff6b56f17b17f60c22fa5acb3dacc9fb3465303a. See BEADS.md for commands and source URLs. Python target from .python-version; uv candidate 0.10.0. No installation from mutable main or curl-pipe-shell. No secrets in scripts.
+
+## Completion boundary
+DEQ is separate from S00; successful infrastructure tests do not accept R2 or authorize slices. Public repo remains public; private Beads remote choice and write permission require separate review.
