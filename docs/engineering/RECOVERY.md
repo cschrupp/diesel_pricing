@@ -14,7 +14,7 @@ Source of truth: GitHub commits, approved design, and (after qualification) a se
 Commit every coherent increment (including partial infrastructure changes), push without force, verify remote head, record status and next action. For Beads, commit and synchronize separately only after the approved remote exists; a Git commit does not persist Dolt state. Do not force a conflict resolution. Retain candidate SHA, commands, observed output, environment fingerprints and CI run URLs; CI artifacts expire, so retain sanitized essential summaries in Git. Never claim an unobserved CI result. Do not store private data in public Git or Dolt history.
 
 ## Pinned upstream
-Beads candidate v1.3.4, release 2026-11-04. Linux amd64 archive SHA256 175c26904bde3ff9168d2282ff6b56f17b17f60c22fa5acb3dacc9fb3465303a. See BEADS.md for commands and source URLs. Python target from .python-version; uv candidate 0.10.0. No installation from mutable main or curl-pipe-shell. No secrets in scripts.
+Beads candidate v1.3.4, release 2026-11-04. Linux amd64 archive SHA256 175c26904bde3ff9168d2282ff6b56f17b17f60c22fa5acb3dacc9fb3465303a. See BEADS.md for commands and source URLs. Python target from .python-version; uv candidate 0.13.13 ([release](https://github.com/astral-sh/uv/releases/tag/0.13.13)); 0.10.0 failed to find Python 3.14.10. No installation from mutable main or curl-pipe-shell. No secrets in scripts.
 
 ## Completion boundary
 DEQ is separate from S00; successful infrastructure tests do not accept R2 or authorize slices. Public repo remains public; private Beads remote choice and write permission require separate review.

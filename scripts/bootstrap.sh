@@ -6,8 +6,8 @@ case "${1:-}" in
   --create-lock) mode=create ;;
   *) echo "Usage: $0 [--create-lock]" >&2; exit 2 ;;
 esac
-command -v uv >/dev/null || { echo 'Install uv 0.10.0 first' >&2; exit 1; }
-[[ "$(uv --version | awk '{print $2}')" == 0.10.0 ]] || { echo 'Expected uv 0.10.0' >&2; exit 1; }
+command -v uv >/dev/null || { echo 'Install uv 0.13.13 first' >&2; exit 1; }
+[[ "$(uv --version | awk '{print $2}')" == 0.13.13 ]] || { echo 'Expected uv 0.13.13' >&2; exit 1; }
 target="$(cat .python-version)"
 if [[ "$mode" == locked && ! -f uv.lock ]]; then
   echo 'uv.lock absent: explicit initial --create-lock required; review and commit before locked qualification' >&2
