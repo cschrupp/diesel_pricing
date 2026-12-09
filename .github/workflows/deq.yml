@@ -1,0 +1,62 @@
+name: DEQ candidate
+on:
+  push:
+    branches: [infra/deq-recovery]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  environment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Shell syntax and uv
+        run: |
+          for f in scripts/*.sh; do bash -n "$f"; done
+          python3 -m pip install --user uv==0.10.0
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Bootstrap candidate and run checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p deq-output
+          if [[ -f uv.lock ]]; then
+            bash scripts/bootstrap.sh 2>&1 | tee deq-output/bootstrap.log
+          else
+            echo "PROVISIONAL lock generation; not accepted reproducibility" | tee deq-output/lock-status.txt
+            bash scripts/bootstrap.sh --create-lock 2>&1 | tee deq-output/bootstrap.log
+          fi
+          cp uv.lock deq-output/uv.lock
+          bash scripts/qualify_environment.sh 2>&1 | tee deq-output/qualification.log
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: environment-candidate
+          path: deq-output/
+          if-no-files-found: warn
+  beads:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify pinned release and exercise isolated local workspace
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p deq-output
+          bash scripts/install_beads.sh "$RUNNER_TEMP/bd-bin" 2>&1 | tee deq-output/beads-install.log
+          export PATH="$RUNNER_TEMP/bd-bin:$PATH"
+          bash scripts/probe_beads.sh 2>&1 | tee deq-output/beads-probe.log
+      - name: Upload synthetic evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: beads-candidate
+          path: deq-output/
+          if-no-files-found: warn
