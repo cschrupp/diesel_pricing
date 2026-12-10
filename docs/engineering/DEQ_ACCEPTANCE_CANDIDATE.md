@@ -1,19 +1,19 @@
 # DEQ infrastructure acceptance candidate (HA-DEQ proposal, not an accepted gate)
 
-Date: 2026-12-10. Design baseline remains R2 + R2-A1; G0 pending. No scientific source or backlog authorization. Review the immutable evidence files DEQ-001 through DEQ-004 and the current matrix. This document requests human disposition, not automatic acceptance.
+Date: 2026-12-10. Design baseline remains R2 + R2-A1; G0 pending. No scientific source or backlog authorization. Review the immutable evidence files DEQ-001 through DEQ-005 and the current matrix. This document requests human disposition, not automatic acceptance.
 
 ## Proposed acceptance boundary
-Accept only the reproducible public-code / synthetic-test environment: hosted Linux checkout, Python 3.14.10, uv 0.13.13, exact tracked uv.lock, Beads 1.3.4 archive with SHA256, local synthetic issue lifecycle, Git-backed synthetic Dolt recovery, disjoint concurrency, tested same-title conflict, and two-hosted-job reconstruction. Require current executable successor locked CI, strict conflict and cross-runner evidence. Tests do not establish a permanent network-authenticated remote or full OS/build reproducibility. Do not confuse this with G0 or S00.
+Accept only the reproducible public-code / synthetic-test environment: hosted Linux checkout, Python 3.14.10, uv 0.13.13, exact tracked uv.lock, Beads 1.3.4 archive with SHA256, local synthetic issue lifecycle, Git-backed synthetic Dolt recovery, disjoint concurrency, tested same-title conflict, and two-hosted-job reconstruction. Current executable successor 28715836dad8618b3016dc2f7054d31252685651 passed locked CI, strict conflict and cross-runner recovery (DEQ-005). Tests do not establish a permanent network-authenticated remote or full OS/build reproducibility. Do not confuse this with G0 or S00.
 
 ## Author-side review findings and dispositions
 
 | Finding | Severity | Disposition / closure requirement |
 |---|---|---|
 | F01: Real Dolt remote not authenticated or authorized | Blocking production | Owner approves separate private remote; run private synthetic authenticated push/pull/reset and least-privilege audit |
-| F02: A title conflict halted; other classes may merge automatically | High | Serialize real writers/acceptance edits; strict same-title fixture verifies status, no push, unchanged ref and fresh clone; human dispositions on conflicts |
-| F03: Local probe HOME was reused when changing cwd; permission warnings | Medium | Explicit per-replica HOME and private umask/permissions; rerun |
-| F04: Public repo lacks defense in depth against accidental local state tracking | High | Ignore .beads and output dirs, verify ignore and tracked-file guard; no real public logs/artifacts/refs; actual confidentiality requires private remote and credentials |
-| F05: Lockfile fixed; README still advised unlocked sync | Medium | README uses uv --locked; full clean rerun |
+| F02: A title conflict halted; other classes may merge automatically | High | Strict fixture passed; retain single-owner/serialized writes and human dispositions on conflicts |
+| F03: Local probe HOME was reused when changing cwd; permission warnings | Medium | Explicit per-replica HOME and private umask/permissions; successor probes passed |
+| F04: Public repo lacks defense in depth against accidental local state tracking | High | Ignore .beads and output dirs; ignore and tracked-file guard passed; no real public logs/artifacts/refs; actual confidentiality requires private remote and credentials |
+| F05: Lockfile fixed; README still advised unlocked sync | Medium | README uses uv --locked; clean rerun passed |
 | F06: Hosted OS, uv distribution trust, Python download and build-system setuptools range not fully immutable | Medium | Document boundary; before scientific qualification pin/review build environment and numerical stack as required; no bit-identical claim |
 | F07: Custom engineering skill and independent reviewer unavailable | Blocking formal acceptance | Acquire/approve project-specific workflow, separate reviewer inspects candidate, evidence and residual risks |
 | F08: No direct shell GitHub access in chat; connector not a Dolt transport | Blocking production | Private runner or approved network-enabled workstation executes actual bd; confirm durable audit/handoff, no arbitrary shell execution interface exposed |
@@ -29,4 +29,4 @@ Keep source and sanitized scientific evidence in public BDPL repo. Use an owner-
 4. Independently review R2 + R2-A1 and explicitly accept G0 before staging actual task graph.
 5. Authorize actual Beads workspace initialization, mapping of design IDs to issued IDs, then S00.
 
-Status: PROPOSED_NOT_ACCEPTED. Author review only. Independent reviewer, human acceptance and production remote unresolved.
+Status: PROPOSED_NOT_ACCEPTED. Author review and successor tests complete; [draft PR #1](https://github.com/cschrupp/diesel_pricing/pull/1) open. Independent reviewer, human acceptance and production remote unresolved.
