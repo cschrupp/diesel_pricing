@@ -18,17 +18,13 @@ jobs:
           for f in scripts/*.sh; do bash -n "$f"; done
           python3 -m pip install --user uv==0.13.13
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-      - name: Bootstrap candidate and run checks
+      - name: Bootstrap locked environment and run checks
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p deq-output
-          if [[ -f uv.lock ]]; then
-            bash scripts/bootstrap.sh 2>&1 | tee deq-output/bootstrap.log
-          else
-            echo "PROVISIONAL lock generation; not accepted reproducibility" | tee deq-output/lock-status.txt
-            bash scripts/bootstrap.sh --create-lock 2>&1 | tee deq-output/bootstrap.log
-          fi
+          test -f uv.lock
+          bash scripts/bootstrap.sh 2>&1 | tee deq-output/bootstrap.log
           cp uv.lock deq-output/uv.lock
           bash scripts/qualify_environment.sh 2>&1 | tee deq-output/qualification.log
       - name: Upload evidence

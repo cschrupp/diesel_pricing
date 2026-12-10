@@ -6,7 +6,7 @@ Status is evidence-based; no check is accepted by documentation alone.
 |---|---|---|
 | DEQ-01 | Clean checkout pinned commit | Hosted checkout passed; chat shell DNS blocked |
 | DEQ-02 | Exact Python target | PASS on hosted Linux with uv 0.13.13 |
-| DEQ-03 | Reviewed lock and locked sync | Provisional lock inspected; commit and clean replay pending |
+| DEQ-03 | Reviewed lock and locked sync | Exact reviewed lock committed; fresh locked replay pending |
 | DEQ-04 | Bootstrap tests on target | 4/4 pass on CPython 3.14.10; clean locked replay pending |
 | DEQ-05 | Exact upstream skill | Read v1.3.4; custom skill not supplied |
 | DEQ-06 | Pinned verified CLI | PASS on hosted Linux; checksum and version verified |
