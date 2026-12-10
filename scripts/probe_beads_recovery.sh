@@ -101,3 +101,43 @@ for replica in b c; do
   bd show "$y" --json
 done
 echo 'DEQ-09 disjoint concurrent changes recovered on both replicas; conflicting updates not yet tested'
+
+# Same-field concurrent edits: observe the pinned version's actual resolution.
+# Never use force, ours/theirs or silently choose a winner in our own script.
+cd "$root/b"
+bd update "$b" --title 'DEQ conflict value B'
+bd dolt commit
+cd "$root/c"
+bd update "$b" --title 'DEQ conflict value C'
+bd dolt commit
+cd "$root/b"
+bd dolt push
+cd "$root/c"
+set +e
+bd sync --json > "$root/conflict-sync.json" 2> "$root/conflict-sync.stderr"
+rc=$?
+set -e
+cat "$root/conflict-sync.json"
+cat "$root/conflict-sync.stderr"
+echo "DEQ-09 same-field sync exit: $rc"
+if [[ "$rc" == 0 ]]; then
+  cd "$root/b"
+  bd dolt pull
+  bd show "$b" --json > "$root/conflict-b.json"
+  cd "$root/c"
+  bd show "$b" --json > "$root/conflict-c.json"
+  python3 - "$root" <<'PY'
+import json,pathlib,sys
+p=pathlib.Path(sys.argv[1])
+def title(name):
+    x=json.loads((p/name).read_text())
+    return (x[0] if isinstance(x,list) else x)["title"]
+a,b=title("conflict-b.json"),title("conflict-c.json")
+assert a==b and a in ("DEQ conflict value B","DEQ conflict value C"),(a,b)
+print("DEQ-09 same-field automatic convergence; winning title:",a)
+PY
+elif [[ "$rc" == 2 ]]; then
+  echo 'DEQ-09 sync halted on conflict; no scripted resolution'
+else
+  exit "$rc"
+fi

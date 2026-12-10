@@ -20,3 +20,6 @@ Both jobs passed on 426ae441e7a5a95d19a0507998e43cb7a74b7d34, see EVIDENCE_DEQ_0
 
 ## Exact lock committed
 Recovered from original artifact 16313202139 through [run 48600151007](https://github.com/cschrupp/diesel_pricing/actions/runs/48600151007); archive and lock SHA256 checked and connector-created blob exactly c5d20889b1519ee9412386fd1919c772aaa27e09. Lock now tracked; routine CI refuses missing lock. Fresh locked run pending. Synthetic remote recovery candidate e65c174d590963719e4c0fd3a898a61902be643f; inspect workflow result. Recovery transfer workflow is historical, scoped to its own path and read-only. Do not re-run after artifact expiry. No real Beads state.
+
+## DEQ-003 observed success
+Fresh tracked-lock build and synthetic Git-backed recovery passed; see EVIDENCE_DEQ_003.md. Successor adds cross-runner synthetic remote archive transfer and same-field concurrent update observation. Check push-triggered jobs at latest head. External authenticated private remote and human acceptance remain pending. No real backlog.
