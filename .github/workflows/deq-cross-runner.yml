@@ -40,6 +40,8 @@ jobs:
       - name: Install and restore independently
         run: |
           set -euo pipefail
+          python3 -m pip install --user uv==0.13.13
+          export PATH="$HOME/.local/bin:$PATH"
           bash scripts/bootstrap.sh
           bash scripts/qualify_environment.sh
           bash scripts/install_beads.sh "$RUNNER_TEMP/bd-bin"
