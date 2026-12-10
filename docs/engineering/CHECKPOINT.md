@@ -23,3 +23,14 @@ Recovered from original artifact 16313202139 through [run 48600151007](https://g
 
 ## DEQ-003 observed success
 Fresh tracked-lock build and synthetic Git-backed recovery passed; see EVIDENCE_DEQ_003.md. Successor adds cross-runner synthetic remote archive transfer and same-field concurrent update observation. Check push-triggered jobs at latest head. External authenticated private remote and human acceptance remain pending. No real backlog.
+
+## Session handoff — current candidate
+
+Latest executable candidate 7ba7275f1764c2d54d4310073b293cc9ca6652de. Confirmed main still c6fca2c211005863d8cd7419345a3b49dccb636e and tracked uv.lock blob c5d20889b1519ee9412386fd1919c772aaa27e09. Observed locked build run 48600375524 and same-host recovery run 48600265976 both successful. See EVIDENCE_DEQ_003.md. The first exact lock recovery transfer succeeded; no private data involved.
+
+At handoff, additional runs were queued, not accepted:
+- [48600693634](https://github.com/cschrupp/diesel_pricing/actions/runs/48600693634): same-field conflict probe (candidate 726618cf8586a32bb5acb5fbd5e96e805d702a3a).
+- [48600777375](https://github.com/cschrupp/diesel_pricing/actions/runs/48600777375): corrected cross-runner recovery, explicitly installs uv 0.13.13 before locked environment tests (candidate 7ba7275f1764c2d54d4310073b293cc9ca6652de). Earlier cross-runner candidate 48600694968 lacks explicit uv provisioning; do not mistake its result for the corrected candidate.
+- [48600777472](https://github.com/cschrupp/diesel_pricing/actions/runs/48600777472): normal locked CI for corrected candidate.
+
+Next action: fetch exact runs and job logs, diagnose any failure; commit observed evidence and review the infrastructure matrix. Cross-runner artifact transport tests restore a synthetic bare remote, not production network authentication. Distinguish disjoint updates from same-field behavior: if upstream automatically resolves a cell, require explicit ownership/serialization before real multi-writer use; never claim all conflicts halt. Do not use force or reset real Dolt state. Runtime/dev dependencies are locked, but build-system setuptools range and hosted OS image are not fully immutable; bit-for-bit build equivalence has not been established. Production private remote, custom project skill, independent review and G0 are still open. No scientific implementation authorized. This documentation-only checkpoint skips redundant CI; pending executable-candidate runs above remain the relevant evidence.
