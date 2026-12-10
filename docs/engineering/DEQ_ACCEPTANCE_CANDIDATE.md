@@ -1,0 +1,32 @@
+# DEQ infrastructure acceptance candidate (HA-DEQ proposal, not an accepted gate)
+
+Date: 2026-12-10. Design baseline remains R2 + R2-A1; G0 pending. No scientific source or backlog authorization. Review the immutable evidence files DEQ-001 through DEQ-004 and the current matrix. This document requests human disposition, not automatic acceptance.
+
+## Proposed acceptance boundary
+Accept only the reproducible public-code / synthetic-test environment: hosted Linux checkout, Python 3.14.10, uv 0.13.13, exact tracked uv.lock, Beads 1.3.4 archive with SHA256, local synthetic issue lifecycle, Git-backed synthetic Dolt recovery, disjoint concurrency, tested same-title conflict, and two-hosted-job reconstruction. Require current executable successor locked CI, strict conflict and cross-runner evidence. Tests do not establish a permanent network-authenticated remote or full OS/build reproducibility. Do not confuse this with G0 or S00.
+
+## Author-side review findings and dispositions
+
+| Finding | Severity | Disposition / closure requirement |
+|---|---|---|
+| F01: Real Dolt remote not authenticated or authorized | Blocking production | Owner approves separate private remote; run private synthetic authenticated push/pull/reset and least-privilege audit |
+| F02: A title conflict halted; other classes may merge automatically | High | Serialize real writers/acceptance edits; strict same-title fixture verifies status, no push, unchanged ref and fresh clone; human dispositions on conflicts |
+| F03: Local probe HOME was reused when changing cwd; permission warnings | Medium | Explicit per-replica HOME and private umask/permissions; rerun |
+| F04: Public repo lacks defense in depth against accidental local state tracking | High | Ignore .beads and output dirs, verify ignore and tracked-file guard; no real public logs/artifacts/refs; actual confidentiality requires private remote and credentials |
+| F05: Lockfile fixed; README still advised unlocked sync | Medium | README uses uv --locked; full clean rerun |
+| F06: Hosted OS, uv distribution trust, Python download and build-system setuptools range not fully immutable | Medium | Document boundary; before scientific qualification pin/review build environment and numerical stack as required; no bit-identical claim |
+| F07: Custom engineering skill and independent reviewer unavailable | Blocking formal acceptance | Acquire/approve project-specific workflow, separate reviewer inspects candidate, evidence and residual risks |
+| F08: No direct shell GitHub access in chat; connector not a Dolt transport | Blocking production | Private runner or approved network-enabled workstation executes actual bd; confirm durable audit/handoff, no arbitrary shell execution interface exposed |
+| F09: Synthetic artifact expires | Medium | Durable evidence in Git; reproduce probe from tracked code. Do not treat public artifact as production backup. |
+
+## Production design candidate (not provisioned)
+Keep source and sanitized scientific evidence in public BDPL repo. Use an owner-approved private Git repository for Dolt state, with no public mirror or unreviewed export. Private execution environment uses narrowly scoped credentials via secret manager, verifies target remote before any mutation, uses single writer/serialized task ownership, and records audit evidence privately. Public workflows remain read-only and synthetic. Do not pass secrets or issue data through public logs or artifacts. Verify remote identity and second-replica state, test auth rejection, revocation and recovery, and confirm retention and backup policy before initializing real BDPL issues. Do not create or push a private remote without explicit approval.
+
+## Required human dispositions
+1. Independent review of exact executable candidate and CI evidence; decide each finding, residual risk, and conditional acceptance.
+2. Accept or reject the synthetic infrastructure boundary. No scientific implementation or real Beads initialization implied.
+3. Choose private storage and execution path; qualify it separately (DEQ-08/12 production extension).
+4. Independently review R2 + R2-A1 and explicitly accept G0 before staging actual task graph.
+5. Authorize actual Beads workspace initialization, mapping of design IDs to issued IDs, then S00.
+
+Status: PROPOSED_NOT_ACCEPTED. Author review only. Independent reviewer, human acceptance and production remote unresolved.

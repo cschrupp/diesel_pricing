@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+umask 077
 # All state is synthetic. A disposable bare Git remote represents durable storage.
 # No project origin, credentials, or network remote is used.
 command -v bd >/dev/null
@@ -18,6 +19,7 @@ git config user.email 'deq-a@example.invalid'
 git commit --allow-empty -m 'synthetic seed'
 git push origin main
 bd init --prefix deq --non-interactive --skip-hooks --skip-agents
+chmod 700 .beads
 bd dolt remote list
 bd create 'DEQ recovery prerequisite' -t task -p 1 --json > "$root/a1.json"
 bd create 'DEQ recovery dependent' -t task -p 2 --json > "$root/a2.json"
@@ -49,6 +51,7 @@ new_workspace() {
   git config user.name "DEQ synthetic $name"
   git config user.email "deq-$name@example.invalid"
   bd bootstrap --yes
+  chmod 700 .beads
   bd dolt remote list
 }
 new_workspace b
@@ -78,41 +81,49 @@ assert ready('before-ready.json')==ready('after-ready.json')
 assert b in ready('after-ready.json') and a not in ready('after-ready.json')
 print('DEQ-08/11 synthetic identity/status/dependency/ready recovery assertions passed')
 PY
+# Re-select both cwd and HOME for every operation on each replica.
+activate_replica() {
+  local name="$1"
+  export HOME="$root/home-$name"
+  export XDG_CONFIG_HOME="$HOME/.config" XDG_DATA_HOME="$HOME/.local/share"
+  cd "$root/$name"
+}
 # Two independent replicas make disjoint updates before either is pushed.
 new_workspace c
-cd "$root/b"
+activate_replica b
 bd create 'DEQ disjoint replica B' -t task -p 2 --json > "$root/replica-b.json"
 bd dolt commit
-cd "$root/c"
+activate_replica c
 bd create 'DEQ disjoint replica C' -t task -p 2 --json > "$root/replica-c.json"
 bd dolt commit
-cd "$root/b"
+activate_replica b
 bd dolt push
-cd "$root/c"
+activate_replica c
 bd sync --json
-cd "$root/b"
+activate_replica b
 bd dolt pull
 x="$(read_id "$root/replica-b.json")"
 y="$(read_id "$root/replica-c.json")"
 test "$x" != "$y"
 for replica in b c; do
-  cd "$root/$replica"
+  activate_replica "$replica"
   bd show "$x" --json
   bd show "$y" --json
 done
 echo 'DEQ-09 disjoint concurrent changes recovered on both replicas; conflicting updates not yet tested'
 
-# Same-field concurrent edits: observe the pinned version's actual resolution.
+# Same-field concurrent edits: require halt for the qualified title fixture.
 # Never use force, ours/theirs or silently choose a winner in our own script.
-cd "$root/b"
+activate_replica b
 bd update "$b" --title 'DEQ conflict value B'
 bd dolt commit
-cd "$root/c"
+activate_replica c
 bd update "$b" --title 'DEQ conflict value C'
 bd dolt commit
-cd "$root/b"
+activate_replica b
 bd dolt push
-cd "$root/c"
+remote_before="$(git --git-dir="$root/remote.git" rev-parse refs/dolt/data)"
+activate_replica c
 set +e
 bd sync --json > "$root/conflict-sync.json" 2> "$root/conflict-sync.stderr"
 rc=$?
@@ -120,24 +131,23 @@ set -e
 cat "$root/conflict-sync.json"
 cat "$root/conflict-sync.stderr"
 echo "DEQ-09 same-field sync exit: $rc"
-if [[ "$rc" == 0 ]]; then
-  cd "$root/b"
-  bd dolt pull
-  bd show "$b" --json > "$root/conflict-b.json"
-  cd "$root/c"
-  bd show "$b" --json > "$root/conflict-c.json"
-  python3 - "$root" <<'PY'
-import json,pathlib,sys
-p=pathlib.Path(sys.argv[1])
-def title(name):
-    x=json.loads((p/name).read_text())
-    return (x[0] if isinstance(x,list) else x)["title"]
-a,b=title("conflict-b.json"),title("conflict-c.json")
-assert a==b and a in ("DEQ conflict value B","DEQ conflict value C"),(a,b)
-print("DEQ-09 same-field automatic convergence; winning title:",a)
+# For this particular fixture require an explicit halt and no remote mutation.
+test "$rc" -eq 2
+python3 - "$root/conflict-sync.json" <<'PY'
+import json,sys
+result=json.load(open(sys.argv[1]))
+assert result["status"]=="conflict", result
+assert "issues" in result["conflicts"], result
+assert result["pushed"] is False, result
 PY
-elif [[ "$rc" == 2 ]]; then
-  echo 'DEQ-09 sync halted on conflict; no scripted resolution'
-else
-  exit "$rc"
-fi
+test "$(git --git-dir="$root/remote.git" rev-parse refs/dolt/data)" = "$remote_before"
+# Verify the remote still exposes the first published edit using a new reader.
+new_workspace d
+bd show "$b" --json > "$root/remote-conflict.json"
+python3 - "$root/remote-conflict.json" <<'PY'
+import json,sys
+data=json.load(open(sys.argv[1]))
+issue=data[0] if isinstance(data,list) else data
+assert issue["title"]=="DEQ conflict value B", issue
+PY
+echo 'DEQ-09 strict conflict halt verified: status, no push, unchanged ref and fresh reader'

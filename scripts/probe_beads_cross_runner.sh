@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+umask 077
 # Two jobs exchange ONLY synthetic Git remote bytes and a verification oracle.
 # No live project database, credentials, or external remote is involved.
 mode="${1:?seed or recover}"
@@ -25,6 +26,7 @@ if [[ "$mode" == seed ]]; then
   git commit --allow-empty -m 'synthetic seed'
   git push origin main
   bd init --prefix deq --non-interactive --skip-hooks --skip-agents
+chmod 700 .beads
   bd create 'Synthetic closed prerequisite' -t task -p 1 --json > "$root/a.json"
   bd create 'Synthetic open dependent' -t task -p 2 --json > "$root/b.json"
   a="$(read_id "$root/a.json")"
@@ -55,6 +57,7 @@ elif [[ "$mode" == recover ]]; then
   setup_clone recovered
   test "$(git rev-parse HEAD)" = "$(cat "$out/git-ref.txt")"
   bd bootstrap --yes
+  chmod 700 .beads
   bd dolt remote list
   mapfile -t ids < "$out/ids.txt"
   bd show "${ids[0]}" --json > "$root/a.json"

@@ -35,3 +35,8 @@ dist/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local Beads state and synthetic qualification outputs: never publish real state
+.beads/
+/deq-output/
+/synthetic-remote/

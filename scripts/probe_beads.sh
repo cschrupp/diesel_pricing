@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+umask 077
 # Explicitly synthetic, no network remote, no production workspace.
 command -v bd >/dev/null
 root="$(mktemp -d)"
@@ -17,6 +18,7 @@ git config user.email 'deq@example.invalid'
 git commit --allow-empty -qm 'synthetic baseline'
 bd --version
 bd init --prefix deq --non-interactive --skip-hooks --skip-agents
+chmod 700 .beads
 bd prime
 bd create 'DEQ synthetic blocker' -t task -p 1 --json > "$root/a.json"
 bd create 'DEQ synthetic dependent' -t task -p 2 --json > "$root/b.json"

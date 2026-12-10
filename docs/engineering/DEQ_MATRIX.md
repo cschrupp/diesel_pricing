@@ -15,6 +15,6 @@ Status is evidence-based; no check is accepted by documentation alone.
 | DEQ-09 | Concurrent update/conflict | PASS: disjoint updates converge; tested conflicting title edit halted with exit 2 and pushed=false (not a universal conflict guarantee) |
 | DEQ-10 | CI execution and evidence retrieval | Observed results and failures preserved in DEQ-001–004 |
 | DEQ-11 | Destroy/reconstruct from durable state | PASS: separate hosted runner restored synthetic Git refs, Dolt commit, issues, dependencies and ready queue; not external network-auth recovery |
-| DEQ-12 | Gate and privacy controls | PARTIAL: documented; production authorization, privacy and independent review pending |
+| DEQ-12 | Gate and privacy controls | PARTIAL: local Git ignore/tracking guard candidate; production authorization, privacy and independent review pending |
 
 No real backlog may be initialized until human approval and persistence qualification. Synthetic tests are not scientific qualification.
