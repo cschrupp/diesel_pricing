@@ -1,0 +1,29 @@
+name: Recover exact DEQ lock
+on:
+  push:
+    branches: [infra/deq-recovery]
+    paths: ['.github/workflows/deq-lock-recovery.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Retrieve and verify public dependency artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          gh api repos/cschrupp/diesel_pricing/actions/artifacts/16313202139/zip > "$tmp/artifact.zip"
+          echo "1de2c7cc5c3faa562a92ece1a108fbffdc726cc5b5f5393a82593b071bc1aaf2  $tmp/artifact.zip" | sha256sum -c -
+          unzip -p "$tmp/artifact.zip" uv.lock > "$tmp/uv.lock"
+          echo "95258bd671f81d04a9077947bc3ca9f4bb0f9b72bde5d62e9850e7c6912f0309  $tmp/uv.lock" | sha256sum -c -
+          test "$(git hash-object "$tmp/uv.lock")" = c5d20889b1519ee9412386fd1919c772aaa27e09
+          # Public package metadata only; line-framed for connector retrieval.
+          base64 -w 768 "$tmp/uv.lock" | sed 's/^/DEQ_LOCK_CHUNK:/'
+          echo DEQ_LOCK_END
