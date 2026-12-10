@@ -7,3 +7,7 @@ Dolt embedded mode is default; source Git refs and refs/dolt/data are separate. 
 Once qualified: bd prime; bd ready; bd show ID; bd update ID --claim; add durable notes; close only after evidence and required human acceptance; explicit Dolt commit and sync; verify remote and recovery. Do not use bd edit. Before initialization, keep design IDs distinct from actual Beads IDs.
 
 Synthetic probe must use isolated repositories and no real project data. Multi-writer race and conflict qualification remains separate. No real initialization or synchronization in this revision.
+
+## Observed synthetic sync behavior
+
+DEQ-004: disjoint concurrent writes converged; a conflicting same-title edit returned exit 2, status conflict, conflicts=[issues], pushed=false. Cross-runner recovery restored the same Dolt commit. This does not establish that all conflicts halt: upstream may reconcile convergent classes. Serialize actual issue edits by one owner; on divergence freeze writes, preserve both states and evidence, and require explicit human disposition. No automatic force, reinit or ours/theirs. External authenticated remote remains unqualified. See EVIDENCE_DEQ_004.md.

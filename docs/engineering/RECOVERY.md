@@ -18,3 +18,7 @@ Beads candidate v1.3.4, release 2026-11-04. Linux amd64 archive SHA256 175c26904
 
 ## Completion boundary
 DEQ is separate from S00; successful infrastructure tests do not accept R2 or authorize slices. Public repo remains public; private Beads remote choice and write permission require separate review.
+
+
+## Proven recovery boundary
+DEQ-004 demonstrated fresh hosted runner recovery using only the synthetic bare remote and verification oracle, along with checked-in project source and locked dependencies. This is not evidence of authenticated external Dolt sync or permanent remote retention. Public CI artifacts expire and must never carry actual project state. Read the current acceptance candidate and checkpoint; do not treat infrastructure results as G0 acceptance.
