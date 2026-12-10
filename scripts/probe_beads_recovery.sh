@@ -1,0 +1,103 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# All state is synthetic. A disposable bare Git remote represents durable storage.
+# No project origin, credentials, or network remote is used.
+command -v bd >/dev/null
+root="$(mktemp -d)"
+trap 'rm -rf "$root"' EXIT
+unset BEADS_DIR BEADS_DOLT_PASSWORD DOLT_REMOTE_USER DOLT_REMOTE_PASSWORD
+export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null BD_NON_INTERACTIVE=1
+export HOME="$root/home-a"
+export XDG_CONFIG_HOME="$HOME/.config" XDG_DATA_HOME="$HOME/.local/share"
+mkdir -p "$HOME"
+git init --bare -b main "$root/remote.git"
+git clone "file://$root/remote.git" "$root/a"
+cd "$root/a"
+git config user.name 'DEQ synthetic A'
+git config user.email 'deq-a@example.invalid'
+git commit --allow-empty -m 'synthetic seed'
+git push origin main
+bd init --prefix deq --non-interactive --skip-hooks --skip-agents
+bd dolt remote list
+bd create 'DEQ recovery prerequisite' -t task -p 1 --json > "$root/a1.json"
+bd create 'DEQ recovery dependent' -t task -p 2 --json > "$root/a2.json"
+read_id() { python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["id"])' "$1"; }
+a="$(read_id "$root/a1.json")"
+b="$(read_id "$root/a2.json")"
+bd dep add "$b" "$a"
+bd update "$a" --claim
+bd close "$a" --reason 'Synthetic completed before reset'
+bd dolt commit
+bd dolt push
+git --git-dir="$root/remote.git" show-ref refs/dolt/data
+bd show "$a" --json > "$root/before-a.json"
+bd show "$b" --json > "$root/before-b.json"
+bd ready --json > "$root/before-ready.json"
+bd vc status
+cd "$root"
+rm -rf "$root/a" "$root/home-a"
+test ! -e "$root/a" && test ! -e "$root/home-a"
+echo 'First workspace and isolated HOME destroyed'
+# Recover with a new clone and HOME, only remote + synthetic oracle remain.
+new_workspace() {
+  local name="$1"
+  export HOME="$root/home-$name"
+  export XDG_CONFIG_HOME="$HOME/.config" XDG_DATA_HOME="$HOME/.local/share"
+  mkdir -p "$HOME"
+  git clone "file://$root/remote.git" "$root/$name"
+  cd "$root/$name"
+  git config user.name "DEQ synthetic $name"
+  git config user.email "deq-$name@example.invalid"
+  bd bootstrap --yes
+  bd dolt remote list
+}
+new_workspace b
+bd show "$a" --json > "$root/after-a.json"
+bd show "$b" --json > "$root/after-b.json"
+bd ready --json > "$root/after-ready.json"
+bd vc status
+python3 - "$root" "$a" "$b" <<'PY'
+import json, pathlib, sys
+p=pathlib.Path(sys.argv[1]); a,b=sys.argv[2:]
+def load(name):
+    return json.loads((p/name).read_text())
+def issue(name):
+    data=load(name)
+    return data[0] if isinstance(data,list) else data
+for suffix,expected in [('a',a),('b',b)]:
+    before=issue('before-'+suffix+'.json')
+    after=issue('after-'+suffix+'.json')
+    for key in ('id','title','status','close_reason','dependencies'):
+        assert before.get(key)==after.get(key),(key,before.get(key),after.get(key))
+    assert after['id']==expected
+assert issue('after-a.json')['status']=='closed'
+assert a in {x['id'] for x in issue('after-b.json').get('dependencies',[])}
+def ready(name):
+    return {x['id'] for x in load(name)}
+assert ready('before-ready.json')==ready('after-ready.json')
+assert b in ready('after-ready.json') and a not in ready('after-ready.json')
+print('DEQ-08/11 synthetic identity/status/dependency/ready recovery assertions passed')
+PY
+# Two independent replicas make disjoint updates before either is pushed.
+new_workspace c
+cd "$root/b"
+bd create 'DEQ disjoint replica B' -t task -p 2 --json > "$root/replica-b.json"
+bd dolt commit
+cd "$root/c"
+bd create 'DEQ disjoint replica C' -t task -p 2 --json > "$root/replica-c.json"
+bd dolt commit
+cd "$root/b"
+bd dolt push
+cd "$root/c"
+bd sync --json
+cd "$root/b"
+bd dolt pull
+x="$(read_id "$root/replica-b.json")"
+y="$(read_id "$root/replica-c.json")"
+test "$x" != "$y"
+for replica in b c; do
+  cd "$root/$replica"
+  bd show "$x" --json
+  bd show "$y" --json
+done
+echo 'DEQ-09 disjoint concurrent changes recovered on both replicas; conflicting updates not yet tested'
