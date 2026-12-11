@@ -10,7 +10,7 @@ Synthetic probe must use isolated repositories and no real project data. Multi-w
 
 ## Observed synthetic sync behavior
 
-DEQ-004: disjoint concurrent writes converged; a conflicting same-title edit returned exit 2, status conflict, conflicts=[issues], pushed=false. Cross-runner recovery restored the same Dolt commit. This does not establish that all conflicts halt: upstream may reconcile convergent classes. Serialize actual issue edits by one owner; on divergence freeze writes, preserve both states and evidence, and require explicit human disposition. No automatic force, reinit or ours/theirs. External authenticated remote remains unqualified. See EVIDENCE_DEQ_004.md.
+DEQ-004: disjoint concurrent writes converged; a conflicting same-title edit returned exit 2, status conflict, conflicts=[issues], pushed=false. Cross-runner recovery restored the same Dolt commit. This does not establish that all conflicts halt: upstream may reconcile convergent classes. Serialize all actual issue edits via one exclusive writer; on divergence freeze writes, preserve both states and evidence, and require explicit human disposition. No automatic force, reinit or ours/theirs. External authenticated remote remains unqualified. See EVIDENCE_DEQ_004.md.
 
 ### Material counterexample (DEQ-006)
 The identical strict same-title fixture later auto-merged with last-write-wins and pushed. It is unsafe to assume even this title conflict always halts. Real mutations must be serialized globally via a single authorized private writer, not merely one owner per issue. A stale ref preflight is defense in depth, not an atomic lock; require a fresh read under exclusive ownership and prohibit out-of-band writers. See EVIDENCE_DEQ_006.md.

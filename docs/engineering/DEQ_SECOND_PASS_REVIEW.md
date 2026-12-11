@@ -23,3 +23,6 @@ Proposed production architecture: separate private Git/Dolt state and private ex
 ## Material regression finding SR-10
 
 At successor a5e36a4, strict overlapping-title probe failed due to observed last-write-wins (not a setup failure). Prior two halt observations remain valid but do not generalize. DEQ-09 partial; production requires exclusive serialized writes with stale-basis rejection and independently reviewed private enforcement. Characterization may report either explicit halt or last-write-wins; neither admits overlapping production writers. Retain failed strict run as counterexample.
+
+## Dispositions after DEQ-007
+SR-01/SR-02/SR-03/SR-04/SR-05: corrections committed; push and PR regressions passed, cross-runner DEQ-006 passed, guard positive plus four negative fixtures passed. SR-10: overlapping-writer safety assumption rejected; single serialized synthetic writer and stale-basis rejection passed, production enforcement remains blocking. SR-06/SR-07/SR-08/SR-09 remain as stated. Conditional recommendation for synthetic scope only. No independent signoff or merge.

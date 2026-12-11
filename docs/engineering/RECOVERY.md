@@ -24,3 +24,5 @@ DEQ is separate from S00; successful infrastructure tests do not accept R2 or au
 DEQ-004 demonstrated fresh hosted runner recovery using only the synthetic bare remote and verification oracle, along with checked-in project source and locked dependencies. This is not evidence of authenticated external Dolt sync or permanent remote retention. Public CI artifacts expire and must never carry actual project state. Read the current acceptance candidate and checkpoint; do not treat infrastructure results as G0 acceptance.
 
 The one-off lock artifact retrieval workflow has been retired after successful byte-exact recovery; its source is retained in Git history at c2ec2833448c977f33b1b0ebc7256a48b2ed7f27. The committed uv.lock is now the reconstruction input, not the expiring artifact.
+
+DEQ-007 adds a read-only stale remote-basis preflight, not an atomic lease. Use only while holding independently established exclusive production writer ownership. Public Git repository does not host real Dolt state. Production private transport pending; see PRIVATE_BEADS_QUALIFICATION.md.

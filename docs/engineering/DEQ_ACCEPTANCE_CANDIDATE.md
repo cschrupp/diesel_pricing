@@ -1,16 +1,16 @@
 # DEQ infrastructure acceptance candidate (HA-DEQ proposal, not an accepted gate)
 
-Date: 2026-12-10. Design baseline remains R2 + R2-A1; G0 pending. No scientific source or backlog authorization. Review the immutable evidence files DEQ-001 through DEQ-005 and the current matrix. This document requests human disposition, not automatic acceptance.
+Date: 2026-12-10. Design baseline remains R2 + R2-A1; G0 pending. No scientific source or backlog authorization. Review the immutable evidence files DEQ-001 through DEQ-007 and the current matrix. This document requests human disposition, not automatic acceptance.
 
 ## Proposed acceptance boundary
-Accept only the reproducible public-code / synthetic-test environment: hosted Linux checkout, Python 3.14.10, uv 0.13.13, exact tracked uv.lock, Beads 1.3.4 archive with SHA256, local synthetic issue lifecycle, Git-backed synthetic Dolt recovery, disjoint concurrency, tested same-title conflict, and two-hosted-job reconstruction. Current executable successor 28715836dad8618b3016dc2f7054d31252685651 passed locked CI, strict conflict and cross-runner recovery (DEQ-005). Tests do not establish a permanent network-authenticated remote or full OS/build reproducibility. Do not confuse this with G0 or S00.
+Accept only the reproducible public-code / synthetic-test environment: hosted Linux checkout, Python 3.14.10, uv 0.13.13, exact tracked uv.lock, Beads 1.3.4 archive with SHA256, local synthetic issue lifecycle, Git-backed synthetic Dolt recovery, disjoint synthetic concurrency observation, single serialized synthetic writer with stale-basis rejection, and two-hosted-job reconstruction; overlapping writers excluded. Prior executable candidate 28715836dad8618b3016dc2f7054d31252685651 passed DEQ-005; later strict conflict failure DEQ-006 narrows the boundary. Current executable candidate 898743b635d94ef26ec9f42ef07f4a80982fb263 passed locked push/PR CI and the serialized synthetic probe (DEQ-007). Tests do not establish a permanent network-authenticated remote or full OS/build reproducibility. Do not confuse this with G0 or S00.
 
 ## Author-side review findings and dispositions
 
 | Finding | Severity | Disposition / closure requirement |
 |---|---|---|
 | F01: Real Dolt remote not authenticated or authorized | Blocking production | Owner approves separate private remote; run private synthetic authenticated push/pull/reset and least-privilege audit |
-| F02: A title conflict halted; other classes may merge automatically | High | Strict fixture passed; retain single-owner/serialized writes and human dispositions on conflicts |
+| F02: A title conflict halted in some runs and auto-merged in another | High / production blocker | Strict assumption contradicted; exclusive serialized writer and stale-basis synthetic probe passed; private enforcement pending |
 | F03: Local probe HOME was reused when changing cwd; permission warnings | Medium | Explicit per-replica HOME and private umask/permissions; successor probes passed |
 | F04: Public repo lacks defense in depth against accidental local state tracking | High | Ignore .beads and output dirs; ignore and tracked-file guard passed; no real public logs/artifacts/refs; actual confidentiality requires private remote and credentials |
 | F05: Lockfile fixed; README still advised unlocked sync | Medium | README uses uv --locked; clean rerun passed |
@@ -29,7 +29,7 @@ Keep source and sanitized scientific evidence in public BDPL repo. Use an owner-
 4. Independently review R2 + R2-A1 and explicitly accept G0 before staging actual task graph.
 5. Authorize actual Beads workspace initialization, mapping of design IDs to issued IDs, then S00.
 
-Status: PROPOSED_NOT_ACCEPTED. Author review and successor tests complete; [draft PR #1](https://github.com/cschrupp/diesel_pricing/pull/1) open. Independent reviewer, human acceptance and production remote unresolved.
+Status: PROPOSED_NOT_ACCEPTED. Author review and scoped successor tests complete, with DEQ-09 and DEQ-12 partial; [draft PR #1](https://github.com/cschrupp/diesel_pricing/pull/1) open. Independent reviewer, human acceptance and production remote unresolved.
 
 ## Second-pass review
 
@@ -38,3 +38,5 @@ See DEQ_SECOND_PASS_REVIEW.md for additional pre-merge corrections. The review w
 ## Material qualification exception — DEQ-09
 
 Repetition at a5e36a429250b9f99a0fdf430d53b77160daca83 contradicted the strict same-title halt expectation. Beads logged auto-merge/last-write-wins, exit 0, pushed=true. The strict run failed (retained). Overlapping writers are NOT qualified. Proposed synthetic scope accepts observation of either documented outcome, not their safety; production scope requires one exclusive writer across all mutations and synchronization, stale remote-basis rejection before any write, and private enforcement evidence. A read-only ref check is not an atomic lease and cannot replace serialization. Do not downgrade failure to a pass. See EVIDENCE_DEQ_006.md and the second-pass review.
+
+DEQ-007 serialized probe passed; this does not close production serialization. See PRIVATE_BEADS_QUALIFICATION.md for proposed private transport/owner decision and remaining tests. No formal independent review occurred.
