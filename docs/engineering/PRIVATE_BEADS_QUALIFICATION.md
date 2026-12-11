@@ -19,3 +19,7 @@ Private workflow is the sole writer and synchronizer; no direct concurrent mutat
 | P-DEQ-09 | Gate policy | Unauthorized scientific task, merge, close or acceptance request rejected; verify independent/human decision records |
 
 Owner choice and independent review remain required. Recommend private repository creation by owner, then explicitly approve synthetic P-DEQ work. No real issue or secret requested in chat.
+
+## Observed private transport increment — 2026-12-11
+
+Owner-created private remote verified. All three jobs of the initial authenticated synthetic transport test passed: write-scoped seed, separate read-only restore and rejection of a synthetic write, exact synthetic cleanup. P-DEQ-01 intended identity/visibility pass (wrong destination negative control pending); P-DEQ-02 synthetic private transport pass; P-DEQ-03 anonymous and read-only denial pass (revocation pending). P-DEQ-04–09 remain pending. Private evidence retained in its own repository, no actual tasks or credentials in public Git. The one-off mutation workflow is retired to protect future state; any successor must use fail-closed remote listing and a newly approved scope. No production authorization or independent acceptance implied.
