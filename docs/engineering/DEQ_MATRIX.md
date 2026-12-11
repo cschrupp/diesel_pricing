@@ -18,3 +18,7 @@ Status is evidence-based; no check is accepted by documentation alone.
 | DEQ-12 | Gate and privacy controls | PARTIAL: guard positive and four negative fixtures passed; synthetic private transport and read-only rejection passed; production authorization, exclusive writer and independent review pending |
 
 No real backlog may be initialized until human approval and persistence qualification. Synthetic tests are not scientific qualification.
+
+### Private successor boundary
+
+Atomic Dolt/journal publication, seeded replay and stale-candidate rejection, simulated pre/post-publish interruption recovery and scoped forbidden-operation rejection passed. DEQ-09 and DEQ-12 remain partial until production writer enforcement, durable intake, cancellation recovery, credential revocation, backup and authorization are qualified. No overlapping writer safety claim.

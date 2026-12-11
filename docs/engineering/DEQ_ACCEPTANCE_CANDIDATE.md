@@ -42,3 +42,5 @@ Repetition at a5e36a429250b9f99a0fdf430d53b77160daca83 contradicted the strict s
 DEQ-007 serialized probe passed; this does not close production serialization. See PRIVATE_BEADS_QUALIFICATION.md for proposed private transport/owner decision and remaining tests. No formal independent review occurred.
 
 Owner-created private remote has passed synthetic authenticated publication and separate-runner recovery plus anonymous/read-only denial and cleanup. See PRIVATE_BEADS_QUALIFICATION.md; detailed evidence stays private. Production exclusive writer, request/receipt, crash/replay, revocation/identity negative controls, independent review and authorization remain open. This does not accept HA-DEQ or G0.
+
+Synthetic atomic journal successor passed all six hosted jobs; private evidence retained. Atomic publication and fixed replay/crash cases support a narrower transaction mechanism, not production exclusive ownership or authorization. Do not infer G0 or HA-DEQ acceptance. Real initialization remains prohibited pending remaining controls and review.
