@@ -50,3 +50,7 @@ Executable candidate 28715836dad8618b3016dc2f7054d31252685651 passed all three h
 ## Second-pass infrastructure review candidate
 
 Reviewed PR #1 at dc659688249537c3a2361148e5d137ad2ff9b1e4. GitHub compare reports 13 commits, 24 changed files, no changes to scientific code, design artifacts, or original manifests; public repository matching-refs/dolt/ returned an empty array. No separate reviewer or human acceptance exists. Findings in DEQ_SECOND_PASS_REVIEW.md. Successor expands routine CI to main and PRs targeting main, expands recovery triggers to shared inputs and manual dispatch, retires expired-artifact-dependent one-off workflow, and adds fail-closed NUL-safe tracking guard plus synthetic positive/negative fixtures. Run successor CI before requesting acceptance. Production remote not provisioned; no G0 or actual backlog. See latest run IDs on resume.
+
+## DEQ-006 material finding and corrective candidate
+
+Second-pass normal push/PR CI and cross-runner recovery passed. Strict conflict regression FAILED: same-title overlap resolved by last-write-wins, exit 0, pushed=true. Preserve the counterexample, see EVIDENCE_DEQ_006.md. DEQ-09 now partial, overlapping writers not qualified. Successor characterizes both observed outcomes, and tests single serialized synthetic writer with stale-ref preflight. This is a scope restriction, not proof of safe concurrent writes. Actual production serialization and authentication remain pending. Review exact successor runs; no independent acceptance, real issues or G0.

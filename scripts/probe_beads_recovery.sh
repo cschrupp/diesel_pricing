@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 umask 077
+script_dir="$(cd "$(dirname "$0")" && pwd)"
 # All state is synthetic. A disposable bare Git remote represents durable storage.
 # No project origin, credentials, or network remote is used.
 command -v bd >/dev/null
@@ -112,7 +113,8 @@ for replica in b c; do
 done
 echo 'DEQ-09 disjoint concurrent changes recovered on both replicas; conflicting updates not yet tested'
 
-# Same-field concurrent edits: require halt for the qualified title fixture.
+# Characterize same-field edits: both halt and automatic last-write-wins have been observed.
+# This is not a qualification of overlapping writers. The earlier strict failure is retained.
 # Never use force, ours/theirs or silently choose a winner in our own script.
 activate_replica b
 bd update "$b" --title 'DEQ conflict value B'
@@ -131,23 +133,78 @@ set -e
 cat "$root/conflict-sync.json"
 cat "$root/conflict-sync.stderr"
 echo "DEQ-09 same-field sync exit: $rc"
-# For this particular fixture require an explicit halt and no remote mutation.
-test "$rc" -eq 2
-python3 - "$root/conflict-sync.json" <<'PY'
+# Do not treat automatic resolution as a safe concurrent-write outcome.
+if [[ "$rc" -eq 2 ]]; then
+  python3 - "$root/conflict-sync.json" <<'PY'
 import json,sys
 result=json.load(open(sys.argv[1]))
-assert result["status"]=="conflict", result
-assert "issues" in result["conflicts"], result
-assert result["pushed"] is False, result
+assert result["status"]=="conflict" and "issues" in result["conflicts"] and result["pushed"] is False, result
 PY
-test "$(git --git-dir="$root/remote.git" rev-parse refs/dolt/data)" = "$remote_before"
-# Verify the remote still exposes the first published edit using a new reader.
-new_workspace d
-bd show "$b" --json > "$root/remote-conflict.json"
-python3 - "$root/remote-conflict.json" <<'PY'
+  test "$(git --git-dir="$root/remote.git" rev-parse refs/dolt/data)" = "$remote_before"
+  new_workspace d
+  bd show "$b" --json > "$root/remote-conflict.json"
+  python3 - "$root/remote-conflict.json" <<'PY'
 import json,sys
-data=json.load(open(sys.argv[1]))
-issue=data[0] if isinstance(data,list) else data
+d=json.load(open(sys.argv[1])); issue=d[0] if isinstance(d,list) else d
 assert issue["title"]=="DEQ conflict value B", issue
 PY
-echo 'DEQ-09 strict conflict halt verified: status, no push, unchanged ref and fresh reader'
+  echo 'DEQ-09 observation: conflict halted, remote unchanged'
+elif [[ "$rc" -eq 0 ]]; then
+  python3 - "$root/conflict-sync.json" <<'PY'
+import json,sys
+result=json.load(open(sys.argv[1]))
+assert result["status"]=="ok" and result["pushed"] is True, result
+PY
+  grep -F 'settled last-write-wins' "$root/conflict-sync.stderr"
+  test "$(git --git-dir="$root/remote.git" rev-parse refs/dolt/data)" != "$remote_before"
+  new_workspace d
+  bd show "$b" --json > "$root/remote-conflict.json"
+  python3 - "$root/remote-conflict.json" <<'PY'
+import json,sys
+d=json.load(open(sys.argv[1])); issue=d[0] if isinstance(d,list) else d
+assert issue["title"] in ("DEQ conflict value B","DEQ conflict value C"), issue
+print("DEQ-09 observation: automatic last-write-wins published", issue["title"])
+PY
+else
+  echo "Unexpected sync result: $rc" >&2; exit 1
+fi
+echo 'DEQ-09 overlapping writers remain UNQUALIFIED regardless of observed outcome'
+
+# A serialized-writer simulation: one authorized writer at a time, stale basis rejected.
+# The ref check is NOT an atomic lease; exclusive writer ownership is a prerequisite.
+remote="file://$root/remote.git"
+new_workspace e
+basis="$(git --git-dir="$root/remote.git" rev-parse refs/dolt/data)"
+new_workspace f
+activate_replica e
+bash "$script_dir/require_remote_basis.sh" "$remote" "$basis"
+bd update "$b" --title 'DEQ serialized first'
+bd dolt commit
+bd dolt push
+after_first="$(git --git-dir="$root/remote.git" rev-parse refs/dolt/data)"
+test "$after_first" != "$basis"
+activate_replica f
+if bash "$script_dir/require_remote_basis.sh" "$remote" "$basis"; then
+  echo 'FAIL: stale basis admitted' >&2; exit 1
+fi
+test "$(git --git-dir="$root/remote.git" rev-parse refs/dolt/data)" = "$after_first"
+# New clone, fresh basis, no use of stale workspace for mutation.
+new_workspace g
+bash "$script_dir/require_remote_basis.sh" "$remote" "$after_first"
+bd show "$b" --json > "$root/serialized-first.json"
+python3 - "$root/serialized-first.json" <<'PY'
+import json,sys
+d=json.load(open(sys.argv[1])); issue=d[0] if isinstance(d,list) else d
+assert issue["title"]=="DEQ serialized first", issue
+PY
+bd update "$b" --title 'DEQ serialized second'
+bd dolt commit
+bd dolt push
+new_workspace h
+bd show "$b" --json > "$root/serialized-second.json"
+python3 - "$root/serialized-second.json" <<'PY'
+import json,sys
+d=json.load(open(sys.argv[1])); issue=d[0] if isinstance(d,list) else d
+assert issue["title"]=="DEQ serialized second", issue
+PY
+echo 'DEQ-09 serialized synthetic writer and stale-basis rejection passed (not a production lock)'

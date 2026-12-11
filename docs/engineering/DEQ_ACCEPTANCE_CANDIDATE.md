@@ -34,3 +34,7 @@ Status: PROPOSED_NOT_ACCEPTED. Author review and successor tests complete; [draf
 ## Second-pass review
 
 See DEQ_SECOND_PASS_REVIEW.md for additional pre-merge corrections. The review was performed by the implementing assistant, not an independent reviewer. Successor tests and human/independent dispositions remain required.
+
+## Material qualification exception — DEQ-09
+
+Repetition at a5e36a429250b9f99a0fdf430d53b77160daca83 contradicted the strict same-title halt expectation. Beads logged auto-merge/last-write-wins, exit 0, pushed=true. The strict run failed (retained). Overlapping writers are NOT qualified. Proposed synthetic scope accepts observation of either documented outcome, not their safety; production scope requires one exclusive writer across all mutations and synchronization, stale remote-basis rejection before any write, and private enforcement evidence. A read-only ref check is not an atomic lease and cannot replace serialization. Do not downgrade failure to a pass. See EVIDENCE_DEQ_006.md and the second-pass review.

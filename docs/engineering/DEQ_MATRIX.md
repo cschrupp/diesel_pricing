@@ -12,9 +12,9 @@ Status is evidence-based; no check is accepted by documentation alone.
 | DEQ-06 | Pinned verified CLI | PASS on hosted Linux; checksum and version verified |
 | DEQ-07 | Synthetic issue dependency and claim | PASS on hosted Linux; dependency, claim, close, ready and commit |
 | DEQ-08 | Two-replica sync and restore | PASS synthetic local Git-backed remote; external auth pending |
-| DEQ-09 | Concurrent update/conflict | PASS: disjoint updates converge; strict conflicting-title fixture verified exit 2, pushed=false, unchanged remote ref and fresh reader (not a universal conflict guarantee) |
+| DEQ-09 | Concurrent update/conflict | PARTIAL: disjoint updates pass; same-title halt and last-write-wins both observed; overlapping writers NOT qualified; serialized-writer/stale-basis candidate pending |
 | DEQ-10 | CI execution and evidence retrieval | Observed results and failures preserved in DEQ-001–005 |
 | DEQ-11 | Destroy/reconstruct from durable state | PASS: separate hosted runner restored synthetic Git refs, Dolt commit, issues, dependencies and ready queue; not external network-auth recovery |
-| DEQ-12 | Gate and privacy controls | PARTIAL: prior tracking guard passed; successor negative fixtures pending; production authorization, private transport and independent review pending |
+| DEQ-12 | Gate and privacy controls | PARTIAL: guard positive and four negative fixtures passed; production authorization, private transport and independent review pending |
 
 No real backlog may be initialized until human approval and persistence qualification. Synthetic tests are not scientific qualification.

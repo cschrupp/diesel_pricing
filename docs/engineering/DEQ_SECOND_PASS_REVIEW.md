@@ -19,3 +19,7 @@ Reviewer role: the same implementing assistant, conducting a second-pass technic
 Scope recommendation: conditional synthetic infrastructure acceptance only after successor tests and independent review. G0 and scientific implementation remain separate. No merge or production provisioning authorized by this record.
 
 Proposed production architecture: separate private Git/Dolt state and private execution, source public. Alternatively, if owner prefers simplicity, make entire project private only by explicit owner decision; no visibility change attempted. Do not use public CI or public refs for real tasks.
+
+## Material regression finding SR-10
+
+At successor a5e36a4, strict overlapping-title probe failed due to observed last-write-wins (not a setup failure). Prior two halt observations remain valid but do not generalize. DEQ-09 partial; production requires exclusive serialized writes with stale-basis rejection and independently reviewed private enforcement. Characterization may report either explicit halt or last-write-wins; neither admits overlapping production writers. Retain failed strict run as counterexample.
