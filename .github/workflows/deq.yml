@@ -1,7 +1,9 @@
 name: DEQ candidate
 on:
   push:
-    branches: [infra/deq-recovery]
+    branches: [main, infra/deq-recovery]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read

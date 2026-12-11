@@ -1,8 +1,9 @@
 name: DEQ cross-runner restoration
 on:
   push:
-    branches: [infra/deq-recovery]
-    paths: ['scripts/probe_beads_cross_runner.sh', '.github/workflows/deq-cross-runner.yml']
+    branches: [main, infra/deq-recovery]
+    paths: ['scripts/probe_beads_cross_runner.sh', '.github/workflows/deq-cross-runner.yml', 'scripts/install_beads.sh', 'scripts/bootstrap.sh', 'scripts/qualify_environment.sh', 'scripts/check_public_tree.sh', 'scripts/test_public_tree_guard.sh', 'uv.lock', 'pyproject.toml', '.python-version', '.gitignore']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

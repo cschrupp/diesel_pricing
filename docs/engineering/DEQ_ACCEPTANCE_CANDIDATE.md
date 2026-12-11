@@ -30,3 +30,7 @@ Keep source and sanitized scientific evidence in public BDPL repo. Use an owner-
 5. Authorize actual Beads workspace initialization, mapping of design IDs to issued IDs, then S00.
 
 Status: PROPOSED_NOT_ACCEPTED. Author review and successor tests complete; [draft PR #1](https://github.com/cschrupp/diesel_pricing/pull/1) open. Independent reviewer, human acceptance and production remote unresolved.
+
+## Second-pass review
+
+See DEQ_SECOND_PASS_REVIEW.md for additional pre-merge corrections. The review was performed by the implementing assistant, not an independent reviewer. Successor tests and human/independent dispositions remain required.

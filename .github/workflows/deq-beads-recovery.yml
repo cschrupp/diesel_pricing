@@ -1,8 +1,9 @@
 name: DEQ synthetic Dolt recovery
 on:
   push:
-    branches: [infra/deq-recovery]
-    paths: ['scripts/probe_beads_recovery.sh', '.github/workflows/deq-beads-recovery.yml']
+    branches: [main, infra/deq-recovery]
+    paths: ['scripts/probe_beads_recovery.sh', '.github/workflows/deq-beads-recovery.yml', 'scripts/install_beads.sh', 'scripts/bootstrap.sh', 'scripts/qualify_environment.sh', 'scripts/check_public_tree.sh', 'scripts/test_public_tree_guard.sh', 'uv.lock', 'pyproject.toml', '.python-version', '.gitignore']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

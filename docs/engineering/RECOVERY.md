@@ -1,10 +1,10 @@
 # Recovery-first development protocol (DEQ candidate)
 
-Source of truth: GitHub commits, approved design, and (after qualification) a separately approved Beads remote. No local session is authoritative. Work branch: infra/deq-recovery. Main remains the design baseline.
+Source of truth: GitHub commits, approved design, and (after qualification) a separately approved Beads remote. No local session is authoritative. Current work branch: infra/deq-recovery until explicit merge authorization. Main remains the design baseline. After approved merge, start from main or the exact authorized successor branch, never an obsolete review branch.
 
 ## Start after reset
 1. Read AGENTS.md and this directory's CHECKPOINT.md. Inspect remote branch head, open PRs, and CI results; use exact commit SHAs. Do not assume previous local paths exist.
-2. With network: git clone https://github.com/cschrupp/diesel_pricing.git; cd diesel_pricing; git fetch origin; git switch --track origin/infra/deq-recovery (for a fresh clone). Confirm git rev-parse HEAD.
+2. With network: git clone https://github.com/cschrupp/diesel_pricing.git; cd diesel_pricing; git fetch origin; git switch --track origin/infra/deq-recovery (for a fresh clone while the draft remains open). After acceptance and merge use the authorized branch instead. Confirm git rev-parse HEAD against the current checkpoint.
 3. Without network: use GitHub connector to read the recursive tree at the selected commit and fetch files by immutable blob/ref. Reconstruct only needed files, verifying their Git blob SHA (SHA1 of "blob "+byte length+NUL+bytes). For full checkout use a network-enabled runner; connector read/write is not shell authentication.
 4. Run scripts/bootstrap.sh on Linux with uv. Lockfile absence is a blocker for locked qualification, not permission to silently generate a different lock on every run. The initial lock must be generated on an isolated branch and reviewed.
 5. Run scripts/qualify_environment.sh; retain the exit status and logs. Run the separate synthetic Beads probe only in disposable repositories. No real Beads init before human approval.
@@ -22,3 +22,5 @@ DEQ is separate from S00; successful infrastructure tests do not accept R2 or au
 
 ## Proven recovery boundary
 DEQ-004 demonstrated fresh hosted runner recovery using only the synthetic bare remote and verification oracle, along with checked-in project source and locked dependencies. This is not evidence of authenticated external Dolt sync or permanent remote retention. Public CI artifacts expire and must never carry actual project state. Read the current acceptance candidate and checkpoint; do not treat infrastructure results as G0 acceptance.
+
+The one-off lock artifact retrieval workflow has been retired after successful byte-exact recovery; its source is retained in Git history at c2ec2833448c977f33b1b0ebc7256a48b2ed7f27. The committed uv.lock is now the reconstruction input, not the expiring artifact.
