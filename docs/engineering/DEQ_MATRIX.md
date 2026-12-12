@@ -22,3 +22,7 @@ No real backlog may be initialized until human approval and persistence qualific
 ### Private successor boundary
 
 Atomic Dolt/journal publication, seeded replay and stale-candidate rejection, simulated pre/post-publish interruption recovery and scoped forbidden-operation rejection passed. DEQ-09 and DEQ-12 remain partial until production writer enforcement, durable intake, cancellation recovery, credential revocation, backup and authorization are qualified. No overlapping writer safety claim.
+
+### Private committed-intake successor boundary
+
+Bounded externally committed synthetic batch, exact content binding, seven receipts, replay and altered-payload rejection, scoped policy denial and same-repository backup restoration passed. DEQ-09/12 remain partial: production ownership, genuine human/role attestation, cancellation and revocation, backup retention and independent review unresolved. No actual issue initialization or production acceptance.
