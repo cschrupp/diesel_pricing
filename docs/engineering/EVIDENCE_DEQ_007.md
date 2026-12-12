@@ -1,0 +1,7 @@
+# DEQ-007 — serialized synthetic writer qualification
+
+Executable candidate 898743b635d94ef26ec9f42ef07f4a80982fb263. [Recovery run 48706256810](https://github.com/cschrupp/diesel_pricing/actions/runs/48706256810), job 149718114314 completed SUCCESS. Actual log observed disjoint changes recovered, same-title sync exit 2, conflict halt and unchanged ref, explicit overlapping writers UNQUALIFIED, remote basis matches, stale or unexpected remote basis stop, fresh basis matches, and "DEQ-09 serialized synthetic writer and stale-basis rejection passed (not a production lock)". Stale replica made no write; new fresh replica verified first title, applied subsequent title and fresh reader verified final title. This shows sequential synthetic workflow and read-only stale-ref defense, NOT atomic lease or production authorization. DEQ-006 counterexample retained.
+
+[Push CI 48706256775](https://github.com/cschrupp/diesel_pricing/actions/runs/48706256775) passed both jobs 149718113935/149718114359. [PR CI 48706265440](https://github.com/cschrupp/diesel_pricing/actions/runs/48706265440) passed both jobs 149718143396/149718143664; environment logged guard positive/four negative cases and 4 bootstrap tests in 0.23s. Cross-runner last exercised on a5e36a4 (DEQ-006); shared inputs unchanged in DEQ-007. DEQ-09 and DEQ-12 remain partial. No real Beads state, independent acceptance or G0.
+
+All evidence is sanitized synthetic/public-code only. Current branch is draft PR #1. Production plan: approved private remote and private single-writer workflow.

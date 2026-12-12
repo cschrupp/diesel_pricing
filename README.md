@@ -8,18 +8,18 @@ Bolivia cannot control international diesel prices, but it can evaluate how exte
 
 ## Getting started
 
-Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and Git.
+Install [uv 0.13.13](https://github.com/astral-sh/uv/releases/tag/0.13.13) and Git. See [engineering recovery](docs/engineering/RECOVERY.md) and [qualification candidate](docs/engineering/DEQ_ACCEPTANCE_CANDIDATE.md) before modifying the project.
 
 ```bash
 git clone https://github.com/cschrupp/diesel_pricing.git
 cd diesel_pricing
 uv python install 3.14.10
-uv sync
-uv run pytest
-uv run python -m bdpl
+uv sync --locked
+uv run --locked pytest
+uv run --locked python -m bdpl
 ```
 
-Python 3.14.10 is the initial interpreter pin; the project targets the 3.14 series. Pydantic v2 provides validated boundary contracts; pytest is a development dependency. Commit the generated `uv.lock` after resolving and reviewing dependencies, then use `uv sync --locked` for reproducible environments.
+Python 3.14.10 is the initial interpreter pin; the project targets the 3.14 series. Pydantic v2 provides validated boundary contracts; pytest is a development dependency. The tracked `uv.lock` was recovered byte-for-byte from a successful hosted run. Use `uv sync --locked`; dependency changes require an explicit reviewed lock update. This is runtime/development dependency reproducibility, not a bit-identical OS or build guarantee.
 
 ## Documentation
 
@@ -31,6 +31,14 @@ Python 3.14.10 is the initial interpreter pin; the project targets the 3.14 seri
 - [Design R1 archive](docs/design/R1/README.md) — superseded, preserved for traceability.
 - [Bilingual elevator pitch](docs/communications/BDPL_Elevator_Pitch_EN_ES.md).
 - [Prototype v0.1 documentation](docs/prototype/README.md) — historical and not qualified.
+
+## Engineering and recovery
+
+- [Agent entry point](AGENTS.md)
+- [Recovery protocol](docs/engineering/RECOVERY.md)
+- [Current checkpoint](docs/engineering/CHECKPOINT.md)
+- [Infrastructure qualification matrix](docs/engineering/DEQ_MATRIX.md)
+- [Beads production readiness and acceptance candidate](docs/engineering/DEQ_ACCEPTANCE_CANDIDATE.md)
 
 ## Repository structure
 
