@@ -1,6 +1,6 @@
 # S03 — Fund settlement and dual-currency journal
 
-Status: **built, awaiting owner review** (authorized by the owner on 2026-12-19, "yes, proceed").
+Status: **accepted by the owner with explicit residuals on 2026-12-19** ([record](ACCEPTANCE.md)).
 Contract in [R2 SLICES.md §S03](../../design/R2/SLICES.md) and R2 §4.2; evaluations E15–E21 in the
 [consolidated matrix](../../design/R2-A1/EVALUATION_MATRIX.csv); decision D03 in the
 [G0 record](../../design/G0/G0_REVIEW.md).
@@ -58,4 +58,4 @@ Exit codes: `0` ok, `1` an identity check failed, `2` invalid input or a tape th
 5. **VAT**: importers declare net VAT on a declaration event; credits carry forward without refund. Confirm the period, due date, refund rules and IEHD (still excluded).
 6. **Consolidation boundary**: fund, importers and treasury are booked; YPFB/refinery, the FX provider and lenders are outside. Is that the boundary the fiscal analysis needs?
 
-See [CHECKPOINT.md](CHECKPOINT.md).
+See [ACCEPTANCE.md](ACCEPTANCE.md), [EVIDENCE.md](EVIDENCE.md) and [CHECKPOINT.md](CHECKPOINT.md).

@@ -1,7 +1,8 @@
 # S03 checkpoint
 
 Updated 2026-12-19. Owner authorized S03 on 2026-12-19 ("yes, proceed", after S02 acceptance), with a
-standing OK for the acceptance record and the Beads close after merge. Merge needs the owner.
+standing OK for the acceptance record and the Beads close after merge.
+Merged to `main` (PR #9, 17:39 UTC) and accepted with residuals (ACCEPTANCE.md).
 
 ## Done
 - `bdpl.ledger`: contracts, settlement engine, identity checks and reports, run record and
@@ -12,13 +13,14 @@ standing OK for the acceptance record and the Beads close after merge. Merge nee
 - `ProjectStatus.authorized_slices` now `S00, S01, S02, S03`.
 
 ## Open (needs a person)
-- Owner review and merge of the S03 pull request; then the acceptance record (standing OK).
 - Independent reviewers: accountant and treasury risk expert (before G1).
 - Reviewer questions in README.md (claim trigger and lag, cent allocation, clearing priority, VAT
   period and refunds, consolidation boundary). D02 compensated cost basis still open.
 - S02 residuals that S03 inherits: IEHD excluded, reference FX 11.75 `REPORTED_CLAIM`, tax rule
   `ASSUMED` (every priced figure `SCENARIO` at best).
 - No inventory (S04): purchases are expensed; no real NAV (no price index acquired).
+
+- Beads: S03 (bdpl-9vg) closed after acceptance; S03 residuals not yet Beads issues.
 
 ## Not authorized
 S04 and later slices.
