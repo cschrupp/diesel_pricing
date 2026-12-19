@@ -11,7 +11,7 @@ Updated 2026-12-19. Branch `claude/project-thread-kxvulz`; G0 accepted, S00 the 
 ## Open (needs a person)
 - Independent review of S00 (scientific/reproducibility reviewer) and the owner's S00 acceptance record.
 - Owner selects the migration strategy (MIGRATION.md).
-- Merge of the S00 PR. No automatic merges.
+- Merge of [PR #3](https://github.com/cschrupp/diesel_pricing/pull/3). No automatic merges.
 - Whether to track `diesel_monthly.csv` as a labelled proxy fixture under `data/fixtures/` ("sanitized fixture data" in the S00 build list); `data/fixtures/README.md` requires review before tracking, so it stays inside the archive for now.
 
 ## Not authorized

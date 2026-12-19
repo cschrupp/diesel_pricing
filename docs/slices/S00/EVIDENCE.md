@@ -24,7 +24,7 @@ Run record: [evidence/d9d891300b6a7eb8/](evidence/d9d891300b6a7eb8/) (`report.js
   provenance check (A03, S01).
 - Bit-identity holds in this environment; other NumPy/pandas builds may differ within tolerance.
 - The browser dashboard and `demo_report.html` are not reproduced (needs plotly; out of S00 scope, A12).
-- Hosted CI: `.github/workflows/s00.yml` added on this branch; see the PR for run results.
+- Hosted CI `s00.yml` passed on 55d5d16: [push run 50454249510](https://github.com/cschrupp/diesel_pricing/actions/runs/50454249510) and [PR run 50454273356](https://github.com/cschrupp/diesel_pricing/actions/runs/50454273356) (ubuntu-24.04, uv 0.13.13, locked).
 
 ## Characterization of legacy defects (for successor slices, not fixed in v0.1)
 
