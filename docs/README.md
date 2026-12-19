@@ -1,5 +1,7 @@
 # Documentation index
 
+- [G0 acceptance record](design/G0/G0_REVIEW.md): R2 + R2-A1 accepted with explicit residuals; S00 only.
+
 - [R2-A1 candidate amendment](design/R2-A1/README.md): Chávez benchmark, R40, consolidated evaluation and staging inventories. Read alongside unchanged R2.
 
 - [R2 review package](design/R2/README.md): candidate design, not accepted.
