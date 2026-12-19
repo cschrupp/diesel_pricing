@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-19",
+  "note": "S01 evidence catalogue. Dates are null unless verified from the instrument itself. Acquisition states describe what this repository holds, not what exists.",
+  "sources": [
+    {
+      "source_id": "V01_TRANSCRIPTION",
+      "title": "v0.1 manual transcription of EIA Gulf Coast ULSD monthly spot via FRED MDFUELUSGULF",
+      "publisher": "BDPL v0.1 prototype (U03)",
+      "uri": null,
+      "reference_ids": ["U03", "R19"],
+      "access": "PUBLIC_REDISTRIBUTABLE",
+      "license_note": "Underlying EIA data is US Government work; the transcription is project-authored. Owner approved tracking it as a labelled proxy fixture on 2026-12-19.",
+      "acquisition": "ARCHIVED",
+      "note": "Typed by hand from the published FRED table, snapshot retrieved 2026-12-03; never machine-reconciled. Byte-identical to diesel_lab/diesel_monthly.csv in the frozen v0.1 archive."
+    },
+    {
+      "source_id": "FRED_MDFUELUSGULF",
+      "title": "EIA Gulf Coast ULSD spot price, monthly (FRED MDFUELUSGULF)",
+      "publisher": "U.S. EIA via Federal Reserve Bank of St. Louis (FRED)",
+      "uri": "https://fred.stlouisfed.org/series/MDFUELUSGULF",
+      "reference_ids": ["R19"],
+      "access": "PUBLIC_REDISTRIBUTABLE",
+      "license_note": "EIA data are public domain; FRED asks users to respect source terms. Recheck FRED terms before bulk redistribution.",
+      "acquisition": "REFERENCED",
+      "note": "Machine snapshot not yet acquired: the S01 build environment cannot reach fred.stlouisfed.org or www.eia.gov."
+    },
+    {
+      "source_id": "FRED_DDFUELUSGULF",
+      "title": "EIA Gulf Coast ULSD spot price, daily (FRED DDFUELUSGULF)",
+      "publisher": "U.S. EIA via Federal Reserve Bank of St. Louis (FRED)",
+      "uri": "https://fred.stlouisfed.org/series/DDFUELUSGULF",
+      "reference_ids": ["R19"],
+      "access": "PUBLIC_REDISTRIBUTABLE",
+      "license_note": "As FRED_MDFUELUSGULF.",
+      "acquisition": "REFERENCED",
+      "note": "Daily proxy needed for 7-quote replay; not acquired."
+    },
+    {
+      "source_id": "ARGUS_ULSD_COLONIAL_62",
+      "title": "Argus ULSD Colonial Pipeline cycle 62 Houston assessments",
+      "publisher": "Argus Media",
+      "uri": null,
+      "reference_ids": ["R01"],
+      "access": "RESTRICTED",
+      "license_note": "Licensed price reporting agency data; no redistribution of raw quotes without a written licence.",
+      "acquisition": "MISSING",
+      "note": "DS 5716 benchmark. No licence or quotes held (G0 residual)."
+    },
+    {
+      "source_id": "BCB_FX",
+      "title": "Banco Central de Bolivia exchange-rate history",
+      "publisher": "Banco Central de Bolivia",
+      "uri": "https://www.bcb.gob.bo/grafico_evolutivo/",
+      "reference_ids": ["R20"],
+      "access": "UNKNOWN",
+      "license_note": "Terms of reuse not reviewed; treated as restricted until they are.",
+      "acquisition": "REFERENCED",
+      "note": "Official/reference series identified; not executable importer rates."
+    },
+    {
+      "source_id": "ANH_CALCULATION_TAPE",
+      "title": "ANH dated calculation worksheets and benchmark quotes behind each diesel price notice",
+      "publisher": "Agencia Nacional de Hidrocarburos",
+      "uri": null,
+      "reference_ids": ["R04", "R06"],
+      "access": "UNKNOWN",
+      "license_note": "Not obtained; access terms unknown.",
+      "acquisition": "MISSING",
+      "note": "Required to replay any announced price exactly (e.g. Bs 20.57 on 24 Nov, Bs 18.86 on 30 Nov)."
+    },
+    {
+      "source_id": "CHAVEZ_R40_ARTICLE",
+      "title": "Chávez, Bandas de precios y una alcancía para el diésel (El Deber, 2026-12-06)",
+      "publisher": "El Deber (opinion)",
+      "uri": "https://eldeber.com.bo/opinion/bandas-precios-alcancia-diesel_1796491181",
+      "reference_ids": ["R40"],
+      "access": "PUBLIC_NO_REDISTRIBUTION",
+      "license_note": "Newspaper copyright; cite, do not republish.",
+      "acquisition": "REFERENCED",
+      "note": "Reported targets only (corridors, 2 bn L/yr, 23 months, net financing)."
+    },
+    {
+      "source_id": "CHAVEZ_R40_DATASET",
+      "title": "Dated quote series, the 22 selected quotes and volume weights behind R40",
+      "publisher": "Gonzalo Chávez Álvarez (not published)",
+      "uri": null,
+      "reference_ids": ["R40"],
+      "access": "UNKNOWN",
+      "license_note": "Not supplied.",
+      "acquisition": "MISSING",
+      "note": "CHV-01: without it the P06-CHV benchmark can only be replayed as a labelled proxy."
+    }
+  ],
+  "series": [
+    {
+      "series_id": "V01_EIA_GULF_ULSD_M_TRANSCRIBED",
+      "source_id": "V01_TRANSCRIPTION",
+      "description": "Monthly average Gulf Coast ULSD spot, as transcribed in v0.1",
+      "frequency": "MONTHLY",
+      "unit": "USD/gal",
+      "evidence_class": "PROXY",
+      "vintage_mode": "RETROSPECTIVE",
+      "proxy_for": "ARGUS_ULSD_COLONIAL_62_D (DS 5716 benchmark): different assessment, location basis and averaging",
+      "note": "Revised-series snapshot; release times unknown, so no out-of-sample use."
+    },
+    {
+      "series_id": "EIA_GULF_ULSD_M",
+      "source_id": "FRED_MDFUELUSGULF",
+      "description": "Monthly average Gulf Coast ULSD spot, machine-acquired",
+      "frequency": "MONTHLY",
+      "unit": "USD/gal",
+      "evidence_class": "PROXY",
+      "vintage_mode": "RETROSPECTIVE",
+      "proxy_for": "ARGUS_ULSD_COLONIAL_62_D (DS 5716 benchmark)",
+      "note": "E04 reference for the v0.1 transcription. POINT_IN_TIME only once ALFRED vintages are archived."
+    },
+    {
+      "series_id": "EIA_GULF_ULSD_D",
+      "source_id": "FRED_DDFUELUSGULF",
+      "description": "Daily Gulf Coast ULSD spot, machine-acquired",
+      "frequency": "DAILY",
+      "unit": "USD/gal",
+      "evidence_class": "PROXY",
+      "vintage_mode": "RETROSPECTIVE",
+      "proxy_for": "ARGUS_ULSD_COLONIAL_62_D (DS 5716 benchmark)"
+    },
+    {
+      "series_id": "ARGUS_ULSD_COLONIAL_62_D",
+      "source_id": "ARGUS_ULSD_COLONIAL_62",
+      "description": "Daily Argus ULSD Colonial 62 Houston assessment",
+      "frequency": "DAILY",
+      "unit": "USD/gal",
+      "evidence_class": "OBSERVATION",
+      "vintage_mode": "POINT_IN_TIME"
+    },
+    {
+      "series_id": "BCB_OFFICIAL_FX_D",
+      "source_id": "BCB_FX",
+      "description": "BCB official BOB/USD rate used by the pricing rule",
+      "frequency": "DAILY",
+      "unit": "BOB/USD",
+      "evidence_class": "OBSERVATION",
+      "vintage_mode": "POINT_IN_TIME"
+    }
+  ],
+  "instruments": [
+    {
+      "instrument_id": "DS_5716",
+      "kind": "DECREE",
+      "title": "Decreto Supremo 5716: import-parity diesel pricing",
+      "issuer": "Presidencia / Gaceta Oficial",
+      "issued_on": "2026-09-18",
+      "effective_from": null,
+      "acquisition": "REFERENCED",
+      "reference_ids": ["R01"],
+      "governs": ["DIESEL_PRICE_METHOD", "ROUNDING", "TAX"],
+      "note": "Primary text checked at Gaceta (Arts. 2-6: Bs 17.95 incl. IVA, ±5% trigger, 4/2 decimal precision, margins, IVA, IEHD). Text not archived; effective date not verified."
+    },
+    {
+      "instrument_id": "DS_5741",
+      "kind": "DECREE",
+      "title": "Official FX amendment: seven-day official rate average",
+      "issuer": "Presidencia / Gaceta Oficial",
+      "issued_on": null,
+      "effective_from": null,
+      "acquisition": "REFERENCED",
+      "reference_ids": ["R02"],
+      "governs": ["FX"],
+      "note": "Primary text checked; effective sequence and later supersession unverified."
+    },
+    {
+      "instrument_id": "DS_5729",
+      "kind": "DECREE",
+      "title": "Decreto Supremo 5729 (amendment named in registry and reports)",
+      "issuer": "Presidencia",
+      "issued_on": null,
+      "effective_from": null,
+      "acquisition": "REPORTED_ONLY",
+      "reference_ids": ["R03", "R05"],
+      "governs": ["DIESEL_PRICE_METHOD"],
+      "note": "Content not verified."
+    },
+    {
+      "instrument_id": "DS_5740",
+      "kind": "DECREE",
+      "title": "Decreto Supremo 5740 (amendment named in registry and reports)",
+      "issuer": "Presidencia",
+      "issued_on": null,
+      "effective_from": null,
+      "acquisition": "REPORTED_ONLY",
+      "reference_ids": ["R03", "R05"],
+      "governs": ["DIESEL_PRICE_METHOD"],
+      "note": "Content not verified."
+    },
+    {
+      "instrument_id": "DS_5764",
+      "kind": "DECREE",
+      "title": "Decreto Supremo 5764 (FX change; reported to drop the averaging period)",
+      "issuer": "Presidencia",
+      "issued_on": null,
+      "effective_from": null,
+      "acquisition": "REPORTED_ONLY",
+      "reference_ids": ["R05"],
+      "governs": ["FX", "DIESEL_PRICE_METHOD"],
+      "note": "Reported content only."
+    },
+    {
+      "instrument_id": "RM_177_2026",
+      "kind": "MINISTERIAL_RESOLUTION",
+      "title": "Resolución Ministerial 177-2026 (MHE)",
+      "issuer": "Ministerio de Hidrocarburos y Energías",
+      "issued_on": null,
+      "effective_from": null,
+      "acquisition": "REFERENCED",
+      "reference_ids": ["R03"],
+      "governs": ["DIESEL_PRICE_METHOD"],
+      "note": "Catalogue entry checked; reported 7-quote moving average and ±5% trigger. Full instrument not retrieved."
+    },
+    {
+      "instrument_id": "RAN_0048_2026",
+      "kind": "REGULATOR_RESOLUTION",
+      "title": "ANH Resolución Administrativa 0048/2026",
+      "issuer": "Agencia Nacional de Hidrocarburos",
+      "issued_on": null,
+      "effective_from": null,
+      "acquisition": "REPORTED_ONLY",
+      "reference_ids": ["R04"],
+      "governs": ["DIESEL_PRICE_METHOD"],
+      "note": "Mirror listing only; not an official copy."
+    },
+    {
+      "instrument_id": "RAN_0050_2026",
+      "kind": "REGULATOR_RESOLUTION",
+      "title": "ANH Resolución Administrativa 0050/2026",
+      "issuer": "Agencia Nacional de Hidrocarburos",
+      "issued_on": null,
+      "effective_from": null,
+      "acquisition": "REPORTED_ONLY",
+      "reference_ids": ["R04"],
+      "governs": ["DIESEL_PRICE_METHOD"],
+      "note": "Mirror listing only; number of quotes N unspecified in what was seen."
+    },
+    {
+      "instrument_id": "ANH_NOTICE_2026_11_30",
+      "kind": "ANNOUNCEMENT",
+      "title": "ANH diesel price update, 30 Nov 2026 (Bs 18.86/L)",
+      "issuer": "Agencia Nacional de Hidrocarburos",
+      "issued_on": "2026-11-30",
+      "effective_from": null,
+      "acquisition": "REFERENCED",
+      "reference_ids": ["R06"],
+      "governs": ["ANNOUNCED_PRICE"],
+      "note": "Confirms the announced price; not a calculation tape."
+    }
+  ],
+  "targets": [
+    {
+      "target_id": "P01_ANH_REPLAY",
+      "exact_label": "ANH_EXACT",
+      "proxy_label": "ANH_PROXY",
+      "evaluation_ids": ["E08"],
+      "requirements": [
+        {
+          "requirement_id": "LEGAL_SET",
+          "description": "Complete effective-dated rule set for the diesel price method and FX",
+          "needs_instruments": ["DS_5716", "DS_5741", "DS_5729", "DS_5740", "DS_5764", "RM_177_2026", "RAN_0048_2026", "RAN_0050_2026"],
+          "reference_ids": ["R01", "R02", "R03", "R04", "R05"]
+        },
+        {
+          "requirement_id": "BENCHMARK_QUOTES",
+          "description": "Dated Argus Colonial 62 quotes used by each decision",
+          "needs_series": ["ARGUS_ULSD_COLONIAL_62_D"]
+        },
+        {
+          "requirement_id": "OFFICIAL_FX",
+          "description": "Official BOB/USD observations used by each decision",
+          "needs_series": ["BCB_OFFICIAL_FX_D"]
+        },
+        {
+          "requirement_id": "CALCULATION_TAPE",
+          "description": "ANH worksheets tying quotes, premium, freight and margins to each notice",
+          "needs_sources": ["ANH_CALCULATION_TAPE"]
+        }
+      ]
+    },
+    {
+      "target_id": "P06_CHV_REPLAY",
+      "exact_label": "CHV_EXACT",
+      "proxy_label": "CHV_PROXY",
+      "evaluation_ids": ["CHV-01"],
+      "requirements": [
+        {
+          "requirement_id": "DATED_QUOTES_AND_WEIGHTS",
+          "description": "Dated quote series, quote definition, the 22 selected quotes and volume weights",
+          "needs_sources": ["CHAVEZ_R40_DATASET"],
+          "reference_ids": ["R40"]
+        }
+      ]
+    }
+  ],
+  "snapshots": [
+    {
+      "path": "data/fixtures/v01_diesel_monthly_proxy.csv",
+      "sha256": "5a77055d70dabfcd1304ec696885378a5bfa09bdbd55487dac6f8b1f8207861d",
+      "source_id": "V01_TRANSCRIPTION",
+      "retrieved_at": "2026-12-03T23:59:59Z",
+      "retrieved_from": "legacy/v0.1/Bolivia_Diesel_Lab_v0.1.zip#diesel_lab/diesel_monthly.csv",
+      "binding": {
+        "series_id": "V01_EIA_GULF_ULSD_M_TRANSCRIBED",
+        "date_column": "date",
+        "value_column": "usd_per_gallon",
+        "unit": "USD/gal",
+        "available_at": "2026-12-03T23:59:59Z",
+        "vintage": "V01-FRED-SNAPSHOT-2026-12-03"
+      },
+      "note": "available_at is an upper bound (end of the retrieval day), not a release time."
+    }
+  ],
+  "reconciliations": [
+    {
+      "candidate_series": "V01_EIA_GULF_ULSD_M_TRANSCRIBED",
+      "reference_series": "EIA_GULF_ULSD_M",
+      "evaluation_id": "E04"
+    }
+  ]
+}

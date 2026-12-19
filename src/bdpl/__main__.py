@@ -1,4 +1,4 @@
-"""BDPL command line: ``status`` (default) and ``reproduce`` (S00)."""
+"""BDPL command line: ``status`` (default), ``reproduce`` (S00) and ``data`` (S01)."""
 
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ DEFAULT_ARCHIVE = Path("legacy/v0.1/Bolivia_Diesel_Lab_v0.1.zip")
 DEFAULT_OUT = Path("experiments/runs")
 
 EXIT_FAIL = 1
+EXIT_USAGE = 2
 EXIT_CUSTODY = 3
 
 
@@ -36,6 +37,52 @@ def _reproduce(args: argparse.Namespace) -> int:
     return 0 if report["status"] == "PASS" else EXIT_FAIL
 
 
+def _utc_arg(text: str):
+    from datetime import UTC, datetime
+
+    dt = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    if dt.tzinfo is None:
+        raise argparse.ArgumentTypeError("timestamp needs a UTC offset, e.g. 2026-12-19T15:00:00Z")
+    return dt.astimezone(UTC)
+
+
+def _data(args: argparse.Namespace) -> int:
+    from bdpl.data import cli
+
+    return cli.run(args)
+
+
+def _add_data(sub: argparse._SubParsersAction) -> None:
+    from bdpl.data.catalogue import DEFAULT_CATALOGUE, DEFAULT_STORE
+
+    data = sub.add_parser("data", help="S01: evidence catalogue, raw snapshots, as-of queries and reports")
+    data.add_argument("--catalogue", type=Path, default=DEFAULT_CATALOGUE)
+    data.add_argument("--store", type=Path, default=DEFAULT_STORE, help="local raw snapshot store (git-ignored)")
+    dsub = data.add_subparsers(dest="data_command", required=True)
+    rep = dsub.add_parser("report", help="inventory, quality, reconciliation and legal completeness")
+    rep.add_argument("--out", type=Path, default=Path("experiments/runs/s01"), help="report root (never overwritten)")
+    acq = dsub.add_parser("acquire", help="download a FRED series into the raw store")
+    acq.add_argument("fred_id")
+    ing = dsub.add_parser("ingest", help="record a local CSV snapshot in the raw store")
+    ing.add_argument("file", type=Path)
+    ing.add_argument("--source", required=True)
+    ing.add_argument("--series", required=True)
+    ing.add_argument("--date-column", required=True)
+    ing.add_argument("--value-column", required=True)
+    ing.add_argument("--unit", required=True)
+    ing.add_argument("--retrieved-from", required=True)
+    ing.add_argument("--retrieved-at", type=_utc_arg, required=True)
+    ing.add_argument("--available-at", type=_utc_arg, required=True)
+    ing.add_argument("--vintage", required=True)
+    asof = dsub.add_parser("asof", help="what a series showed at a decision time")
+    asof.add_argument("--series", required=True)
+    asof.add_argument("--at", type=_utc_arg, required=True)
+    asof.add_argument("--allow-retrospective", action="store_true")
+    exp = dsub.add_parser("export", help="license-gated CSV export (restricted values redacted)")
+    exp.add_argument("--series", action="append", default=None)
+    exp.add_argument("--strict", action="store_true", help="fail instead of redacting")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="bdpl", description=__doc__)
     sub = parser.add_subparsers(dest="command")
@@ -44,9 +91,12 @@ def main(argv: list[str] | None = None) -> int:
     rep.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE)
     rep.add_argument("--manifest", type=Path, default=None, help="default: MANIFEST.json beside the archive")
     rep.add_argument("--out", type=Path, default=DEFAULT_OUT, help="run records root (never overwritten)")
+    _add_data(sub)
     args = parser.parse_args(argv)
     if args.command == "reproduce":
         return _reproduce(args)
+    if args.command == "data":
+        return _data(args)
     print(ProjectStatus().model_dump_json(indent=2))
     return 0
 

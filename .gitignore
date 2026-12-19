@@ -25,6 +25,8 @@ dist/
 !/data/normalized/README.md
 /data/fixtures/*
 !/data/fixtures/README.md
+# Owner-approved labelled proxy fixture (S01, 2026-12-19)
+!/data/fixtures/v01_diesel_monthly_proxy.csv
 /experiments/runs/
 /experiments/outputs/
 /artifacts/
