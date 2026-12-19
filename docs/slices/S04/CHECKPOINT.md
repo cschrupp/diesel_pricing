@@ -17,6 +17,8 @@ Merged to `main` (PR #11, 18:11 UTC) and accepted with residuals (ACCEPTANCE.md)
 - Reviewer questions in README.md (geography, payment terms, FX allocation, rationing, domestic
   cost, importer cash per litre).
 
+- Beads: S04 (bdpl-ok7) closed after acceptance (batch 5); S04 residuals not yet Beads issues.
+
 ## Known limits (accepted residuals, see ACCEPTANCE.md)
 - National aggregate only: one tank farm, one capacity, synthetic routes; no regional claim.
 - S04 keeps its own importer book. The S03 settlement journal still expenses purchases; joining
