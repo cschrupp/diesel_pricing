@@ -23,7 +23,7 @@ Merged to `main` (PR #9, 17:39 UTC) and accepted with residuals (ACCEPTANCE.md).
 - Beads: S03 (bdpl-9vg) closed after acceptance; S03 residuals not yet Beads issues.
 
 ## Not authorized
-S04 and later slices.
+S05 and later slices. S04 was authorized on 2026-12-19; see `docs/slices/S04/CHECKPOINT.md`.
 
 ## Resume
 `uv sync --locked`, `uv run pytest`, `uv run python -m bdpl ledger --store /tmp/empty run --dry-run`

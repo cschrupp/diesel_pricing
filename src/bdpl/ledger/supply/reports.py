@@ -90,12 +90,13 @@ def checks(book: SupplyBook) -> list[dict[str, Any]]:
     tot = {k: sum((getattr(d, k) for d in book.days), ZERO) for k in ("discharged_l", "domestic_l", "sold_l", "lost_l")}
     total_ok = prev == opening + tot["discharged_l"] + tot["domestic_l"] - tot["sold_l"] - tot["lost_l"] == layers_left
     out.append(_check("MASS_BALANCE", not bad and total_ok,
-                      f"close {prev} = open {opening} + discharged {tot['discharged_l']} + domestic {tot['domestic_l']}"
-                      f" − sold {tot['sold_l']} − losses {tot['lost_l']}; layers {layers_left}; bad days {bad[:5]}"))
+                      f"close {_n(prev)} = open {_n(opening)} + discharged {_n(tot['discharged_l'])} + domestic "
+                      f"{_n(tot['domestic_l'])} − sold {_n(tot['sold_l'])} − losses {_n(tot['lost_l'])}; layers "
+                      f"{_n(layers_left)}; bad days {bad[:5]}"))
     cap = tape.storage_capacity_l
     bounds = [d.on.isoformat() for d in book.days if not ZERO <= d.close_l <= cap]
     bounds += [ly.layer_id for ly in book.layers if ly.litres_in - ly.sold - ly.lost < 0]
-    out.append(_check("STOCK_WITHIN_BOUNDS", not bounds, f"0 ≤ stock ≤ {cap} L; violations {bounds[:5]}"))
+    out.append(_check("STOCK_WITHIN_BOUNDS", not bounds, f"0 ≤ stock ≤ {_n(cap)} L; violations {bounds[:5]}"))
 
     # Every sold litre drawn once from one layer; no sale beyond stock or demand.
     drawn: Counter = Counter()
@@ -151,7 +152,7 @@ def checks(book: SupplyBook) -> list[dict[str, Any]]:
         and sums.get((Account.CARGO_AWAITING, USD), ZERO) == awaiting
     out.append(_check("INVENTORY_VALUE_MATCHES", val_ok,
                       f"INVENTORY {[_n(sums.get((Account.INVENTORY, c), ZERO)) for c in Currency]} vs layers "
-                      f"{[_n(inv[c]) for c in Currency]}; cargo awaiting {awaiting}"))
+                      f"{[_n(inv[c]) for c in Currency]}; cargo awaiting {_n(awaiting)}"))
     adv = sum((book.obligations[x.obligation_id].paid for x in book.lots.values()
                if x.spec.term is PaymentTerm.PREPAY and x.obligation_id
                and x.state in (LotState.ORDERED, LotState.IN_TRANSIT)), ZERO)
@@ -159,13 +160,13 @@ def checks(book: SupplyBook) -> list[dict[str, Any]]:
     out.append(_check("ADVANCES_AND_CLAIMS_RECONCILE",
                       sums.get((Account.SUPPLIER_ADVANCE, USD), ZERO) == adv
                       and sums.get((Account.SUPPLIER_RECEIVABLE, USD), ZERO) == rec,
-                      f"advances {adv} USD for cargo not arrived; open claims on suppliers {rec} USD"))
+                      f"advances {_n(adv)} USD for cargo not arrived; open claims on suppliers {_n(rec)} USD"))
     pay = {k: sum((o.outstanding for o in book.obligations.values() if o.kind is k), ZERO)
            for k in (ObligationKind.INVOICE, ObligationKind.DOMESTIC)}
     out.append(_check("PAYABLES_RECONCILE",
                       -sums.get((Account.TRADE_PAYABLE, USD), ZERO) == pay[ObligationKind.INVOICE]
                       and -sums.get((Account.DOMESTIC_PAYABLE, BOB), ZERO) == pay[ObligationKind.DOMESTIC],
-                      f"import invoices {pay[ObligationKind.INVOICE]} USD, domestic {pay[ObligationKind.DOMESTIC]} BOB"))
+                      f"import invoices {_n(pay[ObligationKind.INVOICE])} USD, domestic {_n(pay[ObligationKind.DOMESTIC])} BOB"))
 
     # Prepaid cargo leaves only when paid in full (E26).
     early = []
