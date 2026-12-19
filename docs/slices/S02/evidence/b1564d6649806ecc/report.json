@@ -1,0 +1,1428 @@
+{
+  "bdpl_version": "0.0.0",
+  "books": [
+    {
+      "book_id": "SYN_MIX",
+      "claim": "SYNTHETIC",
+      "delivered_l": "9900000",
+      "domestic": {
+        "cost_bob_per_l": "9.00",
+        "volume_l": "1000000"
+      },
+      "losses_l": "100000",
+      "lots": {
+        "LOT_A": {
+          "net_bob_per_l": "15.6000",
+          "volume_l": "6000000"
+        },
+        "LOT_B": {
+          "net_bob_per_l": "14.9850",
+          "volume_l": "3000000"
+        }
+      },
+      "mix_net_bob_per_l": "14.904545454545454545454545454545454545454545454545",
+      "title": "Synthetic weighted actual cost: two lots and domestic output",
+      "total_cost_bob": "147555000.0000"
+    }
+  ],
+  "code": {
+    "__init__.py": "c7011070c61d5af80d6f1b5cc53af4e5287f7f80ba53168e93b836e8ddd5cd9f",
+    "cli.py": "132150e1db1d73c13fa42761a8d42720957e3116a4d835fddff20fa16d02d0d5",
+    "contracts.py": "ee89a76045d10cd421f9f95baeab44f7ca97a693dad51866dce4ffcbc76258ca",
+    "engine.py": "4a02d64c1b7eb584f3381e5f38ab576183f9e3bc17dbbbab0ef6cf94478325e3",
+    "worksheet.py": "01e93487d23c07c6bea658d67f1a7effe62c6b759468d0a4f098335f2a89ae4f"
+  },
+  "comparisons": [
+    {
+      "assumptions": {
+        "fx": "none",
+        "tax_rule": "TAX_IVA13_INCL_ASSUMED (ASSUMED)"
+      },
+      "baseline": "GOV_2026_11_30",
+      "claims": {
+        "GOVERNOR_HIGH": "SCENARIO",
+        "GOVERNOR_LOW": "SCENARIO",
+        "GOV_2026_11_30": "SCENARIO"
+      },
+      "comparison_id": "GOV_VS_GOVERNOR",
+      "delta_vs_baseline": {
+        "BENCHMARK": {
+          "GOVERNOR_HIGH": "-0.35",
+          "GOVERNOR_LOW": "-0.35",
+          "GOV_2026_11_30": "0.00"
+        },
+        "FREIGHT": {
+          "GOVERNOR_HIGH": "0.21",
+          "GOVERNOR_LOW": "0.21",
+          "GOV_2026_11_30": "0.00"
+        },
+        "GROSS": {
+          "GOVERNOR_HIGH": "-0.701149425287356321839080459770114942528735632184",
+          "GOVERNOR_LOW": "-1.275862068965517241379310344827586206896551724138",
+          "GOV_2026_11_30": "0E-48"
+        },
+        "IMPORT_COSTS": {
+          "GOVERNOR_HIGH": "-0.28",
+          "GOVERNOR_LOW": "-0.28",
+          "GOV_2026_11_30": "0.00"
+        },
+        "MARGIN": {
+          "GOVERNOR_HIGH": "0.10",
+          "GOVERNOR_LOW": "-0.40",
+          "GOV_2026_11_30": "0.00"
+        },
+        "NET": {
+          "GOVERNOR_HIGH": "-0.61",
+          "GOVERNOR_LOW": "-1.11",
+          "GOV_2026_11_30": "0.00"
+        },
+        "PREMIUM": {
+          "GOVERNOR_HIGH": "-0.29",
+          "GOVERNOR_LOW": "-0.29",
+          "GOV_2026_11_30": "0.00"
+        },
+        "VAT": {
+          "GOVERNOR_HIGH": "-0.091149425287356321839080459770114942528735632184",
+          "GOVERNOR_LOW": "-0.165862068965517241379310344827586206896551724138",
+          "GOV_2026_11_30": "0E-48"
+        }
+      },
+      "note": "E10: both reported breakdowns under the same assumed tax rule. Arithmetic only; differences are not shown to be attainable savings.",
+      "sheet_ids": [
+        "GOV_2026_11_30",
+        "GOVERNOR_LOW",
+        "GOVERNOR_HIGH"
+      ],
+      "table": {
+        "BENCHMARK": {
+          "GOVERNOR_HIGH": "11.32",
+          "GOVERNOR_LOW": "11.32",
+          "GOV_2026_11_30": "11.67"
+        },
+        "FREIGHT": {
+          "GOVERNOR_HIGH": "1.83",
+          "GOVERNOR_LOW": "1.83",
+          "GOV_2026_11_30": "1.62"
+        },
+        "GROSS": {
+          "GOVERNOR_HIGH": "18.160919540229885057471264367816091954022988505747",
+          "GOVERNOR_LOW": "17.586206896551724137931034482758620689655172413793",
+          "GOV_2026_11_30": "18.862068965517241379310344827586206896551724137931"
+        },
+        "IMPORT_COSTS": {
+          "GOVERNOR_HIGH": "0.08",
+          "GOVERNOR_LOW": "0.08",
+          "GOV_2026_11_30": "0.36"
+        },
+        "MARGIN": {
+          "GOVERNOR_HIGH": "0.90",
+          "GOVERNOR_LOW": "0.40",
+          "GOV_2026_11_30": "0.80"
+        },
+        "NET": {
+          "GOVERNOR_HIGH": "15.80",
+          "GOVERNOR_LOW": "15.30",
+          "GOV_2026_11_30": "16.41"
+        },
+        "PREMIUM": {
+          "GOVERNOR_HIGH": "1.67",
+          "GOVERNOR_LOW": "1.67",
+          "GOV_2026_11_30": "1.96"
+        },
+        "VAT": {
+          "GOVERNOR_HIGH": "2.360919540229885057471264367816091954022988505747",
+          "GOVERNOR_LOW": "2.286206896551724137931034482758620689655172413793",
+          "GOV_2026_11_30": "2.452068965517241379310344827586206896551724137931"
+        }
+      }
+    }
+  ],
+  "generated_at": "2026-12-19T16:46:06+00:00",
+  "inputs": {
+    "books/synthetic_mix.json": "4e0e780f00e1d97b7695a21deffc0a23b98b32d72084bdd79c31e3f600112aea",
+    "sheets/gov_2026_11_30.json": "f4ffe7efca36afcfa38e91d9e49a82791e3a58cd764f74d6f8cfd8b5295dac20",
+    "sheets/gov_premium_freight_usd100.json": "c758cecd5d799e0366d39486c48a2e6553d9fcc2bbe9ed8344cf71eda2f2a7e0",
+    "sheets/governor_high.json": "a2122618151ec151c79c9ebb4aea64fdf67bb9763ae950df4625c97f9f873902",
+    "sheets/governor_low.json": "de8e722b9e33c4824678f93e62185ae5eef5054b6d603a994d2e72d739cec76f",
+    "sheets/ppi_proxy_2026_08.json": "00cf3b9f0ed47c0390ab27d11cf945345874732e2bd2e067565871aee7a60244",
+    "sheets/synthetic_parity.json": "877645ce17637ed6694d1ae4351f9d7861cbe3f0291a46e1f14244a6b97f3a5c"
+  },
+  "observations_used": [
+    "V01_EIA_GULF_ULSD_M_TRANSCRIBED@2026-08-01 raw 5a77055d70da row 244"
+  ],
+  "parity_vs_actual": [
+    {
+      "actual_fx": [
+        "EXECUTABLE 12.00",
+        "EXECUTABLE 12.50"
+      ],
+      "actual_minus_parity_bob_per_l": "1.844545454545454545454545454545454545454545454545",
+      "actual_mix_bob_per_l": "14.904545454545454545454545454545454545454545454545",
+      "book_id": "SYN_MIX",
+      "claim": "SYNTHETIC",
+      "note": "Synthetic: parity at reference FX 10.00 vs lots at executable 12.00/12.50 plus domestic output.",
+      "pair_id": "SYN_PARITY_VS_MIX",
+      "parity_ex_margin_bob_per_l": "13.0600",
+      "parity_fx": "REFERENCE 10.00",
+      "sheet_id": "SYN_PARITY"
+    }
+  ],
+  "plan_id": "S02_EVIDENCE",
+  "run_id": "b1564d6649806ecc",
+  "sheets": [
+    {
+      "basis": "REPORTED_BREAKDOWN",
+      "by_category": {
+        "BENCHMARK": "11.67",
+        "FREIGHT": "1.62",
+        "IMPORT_COSTS": "0.36",
+        "MARGIN": "0.80",
+        "PREMIUM": "1.96"
+      },
+      "claim": "SCENARIO",
+      "fx": null,
+      "gross_rounded": "18.86",
+      "gross_unrounded": "18.862068965517241379310344827586206896551724137931",
+      "iehd_bob_per_l": null,
+      "input_claim": "REPORTED",
+      "lines": [
+        {
+          "amount_in": "11.67",
+          "bob_per_l": "11.67",
+          "category": "BENCHMARK",
+          "component_id": "GOV_BENCHMARK",
+          "evidence_class": "REPORTED_CLAIM",
+          "excluded_reason": null,
+          "fx_applied": null,
+          "includes": [],
+          "observation": null,
+          "source_ref": "U01/U02 government breakdown, reconciled in docs/design/R2/DESIGN_PROPOSAL_R2.md \u00a72.3; ANH notice 30 Nov 2026 [R06]",
+          "unit": "BOB/L"
+        },
+        {
+          "amount_in": "1.96",
+          "bob_per_l": "1.96",
+          "category": "PREMIUM",
+          "component_id": "GOV_PREMIUM",
+          "evidence_class": "REPORTED_CLAIM",
+          "excluded_reason": null,
+          "fx_applied": null,
+          "includes": [],
+          "observation": null,
+          "source_ref": "U01/U02 government breakdown, reconciled in docs/design/R2/DESIGN_PROPOSAL_R2.md \u00a72.3; ANH notice 30 Nov 2026 [R06]",
+          "unit": "BOB/L"
+        },
+        {
+          "amount_in": "1.62",
+          "bob_per_l": "1.62",
+          "category": "FREIGHT",
+          "component_id": "GOV_FREIGHT",
+          "evidence_class": "REPORTED_CLAIM",
+          "excluded_reason": null,
+          "fx_applied": null,
+          "includes": [],
+          "observation": null,
+          "source_ref": "U01/U02 government breakdown, reconciled in docs/design/R2/DESIGN_PROPOSAL_R2.md \u00a72.3; ANH notice 30 Nov 2026 [R06]",
+          "unit": "BOB/L"
+        },
+        {
+          "amount_in": "0.36",
+          "bob_per_l": "0.36",
+          "category": "IMPORT_COSTS",
+          "component_id": "GOV_IMPORT",
+          "evidence_class": "REPORTED_CLAIM",
+          "excluded_reason": null,
+          "fx_applied": null,
+          "includes": [
+            "STORAGE",
+            "INSPECTION",
+            "FINANCING",
+            "CUSTOMS",
+            "OTHER_LOCAL"
+          ],
+          "observation": null,
+          "source_ref": "U01/U02 government breakdown, reconciled in docs/design/R2/DESIGN_PROPOSAL_R2.md \u00a72.3; ANH notice 30 Nov 2026 [R06]",
+          "unit": "BOB/L"
+        },
+        {
+          "amount_in": "0.80",
+          "bob_per_l": "0.80",
+          "category": "MARGIN",
+          "component_id": "GOV_MARGIN",
+          "evidence_class": "REPORTED_CLAIM",
+          "excluded_reason": null,
+          "fx_applied": null,
+          "includes": [],
+          "observation": null,
+          "source_ref": "U01/U02 government breakdown, reconciled in docs/design/R2/DESIGN_PROPOSAL_R2.md \u00a72.3; ANH notice 30 Nov 2026 [R06]",
+          "unit": "BOB/L"
+        }
+      ],
+      "net_bob_per_l": "16.41",
+      "reasons": [
+        "IEHD UNAVAILABLE: gross excludes it; not reconciled (stop rule: scenario label)",
+        "rounding ASSUMED (HALF_UP to 0.01); not the effective regulatory sequence",
+        "weakest input evidence (REPORTED): GOV_BENCHMARK, GOV_FREIGHT, GOV_IMPORT, GOV_MARGIN, GOV_PREMIUM",
+        "tax rule TAX_IVA13_INCL_ASSUMED is ASSUMED: tax interpretation unverified"
+      ],
+      "rounding_candidates": {
+        "HALF_DOWN": "18.86",
+        "HALF_EVEN": "18.86",
+        "HALF_UP": "18.86"
+      },
+      "rounding_status": "ASSUMED",
+      "sheet_id": "GOV_2026_11_30",
+      "tax_rule_id": "TAX_IVA13_INCL_ASSUMED",
+      "title": "Government breakdown, 30 Nov 2026 (as reported)",
+      "vat_bob_per_l": "2.452068965517241379310344827586206896551724137931",
+      "waterfall": [
+        {
+          "cumulative": "11.67",
+          "delta": "11.67",
+          "step": "BENCHMARK"
+        },
+        {
+          "cumulative": "13.63",
+          "delta": "1.96",
+          "step": "PREMIUM"
+        },
+        {
+          "cumulative": "15.25",
+          "delta": "1.62",
+          "step": "FREIGHT"
+        },
+        {
+          "cumulative": "15.61",
+          "delta": "0.36",
+          "step": "IMPORT_COSTS"
+        },
+        {
+          "cumulative": "16.41",
+          "delta": "0.80",
+          "step": "MARGIN"
+        },
+        {
+          "cumulative": "16.41",
+          "delta": "0",
+          "step": "NET (pre-tax)"
+        },
+        {
+          "cumulative": "18.862068965517241379310344827586206896551724137931",
+          "delta": "2.452068965517241379310344827586206896551724137931",
+          "step": "VAT (IVA)"
+        },
+        {
+          "cumulative": "18.862068965517241379310344827586206896551724137931",
+          "delta": "0",
+          "step": "GROSS (unrounded)"
+        }
+      ]
+    },
+    {
+      "basis": "REPORTED_BREAKDOWN",
+      "by_category": {
+        "BENCHMARK": "11.32",
+        "FREIGHT": "1.83",
+        "IMPORT_COSTS": "0.08",
+        "MARGIN": "0.40",
+        "PREMIUM": "1.67"
+      },
+      "claim": "SCENARIO",
+      "fx": null,
+      "gross_rounded": "17.59",
+      "gross_unrounded": "17.586206896551724137931034482758620689655172413793",
+      "iehd_bob_per_l": null,
+      "input_claim": "REPORTED",
+      "lines": [
+        {
+          "amount_in": "11.32",
+          "bob_per_l": "11.32",
+          "category": "BENCHMARK",
+          "component_id": "GVN_LOW_BENCHMARK",
+          "evidence_class": "REPORTED_CLAIM",
+          "excluded_reason": null,
+          "fx_applied": null,
+          "includes": [],
+          "observation": null,
+          "source_ref": "U02 column, governor's proposal as stated, reconciled in R2 \u00a72.3; corroborated as a reported proposal [R08]",
+          "unit": "BOB/L"
+        },
+        {
+          "amount_in": "1.67",
+          "bob_per_l": "1.67",
+          "category": "PREMIUM",
+          "component_id": "GVN_LOW_PREMIUM",
+          "evidence_class": "REPORTED_CLAIM",
+          "excluded_reason": null,
+          "fx_applied": null,
+          "includes": [],
+          "observation": null,
+          "source_ref": "U02 column, governor's proposal as stated, reconciled in R2 \u00a72.3; corroborated as a reported proposal [R08]",
+          "unit": "BOB/L"
+        },
+        {
+          "amount_in": "1.83",
+          "bob_per_l": "1.83",
+          "category": "FREIGHT",
+          "component_id": "GVN_LOW_FREIGHT",
+          "evidence_class": "REPORTED_CLAIM",
+          "excluded_reason": null,
+          "fx_applied": null,
+          "includes": [],
+          "observation": null,
+          "source_ref": "U02 column, governor's proposal as stated, reconciled in R2 \u00a72.3; corroborated as a reported proposal [R08]",
+          "unit": "BOB/L"
+        },
+        {
+          "amount_in": "0.08",
+          "bob_per_l": "0.08",
+          "category": "IMPORT_COSTS",
+          "component_id": "GVN_LOW_IMPORT",
+          "evidence_class": "REPORTED_CLAIM",
+          "excluded_reason": null,
+          "fx_applied": null,
+          "includes": [
+            "STORAGE",
+            "INSPECTION",
+            "FINANCING",
+            "CUSTOMS",
+            "OTHER_LOCAL"
+          ],
+          "observation": null,
+          "source_ref": "U02 column, governor's proposal as stated, reconciled in R2 \u00a72.3; corroborated as a reported proposal [R08]",
+          "unit": "BOB/L"
+        },
+        {
+          "amount_in": "0.40",
+          "bob_per_l": "0.40",
+          "category": "MARGIN",
+          "component_id": "GVN_LOW_MARGIN",
+          "evidence_class": "REPORTED_CLAIM",
+          "excluded_reason": null,
+          "fx_applied": null,
+          "includes": [],
+          "observation": null,
+          "source_ref": "U02 column, governor's proposal as stated, reconciled in R2 \u00a72.3; corroborated as a reported proposal [R08]",
+          "unit": "BOB/L"
+        }
+      ],
+      "net_bob_per_l": "15.30",
+      "reasons": [
+        "IEHD UNAVAILABLE: gross excludes it; not reconciled (stop rule: scenario label)",
+        "rounding ASSUMED (HALF_UP to 0.01); not the effective regulatory sequence",
+        "weakest input evidence (REPORTED): GVN_LOW_BENCHMARK, GVN_LOW_FREIGHT, GVN_LOW_IMPORT, GVN_LOW_MARGIN, GVN_LOW_PREMIUM",
+        "tax rule TAX_IVA13_INCL_ASSUMED is ASSUMED: tax interpretation unverified"
+      ],
+      "rounding_candidates": {
+        "HALF_DOWN": "17.59",
+        "HALF_EVEN": "17.59",
+        "HALF_UP": "17.59"
+      },
+      "rounding_status": "ASSUMED",
+      "sheet_id": "GOVERNOR_LOW",
+      "tax_rule_id": "TAX_IVA13_INCL_ASSUMED",
+      "title": "Governor's proposal as stated, margins 0.40 (low end)",
+      "vat_bob_per_l": "2.286206896551724137931034482758620689655172413793",
+      "waterfall": [
+        {
+          "cumulative": "11.32",
+          "delta": "11.32",
+          "step": "BENCHMARK"
+        },
+        {
+          "cumulative": "12.99",
+          "delta": "1.67",
+          "step": "PREMIUM"
+        },
+        {
+          "cumulative": "14.82",
+          "delta": "1.83",
+          "step": "FREIGHT"
+        },
+        {
+          "cumulative": "14.90",
+          "delta": "0.08",
+          "step": "IMPORT_COSTS"
+        },
+        {
+          "cumulative": "15.30",
+          "delta": "0.40",
+          "step": "MARGIN"
+        },
+        {
+          "cumulative": "15.30",
+          "delta": "0",
+          "step": "NET (pre-tax)"
+        },
+        {
+          "cumulative": "17.586206896551724137931034482758620689655172413793",
+          "delta": "2.286206896551724137931034482758620689655172413793",
+          "step": "VAT (IVA)"
+        },
+        {
+          "cumulative": "17.586206896551724137931034482758620689655172413793",
+          "delta": "0",
+          "step": "GROSS (unrounded)"
+        }
+      ]
+    },
+    {
+      "basis": "REPORTED_BREAKDOWN",
+      "by_category": {
+        "BENCHMARK": "11.32",
+        "FREIGHT": "1.83",
+        "IMPORT_COSTS": "0.08",
+        "MARGIN": "0.90",
+        "PREMIUM": "1.67"
+      },
+      "claim": "SCENARIO",
+      "fx": null,
+      "gross_rounded": "18.16",
+      "gross_unrounded": "18.160919540229885057471264367816091954022988505747",
+      "iehd_bob_per_l": null,
+      "input_claim": "REPORTED",
+      "lines": [
+        {
+          "amount_in": "11.32",
+          "bob_per_l": "11.32",
+          "category": "BENCHMARK",
+          "component_id": "GVN_HIGH_BENCHMARK",
+          "evidence_class": "REPORTED_CLAIM",
+          "excluded_reason": null,
+          "fx_applied": null,
+          "includes": [],
+          "observation": null,
+          "source_ref": "U02 column, governor's proposal as stated, reconciled in R2 \u00a72.3; corroborated as a reported proposal [R08]",
+          "unit": "BOB/L"
+        },
+        {
+          "amount_in": "1.67",
+          "bob_per_l": "1.67",
+          "category": "PREMIUM",
+          "component_id": "GVN_HIGH_PREMIUM",
+          "evidence_class": "REPORTED_CLAIM",
+          "excluded_reason": null,
+          "fx_applied": null,
+          "includes": [],
+          "observation": null,
+          "source_ref": "U02 column, governor's proposal as stated, reconciled in R2 \u00a72.3; corroborated as a reported proposal [R08]",
+          "unit": "BOB/L"
+        },
+        {
+          "amount_in": "1.83",
+          "bob_per_l": "1.83",
+          "category": "FREIGHT",
+          "component_id": "GVN_HIGH_FREIGHT",
+          "evidence_class": "REPORTED_CLAIM",
+          "excluded_reason": null,
+          "fx_applied": null,
+          "includes": [],
+          "observation": null,
+          "source_ref": "U02 column, governor's proposal as stated, reconciled in R2 \u00a72.3; corroborated as a reported proposal [R08]",
+          "unit": "BOB/L"
+        },
+        {
+          "amount_in": "0.08",
+          "bob_per_l": "0.08",
+          "category": "IMPORT_COSTS",
+          "component_id": "GVN_HIGH_IMPORT",
+          "evidence_class": "REPORTED_CLAIM",
+          "excluded_reason": null,
+          "fx_applied": null,
+          "includes": [
+            "STORAGE",
+            "INSPECTION",
+            "FINANCING",
+            "CUSTOMS",
+            "OTHER_LOCAL"
+          ],
+          "observation": null,
+          "source_ref": "U02 column, governor's proposal as stated, reconciled in R2 \u00a72.3; corroborated as a reported proposal [R08]",
+          "unit": "BOB/L"
+        },
+        {
+          "amount_in": "0.90",
+          "bob_per_l": "0.90",
+          "category": "MARGIN",
+          "component_id": "GVN_HIGH_MARGIN",
+          "evidence_class": "REPORTED_CLAIM",
+          "excluded_reason": null,
+          "fx_applied": null,
+          "includes": [],
+          "observation": null,
+          "source_ref": "U02 column, governor's proposal as stated, reconciled in R2 \u00a72.3; corroborated as a reported proposal [R08]",
+          "unit": "BOB/L"
+        }
+      ],
+      "net_bob_per_l": "15.80",
+      "reasons": [
+        "IEHD UNAVAILABLE: gross excludes it; not reconciled (stop rule: scenario label)",
+        "rounding ASSUMED (HALF_UP to 0.01); not the effective regulatory sequence",
+        "weakest input evidence (REPORTED): GVN_HIGH_BENCHMARK, GVN_HIGH_FREIGHT, GVN_HIGH_IMPORT, GVN_HIGH_MARGIN, GVN_HIGH_PREMIUM",
+        "tax rule TAX_IVA13_INCL_ASSUMED is ASSUMED: tax interpretation unverified"
+      ],
+      "rounding_candidates": {
+        "HALF_DOWN": "18.16",
+        "HALF_EVEN": "18.16",
+        "HALF_UP": "18.16"
+      },
+      "rounding_status": "ASSUMED",
+      "sheet_id": "GOVERNOR_HIGH",
+      "tax_rule_id": "TAX_IVA13_INCL_ASSUMED",
+      "title": "Governor's proposal as stated, margins 0.90 (high end)",
+      "vat_bob_per_l": "2.360919540229885057471264367816091954022988505747",
+      "waterfall": [
+        {
+          "cumulative": "11.32",
+          "delta": "11.32",
+          "step": "BENCHMARK"
+        },
+        {
+          "cumulative": "12.99",
+          "delta": "1.67",
+          "step": "PREMIUM"
+        },
+        {
+          "cumulative": "14.82",
+          "delta": "1.83",
+          "step": "FREIGHT"
+        },
+        {
+          "cumulative": "14.90",
+          "delta": "0.08",
+          "step": "IMPORT_COSTS"
+        },
+        {
+          "cumulative": "15.80",
+          "delta": "0.90",
+          "step": "MARGIN"
+        },
+        {
+          "cumulative": "15.80",
+          "delta": "0",
+          "step": "NET (pre-tax)"
+        },
+        {
+          "cumulative": "18.160919540229885057471264367816091954022988505747",
+          "delta": "2.360919540229885057471264367816091954022988505747",
+          "step": "VAT (IVA)"
+        },
+        {
+          "cumulative": "18.160919540229885057471264367816091954022988505747",
+          "delta": "0",
+          "step": "GROSS (unrounded)"
+        }
+      ]
+    },
+    {
+      "basis": "REPORTED_BREAKDOWN",
+      "by_category": {
+        "BENCHMARK": "11.67",
+        "FREIGHT": "1.175",
+        "IMPORT_COSTS": "0.36",
+        "MARGIN": "0.80",
+        "PREMIUM": "1.175"
+      },
+      "claim": "SCENARIO",
+      "fx": {
+        "as_of": "2026-11-30",
+        "bob_per_usd": "11.75",
+        "evidence_class": "REPORTED_CLAIM",
+        "fx_id": "FX_REF_11_75",
+        "includes_spread": false,
+        "inverted_from": null,
+        "kind": "REFERENCE",
+        "source_ref": "Rate used in the reported 30 Nov 2026 calibration (TC 11.75); BCB series not acquired (S01 residual)"
+      },
+      "gross_rounded": "17.45",
+      "gross_unrounded": "17.448275862068965517241379310344827586206896551724",
+      "iehd_bob_per_l": null,
+      "input_claim": "SCENARIO",
+      "lines": [
+        {
+          "amount_in": "11.67",
+          "bob_per_l": "11.67",
+          "category": "BENCHMARK",
+          "component_id": "GOVUSD_BENCHMARK",
+          "evidence_class": "REPORTED_CLAIM",
+          "excluded_reason": null,
+          "fx_applied": null,
+          "includes": [],
+          "observation": null,
+          "source_ref": "U01/U02 government breakdown, reconciled in docs/design/R2/DESIGN_PROPOSAL_R2.md \u00a72.3; ANH notice 30 Nov 2026 [R06]",
+          "unit": "BOB/L"
+        },
+        {
+          "amount_in": "100",
+          "bob_per_l": "1.175",
+          "category": "PREMIUM",
+          "component_id": "GOVUSD_PREMIUM",
+          "evidence_class": "ASSUMPTION",
+          "excluded_reason": null,
+          "fx_applied": "11.75",
+          "includes": [],
+          "observation": null,
+          "source_ref": "R2 \u00a72.3 what-if: premium at USD 100 per 1,000 L",
+          "unit": "USD/m3"
+        },
+        {
+          "amount_in": "100",
+          "bob_per_l": "1.175",
+          "category": "FREIGHT",
+          "component_id": "GOVUSD_FREIGHT",
+          "evidence_class": "ASSUMPTION",
+          "excluded_reason": null,
+          "fx_applied": "11.75",
+          "includes": [],
+          "observation": null,
+          "source_ref": "R2 \u00a72.3 what-if: freight at USD 100 per 1,000 L",
+          "unit": "USD/m3"
+        },
+        {
+          "amount_in": "0.36",
+          "bob_per_l": "0.36",
+          "category": "IMPORT_COSTS",
+          "component_id": "GOVUSD_IMPORT",
+          "evidence_class": "REPORTED_CLAIM",
+          "excluded_reason": null,
+          "fx_applied": null,
+          "includes": [
+            "STORAGE",
+            "INSPECTION",
+            "FINANCING",
+            "CUSTOMS",
+            "OTHER_LOCAL"
+          ],
+          "observation": null,
+          "source_ref": "U01/U02 government breakdown, reconciled in docs/design/R2/DESIGN_PROPOSAL_R2.md \u00a72.3; ANH notice 30 Nov 2026 [R06]",
+          "unit": "BOB/L"
+        },
+        {
+          "amount_in": "0.80",
+          "bob_per_l": "0.80",
+          "category": "MARGIN",
+          "component_id": "GOVUSD_MARGIN",
+          "evidence_class": "REPORTED_CLAIM",
+          "excluded_reason": null,
+          "fx_applied": null,
+          "includes": [],
+          "observation": null,
+          "source_ref": "U01/U02 government breakdown, reconciled in docs/design/R2/DESIGN_PROPOSAL_R2.md \u00a72.3; ANH notice 30 Nov 2026 [R06]",
+          "unit": "BOB/L"
+        }
+      ],
+      "net_bob_per_l": "15.180",
+      "reasons": [
+        "IEHD UNAVAILABLE: gross excludes it; not reconciled (stop rule: scenario label)",
+        "rounding ASSUMED (HALF_UP to 0.01); not the effective regulatory sequence",
+        "weakest input evidence (SCENARIO): GOVUSD_FREIGHT, GOVUSD_PREMIUM",
+        "tax rule TAX_IVA13_INCL_ASSUMED is ASSUMED: tax interpretation unverified"
+      ],
+      "rounding_candidates": {
+        "HALF_DOWN": "17.45",
+        "HALF_EVEN": "17.45",
+        "HALF_UP": "17.45"
+      },
+      "rounding_status": "ASSUMED",
+      "sheet_id": "GOV_PREM_FREIGHT_USD100",
+      "tax_rule_id": "TAX_IVA13_INCL_ASSUMED",
+      "title": "Government breakdown with premium and freight at USD 100/m3 each",
+      "vat_bob_per_l": "2.268275862068965517241379310344827586206896551724",
+      "waterfall": [
+        {
+          "cumulative": "11.67",
+          "delta": "11.67",
+          "step": "BENCHMARK"
+        },
+        {
+          "cumulative": "12.845",
+          "delta": "1.175",
+          "step": "PREMIUM"
+        },
+        {
+          "cumulative": "14.020",
+          "delta": "1.175",
+          "step": "FREIGHT"
+        },
+        {
+          "cumulative": "14.380",
+          "delta": "0.36",
+          "step": "IMPORT_COSTS"
+        },
+        {
+          "cumulative": "15.180",
+          "delta": "0.80",
+          "step": "MARGIN"
+        },
+        {
+          "cumulative": "15.180",
+          "delta": "0",
+          "step": "NET (pre-tax)"
+        },
+        {
+          "cumulative": "17.448275862068965517241379310344827586206896551724",
+          "delta": "2.268275862068965517241379310344827586206896551724",
+          "step": "VAT (IVA)"
+        },
+        {
+          "cumulative": "17.448275862068965517241379310344827586206896551724",
+          "delta": "0",
+          "step": "GROSS (unrounded)"
+        }
+      ]
+    },
+    {
+      "basis": "IMPORT_PARITY",
+      "by_category": {
+        "BENCHMARK": "13.06172295679629025004377172",
+        "FREIGHT": "1.175",
+        "IMPORT_COSTS": "0.36",
+        "INSURANCE": "0.00",
+        "MARGIN": "0.80",
+        "PREMIUM": "1.175"
+      },
+      "claim": "SCENARIO",
+      "fx": {
+        "as_of": "2026-11-30",
+        "bob_per_usd": "11.75",
+        "evidence_class": "REPORTED_CLAIM",
+        "fx_id": "FX_REF_11_75",
+        "includes_spread": false,
+        "inverted_from": null,
+        "kind": "REFERENCE",
+        "source_ref": "Rate used in the reported 30 Nov 2026 calibration (TC 11.75); BCB series not acquired (S01 residual)"
+      },
+      "gross_rounded": "19.05",
+      "gross_unrounded": "19.047957421604931321889392786256817291422939238634",
+      "iehd_bob_per_l": null,
+      "input_claim": "SCENARIO",
+      "lines": [
+        {
+          "amount_in": "4.208",
+          "bob_per_l": "13.061722956796290250043771724043431043537957137612",
+          "category": "BENCHMARK",
+          "component_id": "PPI_BENCHMARK",
+          "evidence_class": "PROXY",
+          "excluded_reason": null,
+          "fx_applied": "11.75",
+          "includes": [],
+          "observation": "V01_EIA_GULF_ULSD_M_TRANSCRIBED@2026-08-01 raw 5a77055d70da row 244",
+          "source_ref": "EIA Gulf Coast ULSD monthly spot, v0.1 transcription (S01 fixture); PROXY for Argus ULSD Colonial 62",
+          "unit": "USD/gal"
+        },
+        {
+          "amount_in": "100",
+          "bob_per_l": "1.175",
+          "category": "PREMIUM",
+          "component_id": "PPI_PREMIUM",
+          "evidence_class": "ASSUMPTION",
+          "excluded_reason": null,
+          "fx_applied": "11.75",
+          "includes": [],
+          "observation": null,
+          "source_ref": "Illustrative USD 100 per 1,000 L (R2 \u00a72.3 what-if)",
+          "unit": "USD/m3"
+        },
+        {
+          "amount_in": "100",
+          "bob_per_l": "1.175",
+          "category": "FREIGHT",
+          "component_id": "PPI_FREIGHT",
+          "evidence_class": "ASSUMPTION",
+          "excluded_reason": null,
+          "fx_applied": "11.75",
+          "includes": [],
+          "observation": null,
+          "source_ref": "Illustrative USD 100 per 1,000 L (R2 \u00a72.3 what-if)",
+          "unit": "USD/m3"
+        },
+        {
+          "amount_in": "0",
+          "bob_per_l": "0.00",
+          "category": "INSURANCE",
+          "component_id": "PPI_INSURANCE",
+          "evidence_class": "ASSUMPTION",
+          "excluded_reason": "assumed included in the CIF-style freight figure; to verify",
+          "fx_applied": "11.75",
+          "includes": [],
+          "observation": null,
+          "source_ref": "Assumed inside the freight what-if",
+          "unit": "USD/L"
+        },
+        {
+          "amount_in": "0.36",
+          "bob_per_l": "0.36",
+          "category": "IMPORT_COSTS",
+          "component_id": "PPI_IMPORT",
+          "evidence_class": "REPORTED_CLAIM",
+          "excluded_reason": null,
+          "fx_applied": null,
+          "includes": [
+            "STORAGE",
+            "INSPECTION",
+            "FINANCING",
+            "CUSTOMS",
+            "OTHER_LOCAL"
+          ],
+          "observation": null,
+          "source_ref": "U01/U02 government breakdown, reconciled in docs/design/R2/DESIGN_PROPOSAL_R2.md \u00a72.3; ANH notice 30 Nov 2026 [R06]",
+          "unit": "BOB/L"
+        },
+        {
+          "amount_in": "0.80",
+          "bob_per_l": "0.80",
+          "category": "MARGIN",
+          "component_id": "PPI_MARGIN",
+          "evidence_class": "REPORTED_CLAIM",
+          "excluded_reason": null,
+          "fx_applied": null,
+          "includes": [],
+          "observation": null,
+          "source_ref": "U01/U02 government breakdown, reconciled in docs/design/R2/DESIGN_PROPOSAL_R2.md \u00a72.3; ANH notice 30 Nov 2026 [R06]",
+          "unit": "BOB/L"
+        }
+      ],
+      "net_bob_per_l": "16.571722956796290250043771724043431043537957137612",
+      "reasons": [
+        "IEHD UNAVAILABLE: gross excludes it; not reconciled (stop rule: scenario label)",
+        "rounding ASSUMED (HALF_UP to 0.01); not the effective regulatory sequence",
+        "weakest input evidence (SCENARIO): PPI_FREIGHT, PPI_INSURANCE, PPI_PREMIUM",
+        "tax rule TAX_IVA13_INCL_ASSUMED is ASSUMED: tax interpretation unverified"
+      ],
+      "rounding_candidates": {
+        "HALF_DOWN": "19.05",
+        "HALF_EVEN": "19.05",
+        "HALF_UP": "19.05"
+      },
+      "rounding_status": "ASSUMED",
+      "sheet_id": "PPI_PROXY_2026_08",
+      "tax_rule_id": "TAX_IVA13_INCL_ASSUMED",
+      "title": "Import parity proxy, Aug 2026 EIA Gulf Coast benchmark",
+      "vat_bob_per_l": "2.476234464808641071845621062213386247884982101022",
+      "waterfall": [
+        {
+          "cumulative": "13.061722956796290250043771724043431043537957137612",
+          "delta": "13.061722956796290250043771724043431043537957137612",
+          "step": "BENCHMARK"
+        },
+        {
+          "cumulative": "14.236722956796290250043771724043431043537957137612",
+          "delta": "1.175",
+          "step": "PREMIUM"
+        },
+        {
+          "cumulative": "15.411722956796290250043771724043431043537957137612",
+          "delta": "1.175",
+          "step": "FREIGHT"
+        },
+        {
+          "cumulative": "15.411722956796290250043771724043431043537957137612",
+          "delta": "0.00",
+          "step": "INSURANCE"
+        },
+        {
+          "cumulative": "15.771722956796290250043771724043431043537957137612",
+          "delta": "0.36",
+          "step": "IMPORT_COSTS"
+        },
+        {
+          "cumulative": "16.571722956796290250043771724043431043537957137612",
+          "delta": "0.80",
+          "step": "MARGIN"
+        },
+        {
+          "cumulative": "16.571722956796290250043771724043431043537957137612",
+          "delta": "0",
+          "step": "NET (pre-tax)"
+        },
+        {
+          "cumulative": "19.047957421604931321889392786256817291422939238634",
+          "delta": "2.476234464808641071845621062213386247884982101022",
+          "step": "VAT (IVA)"
+        },
+        {
+          "cumulative": "19.047957421604931321889392786256817291422939238634",
+          "delta": "0",
+          "step": "GROSS (unrounded)"
+        }
+      ]
+    },
+    {
+      "basis": "IMPORT_PARITY",
+      "by_category": {
+        "BENCHMARK": "10.0000",
+        "CUSTOMS": "0.04",
+        "FINANCING": "0.10",
+        "FREIGHT": "1.2000",
+        "INSPECTION": "0.02",
+        "MARGIN": "0.80",
+        "OTHER_LOCAL": "0.10",
+        "PREMIUM": "1.5000",
+        "STORAGE": "0.10"
+      },
+      "claim": "SYNTHETIC",
+      "fx": {
+        "as_of": null,
+        "bob_per_usd": "10.00",
+        "evidence_class": "SYNTHETIC",
+        "fx_id": "FX_SYN_10",
+        "includes_spread": false,
+        "inverted_from": null,
+        "kind": "REFERENCE",
+        "source_ref": "Synthetic test value (S02 E13 fixture)"
+      },
+      "gross_rounded": "15.93",
+      "gross_unrounded": "15.931034482758620689655172413793103448275862068966",
+      "iehd_bob_per_l": null,
+      "input_claim": "SYNTHETIC",
+      "lines": [
+        {
+          "amount_in": "1.00",
+          "bob_per_l": "10.0000",
+          "category": "BENCHMARK",
+          "component_id": "SYN_BENCHMARK",
+          "evidence_class": "SYNTHETIC",
+          "excluded_reason": null,
+          "fx_applied": "10.00",
+          "includes": [],
+          "observation": null,
+          "source_ref": "Synthetic test value (S02 E13 fixture)",
+          "unit": "USD/L"
+        },
+        {
+          "amount_in": "0.15",
+          "bob_per_l": "1.5000",
+          "category": "PREMIUM",
+          "component_id": "SYN_PREMIUM",
+          "evidence_class": "SYNTHETIC",
+          "excluded_reason": null,
+          "fx_applied": "10.00",
+          "includes": [],
+          "observation": null,
+          "source_ref": "Synthetic test value (S02 E13 fixture)",
+          "unit": "USD/L"
+        },
+        {
+          "amount_in": "0.12",
+          "bob_per_l": "1.2000",
+          "category": "FREIGHT",
+          "component_id": "SYN_FREIGHT",
+          "evidence_class": "SYNTHETIC",
+          "excluded_reason": null,
+          "fx_applied": "10.00",
+          "includes": [],
+          "observation": null,
+          "source_ref": "Synthetic test value (S02 E13 fixture)",
+          "unit": "USD/L"
+        },
+        {
+          "amount_in": "0.10",
+          "bob_per_l": "0.10",
+          "category": "STORAGE",
+          "component_id": "SYN_STORAGE",
+          "evidence_class": "SYNTHETIC",
+          "excluded_reason": null,
+          "fx_applied": null,
+          "includes": [],
+          "observation": null,
+          "source_ref": "Synthetic test value (S02 E13 fixture)",
+          "unit": "BOB/L"
+        },
+        {
+          "amount_in": "0.02",
+          "bob_per_l": "0.02",
+          "category": "INSPECTION",
+          "component_id": "SYN_INSPECTION",
+          "evidence_class": "SYNTHETIC",
+          "excluded_reason": null,
+          "fx_applied": null,
+          "includes": [],
+          "observation": null,
+          "source_ref": "Synthetic test value (S02 E13 fixture)",
+          "unit": "BOB/L"
+        },
+        {
+          "amount_in": "0.10",
+          "bob_per_l": "0.10",
+          "category": "FINANCING",
+          "component_id": "SYN_FINANCING",
+          "evidence_class": "SYNTHETIC",
+          "excluded_reason": null,
+          "fx_applied": null,
+          "includes": [],
+          "observation": null,
+          "source_ref": "Synthetic test value (S02 E13 fixture)",
+          "unit": "BOB/L"
+        },
+        {
+          "amount_in": "0.04",
+          "bob_per_l": "0.04",
+          "category": "CUSTOMS",
+          "component_id": "SYN_CUSTOMS",
+          "evidence_class": "SYNTHETIC",
+          "excluded_reason": null,
+          "fx_applied": null,
+          "includes": [],
+          "observation": null,
+          "source_ref": "Synthetic test value (S02 E13 fixture)",
+          "unit": "BOB/L"
+        },
+        {
+          "amount_in": "0.10",
+          "bob_per_l": "0.10",
+          "category": "OTHER_LOCAL",
+          "component_id": "SYN_OTHER_LOCAL",
+          "evidence_class": "SYNTHETIC",
+          "excluded_reason": null,
+          "fx_applied": null,
+          "includes": [],
+          "observation": null,
+          "source_ref": "Synthetic test value (S02 E13 fixture)",
+          "unit": "BOB/L"
+        },
+        {
+          "amount_in": "0.80",
+          "bob_per_l": "0.80",
+          "category": "MARGIN",
+          "component_id": "SYN_MARGIN",
+          "evidence_class": "SYNTHETIC",
+          "excluded_reason": null,
+          "fx_applied": null,
+          "includes": [],
+          "observation": null,
+          "source_ref": "Synthetic test value (S02 E13 fixture)",
+          "unit": "BOB/L"
+        }
+      ],
+      "net_bob_per_l": "13.8600",
+      "reasons": [
+        "IEHD UNAVAILABLE: gross excludes it; not reconciled (stop rule: scenario label)",
+        "rounding ASSUMED (HALF_UP to 0.01); not the effective regulatory sequence",
+        "weakest input evidence (SYNTHETIC): SYN_BENCHMARK, SYN_CUSTOMS, SYN_FINANCING, SYN_FREIGHT, SYN_INSPECTION, SYN_MARGIN, SYN_OTHER_LOCAL, SYN_PREMIUM, SYN_STORAGE",
+        "tax rule TAX_IVA13_INCL_ASSUMED is ASSUMED: tax interpretation unverified"
+      ],
+      "rounding_candidates": {
+        "HALF_DOWN": "15.93",
+        "HALF_EVEN": "15.93",
+        "HALF_UP": "15.93"
+      },
+      "rounding_status": "ASSUMED",
+      "sheet_id": "SYN_PARITY",
+      "tax_rule_id": "TAX_IVA13_INCL_ASSUMED",
+      "title": "Synthetic import parity for shock tests",
+      "vat_bob_per_l": "2.071034482758620689655172413793103448275862068966",
+      "waterfall": [
+        {
+          "cumulative": "10.0000",
+          "delta": "10.0000",
+          "step": "BENCHMARK"
+        },
+        {
+          "cumulative": "11.5000",
+          "delta": "1.5000",
+          "step": "PREMIUM"
+        },
+        {
+          "cumulative": "12.7000",
+          "delta": "1.2000",
+          "step": "FREIGHT"
+        },
+        {
+          "cumulative": "12.8000",
+          "delta": "0.10",
+          "step": "STORAGE"
+        },
+        {
+          "cumulative": "12.8200",
+          "delta": "0.02",
+          "step": "INSPECTION"
+        },
+        {
+          "cumulative": "12.9200",
+          "delta": "0.10",
+          "step": "FINANCING"
+        },
+        {
+          "cumulative": "12.9600",
+          "delta": "0.04",
+          "step": "CUSTOMS"
+        },
+        {
+          "cumulative": "13.0600",
+          "delta": "0.10",
+          "step": "OTHER_LOCAL"
+        },
+        {
+          "cumulative": "13.8600",
+          "delta": "0.80",
+          "step": "MARGIN"
+        },
+        {
+          "cumulative": "13.8600",
+          "delta": "0",
+          "step": "NET (pre-tax)"
+        },
+        {
+          "cumulative": "15.931034482758620689655172413793103448275862068966",
+          "delta": "2.071034482758620689655172413793103448275862068966",
+          "step": "VAT (IVA)"
+        },
+        {
+          "cumulative": "15.931034482758620689655172413793103448275862068966",
+          "delta": "0",
+          "step": "GROSS (unrounded)"
+        }
+      ]
+    }
+  ],
+  "shocks": [
+    {
+      "by_category_pct": {
+        "BENCHMARK": "56.0000",
+        "CUSTOMS": "0",
+        "FINANCING": "0",
+        "FREIGHT": "20.00",
+        "INSPECTION": "0",
+        "MARGIN": "0",
+        "OTHER_LOCAL": "0",
+        "PREMIUM": "20.00",
+        "STORAGE": "0"
+      },
+      "commodity": "0.30",
+      "fx": "0.20",
+      "gross_pct": "44.300144300144300144300144300144300144300144300140",
+      "net_pct": "44.300144300144300144300144300144300144300144300140",
+      "note": "E13 compound shock; local BOB lines unchanged.",
+      "result": {
+        "basis": "IMPORT_PARITY",
+        "by_category": {
+          "BENCHMARK": "15.60000000",
+          "CUSTOMS": "0.04",
+          "FINANCING": "0.10",
+          "FREIGHT": "1.440000",
+          "INSPECTION": "0.02",
+          "MARGIN": "0.80",
+          "OTHER_LOCAL": "0.10",
+          "PREMIUM": "1.800000",
+          "STORAGE": "0.10"
+        },
+        "claim": "SYNTHETIC",
+        "fx": {
+          "as_of": null,
+          "bob_per_usd": "12.0000",
+          "evidence_class": "SYNTHETIC",
+          "fx_id": "FX_SYN_10",
+          "includes_spread": false,
+          "inverted_from": null,
+          "kind": "REFERENCE",
+          "source_ref": "Synthetic test value (S02 E13 fixture)"
+        },
+        "gross_rounded": "22.99",
+        "gross_unrounded": "22.988505747126436781609195402298850574712643678161",
+        "iehd_bob_per_l": null,
+        "input_claim": "SYNTHETIC",
+        "lines": [
+          {
+            "amount_in": "1.3000",
+            "bob_per_l": "15.60000000",
+            "category": "BENCHMARK",
+            "component_id": "SYN_BENCHMARK",
+            "evidence_class": "SYNTHETIC",
+            "excluded_reason": null,
+            "fx_applied": "12.0000",
+            "includes": [],
+            "observation": null,
+            "source_ref": "Synthetic test value (S02 E13 fixture)",
+            "unit": "USD/L"
+          },
+          {
+            "amount_in": "0.15",
+            "bob_per_l": "1.800000",
+            "category": "PREMIUM",
+            "component_id": "SYN_PREMIUM",
+            "evidence_class": "SYNTHETIC",
+            "excluded_reason": null,
+            "fx_applied": "12.0000",
+            "includes": [],
+            "observation": null,
+            "source_ref": "Synthetic test value (S02 E13 fixture)",
+            "unit": "USD/L"
+          },
+          {
+            "amount_in": "0.12",
+            "bob_per_l": "1.440000",
+            "category": "FREIGHT",
+            "component_id": "SYN_FREIGHT",
+            "evidence_class": "SYNTHETIC",
+            "excluded_reason": null,
+            "fx_applied": "12.0000",
+            "includes": [],
+            "observation": null,
+            "source_ref": "Synthetic test value (S02 E13 fixture)",
+            "unit": "USD/L"
+          },
+          {
+            "amount_in": "0.10",
+            "bob_per_l": "0.10",
+            "category": "STORAGE",
+            "component_id": "SYN_STORAGE",
+            "evidence_class": "SYNTHETIC",
+            "excluded_reason": null,
+            "fx_applied": null,
+            "includes": [],
+            "observation": null,
+            "source_ref": "Synthetic test value (S02 E13 fixture)",
+            "unit": "BOB/L"
+          },
+          {
+            "amount_in": "0.02",
+            "bob_per_l": "0.02",
+            "category": "INSPECTION",
+            "component_id": "SYN_INSPECTION",
+            "evidence_class": "SYNTHETIC",
+            "excluded_reason": null,
+            "fx_applied": null,
+            "includes": [],
+            "observation": null,
+            "source_ref": "Synthetic test value (S02 E13 fixture)",
+            "unit": "BOB/L"
+          },
+          {
+            "amount_in": "0.10",
+            "bob_per_l": "0.10",
+            "category": "FINANCING",
+            "component_id": "SYN_FINANCING",
+            "evidence_class": "SYNTHETIC",
+            "excluded_reason": null,
+            "fx_applied": null,
+            "includes": [],
+            "observation": null,
+            "source_ref": "Synthetic test value (S02 E13 fixture)",
+            "unit": "BOB/L"
+          },
+          {
+            "amount_in": "0.04",
+            "bob_per_l": "0.04",
+            "category": "CUSTOMS",
+            "component_id": "SYN_CUSTOMS",
+            "evidence_class": "SYNTHETIC",
+            "excluded_reason": null,
+            "fx_applied": null,
+            "includes": [],
+            "observation": null,
+            "source_ref": "Synthetic test value (S02 E13 fixture)",
+            "unit": "BOB/L"
+          },
+          {
+            "amount_in": "0.10",
+            "bob_per_l": "0.10",
+            "category": "OTHER_LOCAL",
+            "component_id": "SYN_OTHER_LOCAL",
+            "evidence_class": "SYNTHETIC",
+            "excluded_reason": null,
+            "fx_applied": null,
+            "includes": [],
+            "observation": null,
+            "source_ref": "Synthetic test value (S02 E13 fixture)",
+            "unit": "BOB/L"
+          },
+          {
+            "amount_in": "0.80",
+            "bob_per_l": "0.80",
+            "category": "MARGIN",
+            "component_id": "SYN_MARGIN",
+            "evidence_class": "SYNTHETIC",
+            "excluded_reason": null,
+            "fx_applied": null,
+            "includes": [],
+            "observation": null,
+            "source_ref": "Synthetic test value (S02 E13 fixture)",
+            "unit": "BOB/L"
+          }
+        ],
+        "net_bob_per_l": "20.00000000",
+        "reasons": [
+          "IEHD UNAVAILABLE: gross excludes it; not reconciled (stop rule: scenario label)",
+          "rounding ASSUMED (HALF_UP to 0.01); not the effective regulatory sequence",
+          "weakest input evidence (SYNTHETIC): SYN_BENCHMARK, SYN_CUSTOMS, SYN_FINANCING, SYN_FREIGHT, SYN_INSPECTION, SYN_MARGIN, SYN_OTHER_LOCAL, SYN_PREMIUM, SYN_STORAGE",
+          "tax rule TAX_IVA13_INCL_ASSUMED is ASSUMED: tax interpretation unverified"
+        ],
+        "rounding_candidates": {
+          "HALF_DOWN": "22.99",
+          "HALF_EVEN": "22.99",
+          "HALF_UP": "22.99"
+        },
+        "rounding_status": "ASSUMED",
+        "sheet_id": "SYN_PARITY_E13",
+        "tax_rule_id": "TAX_IVA13_INCL_ASSUMED",
+        "title": "Synthetic import parity for shock tests (commodity +0.30, FX +0.20)",
+        "vat_bob_per_l": "2.988505747126436781609195402298850574712643678161",
+        "waterfall": [
+          {
+            "cumulative": "15.60000000",
+            "delta": "15.60000000",
+            "step": "BENCHMARK"
+          },
+          {
+            "cumulative": "17.40000000",
+            "delta": "1.800000",
+            "step": "PREMIUM"
+          },
+          {
+            "cumulative": "18.84000000",
+            "delta": "1.440000",
+            "step": "FREIGHT"
+          },
+          {
+            "cumulative": "18.94000000",
+            "delta": "0.10",
+            "step": "STORAGE"
+          },
+          {
+            "cumulative": "18.96000000",
+            "delta": "0.02",
+            "step": "INSPECTION"
+          },
+          {
+            "cumulative": "19.06000000",
+            "delta": "0.10",
+            "step": "FINANCING"
+          },
+          {
+            "cumulative": "19.10000000",
+            "delta": "0.04",
+            "step": "CUSTOMS"
+          },
+          {
+            "cumulative": "19.20000000",
+            "delta": "0.10",
+            "step": "OTHER_LOCAL"
+          },
+          {
+            "cumulative": "20.00000000",
+            "delta": "0.80",
+            "step": "MARGIN"
+          },
+          {
+            "cumulative": "20.00000000",
+            "delta": "0",
+            "step": "NET (pre-tax)"
+          },
+          {
+            "cumulative": "22.988505747126436781609195402298850574712643678161",
+            "delta": "2.988505747126436781609195402298850574712643678161",
+            "step": "VAT (IVA)"
+          },
+          {
+            "cumulative": "22.988505747126436781609195402298850574712643678161",
+            "delta": "0",
+            "step": "GROSS (unrounded)"
+          }
+        ]
+      },
+      "sheet_id": "SYN_PARITY",
+      "shock_id": "E13"
+    }
+  ],
+  "title": "S02 evidence worksheet: reported breakdowns, parity proxy, shocks and mix"
+}

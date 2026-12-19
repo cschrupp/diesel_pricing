@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "sheet_id": "PPI_PROXY_2026_08",
+  "title": "Import parity proxy, Aug 2026 EIA Gulf Coast benchmark",
+  "basis": "IMPORT_PARITY",
+  "grade": "diesel (ULSD reference)",
+  "delivery_point": "Bolivia, illustrative delivered parity",
+  "incoterm": null,
+  "price_date": "2026-08-31",
+  "fx": {
+    "fx_id": "FX_REF_11_75",
+    "kind": "REFERENCE",
+    "bob_per_usd": "11.75",
+    "as_of": "2026-11-30",
+    "evidence_class": "REPORTED_CLAIM",
+    "source_ref": "Rate used in the reported 30 Nov 2026 calibration (TC 11.75); BCB series not acquired (S01 residual)",
+    "includes_spread": false,
+    "inverted_from": null
+  },
+  "components": [
+    {
+      "component_id": "PPI_BENCHMARK",
+      "category": "BENCHMARK",
+      "unit": "USD/gal",
+      "evidence_class": "PROXY",
+      "source_ref": "EIA Gulf Coast ULSD monthly spot, v0.1 transcription (S01 fixture); PROXY for Argus ULSD Colonial 62",
+      "observation": {
+        "series_id": "V01_EIA_GULF_ULSD_M_TRANSCRIBED",
+        "period": "2026-08-01"
+      }
+    },
+    {
+      "component_id": "PPI_PREMIUM",
+      "category": "PREMIUM",
+      "amount": "100",
+      "unit": "USD/m3",
+      "evidence_class": "ASSUMPTION",
+      "source_ref": "Illustrative USD 100 per 1,000 L (R2 §2.3 what-if)"
+    },
+    {
+      "component_id": "PPI_FREIGHT",
+      "category": "FREIGHT",
+      "amount": "100",
+      "unit": "USD/m3",
+      "evidence_class": "ASSUMPTION",
+      "source_ref": "Illustrative USD 100 per 1,000 L (R2 §2.3 what-if)"
+    },
+    {
+      "component_id": "PPI_INSURANCE",
+      "category": "INSURANCE",
+      "amount": "0",
+      "unit": "USD/L",
+      "evidence_class": "ASSUMPTION",
+      "source_ref": "Assumed inside the freight what-if",
+      "excluded_reason": "assumed included in the CIF-style freight figure; to verify"
+    },
+    {
+      "component_id": "PPI_IMPORT",
+      "category": "IMPORT_COSTS",
+      "amount": "0.36",
+      "unit": "BOB/L",
+      "evidence_class": "REPORTED_CLAIM",
+      "source_ref": "U01/U02 government breakdown, reconciled in docs/design/R2/DESIGN_PROPOSAL_R2.md §2.3; ANH notice 30 Nov 2026 [R06]",
+      "includes": [
+        "STORAGE",
+        "INSPECTION",
+        "FINANCING",
+        "CUSTOMS",
+        "OTHER_LOCAL"
+      ]
+    },
+    {
+      "component_id": "PPI_MARGIN",
+      "category": "MARGIN",
+      "amount": "0.80",
+      "unit": "BOB/L",
+      "evidence_class": "REPORTED_CLAIM",
+      "source_ref": "U01/U02 government breakdown, reconciled in docs/design/R2/DESIGN_PROPOSAL_R2.md §2.3; ANH notice 30 Nov 2026 [R06]"
+    }
+  ],
+  "tax_rule": {
+    "rule_id": "TAX_IVA13_INCL_ASSUMED",
+    "legal_status": "ASSUMED",
+    "instruments": [
+      "DS_5716"
+    ],
+    "vat_rate": "0.13",
+    "vat_status": "ASSUMED",
+    "iehd_bob_per_l": null,
+    "iehd_status": "UNAVAILABLE",
+    "iehd_in_vat_base": null,
+    "rounding": {
+      "final_quantum": "0.01",
+      "mode": "ROUND_HALF_UP",
+      "authoritative": false,
+      "instrument_id": "DS_5716",
+      "note": "DS 5716 Art. 3 reportedly sets USD/L to four decimals and the final price to two; text not archived, sequence and tie rule unverified."
+    },
+    "note": "13% IVA on the gross (inclusive) convention, gross = net / 0.87, as used in R2 §2.3. IEHD amount and its position in the VAT base not verified (DS 5716 Art. 6 reportedly preserves IEHD)."
+  },
+  "source_note": "Shows the source-to-component chain from an S01 observation. Benchmark is a PROXY (different market, month and point); premium and freight are assumptions."
+}

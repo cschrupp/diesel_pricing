@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "plan_id": "S02_EVIDENCE",
+  "title": "S02 evidence worksheet: reported breakdowns, parity proxy, shocks and mix",
+  "sheets": [
+    "sheets/gov_2026_11_30.json",
+    "sheets/governor_low.json",
+    "sheets/governor_high.json",
+    "sheets/gov_premium_freight_usd100.json",
+    "sheets/ppi_proxy_2026_08.json",
+    "sheets/synthetic_parity.json"
+  ],
+  "books": [
+    "books/synthetic_mix.json"
+  ],
+  "comparisons": [
+    {
+      "comparison_id": "GOV_VS_GOVERNOR",
+      "sheet_ids": [
+        "GOV_2026_11_30",
+        "GOVERNOR_LOW",
+        "GOVERNOR_HIGH"
+      ],
+      "note": "E10: both reported breakdowns under the same assumed tax rule. Arithmetic only; differences are not shown to be attainable savings."
+    }
+  ],
+  "shocks": [
+    {
+      "shock_id": "E13",
+      "sheet_id": "SYN_PARITY",
+      "commodity": "0.30",
+      "fx": "0.20",
+      "note": "E13 compound shock; local BOB lines unchanged."
+    }
+  ],
+  "parity_vs_actual": [
+    {
+      "pair_id": "SYN_PARITY_VS_MIX",
+      "sheet_id": "SYN_PARITY",
+      "book_id": "SYN_MIX",
+      "note": "Synthetic: parity at reference FX 10.00 vs lots at executable 12.00/12.50 plus domestic output."
+    }
+  ]
+}

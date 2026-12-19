@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "book_id": "SYN_MIX",
+  "title": "Synthetic weighted actual cost: two lots and domestic output",
+  "lots": [
+    {
+      "lot_id": "LOT_A",
+      "volume_l": "6000000",
+      "sheet": {
+        "schema_version": 1,
+        "sheet_id": "LOT_A",
+        "title": "Synthetic acquired lot LOT_A",
+        "basis": "ACTUAL_LOT",
+        "grade": "diesel (ULSD reference)",
+        "delivery_point": "synthetic terminal",
+        "incoterm": null,
+        "price_date": null,
+        "fx": {
+          "fx_id": "FX_EXEC_LOT_A",
+          "kind": "EXECUTABLE",
+          "bob_per_usd": "12.00",
+          "as_of": null,
+          "evidence_class": "SYNTHETIC",
+          "source_ref": "Synthetic test value (S02 E13 fixture)",
+          "includes_spread": true,
+          "inverted_from": null
+        },
+        "components": [
+          {
+            "component_id": "LOT_A_BENCHMARK",
+            "category": "BENCHMARK",
+            "amount": "1.00",
+            "unit": "USD/L",
+            "evidence_class": "SYNTHETIC",
+            "source_ref": "Synthetic test value (S02 E13 fixture)"
+          },
+          {
+            "component_id": "LOT_A_PREMIUM",
+            "category": "PREMIUM",
+            "amount": "0.15",
+            "unit": "USD/L",
+            "evidence_class": "SYNTHETIC",
+            "source_ref": "Synthetic test value (S02 E13 fixture)"
+          },
+          {
+            "component_id": "LOT_A_FREIGHT",
+            "category": "FREIGHT",
+            "amount": "0.12",
+            "unit": "USD/L",
+            "evidence_class": "SYNTHETIC",
+            "source_ref": "Synthetic test value (S02 E13 fixture)"
+          },
+          {
+            "component_id": "LOT_A_FX_SPREAD",
+            "category": "FX_SPREAD",
+            "amount": "0",
+            "unit": "BOB/L",
+            "evidence_class": "SYNTHETIC",
+            "source_ref": "Synthetic test value (S02 E13 fixture)",
+            "excluded_reason": "spread already inside the executable rate"
+          },
+          {
+            "component_id": "LOT_A_IMPORT",
+            "category": "IMPORT_COSTS",
+            "amount": "0.36",
+            "unit": "BOB/L",
+            "evidence_class": "SYNTHETIC",
+            "source_ref": "Synthetic test value (S02 E13 fixture)",
+            "includes": [
+              "STORAGE",
+              "INSPECTION",
+              "FINANCING",
+              "CUSTOMS",
+              "OTHER_LOCAL"
+            ]
+          }
+        ],
+        "tax_rule": {
+          "rule_id": "TAX_IVA13_INCL_ASSUMED",
+          "legal_status": "ASSUMED",
+          "instruments": [
+            "DS_5716"
+          ],
+          "vat_rate": "0.13",
+          "vat_status": "ASSUMED",
+          "iehd_bob_per_l": null,
+          "iehd_status": "UNAVAILABLE",
+          "iehd_in_vat_base": null,
+          "rounding": {
+            "final_quantum": "0.01",
+            "mode": "ROUND_HALF_UP",
+            "authoritative": false,
+            "instrument_id": "DS_5716",
+            "note": "DS 5716 Art. 3 reportedly sets USD/L to four decimals and the final price to two; text not archived, sequence and tie rule unverified."
+          },
+          "note": "13% IVA on the gross (inclusive) convention, gross = net / 0.87, as used in R2 §2.3. IEHD amount and its position in the VAT base not verified (DS 5716 Art. 6 reportedly preserves IEHD)."
+        },
+        "source_note": ""
+      }
+    },
+    {
+      "lot_id": "LOT_B",
+      "volume_l": "3000000",
+      "sheet": {
+        "schema_version": 1,
+        "sheet_id": "LOT_B",
+        "title": "Synthetic acquired lot LOT_B",
+        "basis": "ACTUAL_LOT",
+        "grade": "diesel (ULSD reference)",
+        "delivery_point": "synthetic terminal",
+        "incoterm": null,
+        "price_date": null,
+        "fx": {
+          "fx_id": "FX_EXEC_LOT_B",
+          "kind": "EXECUTABLE",
+          "bob_per_usd": "12.50",
+          "as_of": null,
+          "evidence_class": "SYNTHETIC",
+          "source_ref": "Synthetic test value (S02 E13 fixture)",
+          "includes_spread": true,
+          "inverted_from": null
+        },
+        "components": [
+          {
+            "component_id": "LOT_B_BENCHMARK",
+            "category": "BENCHMARK",
+            "amount": "0.90",
+            "unit": "USD/L",
+            "evidence_class": "SYNTHETIC",
+            "source_ref": "Synthetic test value (S02 E13 fixture)"
+          },
+          {
+            "component_id": "LOT_B_PREMIUM",
+            "category": "PREMIUM",
+            "amount": "0.15",
+            "unit": "USD/L",
+            "evidence_class": "SYNTHETIC",
+            "source_ref": "Synthetic test value (S02 E13 fixture)"
+          },
+          {
+            "component_id": "LOT_B_FREIGHT",
+            "category": "FREIGHT",
+            "amount": "0.12",
+            "unit": "USD/L",
+            "evidence_class": "SYNTHETIC",
+            "source_ref": "Synthetic test value (S02 E13 fixture)"
+          },
+          {
+            "component_id": "LOT_B_FX_SPREAD",
+            "category": "FX_SPREAD",
+            "amount": "0",
+            "unit": "BOB/L",
+            "evidence_class": "SYNTHETIC",
+            "source_ref": "Synthetic test value (S02 E13 fixture)",
+            "excluded_reason": "spread already inside the executable rate"
+          },
+          {
+            "component_id": "LOT_B_IMPORT",
+            "category": "IMPORT_COSTS",
+            "amount": "0.36",
+            "unit": "BOB/L",
+            "evidence_class": "SYNTHETIC",
+            "source_ref": "Synthetic test value (S02 E13 fixture)",
+            "includes": [
+              "STORAGE",
+              "INSPECTION",
+              "FINANCING",
+              "CUSTOMS",
+              "OTHER_LOCAL"
+            ]
+          }
+        ],
+        "tax_rule": {
+          "rule_id": "TAX_IVA13_INCL_ASSUMED",
+          "legal_status": "ASSUMED",
+          "instruments": [
+            "DS_5716"
+          ],
+          "vat_rate": "0.13",
+          "vat_status": "ASSUMED",
+          "iehd_bob_per_l": null,
+          "iehd_status": "UNAVAILABLE",
+          "iehd_in_vat_base": null,
+          "rounding": {
+            "final_quantum": "0.01",
+            "mode": "ROUND_HALF_UP",
+            "authoritative": false,
+            "instrument_id": "DS_5716",
+            "note": "DS 5716 Art. 3 reportedly sets USD/L to four decimals and the final price to two; text not archived, sequence and tie rule unverified."
+          },
+          "note": "13% IVA on the gross (inclusive) convention, gross = net / 0.87, as used in R2 §2.3. IEHD amount and its position in the VAT base not verified (DS 5716 Art. 6 reportedly preserves IEHD)."
+        },
+        "source_note": ""
+      }
+    }
+  ],
+  "domestic": {
+    "volume_l": "1000000",
+    "cost_bob_per_l": "9.00",
+    "evidence_class": "SYNTHETIC",
+    "source_ref": "Synthetic test value (S02 E13 fixture); independent of parity"
+  },
+  "losses_l": "100000",
+  "delivered_l": "9900000",
+  "inventory_method": "weighted average, losses spread over delivered litres",
+  "source_note": "E13 mix: Σ Q_i C_i + Q_dom C_dom is conserved and equals C_mix × Q_delivered."
+}

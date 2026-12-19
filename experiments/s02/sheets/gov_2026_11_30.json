@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "sheet_id": "GOV_2026_11_30",
+  "title": "Government breakdown, 30 Nov 2026 (as reported)",
+  "basis": "REPORTED_BREAKDOWN",
+  "grade": "diesel (ULSD reference)",
+  "delivery_point": "Bolivia, pump-price build-up as reported",
+  "incoterm": null,
+  "price_date": "2026-11-30",
+  "fx": null,
+  "components": [
+    {
+      "component_id": "GOV_BENCHMARK",
+      "category": "BENCHMARK",
+      "amount": "11.67",
+      "unit": "BOB/L",
+      "evidence_class": "REPORTED_CLAIM",
+      "source_ref": "U01/U02 government breakdown, reconciled in docs/design/R2/DESIGN_PROPOSAL_R2.md §2.3; ANH notice 30 Nov 2026 [R06]"
+    },
+    {
+      "component_id": "GOV_PREMIUM",
+      "category": "PREMIUM",
+      "amount": "1.96",
+      "unit": "BOB/L",
+      "evidence_class": "REPORTED_CLAIM",
+      "source_ref": "U01/U02 government breakdown, reconciled in docs/design/R2/DESIGN_PROPOSAL_R2.md §2.3; ANH notice 30 Nov 2026 [R06]"
+    },
+    {
+      "component_id": "GOV_FREIGHT",
+      "category": "FREIGHT",
+      "amount": "1.62",
+      "unit": "BOB/L",
+      "evidence_class": "REPORTED_CLAIM",
+      "source_ref": "U01/U02 government breakdown, reconciled in docs/design/R2/DESIGN_PROPOSAL_R2.md §2.3; ANH notice 30 Nov 2026 [R06]"
+    },
+    {
+      "component_id": "GOV_IMPORT",
+      "category": "IMPORT_COSTS",
+      "amount": "0.36",
+      "unit": "BOB/L",
+      "evidence_class": "REPORTED_CLAIM",
+      "source_ref": "U01/U02 government breakdown, reconciled in docs/design/R2/DESIGN_PROPOSAL_R2.md §2.3; ANH notice 30 Nov 2026 [R06]",
+      "includes": [
+        "STORAGE",
+        "INSPECTION",
+        "FINANCING",
+        "CUSTOMS",
+        "OTHER_LOCAL"
+      ],
+      "note": "Coverage of the aggregate assumed from the DS 5716 formula (CAlm+CInsp+CFin+CAd+OCL); to verify."
+    },
+    {
+      "component_id": "GOV_MARGIN",
+      "category": "MARGIN",
+      "amount": "0.80",
+      "unit": "BOB/L",
+      "evidence_class": "REPORTED_CLAIM",
+      "source_ref": "U01/U02 government breakdown, reconciled in docs/design/R2/DESIGN_PROPOSAL_R2.md §2.3; ANH notice 30 Nov 2026 [R06]"
+    }
+  ],
+  "tax_rule": {
+    "rule_id": "TAX_IVA13_INCL_ASSUMED",
+    "legal_status": "ASSUMED",
+    "instruments": [
+      "DS_5716"
+    ],
+    "vat_rate": "0.13",
+    "vat_status": "ASSUMED",
+    "iehd_bob_per_l": null,
+    "iehd_status": "UNAVAILABLE",
+    "iehd_in_vat_base": null,
+    "rounding": {
+      "final_quantum": "0.01",
+      "mode": "ROUND_HALF_UP",
+      "authoritative": false,
+      "instrument_id": "DS_5716",
+      "note": "DS 5716 Art. 3 reportedly sets USD/L to four decimals and the final price to two; text not archived, sequence and tie rule unverified."
+    },
+    "note": "13% IVA on the gross (inclusive) convention, gross = net / 0.87, as used in R2 §2.3. IEHD amount and its position in the VAT base not verified (DS 5716 Art. 6 reportedly preserves IEHD)."
+  },
+  "source_note": "Reported arithmetic only, not audited costs. E09 oracle: 16.41 / 0.87 = 18.8620689655... -> 18.86 under the assumed tax rule."
+}
