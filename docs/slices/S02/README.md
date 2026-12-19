@@ -1,6 +1,6 @@
 # S02 — Auditable economic price
 
-Status: **candidate, awaiting owner review** (authorized by the owner on 2026-12-19). Contract in
+Status: **accepted by the owner with explicit residuals on 2026-12-19** ([record](ACCEPTANCE.md)). Contract in
 [R2 SLICES.md §S02](../../design/R2/SLICES.md) and R2 §4.1; evaluations E09–E14 in the
 [consolidated matrix](../../design/R2-A1/EVALUATION_MATRIX.csv); decision D02 in the
 [G0 record](../../design/G0/G0_REVIEW.md).
@@ -46,7 +46,7 @@ catalogue digest mismatch).
 | E13 | Commodity +30 %, FX +20 %, local unchanged → benchmark +56 %; total separate; mix conserved | **PASS**: benchmark +56.0000 %, USD premium/freight +20 %, BOB lines 0 %, net +44.30 % (synthetic). Σ Q_i C_i + Q_dom C_dom = C_mix × Q_delivered exactly; losses raise unit cost | `test_e13_*` |
 | E14 | Tie, missing IEHD, exact/proxy legal fixture | **BLOCKED as designed**: no authoritative rule exists (DS 5716 not archived), so every sheet is `ASSUMED`; a tie (gross 18.865) is `BLOCKED_TIE`; missing IEHD is reported on every sheet; an authoritative rule passes only with an archived, in-force synthetic instrument | `test_e14_*`, `test_exact_claim_only_with_observations_and_verified_law` |
 
-See [EVIDENCE.md](EVIDENCE.md) and [CHECKPOINT.md](CHECKPOINT.md).
+See [ACCEPTANCE.md](ACCEPTANCE.md), [EVIDENCE.md](EVIDENCE.md) and [CHECKPOINT.md](CHECKPOINT.md).
 
 ## Questions for the reviewers (D02, dispositioned at S02)
 
