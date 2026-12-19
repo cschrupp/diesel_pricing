@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "tape_id": "E22_MASS_BALANCE",
+  "title": "E22: hand inventory with two arrivals, daily domestic output, a full tank and a loss",
+  "evidence_class": "SYNTHETIC",
+  "start": "2026-12-01",
+  "end": "2026-12-10",
+  "storage_capacity_l": "1000000",
+  "opening_stock": [
+    {
+      "layer_id": "OPEN-IMP",
+      "litres": "400000",
+      "origin": "IMPORTED",
+      "cost_currency": "USD",
+      "cost_per_l": "0.70",
+      "evidence_class": "SYNTHETIC"
+    }
+  ],
+  "opening_cash_bob": "10000000",
+  "opening_cash_usd": "1000000",
+  "routes": [
+    "ROUTE_A"
+  ],
+  "rationing": "PRO_RATA",
+  "fx": {
+    "event_id": "FX0",
+    "on": "2026-12-01",
+    "type": "FX_REGIME",
+    "bob_per_usd": "11.80",
+    "daily_quota_usd": null,
+    "frozen": false,
+    "fee_rate": "0",
+    "provider": "FX_PROVIDER_SYNTH",
+    "evidence_class": "SYNTHETIC",
+    "note": ""
+  },
+  "demand": {
+    "event_id": "D0",
+    "on": "2026-12-01",
+    "type": "DEMAND_RATE",
+    "litres_per_day": "100000",
+    "eligible_share": "0.80",
+    "cash_bob_per_l": "16.41",
+    "evidence_class": "SYNTHETIC",
+    "note": ""
+  },
+  "domestic": {
+    "event_id": "DOM0",
+    "on": "2026-12-01",
+    "type": "DOMESTIC_RATE",
+    "litres_per_day": "30000",
+    "cost_bob_per_l": "9.00",
+    "pay_within_days": 5,
+    "producer": "DOMESTIC_REFINERY_SYNTH",
+    "evidence_class": "SYNTHETIC"
+  },
+  "events": [
+    {
+      "event_id": "L1",
+      "on": "2026-12-01",
+      "type": "ORDER",
+      "lot_id": "L1",
+      "supplier": "SUPPLIER_SYNTH_1",
+      "route": "ROUTE_A",
+      "litres": "500000",
+      "usd_per_l": "0.72",
+      "term": "ON_ARRIVAL",
+      "pay_within_days": 3,
+      "lead_time_days": 4,
+      "evidence_class": "SYNTHETIC"
+    },
+    {
+      "event_id": "L2",
+      "on": "2026-12-02",
+      "type": "ORDER",
+      "lot_id": "L2",
+      "supplier": "SUPPLIER_SYNTH_1",
+      "route": "ROUTE_A",
+      "litres": "450000",
+      "usd_per_l": "0.72",
+      "term": "ON_ARRIVAL",
+      "pay_within_days": 3,
+      "lead_time_days": 4,
+      "evidence_class": "SYNTHETIC"
+    },
+    {
+      "event_id": "LOSS1",
+      "on": "2026-12-08",
+      "type": "LOSS",
+      "litres": "5000",
+      "reason": "SYNTHETIC tank measurement loss"
+    }
+  ],
+  "source_note": "Open 400,000; +30,000 domestic and \u2212100,000 sales a day; L1 500,000 arrives 5 Dec; L2 450,000 arrives 6 Dec but only 420,000 fit (30,000 wait one day); 5,000 lost 8 Dec. Close 10 Dec = 400,000 + 950,000 + 300,000 \u2212 1,000,000 \u2212 5,000 = 645,000."
+}
