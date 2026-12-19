@@ -1,7 +1,8 @@
 # S04 checkpoint
 
 Updated 2026-12-19. Owner authorized S04 on 2026-12-19 ("proceed", after S03 acceptance). The
-standing OK covers the acceptance record and the Beads close after merge; the merge needs the owner.
+standing OK covers the acceptance record and the Beads close after merge.
+Merged to `main` (PR #11, 18:11 UTC) and accepted with residuals (ACCEPTANCE.md).
 
 ## Done
 - `bdpl.ledger.supply`: contracts, engine (FIFO inventory, lots, routes, demand, domestic output,
@@ -12,12 +13,13 @@ standing OK covers the acceptance record and the Beads close after merge; the me
 - `ProjectStatus.authorized_slices` now `S00` to `S04`.
 
 ## Open (needs a person)
-- Owner review and merge of the S04 pull request.
 - Independent reviewers: petroleum logistics and financial risk (before G2).
 - Reviewer questions in README.md (geography, payment terms, FX allocation, rationing, domestic
   cost, importer cash per litre).
 
-## Known limits (proposed residuals)
+- Beads: S04 (bdpl-ok7) closed after acceptance (batch 5); S04 residuals not yet Beads issues.
+
+## Known limits (accepted residuals, see ACCEPTANCE.md)
 - National aggregate only: one tank farm, one capacity, synthetic routes; no regional claim.
 - S04 keeps its own importer book. The S03 settlement journal still expenses purchases; joining
   the two (inventory in the S03 book, claims on actual sales) is for S05.
