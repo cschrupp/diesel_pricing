@@ -7,3 +7,5 @@ docs/design/R1/** -text
 docs/design/R2/** -text
 docs/communications/** -text
 docs/prototype/** -text
+# Preserve legacy archive bytes exactly.
+legacy/** -text

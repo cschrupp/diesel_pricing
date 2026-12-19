@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "name": "BDPL prototype v0.1",
+  "archive": "Bolivia_Diesel_Lab_v0.1.zip",
+  "sha256": "da183314821793a08504306b7097fcf8795e5eff2e9fa581bcc180ce2cb109fd",
+  "bytes": 1527775,
+  "members": [
+    {
+      "path": "diesel_lab/README.md",
+      "sha256": "201b2e98fba778cd2479940bdc84b58b2f9505cdac5b95a39a8960cf4a51addc",
+      "bytes": 8951
+    },
+    {
+      "path": "diesel_lab/app.py",
+      "sha256": "6d096022fbe7fb6258117b062e6c802ab8bfc0f81bb173053bb4829e60ea6d42",
+      "bytes": 12225
+    },
+    {
+      "path": "diesel_lab/baseline_metrics.csv",
+      "sha256": "77d8de4f1309d2298cf8734931bd4ae80729181516ba912c2461ae499ef38b60",
+      "bytes": 1904
+    },
+    {
+      "path": "diesel_lab/demo_report.html",
+      "sha256": "05fe1df8eed640a10379c337d56199f85a4ff6d65798f89e0c99a7392951cd98",
+      "bytes": 5006540
+    },
+    {
+      "path": "diesel_lab/diesel_monthly.csv",
+      "sha256": "5a77055d70dabfcd1304ec696885378a5bfa09bdbd55487dac6f8b1f8207861d",
+      "bytes": 4395
+    },
+    {
+      "path": "diesel_lab/engine.py",
+      "sha256": "dbd9e29a9ff19fe0c407a8a403274ceda9691799f2b861cb8b0bb4f8a6f06547",
+      "bytes": 8352
+    },
+    {
+      "path": "diesel_lab/forecast_scores.csv",
+      "sha256": "8ac47ccb5e0108a7821264ddf0b051d657df86e105a3538f5437916d4d9e46f0",
+      "bytes": 174
+    },
+    {
+      "path": "diesel_lab/make_data.py",
+      "sha256": "3b4c8e9800b5f62aeb9d14bf64d9ada3a4e27e20cf87b673e41fd9117d327ac3",
+      "bytes": 1997
+    },
+    {
+      "path": "diesel_lab/policy_grid.csv",
+      "sha256": "5c082f6a82a18cd15dedb1097b92d3c86a5a9e4a18c01359eb130d5c4698cf5e",
+      "bytes": 19988
+    },
+    {
+      "path": "diesel_lab/requirements.txt",
+      "sha256": "ab610b5b9826692ab84d6567a1e4a97f7e084bda21802d1e15c478b10d760081",
+      "bytes": 47
+    },
+    {
+      "path": "diesel_lab/test_engine.py",
+      "sha256": "0104a9547922d77d2ebfaeb19867bcd0855fbb48f0f5bba3707188c1b46adfbc",
+      "bytes": 1466
+    }
+  ],
+  "provenance": "Supplied by the project owner; uploaded 2026-12-19; digest matches R2 BASELINE_AUDIT.md (4 Dec 2026). Archive bytes preserved unmodified."
+}
