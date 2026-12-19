@@ -1,6 +1,6 @@
 # S01 — Data and legal evidence catalogue
 
-Status: **candidate, authorized by the owner on 2026-12-19; not yet accepted.** Contract in
+Status: **accepted by the owner with explicit residuals on 2026-12-19** ([record](ACCEPTANCE.md)). Contract in
 [R2 SLICES.md §S01](../../design/R2/SLICES.md) as amended by
 [R2-A1](../../design/R2-A1/AMENDMENT_EN.md); evaluations E04–E08 and CHV-01 in the
 [consolidated matrix](../../design/R2-A1/EVALUATION_MATRIX.csv).
@@ -50,4 +50,4 @@ restricted value), `2` invalid input, `3` custody error (digest mismatch, overwr
 | E08 | Missing RAN 0050 or Argus → exact replay unavailable, proxy label | PASS: P01 `BLOCKED`, label `ANH_PROXY` | `test_data_legal.py`, `test_e08_chv01_exact_replay_blocked` |
 | CHV-01 | Acquire dated quotes and weights, else mark exact replay blocked | Quotes not supplied: P06-CHV `BLOCKED`, label `CHV_PROXY` | same |
 
-See [EVIDENCE.md](EVIDENCE.md) and [CHECKPOINT.md](CHECKPOINT.md).
+See [ACCEPTANCE.md](ACCEPTANCE.md), [EVIDENCE.md](EVIDENCE.md) and [CHECKPOINT.md](CHECKPOINT.md).
