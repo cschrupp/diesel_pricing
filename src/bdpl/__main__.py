@@ -1,4 +1,4 @@
-"""BDPL command line: ``status`` (default), ``reproduce`` (S00), ``data`` (S01), ``price`` (S02), ``ledger`` (S03) and ``supply`` (S04)."""
+"""BDPL command line: ``status`` (default), ``reproduce`` (S00), ``data`` (S01), ``price`` (S02), ``ledger`` (S03), ``supply`` (S04) and ``replay`` (S05)."""
 
 from __future__ import annotations
 
@@ -130,6 +130,22 @@ def _add_supply(sub: argparse._SubParsersAction) -> None:
     rn.add_argument("--dry-run", action="store_true", help="print the report instead of writing a run")
 
 
+def _add_replay(sub: argparse._SubParsersAction) -> None:
+    from bdpl.data.catalogue import DEFAULT_CATALOGUE
+    from bdpl.policies.runner import DEFAULT_PLAN
+
+    rep = sub.add_parser("replay", help="S05: decision calendar, price notices and baseline comparator replay")
+    rsub = rep.add_subparsers(dest="replay_command", required=True)
+    one = rsub.add_parser("tape", help="replay one tape (JSON on stdout, nothing written)")
+    one.add_argument("file", type=Path)
+    one.add_argument("--catalogue", type=Path, default=DEFAULT_CATALOGUE, help="S01 catalogue for the legal gate")
+    one.add_argument("--full", action="store_true", help="print the full report instead of a summary")
+    rn = rsub.add_parser("run", help="run a replay plan: tapes -> dated notices, explanations, daily prices")
+    rn.add_argument("plan", type=Path, nargs="?", default=DEFAULT_PLAN)
+    rn.add_argument("--out", type=Path, default=Path("experiments/runs/s05"), help="run root (never overwritten)")
+    rn.add_argument("--dry-run", action="store_true", help="print the report instead of writing a run")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="bdpl", description=__doc__)
     sub = parser.add_subparsers(dest="command")
@@ -142,6 +158,7 @@ def main(argv: list[str] | None = None) -> int:
     _add_price(sub)
     _add_ledger(sub)
     _add_supply(sub)
+    _add_replay(sub)
     args = parser.parse_args(argv)
     if args.command == "reproduce":
         return _reproduce(args)
@@ -159,6 +176,10 @@ def main(argv: list[str] | None = None) -> int:
         from bdpl.ledger.supply import cli as supply_cli
 
         return supply_cli.run(args)
+    if args.command == "replay":
+        from bdpl.policies import cli as replay_cli
+
+        return replay_cli.run(args)
     print(ProjectStatus().model_dump_json(indent=2))
     return 0
 

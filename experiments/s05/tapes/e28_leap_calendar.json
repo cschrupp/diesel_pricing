@@ -1,0 +1,2965 @@
+{
+ "schema_version": 1,
+ "tape_id": "E28_LEAP_CALENDAR",
+ "title": "Leap February 2028, Christmas and Carnaval cutoffs",
+ "start": "2027-12-01",
+ "end": "2028-04-30",
+ "calendar": {
+  "calendar_id": "BO_NATIONAL_2026_2028",
+  "timezone": "America/La_Paz",
+  "holidays": [
+   {
+    "on": "2026-12-25",
+    "name": "Navidad"
+   },
+   {
+    "on": "2027-01-01",
+    "name": "Año Nuevo"
+   },
+   {
+    "on": "2027-01-22",
+    "name": "Día del Estado Plurinacional"
+   },
+   {
+    "on": "2027-02-08",
+    "name": "Carnaval"
+   },
+   {
+    "on": "2027-02-09",
+    "name": "Carnaval"
+   },
+   {
+    "on": "2027-03-26",
+    "name": "Viernes Santo"
+   },
+   {
+    "on": "2027-05-01",
+    "name": "Día del Trabajo"
+   },
+   {
+    "on": "2027-05-27",
+    "name": "Corpus Christi"
+   },
+   {
+    "on": "2027-06-21",
+    "name": "Año Nuevo Andino"
+   },
+   {
+    "on": "2027-08-06",
+    "name": "Día de la Patria"
+   },
+   {
+    "on": "2027-11-02",
+    "name": "Todos Santos"
+   },
+   {
+    "on": "2027-12-25",
+    "name": "Navidad"
+   },
+   {
+    "on": "2028-01-01",
+    "name": "Año Nuevo"
+   },
+   {
+    "on": "2028-01-22",
+    "name": "Día del Estado Plurinacional"
+   },
+   {
+    "on": "2028-02-28",
+    "name": "Carnaval"
+   },
+   {
+    "on": "2028-02-29",
+    "name": "Carnaval"
+   },
+   {
+    "on": "2028-04-14",
+    "name": "Viernes Santo"
+   },
+   {
+    "on": "2028-05-01",
+    "name": "Día del Trabajo"
+   }
+  ],
+  "holidays_evidence": "ASSUMPTION",
+  "holidays_source": "National holidays as usually observed (fixed dates; Carnaval, Viernes Santo and Corpus Christi from the Easter date). Not taken from the annual official decree; regional holidays and Monday transfers are ignored. To verify before any exact replay."
+ },
+ "benchmark": {
+  "role": "BENCHMARK",
+  "series_id": "SYN_ULSD_BENCHMARK_D",
+  "unit": "USD/gal",
+  "evidence_class": "SYNTHETIC",
+  "source_ref": "experiments/s05/make_tapes.py synthetic daily path standing in for ARGUS_ULSD_COLONIAL_62_D (restricted, not held); 3.7596 USD/gal reproduces the 30 Nov 2026 benchmark 11.67 BOB/L at 11.75"
+ },
+ "fx": {
+  "role": "FX",
+  "series_id": "SYN_REFERENCE_FX_D",
+  "unit": "BOB/USD",
+  "evidence_class": "SYNTHETIC",
+  "source_ref": "experiments/s05/make_tapes.py synthetic reference rate standing in for BCB_OFFICIAL_FX_D (not archived)"
+ },
+ "quotes": [
+  {
+   "role": "BENCHMARK",
+   "period": "2027-08-02",
+   "value": "3.7182",
+   "available_at": "2027-08-03T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-08-03",
+   "value": "3.7709",
+   "available_at": "2027-08-04T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-08-04",
+   "value": "3.7370",
+   "available_at": "2027-08-05T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-08-05",
+   "value": "3.7897",
+   "available_at": "2027-08-06T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-08-06",
+   "value": "3.7558",
+   "available_at": "2027-08-07T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-08-09",
+   "value": "3.7220",
+   "available_at": "2027-08-10T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-08-10",
+   "value": "3.7746",
+   "available_at": "2027-08-11T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-08-11",
+   "value": "3.7408",
+   "available_at": "2027-08-12T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-08-12",
+   "value": "3.7934",
+   "available_at": "2027-08-13T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-08-13",
+   "value": "3.7596",
+   "available_at": "2027-08-14T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-08-16",
+   "value": "3.7258",
+   "available_at": "2027-08-17T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-08-17",
+   "value": "3.7784",
+   "available_at": "2027-08-18T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-08-18",
+   "value": "3.7446",
+   "available_at": "2027-08-19T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-08-19",
+   "value": "3.7972",
+   "available_at": "2027-08-20T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-08-20",
+   "value": "3.7634",
+   "available_at": "2027-08-21T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-08-23",
+   "value": "3.7295",
+   "available_at": "2027-08-24T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-08-24",
+   "value": "3.7822",
+   "available_at": "2027-08-25T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-08-25",
+   "value": "3.7483",
+   "available_at": "2027-08-26T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-08-26",
+   "value": "3.8010",
+   "available_at": "2027-08-27T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-08-27",
+   "value": "3.7671",
+   "available_at": "2027-08-28T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-08-30",
+   "value": "3.7333",
+   "available_at": "2027-08-31T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-08-31",
+   "value": "3.7859",
+   "available_at": "2027-09-01T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-09-01",
+   "value": "3.7521",
+   "available_at": "2027-09-02T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-09-02",
+   "value": "3.7182",
+   "available_at": "2027-09-03T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-09-03",
+   "value": "3.7709",
+   "available_at": "2027-09-04T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-09-06",
+   "value": "3.7370",
+   "available_at": "2027-09-07T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-09-07",
+   "value": "3.7897",
+   "available_at": "2027-09-08T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-09-08",
+   "value": "3.7558",
+   "available_at": "2027-09-09T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-09-09",
+   "value": "3.7220",
+   "available_at": "2027-09-10T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-09-10",
+   "value": "3.7746",
+   "available_at": "2027-09-11T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-09-13",
+   "value": "3.7408",
+   "available_at": "2027-09-14T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-09-14",
+   "value": "3.7934",
+   "available_at": "2027-09-15T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-09-15",
+   "value": "3.7596",
+   "available_at": "2027-09-16T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-09-16",
+   "value": "3.7258",
+   "available_at": "2027-09-17T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-09-17",
+   "value": "3.7784",
+   "available_at": "2027-09-18T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-09-20",
+   "value": "3.7446",
+   "available_at": "2027-09-21T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-09-21",
+   "value": "3.7972",
+   "available_at": "2027-09-22T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-09-22",
+   "value": "3.7634",
+   "available_at": "2027-09-23T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-09-23",
+   "value": "3.7295",
+   "available_at": "2027-09-24T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-09-24",
+   "value": "3.7822",
+   "available_at": "2027-09-25T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-09-27",
+   "value": "3.7483",
+   "available_at": "2027-09-28T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-09-28",
+   "value": "3.8010",
+   "available_at": "2027-09-29T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-09-29",
+   "value": "3.7671",
+   "available_at": "2027-09-30T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-09-30",
+   "value": "3.7333",
+   "available_at": "2027-10-01T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-10-01",
+   "value": "3.7859",
+   "available_at": "2027-10-02T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-10-04",
+   "value": "3.7521",
+   "available_at": "2027-10-05T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-10-05",
+   "value": "3.7182",
+   "available_at": "2027-10-06T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-10-06",
+   "value": "3.7709",
+   "available_at": "2027-10-07T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-10-07",
+   "value": "3.7370",
+   "available_at": "2027-10-08T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-10-08",
+   "value": "3.7897",
+   "available_at": "2027-10-09T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-10-11",
+   "value": "3.7558",
+   "available_at": "2027-10-12T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-10-12",
+   "value": "3.7220",
+   "available_at": "2027-10-13T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-10-13",
+   "value": "3.7746",
+   "available_at": "2027-10-14T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-10-14",
+   "value": "3.7408",
+   "available_at": "2027-10-15T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-10-15",
+   "value": "3.7934",
+   "available_at": "2027-10-16T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-10-18",
+   "value": "3.7596",
+   "available_at": "2027-10-19T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-10-19",
+   "value": "3.7258",
+   "available_at": "2027-10-20T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-10-20",
+   "value": "3.7784",
+   "available_at": "2027-10-21T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-10-21",
+   "value": "3.7446",
+   "available_at": "2027-10-22T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-10-22",
+   "value": "3.7972",
+   "available_at": "2027-10-23T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-10-25",
+   "value": "3.7634",
+   "available_at": "2027-10-26T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-10-26",
+   "value": "3.7295",
+   "available_at": "2027-10-27T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-10-27",
+   "value": "3.7822",
+   "available_at": "2027-10-28T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-10-28",
+   "value": "3.7483",
+   "available_at": "2027-10-29T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-10-29",
+   "value": "3.8010",
+   "available_at": "2027-10-30T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-11-01",
+   "value": "3.7671",
+   "available_at": "2027-11-02T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-11-02",
+   "value": "3.7333",
+   "available_at": "2027-11-03T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-11-03",
+   "value": "3.7859",
+   "available_at": "2027-11-04T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-11-04",
+   "value": "3.7521",
+   "available_at": "2027-11-05T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-11-05",
+   "value": "3.7182",
+   "available_at": "2027-11-06T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-11-08",
+   "value": "3.7709",
+   "available_at": "2027-11-09T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-11-09",
+   "value": "3.7370",
+   "available_at": "2027-11-10T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-11-10",
+   "value": "3.7897",
+   "available_at": "2027-11-11T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-11-11",
+   "value": "3.7558",
+   "available_at": "2027-11-12T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-11-12",
+   "value": "3.7220",
+   "available_at": "2027-11-13T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-11-15",
+   "value": "3.7746",
+   "available_at": "2027-11-16T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-11-16",
+   "value": "3.7408",
+   "available_at": "2027-11-17T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-11-17",
+   "value": "3.7934",
+   "available_at": "2027-11-18T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-11-18",
+   "value": "3.7596",
+   "available_at": "2027-11-19T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-11-19",
+   "value": "3.7258",
+   "available_at": "2027-11-20T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-11-22",
+   "value": "3.7784",
+   "available_at": "2027-11-23T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-11-23",
+   "value": "3.7446",
+   "available_at": "2027-11-24T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-11-24",
+   "value": "3.7972",
+   "available_at": "2027-11-25T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-11-25",
+   "value": "3.7634",
+   "available_at": "2027-11-26T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-11-26",
+   "value": "3.7295",
+   "available_at": "2027-11-27T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-11-29",
+   "value": "3.7822",
+   "available_at": "2027-11-30T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-11-30",
+   "value": "3.7483",
+   "available_at": "2027-12-01T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-12-01",
+   "value": "3.8010",
+   "available_at": "2027-12-02T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-12-02",
+   "value": "3.7671",
+   "available_at": "2027-12-03T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-12-03",
+   "value": "3.7333",
+   "available_at": "2027-12-04T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-12-06",
+   "value": "3.7859",
+   "available_at": "2027-12-07T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-12-07",
+   "value": "3.7521",
+   "available_at": "2027-12-08T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-12-08",
+   "value": "3.7182",
+   "available_at": "2027-12-09T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-12-09",
+   "value": "3.7709",
+   "available_at": "2027-12-10T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-12-10",
+   "value": "3.7370",
+   "available_at": "2027-12-11T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-12-13",
+   "value": "3.7897",
+   "available_at": "2027-12-14T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-12-14",
+   "value": "3.7558",
+   "available_at": "2027-12-15T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-12-15",
+   "value": "3.7220",
+   "available_at": "2027-12-16T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-12-16",
+   "value": "3.7746",
+   "available_at": "2027-12-17T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-12-17",
+   "value": "3.7408",
+   "available_at": "2027-12-18T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-12-20",
+   "value": "3.7934",
+   "available_at": "2027-12-21T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-12-21",
+   "value": "3.7596",
+   "available_at": "2027-12-22T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-12-22",
+   "value": "3.7258",
+   "available_at": "2027-12-23T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-12-23",
+   "value": "3.7784",
+   "available_at": "2027-12-24T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-12-24",
+   "value": "3.7446",
+   "available_at": "2027-12-25T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-12-27",
+   "value": "3.7972",
+   "available_at": "2027-12-28T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-12-28",
+   "value": "3.7634",
+   "available_at": "2027-12-29T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-12-29",
+   "value": "3.7295",
+   "available_at": "2027-12-30T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-12-30",
+   "value": "3.7822",
+   "available_at": "2027-12-31T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2027-12-31",
+   "value": "3.7483",
+   "available_at": "2028-01-01T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-01-03",
+   "value": "3.8010",
+   "available_at": "2028-01-04T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-01-04",
+   "value": "3.7671",
+   "available_at": "2028-01-05T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-01-05",
+   "value": "3.7333",
+   "available_at": "2028-01-06T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-01-06",
+   "value": "3.7859",
+   "available_at": "2028-01-07T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-01-07",
+   "value": "3.7521",
+   "available_at": "2028-01-08T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-01-10",
+   "value": "3.7182",
+   "available_at": "2028-01-11T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-01-11",
+   "value": "3.7709",
+   "available_at": "2028-01-12T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-01-12",
+   "value": "3.7370",
+   "available_at": "2028-01-13T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-01-13",
+   "value": "3.7897",
+   "available_at": "2028-01-14T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-01-14",
+   "value": "3.7558",
+   "available_at": "2028-01-15T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-01-17",
+   "value": "3.7220",
+   "available_at": "2028-01-18T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-01-18",
+   "value": "3.7746",
+   "available_at": "2028-01-19T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-01-19",
+   "value": "3.7408",
+   "available_at": "2028-01-20T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-01-20",
+   "value": "3.7934",
+   "available_at": "2028-01-21T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-01-21",
+   "value": "3.7596",
+   "available_at": "2028-01-22T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-01-24",
+   "value": "3.7258",
+   "available_at": "2028-01-25T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-01-25",
+   "value": "3.7784",
+   "available_at": "2028-01-26T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-01-26",
+   "value": "3.7446",
+   "available_at": "2028-01-27T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-01-27",
+   "value": "3.7972",
+   "available_at": "2028-01-28T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-01-28",
+   "value": "3.7634",
+   "available_at": "2028-01-29T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-01-31",
+   "value": "3.7295",
+   "available_at": "2028-02-01T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-02-01",
+   "value": "3.7822",
+   "available_at": "2028-02-02T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-02-02",
+   "value": "3.7483",
+   "available_at": "2028-02-03T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-02-03",
+   "value": "3.8010",
+   "available_at": "2028-02-04T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-02-04",
+   "value": "3.7671",
+   "available_at": "2028-02-05T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-02-07",
+   "value": "3.7333",
+   "available_at": "2028-02-08T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-02-08",
+   "value": "3.7859",
+   "available_at": "2028-02-09T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-02-09",
+   "value": "3.7521",
+   "available_at": "2028-02-10T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-02-10",
+   "value": "3.7182",
+   "available_at": "2028-02-11T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-02-11",
+   "value": "3.7709",
+   "available_at": "2028-02-12T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-02-14",
+   "value": "3.7370",
+   "available_at": "2028-02-15T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-02-15",
+   "value": "3.7897",
+   "available_at": "2028-02-16T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-02-16",
+   "value": "3.7558",
+   "available_at": "2028-02-17T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-02-17",
+   "value": "3.7220",
+   "available_at": "2028-02-18T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-02-18",
+   "value": "3.7746",
+   "available_at": "2028-02-19T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-02-21",
+   "value": "3.7408",
+   "available_at": "2028-02-22T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-02-22",
+   "value": "3.7934",
+   "available_at": "2028-02-23T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-02-23",
+   "value": "3.7596",
+   "available_at": "2028-02-24T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-02-24",
+   "value": "3.7258",
+   "available_at": "2028-02-25T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-02-25",
+   "value": "3.7784",
+   "available_at": "2028-02-26T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-02-28",
+   "value": "3.7446",
+   "available_at": "2028-02-29T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-02-29",
+   "value": "3.7972",
+   "available_at": "2028-03-01T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-03-01",
+   "value": "3.7634",
+   "available_at": "2028-03-02T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-03-02",
+   "value": "3.7295",
+   "available_at": "2028-03-03T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-03-03",
+   "value": "3.7822",
+   "available_at": "2028-03-04T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-03-06",
+   "value": "3.7483",
+   "available_at": "2028-03-07T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-03-07",
+   "value": "3.8010",
+   "available_at": "2028-03-08T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-03-08",
+   "value": "3.7671",
+   "available_at": "2028-03-09T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-03-09",
+   "value": "3.7333",
+   "available_at": "2028-03-10T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-03-10",
+   "value": "3.7859",
+   "available_at": "2028-03-11T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-03-13",
+   "value": "3.7521",
+   "available_at": "2028-03-14T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-03-14",
+   "value": "3.7182",
+   "available_at": "2028-03-15T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-03-15",
+   "value": "3.7709",
+   "available_at": "2028-03-16T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-03-16",
+   "value": "3.7370",
+   "available_at": "2028-03-17T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-03-17",
+   "value": "3.7897",
+   "available_at": "2028-03-18T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-03-20",
+   "value": "3.7558",
+   "available_at": "2028-03-21T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-03-21",
+   "value": "3.7220",
+   "available_at": "2028-03-22T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-03-22",
+   "value": "3.7746",
+   "available_at": "2028-03-23T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-03-23",
+   "value": "3.7408",
+   "available_at": "2028-03-24T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-03-24",
+   "value": "3.7934",
+   "available_at": "2028-03-25T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-03-27",
+   "value": "3.7596",
+   "available_at": "2028-03-28T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-03-28",
+   "value": "3.7258",
+   "available_at": "2028-03-29T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-03-29",
+   "value": "3.7784",
+   "available_at": "2028-03-30T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-03-30",
+   "value": "3.7446",
+   "available_at": "2028-03-31T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-03-31",
+   "value": "3.7972",
+   "available_at": "2028-04-01T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-04-03",
+   "value": "3.7634",
+   "available_at": "2028-04-04T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-04-04",
+   "value": "3.7295",
+   "available_at": "2028-04-05T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-04-05",
+   "value": "3.7822",
+   "available_at": "2028-04-06T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-04-06",
+   "value": "3.7483",
+   "available_at": "2028-04-07T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-04-07",
+   "value": "3.8010",
+   "available_at": "2028-04-08T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-04-10",
+   "value": "3.7671",
+   "available_at": "2028-04-11T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-04-11",
+   "value": "3.7333",
+   "available_at": "2028-04-12T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-04-12",
+   "value": "3.7859",
+   "available_at": "2028-04-13T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-04-13",
+   "value": "3.7521",
+   "available_at": "2028-04-14T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-04-14",
+   "value": "3.7182",
+   "available_at": "2028-04-15T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-04-17",
+   "value": "3.7709",
+   "available_at": "2028-04-18T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-04-18",
+   "value": "3.7370",
+   "available_at": "2028-04-19T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-04-19",
+   "value": "3.7897",
+   "available_at": "2028-04-20T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-04-20",
+   "value": "3.7558",
+   "available_at": "2028-04-21T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-04-21",
+   "value": "3.7220",
+   "available_at": "2028-04-22T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-04-24",
+   "value": "3.7746",
+   "available_at": "2028-04-25T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-04-25",
+   "value": "3.7408",
+   "available_at": "2028-04-26T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-04-26",
+   "value": "3.7934",
+   "available_at": "2028-04-27T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-04-27",
+   "value": "3.7596",
+   "available_at": "2028-04-28T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "BENCHMARK",
+   "period": "2028-04-28",
+   "value": "3.7258",
+   "available_at": "2028-04-29T12:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-08-02",
+   "value": "11.7500",
+   "available_at": "2027-08-02T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-08-03",
+   "value": "11.7500",
+   "available_at": "2027-08-03T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-08-04",
+   "value": "11.7500",
+   "available_at": "2027-08-04T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-08-05",
+   "value": "11.7500",
+   "available_at": "2027-08-05T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-08-09",
+   "value": "11.7500",
+   "available_at": "2027-08-09T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-08-10",
+   "value": "11.7500",
+   "available_at": "2027-08-10T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-08-11",
+   "value": "11.7500",
+   "available_at": "2027-08-11T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-08-12",
+   "value": "11.7500",
+   "available_at": "2027-08-12T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-08-13",
+   "value": "11.7500",
+   "available_at": "2027-08-13T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-08-16",
+   "value": "11.7500",
+   "available_at": "2027-08-16T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-08-17",
+   "value": "11.7500",
+   "available_at": "2027-08-17T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-08-18",
+   "value": "11.7500",
+   "available_at": "2027-08-18T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-08-19",
+   "value": "11.7500",
+   "available_at": "2027-08-19T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-08-20",
+   "value": "11.7500",
+   "available_at": "2027-08-20T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-08-23",
+   "value": "11.7500",
+   "available_at": "2027-08-23T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-08-24",
+   "value": "11.7500",
+   "available_at": "2027-08-24T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-08-25",
+   "value": "11.7500",
+   "available_at": "2027-08-25T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-08-26",
+   "value": "11.7500",
+   "available_at": "2027-08-26T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-08-27",
+   "value": "11.7500",
+   "available_at": "2027-08-27T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-08-30",
+   "value": "11.7500",
+   "available_at": "2027-08-30T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-08-31",
+   "value": "11.7500",
+   "available_at": "2027-08-31T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-09-01",
+   "value": "11.7500",
+   "available_at": "2027-09-01T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-09-02",
+   "value": "11.7500",
+   "available_at": "2027-09-02T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-09-03",
+   "value": "11.7500",
+   "available_at": "2027-09-03T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-09-06",
+   "value": "11.7500",
+   "available_at": "2027-09-06T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-09-07",
+   "value": "11.7500",
+   "available_at": "2027-09-07T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-09-08",
+   "value": "11.7500",
+   "available_at": "2027-09-08T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-09-09",
+   "value": "11.7500",
+   "available_at": "2027-09-09T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-09-10",
+   "value": "11.7500",
+   "available_at": "2027-09-10T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-09-13",
+   "value": "11.7500",
+   "available_at": "2027-09-13T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-09-14",
+   "value": "11.7500",
+   "available_at": "2027-09-14T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-09-15",
+   "value": "11.7500",
+   "available_at": "2027-09-15T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-09-16",
+   "value": "11.7500",
+   "available_at": "2027-09-16T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-09-17",
+   "value": "11.7500",
+   "available_at": "2027-09-17T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-09-20",
+   "value": "11.7500",
+   "available_at": "2027-09-20T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-09-21",
+   "value": "11.7500",
+   "available_at": "2027-09-21T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-09-22",
+   "value": "11.7500",
+   "available_at": "2027-09-22T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-09-23",
+   "value": "11.7500",
+   "available_at": "2027-09-23T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-09-24",
+   "value": "11.7500",
+   "available_at": "2027-09-24T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-09-27",
+   "value": "11.7500",
+   "available_at": "2027-09-27T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-09-28",
+   "value": "11.7500",
+   "available_at": "2027-09-28T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-09-29",
+   "value": "11.7500",
+   "available_at": "2027-09-29T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-09-30",
+   "value": "11.7500",
+   "available_at": "2027-09-30T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-10-01",
+   "value": "11.7500",
+   "available_at": "2027-10-01T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-10-04",
+   "value": "11.7500",
+   "available_at": "2027-10-04T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-10-05",
+   "value": "11.7500",
+   "available_at": "2027-10-05T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-10-06",
+   "value": "11.7500",
+   "available_at": "2027-10-06T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-10-07",
+   "value": "11.7500",
+   "available_at": "2027-10-07T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-10-08",
+   "value": "11.7500",
+   "available_at": "2027-10-08T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-10-11",
+   "value": "11.7500",
+   "available_at": "2027-10-11T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-10-12",
+   "value": "11.7500",
+   "available_at": "2027-10-12T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-10-13",
+   "value": "11.7500",
+   "available_at": "2027-10-13T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-10-14",
+   "value": "11.7500",
+   "available_at": "2027-10-14T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-10-15",
+   "value": "11.7500",
+   "available_at": "2027-10-15T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-10-18",
+   "value": "11.7500",
+   "available_at": "2027-10-18T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-10-19",
+   "value": "11.7500",
+   "available_at": "2027-10-19T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-10-20",
+   "value": "11.7500",
+   "available_at": "2027-10-20T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-10-21",
+   "value": "11.7500",
+   "available_at": "2027-10-21T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-10-22",
+   "value": "11.7500",
+   "available_at": "2027-10-22T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-10-25",
+   "value": "11.7500",
+   "available_at": "2027-10-25T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-10-26",
+   "value": "11.7500",
+   "available_at": "2027-10-26T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-10-27",
+   "value": "11.7500",
+   "available_at": "2027-10-27T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-10-28",
+   "value": "11.7500",
+   "available_at": "2027-10-28T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-10-29",
+   "value": "11.7500",
+   "available_at": "2027-10-29T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-11-01",
+   "value": "11.7500",
+   "available_at": "2027-11-01T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-11-03",
+   "value": "11.7500",
+   "available_at": "2027-11-03T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-11-04",
+   "value": "11.7500",
+   "available_at": "2027-11-04T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-11-05",
+   "value": "11.7500",
+   "available_at": "2027-11-05T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-11-08",
+   "value": "11.7500",
+   "available_at": "2027-11-08T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-11-09",
+   "value": "11.7500",
+   "available_at": "2027-11-09T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-11-10",
+   "value": "11.7500",
+   "available_at": "2027-11-10T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-11-11",
+   "value": "11.7500",
+   "available_at": "2027-11-11T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-11-12",
+   "value": "11.7500",
+   "available_at": "2027-11-12T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-11-15",
+   "value": "11.7500",
+   "available_at": "2027-11-15T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-11-16",
+   "value": "11.7500",
+   "available_at": "2027-11-16T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-11-17",
+   "value": "11.7500",
+   "available_at": "2027-11-17T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-11-18",
+   "value": "11.7500",
+   "available_at": "2027-11-18T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-11-19",
+   "value": "11.7500",
+   "available_at": "2027-11-19T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-11-22",
+   "value": "11.7500",
+   "available_at": "2027-11-22T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-11-23",
+   "value": "11.7500",
+   "available_at": "2027-11-23T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-11-24",
+   "value": "11.7500",
+   "available_at": "2027-11-24T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-11-25",
+   "value": "11.7500",
+   "available_at": "2027-11-25T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-11-26",
+   "value": "11.7500",
+   "available_at": "2027-11-26T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-11-29",
+   "value": "11.7500",
+   "available_at": "2027-11-29T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-11-30",
+   "value": "11.7500",
+   "available_at": "2027-11-30T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-12-01",
+   "value": "11.7500",
+   "available_at": "2027-12-01T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-12-02",
+   "value": "11.7500",
+   "available_at": "2027-12-02T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-12-03",
+   "value": "11.7500",
+   "available_at": "2027-12-03T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-12-06",
+   "value": "11.7500",
+   "available_at": "2027-12-06T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-12-07",
+   "value": "11.7500",
+   "available_at": "2027-12-07T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-12-08",
+   "value": "11.7500",
+   "available_at": "2027-12-08T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-12-09",
+   "value": "11.7500",
+   "available_at": "2027-12-09T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-12-10",
+   "value": "11.7500",
+   "available_at": "2027-12-10T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-12-13",
+   "value": "11.7500",
+   "available_at": "2027-12-13T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-12-14",
+   "value": "11.7500",
+   "available_at": "2027-12-14T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-12-15",
+   "value": "11.7500",
+   "available_at": "2027-12-15T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-12-16",
+   "value": "11.7500",
+   "available_at": "2027-12-16T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-12-17",
+   "value": "11.7500",
+   "available_at": "2027-12-17T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-12-20",
+   "value": "11.7500",
+   "available_at": "2027-12-20T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-12-21",
+   "value": "11.7500",
+   "available_at": "2027-12-21T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-12-22",
+   "value": "11.7500",
+   "available_at": "2027-12-22T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-12-23",
+   "value": "11.7500",
+   "available_at": "2027-12-23T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-12-24",
+   "value": "11.7500",
+   "available_at": "2027-12-24T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-12-27",
+   "value": "11.7500",
+   "available_at": "2027-12-27T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-12-28",
+   "value": "11.7500",
+   "available_at": "2027-12-28T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-12-29",
+   "value": "11.7500",
+   "available_at": "2027-12-29T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-12-30",
+   "value": "11.7500",
+   "available_at": "2027-12-30T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2027-12-31",
+   "value": "11.7500",
+   "available_at": "2027-12-31T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-01-03",
+   "value": "11.7500",
+   "available_at": "2028-01-03T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-01-04",
+   "value": "11.7500",
+   "available_at": "2028-01-04T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-01-05",
+   "value": "11.7500",
+   "available_at": "2028-01-05T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-01-06",
+   "value": "11.7500",
+   "available_at": "2028-01-06T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-01-07",
+   "value": "11.7500",
+   "available_at": "2028-01-07T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-01-10",
+   "value": "11.7500",
+   "available_at": "2028-01-10T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-01-11",
+   "value": "11.7500",
+   "available_at": "2028-01-11T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-01-12",
+   "value": "11.7500",
+   "available_at": "2028-01-12T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-01-13",
+   "value": "11.7500",
+   "available_at": "2028-01-13T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-01-14",
+   "value": "11.7500",
+   "available_at": "2028-01-14T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-01-17",
+   "value": "11.7500",
+   "available_at": "2028-01-17T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-01-18",
+   "value": "11.7500",
+   "available_at": "2028-01-18T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-01-19",
+   "value": "11.7500",
+   "available_at": "2028-01-19T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-01-20",
+   "value": "11.7500",
+   "available_at": "2028-01-20T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-01-21",
+   "value": "11.7500",
+   "available_at": "2028-01-21T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-01-24",
+   "value": "11.7500",
+   "available_at": "2028-01-24T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-01-25",
+   "value": "11.7500",
+   "available_at": "2028-01-25T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-01-26",
+   "value": "11.7500",
+   "available_at": "2028-01-26T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-01-27",
+   "value": "11.7500",
+   "available_at": "2028-01-27T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-01-28",
+   "value": "11.7500",
+   "available_at": "2028-01-28T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-01-31",
+   "value": "11.7500",
+   "available_at": "2028-01-31T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-02-01",
+   "value": "11.7500",
+   "available_at": "2028-02-01T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-02-02",
+   "value": "11.7500",
+   "available_at": "2028-02-02T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-02-03",
+   "value": "11.7500",
+   "available_at": "2028-02-03T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-02-04",
+   "value": "11.7500",
+   "available_at": "2028-02-04T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-02-07",
+   "value": "11.7500",
+   "available_at": "2028-02-07T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-02-08",
+   "value": "11.7500",
+   "available_at": "2028-02-08T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-02-09",
+   "value": "11.7500",
+   "available_at": "2028-02-09T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-02-10",
+   "value": "11.7500",
+   "available_at": "2028-02-10T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-02-11",
+   "value": "11.7500",
+   "available_at": "2028-02-11T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-02-14",
+   "value": "11.7500",
+   "available_at": "2028-02-14T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-02-15",
+   "value": "11.7500",
+   "available_at": "2028-02-15T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-02-16",
+   "value": "11.7500",
+   "available_at": "2028-02-16T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-02-17",
+   "value": "11.7500",
+   "available_at": "2028-02-17T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-02-18",
+   "value": "11.7500",
+   "available_at": "2028-02-18T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-02-21",
+   "value": "11.7500",
+   "available_at": "2028-02-21T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-02-22",
+   "value": "11.7500",
+   "available_at": "2028-02-22T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-02-23",
+   "value": "11.7500",
+   "available_at": "2028-02-23T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-02-24",
+   "value": "11.7500",
+   "available_at": "2028-02-24T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-02-25",
+   "value": "11.7500",
+   "available_at": "2028-02-25T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-03-01",
+   "value": "11.7500",
+   "available_at": "2028-03-01T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-03-02",
+   "value": "11.7500",
+   "available_at": "2028-03-02T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-03-03",
+   "value": "11.7500",
+   "available_at": "2028-03-03T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-03-06",
+   "value": "11.7500",
+   "available_at": "2028-03-06T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-03-07",
+   "value": "11.7500",
+   "available_at": "2028-03-07T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-03-08",
+   "value": "11.7500",
+   "available_at": "2028-03-08T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-03-09",
+   "value": "11.7500",
+   "available_at": "2028-03-09T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-03-10",
+   "value": "11.7500",
+   "available_at": "2028-03-10T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-03-13",
+   "value": "11.7500",
+   "available_at": "2028-03-13T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-03-14",
+   "value": "11.7500",
+   "available_at": "2028-03-14T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-03-15",
+   "value": "11.7500",
+   "available_at": "2028-03-15T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-03-16",
+   "value": "11.7500",
+   "available_at": "2028-03-16T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-03-17",
+   "value": "11.7500",
+   "available_at": "2028-03-17T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-03-20",
+   "value": "11.7500",
+   "available_at": "2028-03-20T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-03-21",
+   "value": "11.7500",
+   "available_at": "2028-03-21T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-03-22",
+   "value": "11.7500",
+   "available_at": "2028-03-22T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-03-23",
+   "value": "11.7500",
+   "available_at": "2028-03-23T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-03-24",
+   "value": "11.7500",
+   "available_at": "2028-03-24T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-03-27",
+   "value": "11.7500",
+   "available_at": "2028-03-27T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-03-28",
+   "value": "11.7500",
+   "available_at": "2028-03-28T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-03-29",
+   "value": "11.7500",
+   "available_at": "2028-03-29T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-03-30",
+   "value": "11.7500",
+   "available_at": "2028-03-30T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-03-31",
+   "value": "11.7500",
+   "available_at": "2028-03-31T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-04-03",
+   "value": "11.7500",
+   "available_at": "2028-04-03T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-04-04",
+   "value": "11.7500",
+   "available_at": "2028-04-04T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-04-05",
+   "value": "11.7500",
+   "available_at": "2028-04-05T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-04-06",
+   "value": "11.7500",
+   "available_at": "2028-04-06T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-04-07",
+   "value": "11.7500",
+   "available_at": "2028-04-07T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-04-10",
+   "value": "11.7500",
+   "available_at": "2028-04-10T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-04-11",
+   "value": "11.7500",
+   "available_at": "2028-04-11T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-04-12",
+   "value": "11.7500",
+   "available_at": "2028-04-12T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-04-13",
+   "value": "11.7500",
+   "available_at": "2028-04-13T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-04-17",
+   "value": "11.7500",
+   "available_at": "2028-04-17T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-04-18",
+   "value": "11.7500",
+   "available_at": "2028-04-18T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-04-19",
+   "value": "11.7500",
+   "available_at": "2028-04-19T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-04-20",
+   "value": "11.7500",
+   "available_at": "2028-04-20T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-04-21",
+   "value": "11.7500",
+   "available_at": "2028-04-21T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-04-24",
+   "value": "11.7500",
+   "available_at": "2028-04-24T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-04-25",
+   "value": "11.7500",
+   "available_at": "2028-04-25T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-04-26",
+   "value": "11.7500",
+   "available_at": "2028-04-26T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-04-27",
+   "value": "11.7500",
+   "available_at": "2028-04-27T22:00:00Z",
+   "vintage": "v1"
+  },
+  {
+   "role": "FX",
+   "period": "2028-04-28",
+   "value": "11.7500",
+   "available_at": "2028-04-28T22:00:00Z",
+   "vintage": "v1"
+  }
+ ],
+ "template": {
+  "template_id": "GOV_2026_11_30_EX_BENCHMARK",
+  "grade": "diesel (ULSD reference)",
+  "delivery_point": "Bolivia, pump-price build-up as reported",
+  "components": [
+   {
+    "component_id": "GOV_PREMIUM",
+    "category": "PREMIUM",
+    "amount": "1.96",
+    "unit": "BOB/L",
+    "evidence_class": "REPORTED_CLAIM",
+    "source_ref": "U01/U02 government breakdown, 30 Nov 2026 (experiments/s02/sheets/gov_2026_11_30.json) [R06]",
+    "note": "Held in BOB/L as reported; does not move with FX (simplification, see README)."
+   },
+   {
+    "component_id": "GOV_FREIGHT",
+    "category": "FREIGHT",
+    "amount": "1.62",
+    "unit": "BOB/L",
+    "evidence_class": "REPORTED_CLAIM",
+    "source_ref": "U01/U02 government breakdown, 30 Nov 2026 (experiments/s02/sheets/gov_2026_11_30.json) [R06]"
+   },
+   {
+    "component_id": "GOV_IMPORT",
+    "category": "IMPORT_COSTS",
+    "amount": "0.36",
+    "unit": "BOB/L",
+    "evidence_class": "REPORTED_CLAIM",
+    "source_ref": "U01/U02 government breakdown, 30 Nov 2026 (experiments/s02/sheets/gov_2026_11_30.json) [R06]",
+    "includes": [
+     "STORAGE",
+     "INSPECTION",
+     "FINANCING",
+     "CUSTOMS",
+     "OTHER_LOCAL"
+    ]
+   },
+   {
+    "component_id": "GOV_MARGIN",
+    "category": "MARGIN",
+    "amount": "0.80",
+    "unit": "BOB/L",
+    "evidence_class": "REPORTED_CLAIM",
+    "source_ref": "U01/U02 government breakdown, 30 Nov 2026 (experiments/s02/sheets/gov_2026_11_30.json) [R06]"
+   }
+  ],
+  "tax_rule": {
+   "rule_id": "TAX_IVA13_INCL_ASSUMED",
+   "legal_status": "ASSUMED",
+   "instruments": [
+    "DS_5716"
+   ],
+   "vat_rate": "0.13",
+   "vat_status": "ASSUMED",
+   "iehd_bob_per_l": null,
+   "iehd_status": "UNAVAILABLE",
+   "iehd_in_vat_base": null,
+   "rounding": {
+    "final_quantum": "0.01",
+    "mode": "ROUND_HALF_UP",
+    "authoritative": false,
+    "instrument_id": "DS_5716",
+    "note": "DS 5716 Art. 3 reportedly sets USD/L to four decimals and the final price to two; text not archived, sequence and tie rule unverified."
+   },
+   "note": "13% IVA on the gross (inclusive) convention, gross = net / 0.87, as used in R2 §2.3. IEHD amount and its position in the VAT base not verified (DS 5716 Art. 6 reportedly preserves IEHD)."
+  },
+  "source_note": "S02 GOV_2026_11_30 lines without the benchmark; the benchmark line comes from each decision."
+ },
+ "initial": {
+  "price_bob_per_l": "18.86",
+  "reference_benchmark_usd_per_gal": "3.7596",
+  "evidence_class": "REPORTED_CLAIM",
+  "source_ref": "ANH notice 30 Nov 2026, Bs 18.86/L (ANH_NOTICE_2026_11_30, R06); reference benchmark is the synthetic calibration value"
+ },
+ "policies": [
+  {
+   "policy_id": "P03_MA7",
+   "family": "P03_MOVING_AVERAGE",
+   "title": "Monthly price from the mean of the last 7 benchmark quotes known at cutoff",
+   "schedule": {
+    "kind": "MONTHLY",
+    "cutoff_local_time": "12:00:00",
+    "publication_local_time": "18:00:00",
+    "cutoff_days_before_effective": 7,
+    "roll": "PRECEDING",
+    "min_notice_days": 7
+   },
+   "versions": [
+    {
+     "version_id": "P03_MA7.V1",
+     "adopted_at": "2027-11-15T15:00:00Z",
+     "effective_from": "2027-12-01",
+     "legal_status": "ASSUMED",
+     "instrument_ids": [],
+     "window": "LAST_N_QUOTES",
+     "max_lookback_days": 21,
+     "fx_quotes": 1,
+     "max_quote_age_days": 7,
+     "stale_rule": "HOLD_PRIOR",
+     "max_fallback_epochs": 1,
+     "note": "",
+     "n_quotes": 7
+    }
+   ]
+  },
+  {
+   "policy_id": "P02_MONTHLY",
+   "family": "P02_MONTHLY_PASS_THROUGH",
+   "title": "Monthly full pass-through of the prior calendar month",
+   "schedule": {
+    "kind": "MONTHLY",
+    "cutoff_local_time": "12:00:00",
+    "publication_local_time": "18:00:00",
+    "cutoff_days_before_effective": 7,
+    "roll": "PRECEDING",
+    "min_notice_days": 7
+   },
+   "versions": [
+    {
+     "version_id": "P02_MONTHLY.V1",
+     "adopted_at": "2027-11-15T15:00:00Z",
+     "effective_from": "2027-12-01",
+     "legal_status": "ASSUMED",
+     "instrument_ids": [],
+     "window": "PRIOR_CALENDAR_MONTH",
+     "max_lookback_days": 62,
+     "fx_quotes": 1,
+     "max_quote_age_days": 7,
+     "stale_rule": "HOLD_PRIOR",
+     "max_fallback_epochs": 1,
+     "note": "",
+     "min_quotes": 15
+    }
+   ]
+  },
+  {
+   "policy_id": "P03_MA7_SHORT_NOTICE",
+   "family": "P03_MOVING_AVERAGE",
+   "title": "MA7, cutoff 2 days before, rolled to the following business day (counter-example)",
+   "schedule": {
+    "kind": "MONTHLY",
+    "cutoff_local_time": "12:00:00",
+    "publication_local_time": "18:00:00",
+    "cutoff_days_before_effective": 2,
+    "roll": "FOLLOWING",
+    "min_notice_days": 1
+   },
+   "versions": [
+    {
+     "version_id": "P03_MA7_SHORT_NOTICE.V1",
+     "adopted_at": "2027-11-15T15:00:00Z",
+     "effective_from": "2027-12-01",
+     "legal_status": "ASSUMED",
+     "instrument_ids": [],
+     "window": "LAST_N_QUOTES",
+     "max_lookback_days": 21,
+     "fx_quotes": 1,
+     "max_quote_age_days": 7,
+     "stale_rule": "HOLD_PRIOR",
+     "max_fallback_epochs": 1,
+     "note": "",
+     "n_quotes": 7
+    }
+   ]
+  }
+ ],
+ "source_note": "Synthetic flat path. Cutoffs: 1 Jan 2028 nominal 25 Dec (holiday, Saturday) rolls to 24 Dec; 1 Mar 2028 nominal 23 Feb (leap February counted); 1 Apr nominal 25 Mar (Saturday) rolls to 24 Mar. The short-notice counter-example rolls 28 Feb (Carnaval) past 29 Feb (Carnaval) to 1 Mar: blocked."
+}
