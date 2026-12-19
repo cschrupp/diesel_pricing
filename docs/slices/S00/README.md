@@ -1,6 +1,6 @@
 # S00 — Baseline custody and reproducibility
 
-Status: **implemented, author-tested, awaiting independent review and human acceptance.**
+Status: **accepted by the owner with explicit residuals on 2026-12-19** ([record](ACCEPTANCE.md)).
 Authorized by G0 ([record](../../design/G0/G0_REVIEW.md)); contract in
 [R2 SLICES.md §S00](../../design/R2/SLICES.md) and evaluations E01–E03 in the
 [consolidated matrix](../../design/R2-A1/EVALUATION_MATRIX.csv).
@@ -57,4 +57,4 @@ change is a spec change and produces a new run ID.
 | E02 | Duplicate policy ID rejected; no silent collapse | `E02.legacy_duplicates`, `E02.successor_rejects`, `E02.successor_ids`; `tests/unit/test_registry.py` |
 | E03 | One changed byte/config → different digest; old run immutable; missing manifest rejected | `tests/unit/test_custody.py`, `tests/unit/test_compare.py::test_input_digest_*`, `tests/qualification/test_s00_reproduce.py::test_e03_*` |
 
-See [EVIDENCE.md](EVIDENCE.md), [MIGRATION.md](MIGRATION.md) and [CHECKPOINT.md](CHECKPOINT.md).
+See [ACCEPTANCE.md](ACCEPTANCE.md), [EVIDENCE.md](EVIDENCE.md), [MIGRATION.md](MIGRATION.md) and [CHECKPOINT.md](CHECKPOINT.md).
