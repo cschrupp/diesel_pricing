@@ -12,13 +12,14 @@ covers the acceptance record and the Beads close after merge; the merge needs th
   `e38b67e6aec44111`.
 - `ProjectStatus.authorized_slices` now `S00` to `S05`.
 
+Accepted with explicit residuals after the owner merged PR #13 (2026-12-19 18:59 UTC); see ACCEPTANCE.md.
+
 ## Open (needs a person)
-- Owner review and merge of the S05 pull request.
 - Independent reviewers: regulatory specialist and temporal-integrity engineer (before G2).
 - Reviewer questions in README.md (trigger basis and inclusion, ANH timing, roll direction, holidays, stale limits,
   FX averaging).
 
-## Known limits (proposed residuals)
+## Known limits (accepted residuals, see ACCEPTANCE.md)
 - No exact ANH replay: `P01_ANH_REPLAY` is `BLOCKED` in S01, so P01 is `ANH_PROXY` and its trigger basis, threshold
   inclusion, timing and FX averaging are `ASSUMED` versions.
 - All quotes are synthetic; holidays are an `ASSUMPTION` list (no decree archived; no regional days; US benchmark

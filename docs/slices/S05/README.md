@@ -1,6 +1,6 @@
 # S05 — Decision calendar and baseline comparators
 
-Status: **candidate, awaiting owner review and merge** (authorized by the owner on 2026-12-19, "proceed with S05").
+Status: **accepted with explicit residuals** (authorized 2026-12-19, "proceed with S05"; PR #13 merged by the owner 2026-12-19; see [ACCEPTANCE.md](ACCEPTANCE.md)).
 Contract in [R2 SLICES.md §S05](../../design/R2/SLICES.md), R2 §5 (event time) and §6 (policy families P00–P03);
 evaluations E27–E31 in the [consolidated matrix](../../design/R2-A1/EVALUATION_MATRIX.csv); decision D04 in the
 [G0 record](../../design/G0/G0_REVIEW.md) (monthly ordinary price, 7-day notice candidate).
