@@ -161,7 +161,7 @@ def _book_md(b: dict[str, Any]) -> list[str]:
                        f"{_q(r['arrears'])} | {_q(r['credit_drawn'])} |")
     out += ["", "**Month-end versus intramonth** (a positive month end must not hide a day in arrears)", "",
             "| Month | Entity | Month-end NAV (BOB) | Min cash BOB | Min cash USD | Days in arrears (first) | "
-            "Max arrears BOB | Max arrears USD | Hidden by month end |", "|---|---|---:|---:|---:|---|---:|---:|---|"]
+            "Max arrears BOB | Max arrears USD | Month end alone hides it |", "|---|---|---:|---:|---:|---|---:|---:|---|"]
     for m in b["monthly"]:
         for e, r in m["entities"].items():
             out.append(f"| {m['month']} | {e} | {_q(r['month_end_nav_bob'])} | {_q(r['min_cash_bob'])} | "

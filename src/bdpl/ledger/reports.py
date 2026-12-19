@@ -169,17 +169,21 @@ def _ob_json(o, on: date) -> dict[str, Any]:
 
 
 def cash_ladder(book: Book) -> list[dict[str, Any]]:
+    """Daily rows per entity and currency with movement, arrears, or at a month end; ``open`` is the prior close."""
     rows = []
     prev: dict[tuple[Entity, Currency], Decimal] = defaultdict(Decimal)
     for s in book.snapshots:
         for (e, c), close in s.cash.items():
             fl = s.flows[(e, c)]
-            if not fl and not close and not prev[(e, c)]:
+            arrears = s.arrears.get((e, c), ZERO)
+            month_end = (s.on + timedelta(days=1)).month != s.on.month or s.on == book.tape.end
+            # Days without movement or arrears add nothing to the identity; month ends are always shown.
+            if not any(fl.values()) and not arrears and not (month_end and (close or prev[(e, c)])):
                 continue
             rows.append({
                 "on": str(s.on), "entity": e.value, "currency": c.value, "open": _s(prev[(e, c)]),
                 **{f.value.lower(): _s(fl.get(f, ZERO)) for f in CashFlow}, "close": _s(close),
-                "collateral": _s(s.collateral[(e, c)]), "arrears": _s(s.arrears.get((e, c), ZERO)),
+                "collateral": _s(s.collateral[(e, c)]), "arrears": _s(arrears),
                 "credit_drawn": _s(s.credit_drawn.get((e, c), ZERO)),
             })
             prev[(e, c)] = close

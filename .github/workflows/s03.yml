@@ -1,0 +1,40 @@
+name: S03 fund settlement and dual-currency journal
+on:
+  push:
+    branches: [main, claude/project-thread-3yeq8g]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ledger:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned uv and Python
+        run: |
+          python3 -m pip install --user uv==0.13.13
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Locked environment, S03 tests and evidence ledger
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv python install "$(cat .python-version)"
+          uv sync --locked
+          uv run --locked pytest -q tests/unit/test_ledger.py tests/qualification/test_s03_ledger.py
+          uv run --locked python -m bdpl ledger --store s03-empty-store run --out s03-output
+          run_id="$(ls s03-output)"
+          # Same plan, tapes, S02 sheet, catalogue and code must give the committed evidence run ID.
+          test -d "docs/slices/S03/evidence/$run_id"
+          for d in docs/slices/S03/evidence/*/; do (cd "$d" && sha256sum -c SHA256SUMS); done
+      - name: Upload ledger
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: s03-ledger
+          path: s03-output/
+          if-no-files-found: warn
