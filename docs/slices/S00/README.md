@@ -36,7 +36,9 @@ digest mismatch, run already recorded).
 
 The run digest covers the archive manifest, the experiment spec (including tolerance and
 expected counts), the runner source and the BDPL version. Changing any input byte or
-config value yields a different run ID.
+config value yields a different run ID. The environment fingerprint is recorded in
+`manifest.json` but is not part of the digest, so write runs from different machines to
+separate `--out` roots and compare their `report.json` files.
 
 ## Regression tolerance (E01)
 

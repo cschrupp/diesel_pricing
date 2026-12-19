@@ -16,7 +16,7 @@ Run record: [evidence/d9d891300b6a7eb8/](evidence/d9d891300b6a7eb8/) (`report.js
 | Forecast | 183 evaluation origins; 243 observations 2006-06 to 2026-08 |
 | Diff | max abs diff 0.0 in all three CSVs (8×12, 90×13, 3×2 numeric values); reproduced CSVs are byte-identical to the archive copies |
 | Inputs unchanged | extracted tree identical before/after |
-| Test suite | `uv run pytest`: 43 passed (unit + qualification) |
+| Test suite | `uv run pytest`: 44 passed (unit + qualification), including a non-vacuity check that seed 43 FAILs the diff |
 
 ## Limitations
 
@@ -24,7 +24,7 @@ Run record: [evidence/d9d891300b6a7eb8/](evidence/d9d891300b6a7eb8/) (`report.js
   provenance check (A03, S01).
 - Bit-identity holds in this environment; other NumPy/pandas builds may differ within tolerance.
 - The browser dashboard and `demo_report.html` are not reproduced (needs plotly; out of S00 scope, A12).
-- No hosted CI on `main` yet; the CI workflows live on the open infrastructure branch.
+- Hosted CI: `.github/workflows/s00.yml` added on this branch; see the PR for run results.
 
 ## Characterization of legacy defects (for successor slices, not fixed in v0.1)
 

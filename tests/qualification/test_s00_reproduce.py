@@ -87,3 +87,14 @@ def test_e03_missing_manifest_rejected_by_cli(tmp_path, capsys):
     assert code == EXIT_CUSTODY
     assert "manifest missing" in capsys.readouterr().err
     assert not (tmp_path / "runs").exists()
+
+
+def test_e01_diff_detects_a_real_change(tmp_path):
+    """Non-vacuity: a different seed must FAIL the saved-output comparison."""
+    from bdpl.baseline.reproduce import ReproduceSpec
+
+    _, report = reproduce(ARCHIVE, MANIFEST, tmp_path, ReproduceSpec(seed=43))
+    failed = {c["id"] for c in report["checks"] if not c["passed"]}
+    assert report["status"] == "FAIL"
+    assert {"E01.diff.baseline_metrics.csv", "E01.diff.policy_grid.csv"} <= failed
+    assert "E01.diff.forecast_scores.csv" not in failed  # forecast does not depend on the seed

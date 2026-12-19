@@ -1,0 +1,37 @@
+name: S00 baseline reproduction
+on:
+  push:
+    branches: [main, claude/project-thread-kxvulz]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned uv and Python
+        run: |
+          python3 -m pip install --user uv==0.13.13
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Locked environment, tests and reproduction
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv python install "$(cat .python-version)"
+          uv sync --locked
+          sha256sum legacy/v0.1/Bolivia_Diesel_Lab_v0.1.zip
+          uv run --locked pytest -q
+          uv run --locked python -m bdpl reproduce --out s00-output
+      - name: Upload run record
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: s00-run-record
+          path: s00-output/
+          if-no-files-found: warn
