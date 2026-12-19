@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "plan_id": "S05_REPLAY",
+  "catalogue": "data/catalogue/catalogue.json",
+  "title": "S05 decision calendar and baseline comparators (E27-E31), synthetic quotes",
+  "tapes": [
+    "tapes/baseline.json",
+    "tapes/e28_leap_calendar.json",
+    "tapes/e29_stale_data.json",
+    "tapes/e30_trigger.json"
+  ]
+}

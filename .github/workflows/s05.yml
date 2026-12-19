@@ -1,0 +1,40 @@
+name: S05 decision calendar and baseline comparators
+on:
+  push:
+    branches: [main, claude/project-thread-ax5fhr]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned uv and Python
+        run: |
+          python3 -m pip install --user uv==0.13.13
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Locked environment, S05 tests and evidence run
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv python install "$(cat .python-version)"
+          uv sync --locked
+          uv run --locked pytest -q tests/unit/test_policies.py tests/qualification/test_s05_replay.py
+          uv run --locked python -m bdpl replay run --out s05-output
+          run_id="$(ls s05-output)"
+          # Same plan, tapes, catalogue and code must give the committed evidence run ID.
+          test -d "docs/slices/S05/evidence/$run_id"
+          for d in docs/slices/S05/evidence/*/; do (cd "$d" && sha256sum -c SHA256SUMS); done
+      - name: Upload replay run
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: s05-replay
+          path: s05-output/
+          if-no-files-found: warn
