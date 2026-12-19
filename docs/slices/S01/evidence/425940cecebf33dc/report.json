@@ -1,0 +1,759 @@
+{
+  "bdpl_version": "0.0.0",
+  "generated_at": "2026-12-19T15:22:56+00:00",
+  "inventory": {
+    "instruments": [
+      {
+        "acquisition": "REFERENCED",
+        "effective_from": null,
+        "effective_to": null,
+        "governs": [
+          "DIESEL_PRICE_METHOD",
+          "ROUNDING",
+          "TAX"
+        ],
+        "instrument_id": "DS_5716",
+        "issued_on": "2026-09-18",
+        "issuer": "Presidencia / Gaceta Oficial",
+        "kind": "DECREE",
+        "note": "Primary text checked at Gaceta (Arts. 2-6: Bs 17.95 incl. IVA, \u00b15% trigger, 4/2 decimal precision, margins, IVA, IEHD). Text not archived; effective date not verified.",
+        "raw_sha256": null,
+        "reference_ids": [
+          "R01"
+        ],
+        "supersedes": [],
+        "title": "Decreto Supremo 5716: import-parity diesel pricing"
+      },
+      {
+        "acquisition": "REFERENCED",
+        "effective_from": null,
+        "effective_to": null,
+        "governs": [
+          "FX"
+        ],
+        "instrument_id": "DS_5741",
+        "issued_on": null,
+        "issuer": "Presidencia / Gaceta Oficial",
+        "kind": "DECREE",
+        "note": "Primary text checked; effective sequence and later supersession unverified.",
+        "raw_sha256": null,
+        "reference_ids": [
+          "R02"
+        ],
+        "supersedes": [],
+        "title": "Official FX amendment: seven-day official rate average"
+      },
+      {
+        "acquisition": "REPORTED_ONLY",
+        "effective_from": null,
+        "effective_to": null,
+        "governs": [
+          "DIESEL_PRICE_METHOD"
+        ],
+        "instrument_id": "DS_5729",
+        "issued_on": null,
+        "issuer": "Presidencia",
+        "kind": "DECREE",
+        "note": "Content not verified.",
+        "raw_sha256": null,
+        "reference_ids": [
+          "R03",
+          "R05"
+        ],
+        "supersedes": [],
+        "title": "Decreto Supremo 5729 (amendment named in registry and reports)"
+      },
+      {
+        "acquisition": "REPORTED_ONLY",
+        "effective_from": null,
+        "effective_to": null,
+        "governs": [
+          "DIESEL_PRICE_METHOD"
+        ],
+        "instrument_id": "DS_5740",
+        "issued_on": null,
+        "issuer": "Presidencia",
+        "kind": "DECREE",
+        "note": "Content not verified.",
+        "raw_sha256": null,
+        "reference_ids": [
+          "R03",
+          "R05"
+        ],
+        "supersedes": [],
+        "title": "Decreto Supremo 5740 (amendment named in registry and reports)"
+      },
+      {
+        "acquisition": "REPORTED_ONLY",
+        "effective_from": null,
+        "effective_to": null,
+        "governs": [
+          "FX",
+          "DIESEL_PRICE_METHOD"
+        ],
+        "instrument_id": "DS_5764",
+        "issued_on": null,
+        "issuer": "Presidencia",
+        "kind": "DECREE",
+        "note": "Reported content only.",
+        "raw_sha256": null,
+        "reference_ids": [
+          "R05"
+        ],
+        "supersedes": [],
+        "title": "Decreto Supremo 5764 (FX change; reported to drop the averaging period)"
+      },
+      {
+        "acquisition": "REFERENCED",
+        "effective_from": null,
+        "effective_to": null,
+        "governs": [
+          "DIESEL_PRICE_METHOD"
+        ],
+        "instrument_id": "RM_177_2026",
+        "issued_on": null,
+        "issuer": "Ministerio de Hidrocarburos y Energ\u00edas",
+        "kind": "MINISTERIAL_RESOLUTION",
+        "note": "Catalogue entry checked; reported 7-quote moving average and \u00b15% trigger. Full instrument not retrieved.",
+        "raw_sha256": null,
+        "reference_ids": [
+          "R03"
+        ],
+        "supersedes": [],
+        "title": "Resoluci\u00f3n Ministerial 177-2026 (MHE)"
+      },
+      {
+        "acquisition": "REPORTED_ONLY",
+        "effective_from": null,
+        "effective_to": null,
+        "governs": [
+          "DIESEL_PRICE_METHOD"
+        ],
+        "instrument_id": "RAN_0048_2026",
+        "issued_on": null,
+        "issuer": "Agencia Nacional de Hidrocarburos",
+        "kind": "REGULATOR_RESOLUTION",
+        "note": "Mirror listing only; not an official copy.",
+        "raw_sha256": null,
+        "reference_ids": [
+          "R04"
+        ],
+        "supersedes": [],
+        "title": "ANH Resoluci\u00f3n Administrativa 0048/2026"
+      },
+      {
+        "acquisition": "REPORTED_ONLY",
+        "effective_from": null,
+        "effective_to": null,
+        "governs": [
+          "DIESEL_PRICE_METHOD"
+        ],
+        "instrument_id": "RAN_0050_2026",
+        "issued_on": null,
+        "issuer": "Agencia Nacional de Hidrocarburos",
+        "kind": "REGULATOR_RESOLUTION",
+        "note": "Mirror listing only; number of quotes N unspecified in what was seen.",
+        "raw_sha256": null,
+        "reference_ids": [
+          "R04"
+        ],
+        "supersedes": [],
+        "title": "ANH Resoluci\u00f3n Administrativa 0050/2026"
+      },
+      {
+        "acquisition": "REFERENCED",
+        "effective_from": null,
+        "effective_to": null,
+        "governs": [
+          "ANNOUNCED_PRICE"
+        ],
+        "instrument_id": "ANH_NOTICE_2026_11_30",
+        "issued_on": "2026-11-30",
+        "issuer": "Agencia Nacional de Hidrocarburos",
+        "kind": "ANNOUNCEMENT",
+        "note": "Confirms the announced price; not a calculation tape.",
+        "raw_sha256": null,
+        "reference_ids": [
+          "R06"
+        ],
+        "supersedes": [],
+        "title": "ANH diesel price update, 30 Nov 2026 (Bs 18.86/L)"
+      }
+    ],
+    "series": [
+      {
+        "description": "Monthly average Gulf Coast ULSD spot, as transcribed in v0.1",
+        "evidence_class": "PROXY",
+        "frequency": "MONTHLY",
+        "note": "Revised-series snapshot; release times unknown, so no out-of-sample use.",
+        "proxy_for": "ARGUS_ULSD_COLONIAL_62_D (DS 5716 benchmark): different assessment, location basis and averaging",
+        "series_id": "V01_EIA_GULF_ULSD_M_TRANSCRIBED",
+        "source_id": "V01_TRANSCRIPTION",
+        "unit": "USD/gal",
+        "vintage_mode": "RETROSPECTIVE"
+      },
+      {
+        "description": "Monthly average Gulf Coast ULSD spot, machine-acquired",
+        "evidence_class": "PROXY",
+        "frequency": "MONTHLY",
+        "note": "E04 reference for the v0.1 transcription. POINT_IN_TIME only once ALFRED vintages are archived.",
+        "proxy_for": "ARGUS_ULSD_COLONIAL_62_D (DS 5716 benchmark)",
+        "series_id": "EIA_GULF_ULSD_M",
+        "source_id": "FRED_MDFUELUSGULF",
+        "unit": "USD/gal",
+        "vintage_mode": "RETROSPECTIVE"
+      },
+      {
+        "description": "Daily Gulf Coast ULSD spot, machine-acquired",
+        "evidence_class": "PROXY",
+        "frequency": "DAILY",
+        "note": "",
+        "proxy_for": "ARGUS_ULSD_COLONIAL_62_D (DS 5716 benchmark)",
+        "series_id": "EIA_GULF_ULSD_D",
+        "source_id": "FRED_DDFUELUSGULF",
+        "unit": "USD/gal",
+        "vintage_mode": "RETROSPECTIVE"
+      },
+      {
+        "description": "Daily Argus ULSD Colonial 62 Houston assessment",
+        "evidence_class": "OBSERVATION",
+        "frequency": "DAILY",
+        "note": "",
+        "proxy_for": null,
+        "series_id": "ARGUS_ULSD_COLONIAL_62_D",
+        "source_id": "ARGUS_ULSD_COLONIAL_62",
+        "unit": "USD/gal",
+        "vintage_mode": "POINT_IN_TIME"
+      },
+      {
+        "description": "BCB official BOB/USD rate used by the pricing rule",
+        "evidence_class": "OBSERVATION",
+        "frequency": "DAILY",
+        "note": "",
+        "proxy_for": null,
+        "series_id": "BCB_OFFICIAL_FX_D",
+        "source_id": "BCB_FX",
+        "unit": "BOB/USD",
+        "vintage_mode": "POINT_IN_TIME"
+      }
+    ],
+    "snapshots": [
+      {
+        "observations": 243,
+        "origin": "tracked",
+        "path": "data/fixtures/v01_diesel_monthly_proxy.csv",
+        "series_id": "V01_EIA_GULF_ULSD_M_TRANSCRIBED",
+        "sha256": "5a77055d70dabfcd1304ec696885378a5bfa09bdbd55487dac6f8b1f8207861d",
+        "source_id": "V01_TRANSCRIPTION",
+        "vintage": "V01-FRED-SNAPSHOT-2026-12-03"
+      },
+      {
+        "observations": 243,
+        "origin": "raw_store",
+        "path": null,
+        "series_id": "EIA_GULF_ULSD_M",
+        "sha256": "49c2053b6f516047451a79f25e7374c1d163427d39bbac44f8d0497b2278f610",
+        "source_id": "FRED_MDFUELUSGULF",
+        "vintage": "FRED-MDFUELUSGULF-20261219T152234Z"
+      },
+      {
+        "observations": 5351,
+        "origin": "raw_store",
+        "path": null,
+        "series_id": "EIA_GULF_ULSD_D",
+        "sha256": "5fd6da691f20fb3663175eb6877ffa61049bda9f7b93ee30d78563d24ba962a3",
+        "source_id": "FRED_DDFUELUSGULF",
+        "vintage": "FRED-DDFUELUSGULF-20261219T152234Z"
+      }
+    ],
+    "sources": [
+      {
+        "access": "PUBLIC_REDISTRIBUTABLE",
+        "acquisition": "ARCHIVED",
+        "license_note": "Underlying EIA data is US Government work; the transcription is project-authored. Owner approved tracking it as a labelled proxy fixture on 2026-12-19.",
+        "note": "Typed by hand from the published FRED table, snapshot retrieved 2026-12-03; never machine-reconciled. Byte-identical to diesel_lab/diesel_monthly.csv in the frozen v0.1 archive.",
+        "publisher": "BDPL v0.1 prototype (U03)",
+        "reference_ids": [
+          "U03",
+          "R19"
+        ],
+        "source_id": "V01_TRANSCRIPTION",
+        "title": "v0.1 manual transcription of EIA Gulf Coast ULSD monthly spot via FRED MDFUELUSGULF",
+        "uri": null
+      },
+      {
+        "access": "PUBLIC_REDISTRIBUTABLE",
+        "acquisition": "ARCHIVED",
+        "license_note": "EIA data are public domain; FRED asks users to respect source terms. Recheck FRED terms before bulk redistribution.",
+        "note": "Machine snapshot not yet acquired: the S01 build environment cannot reach fred.stlouisfed.org or www.eia.gov.",
+        "publisher": "U.S. EIA via Federal Reserve Bank of St. Louis (FRED)",
+        "reference_ids": [
+          "R19"
+        ],
+        "source_id": "FRED_MDFUELUSGULF",
+        "title": "EIA Gulf Coast ULSD spot price, monthly (FRED MDFUELUSGULF)",
+        "uri": "https://fred.stlouisfed.org/series/MDFUELUSGULF"
+      },
+      {
+        "access": "PUBLIC_REDISTRIBUTABLE",
+        "acquisition": "ARCHIVED",
+        "license_note": "As FRED_MDFUELUSGULF.",
+        "note": "Daily proxy needed for 7-quote replay; not acquired.",
+        "publisher": "U.S. EIA via Federal Reserve Bank of St. Louis (FRED)",
+        "reference_ids": [
+          "R19"
+        ],
+        "source_id": "FRED_DDFUELUSGULF",
+        "title": "EIA Gulf Coast ULSD spot price, daily (FRED DDFUELUSGULF)",
+        "uri": "https://fred.stlouisfed.org/series/DDFUELUSGULF"
+      },
+      {
+        "access": "RESTRICTED",
+        "acquisition": "MISSING",
+        "license_note": "Licensed price reporting agency data; no redistribution of raw quotes without a written licence.",
+        "note": "DS 5716 benchmark. No licence or quotes held (G0 residual).",
+        "publisher": "Argus Media",
+        "reference_ids": [
+          "R01"
+        ],
+        "source_id": "ARGUS_ULSD_COLONIAL_62",
+        "title": "Argus ULSD Colonial Pipeline cycle 62 Houston assessments",
+        "uri": null
+      },
+      {
+        "access": "UNKNOWN",
+        "acquisition": "REFERENCED",
+        "license_note": "Terms of reuse not reviewed; treated as restricted until they are.",
+        "note": "Official/reference series identified; not executable importer rates.",
+        "publisher": "Banco Central de Bolivia",
+        "reference_ids": [
+          "R20"
+        ],
+        "source_id": "BCB_FX",
+        "title": "Banco Central de Bolivia exchange-rate history",
+        "uri": "https://www.bcb.gob.bo/grafico_evolutivo/"
+      },
+      {
+        "access": "UNKNOWN",
+        "acquisition": "MISSING",
+        "license_note": "Not obtained; access terms unknown.",
+        "note": "Required to replay any announced price exactly (e.g. Bs 20.57 on 24 Nov, Bs 18.86 on 30 Nov).",
+        "publisher": "Agencia Nacional de Hidrocarburos",
+        "reference_ids": [
+          "R04",
+          "R06"
+        ],
+        "source_id": "ANH_CALCULATION_TAPE",
+        "title": "ANH dated calculation worksheets and benchmark quotes behind each diesel price notice",
+        "uri": null
+      },
+      {
+        "access": "PUBLIC_NO_REDISTRIBUTION",
+        "acquisition": "REFERENCED",
+        "license_note": "Newspaper copyright; cite, do not republish.",
+        "note": "Reported targets only (corridors, 2 bn L/yr, 23 months, net financing).",
+        "publisher": "El Deber (opinion)",
+        "reference_ids": [
+          "R40"
+        ],
+        "source_id": "CHAVEZ_R40_ARTICLE",
+        "title": "Ch\u00e1vez, Bandas de precios y una alcanc\u00eda para el di\u00e9sel (El Deber, 2026-12-06)",
+        "uri": "https://eldeber.com.bo/opinion/bandas-precios-alcancia-diesel_1796491181"
+      },
+      {
+        "access": "UNKNOWN",
+        "acquisition": "MISSING",
+        "license_note": "Not supplied.",
+        "note": "CHV-01: without it the P06-CHV benchmark can only be replayed as a labelled proxy.",
+        "publisher": "Gonzalo Ch\u00e1vez \u00c1lvarez (not published)",
+        "reference_ids": [
+          "R40"
+        ],
+        "source_id": "CHAVEZ_R40_DATASET",
+        "title": "Dated quote series, the 22 selected quotes and volume weights behind R40",
+        "uri": null
+      }
+    ]
+  },
+  "legal_completeness": [
+    {
+      "evaluation_ids": [
+        "E08"
+      ],
+      "label": "ANH_PROXY",
+      "requirements": [
+        {
+          "gaps": [
+            "instrument DS_5716: REFERENCED",
+            "instrument DS_5741: REFERENCED",
+            "instrument DS_5729: REPORTED_ONLY",
+            "instrument DS_5740: REPORTED_ONLY",
+            "instrument DS_5764: REPORTED_ONLY",
+            "instrument RM_177_2026: REFERENCED",
+            "instrument RAN_0048_2026: REPORTED_ONLY",
+            "instrument RAN_0050_2026: REPORTED_ONLY"
+          ],
+          "met": false,
+          "requirement_id": "LEGAL_SET"
+        },
+        {
+          "gaps": [
+            "series ARGUS_ULSD_COLONIAL_62_D: source ARGUS_ULSD_COLONIAL_62 MISSING"
+          ],
+          "met": false,
+          "requirement_id": "BENCHMARK_QUOTES"
+        },
+        {
+          "gaps": [
+            "series BCB_OFFICIAL_FX_D: source BCB_FX REFERENCED"
+          ],
+          "met": false,
+          "requirement_id": "OFFICIAL_FX"
+        },
+        {
+          "gaps": [
+            "source ANH_CALCULATION_TAPE: MISSING"
+          ],
+          "met": false,
+          "requirement_id": "CALCULATION_TAPE"
+        }
+      ],
+      "status": "BLOCKED",
+      "target_id": "P01_ANH_REPLAY"
+    },
+    {
+      "evaluation_ids": [
+        "CHV-01"
+      ],
+      "label": "CHV_PROXY",
+      "requirements": [
+        {
+          "gaps": [
+            "source CHAVEZ_R40_DATASET: MISSING"
+          ],
+          "met": false,
+          "requirement_id": "DATED_QUOTES_AND_WEIGHTS"
+        }
+      ],
+      "status": "BLOCKED",
+      "target_id": "P06_CHV_REPLAY"
+    }
+  ],
+  "quality": {
+    "flags": [
+      "raw 5fd6da691f20: line 16: 2006-07-04 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 60: 2006-09-04 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 118: 2006-11-23 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 140: 2006-12-25 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 145: 2007-01-01 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 155: 2007-01-15 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 180: 2007-02-19 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 214: 2007-04-06 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 250: 2007-05-28 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 277: 2007-07-04 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 320: 2007-09-03 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 378: 2007-11-22 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 401: 2007-12-25 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 406: 2008-01-01 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 420: 2008-01-21 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 440: 2008-02-18 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 464: 2008-03-21 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 510: 2008-05-26 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 539: 2008-07-04 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 580: 2008-09-01 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 643: 2008-11-27 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 663: 2008-12-25 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 668: 2009-01-01 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 680: 2009-01-19 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 700: 2009-02-16 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 739: 2009-04-10 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 770: 2009-05-25 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 799: 2009-07-03 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 845: 2009-09-07 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 903: 2009-11-26 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 924: 2009-12-25 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 929: 2010-01-01 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 940: 2010-01-18 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 960: 2010-02-15 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 994: 2010-04-02 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1035: 2010-05-31 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1060: 2010-07-05 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1105: 2010-09-06 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1155: 2010-11-13 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1161: 2010-11-20 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1165: 2010-11-25 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1186: 2010-12-24 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1202: 2011-01-17 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1227: 2011-02-21 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1271: 2011-04-22 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1297: 2011-05-30 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1322: 2011-07-04 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1328: 2011-07-12 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1330: 2011-07-14 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1336: 2011-07-22 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1367: 2011-09-05 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1425: 2011-11-24 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1447: 2011-12-26 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1452: 2012-01-02 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1462: 2012-01-16 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1487: 2012-02-20 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1521: 2012-04-06 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1557: 2012-05-28 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1580: 2012-06-28 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1584: 2012-07-04 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1627: 2012-09-03 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1685: 2012-11-22 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1708: 2012-12-25 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1713: 2013-01-01 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1727: 2013-01-21 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1747: 2013-02-18 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1776: 2013-03-29 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1817: 2013-05-27 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1845: 2013-07-04 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1887: 2013-09-02 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1950: 2013-11-28 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1969: 2013-12-25 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1974: 2014-01-01 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 1987: 2014-01-20 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2007: 2014-02-17 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2051: 2014-04-18 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2077: 2014-05-26 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2106: 2014-07-04 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2147: 2014-09-01 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2210: 2014-11-27 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2230: 2014-12-25 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2235: 2015-01-01 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2247: 2015-01-19 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2267: 2015-02-16 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2301: 2015-04-03 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2337: 2015-05-25 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2366: 2015-07-03 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2412: 2015-09-07 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2470: 2015-11-26 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2491: 2015-12-25 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2496: 2016-01-01 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2507: 2016-01-18 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2527: 2016-02-15 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2556: 2016-03-25 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2602: 2016-05-30 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2627: 2016-07-04 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2672: 2016-09-05 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2730: 2016-11-24 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2752: 2016-12-26 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2757: 2017-01-02 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2767: 2017-01-16 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2792: 2017-02-20 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2831: 2017-04-14 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2862: 2017-05-29 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2887: 2017-07-03 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2888: 2017-07-04 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2932: 2017-09-04 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 2990: 2017-11-23 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3012: 2017-12-25 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3017: 2018-01-01 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3027: 2018-01-15 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3052: 2018-02-19 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3081: 2018-03-30 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3122: 2018-05-28 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3149: 2018-07-04 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3192: 2018-09-03 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3250: 2018-11-22 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3251: 2018-11-23 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3272: 2018-12-24 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3273: 2018-12-25 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3277: 2018-12-31 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3278: 2019-01-01 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3292: 2019-01-21 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3312: 2019-02-18 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3356: 2019-04-19 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3382: 2019-05-27 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3410: 2019-07-04 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3411: 2019-07-05 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3452: 2019-09-02 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3502: 2019-11-11 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3515: 2019-11-28 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3516: 2019-11-29 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3534: 2019-12-25 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3539: 2020-01-01 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3552: 2020-01-20 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3572: 2020-02-17 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3611: 2020-04-10 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3642: 2020-05-25 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3671: 2020-07-03 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3717: 2020-09-07 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3775: 2020-11-26 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3776: 2020-11-27 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3796: 2020-12-25 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3801: 2021-01-01 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3812: 2021-01-18 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3832: 2021-02-15 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3866: 2021-04-02 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3907: 2021-05-31 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3932: 2021-07-05 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 3977: 2021-09-06 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4035: 2021-11-25 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4036: 2021-11-26 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4056: 2021-12-24 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4072: 2022-01-17 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4097: 2022-02-21 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4136: 2022-04-15 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4167: 2022-05-30 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4182: 2022-06-20 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4192: 2022-07-04 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4237: 2022-09-05 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4262: 2022-10-10 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4286: 2022-11-11 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4295: 2022-11-24 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4317: 2022-12-26 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4322: 2023-01-02 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4332: 2023-01-16 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4357: 2023-02-20 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4391: 2023-04-07 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4427: 2023-05-29 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4442: 2023-06-19 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4453: 2023-07-04 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4497: 2023-09-04 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4522: 2023-10-09 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4555: 2023-11-23 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4577: 2023-12-25 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4582: 2024-01-01 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4592: 2024-01-15 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4617: 2024-02-19 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4646: 2024-03-29 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4687: 2024-05-27 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4704: 2024-06-19 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4715: 2024-07-04 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4757: 2024-09-02 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4787: 2024-10-14 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4807: 2024-11-11 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4820: 2024-11-28 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4839: 2024-12-25 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4844: 2025-01-01 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4850: 2025-01-09 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4857: 2025-01-20 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4877: 2025-02-17 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4921: 2025-04-18 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4947: 2025-05-26 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4965: 2025-06-19 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 4976: 2025-07-04 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 5017: 2025-09-01 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 5047: 2025-10-13 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 5068: 2025-11-11 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 5080: 2025-11-27 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 5100: 2025-12-25 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 5105: 2026-01-01 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 5117: 2026-01-19 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 5137: 2026-02-16 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 5171: 2026-04-03 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 5207: 2026-05-25 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 5226: 2026-06-19 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 5236: 2026-07-03 value missing ('.'); kept as MISSING",
+      "raw 5fd6da691f20: line 5282: 2026-09-07 value missing ('.'); kept as MISSING"
+    ],
+    "series": [
+      {
+        "calendar_gaps": [],
+        "evidence_class": "PROXY",
+        "first_period": "2006-06-01",
+        "last_period": "2026-08-01",
+        "missing_values": 0,
+        "observations": 243,
+        "proxy_for": "ARGUS_ULSD_COLONIAL_62_D (DS 5716 benchmark): different assessment, location basis and averaging",
+        "raw_sha256": [
+          "5a77055d70dabfcd1304ec696885378a5bfa09bdbd55487dac6f8b1f8207861d"
+        ],
+        "revised_periods": 0,
+        "series_id": "V01_EIA_GULF_ULSD_M_TRANSCRIBED",
+        "unit": "USD/gal",
+        "vintage_mode": "RETROSPECTIVE",
+        "vintages": [
+          "V01-FRED-SNAPSHOT-2026-12-03"
+        ]
+      },
+      {
+        "calendar_gaps": [],
+        "evidence_class": "PROXY",
+        "first_period": "2006-06-01",
+        "last_period": "2026-08-01",
+        "missing_values": 0,
+        "observations": 243,
+        "proxy_for": "ARGUS_ULSD_COLONIAL_62_D (DS 5716 benchmark)",
+        "raw_sha256": [
+          "49c2053b6f516047451a79f25e7374c1d163427d39bbac44f8d0497b2278f610"
+        ],
+        "revised_periods": 0,
+        "series_id": "EIA_GULF_ULSD_M",
+        "unit": "USD/gal",
+        "vintage_mode": "RETROSPECTIVE",
+        "vintages": [
+          "FRED-MDFUELUSGULF-20261219T152234Z"
+        ]
+      },
+      {
+        "calendar_gaps": [],
+        "evidence_class": "PROXY",
+        "first_period": "2006-06-14",
+        "last_period": "2026-12-15",
+        "missing_values": 208,
+        "observations": 5351,
+        "proxy_for": "ARGUS_ULSD_COLONIAL_62_D (DS 5716 benchmark)",
+        "raw_sha256": [
+          "5fd6da691f20fb3663175eb6877ffa61049bda9f7b93ee30d78563d24ba962a3"
+        ],
+        "revised_periods": 0,
+        "series_id": "EIA_GULF_ULSD_D",
+        "unit": "USD/gal",
+        "vintage_mode": "RETROSPECTIVE",
+        "vintages": [
+          "FRED-DDFUELUSGULF-20261219T152234Z"
+        ]
+      },
+      {
+        "calendar_gaps": [],
+        "evidence_class": "OBSERVATION",
+        "first_period": null,
+        "last_period": null,
+        "missing_values": 0,
+        "observations": 0,
+        "proxy_for": null,
+        "raw_sha256": [],
+        "revised_periods": 0,
+        "series_id": "ARGUS_ULSD_COLONIAL_62_D",
+        "unit": "USD/gal",
+        "vintage_mode": "POINT_IN_TIME",
+        "vintages": []
+      },
+      {
+        "calendar_gaps": [],
+        "evidence_class": "OBSERVATION",
+        "first_period": null,
+        "last_period": null,
+        "missing_values": 0,
+        "observations": 0,
+        "proxy_for": null,
+        "raw_sha256": [],
+        "revised_periods": 0,
+        "series_id": "BCB_OFFICIAL_FX_D",
+        "unit": "BOB/USD",
+        "vintage_mode": "POINT_IN_TIME",
+        "vintages": []
+      }
+    ]
+  },
+  "reconciliation": [
+    {
+      "blocked_reason": null,
+      "candidate_series": "V01_EIA_GULF_ULSD_M_TRANSCRIBED",
+      "compared": 243,
+      "differences": [],
+      "evaluation_id": "E04",
+      "matched": 243,
+      "only_in_candidate": [],
+      "only_in_reference": [],
+      "reference_series": "EIA_GULF_ULSD_M",
+      "status": "MATCH",
+      "tolerance": "0.0005"
+    }
+  ],
+  "run_id": "425940cecebf33dc"
+}

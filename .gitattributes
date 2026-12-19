@@ -10,3 +10,6 @@ docs/prototype/** -text
 # Preserve legacy archive bytes exactly.
 legacy/** -text
 docs/slices/S00/evidence/** -text
+# Preserve fixture and S01 evidence bytes exactly (fixture digests are recorded).
+data/fixtures/** -text
+docs/slices/S01/evidence/** -text
