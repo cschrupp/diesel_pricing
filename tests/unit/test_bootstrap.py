@@ -1,4 +1,4 @@
-"""Scaffold smoke tests; not R2 qualification evidence."""
+"""Gate status smoke tests; not R2 qualification evidence."""
 
 import json
 
@@ -9,15 +9,20 @@ from bdpl.__main__ import main
 from bdpl.status import ProjectStatus
 
 
-def test_initialization_does_not_authorize_implementation():
+def test_g0_authorizes_s00_only():
     status = ProjectStatus()
-    assert status.gate == "G0_PENDING"
-    assert status.implementation_authorized is False
+    assert status.gate == "G0_ACCEPTED"
+    assert status.authorized_slices == ("S00",)
+    assert status.policy_use_authorized is False
 
 
-def test_authorization_cannot_be_set_in_bootstrap_model():
+@pytest.mark.parametrize(
+    "override",
+    [{"policy_use_authorized": True}, {"authorized_slices": ("S00", "S01")}, {"gate": "G1_PASS"}],
+)
+def test_authorization_cannot_be_widened_in_model(override):
     with pytest.raises(ValidationError):
-        ProjectStatus(implementation_authorized=True)
+        ProjectStatus(**override)
 
 
 def test_unknown_metadata_rejected():
@@ -25,6 +30,7 @@ def test_unknown_metadata_rejected():
         ProjectStatus(unknown_field="unexpected")
 
 
-def test_status_cli(capsys):
-    main()
-    assert json.loads(capsys.readouterr().out) == ProjectStatus().model_dump()
+@pytest.mark.parametrize("argv", [[], ["status"]])
+def test_status_cli(argv, capsys):
+    assert main(argv) == 0
+    assert json.loads(capsys.readouterr().out) == ProjectStatus().model_dump(mode="json")

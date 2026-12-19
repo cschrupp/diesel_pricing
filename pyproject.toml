@@ -8,6 +8,14 @@ dependencies = ["pydantic>=2.12,<3"]
 
 [dependency-groups]
 dev = ["pytest>=9,<10"]
+legacy = [
+    "numpy>=2.3,<3",
+    "pandas>=2.3,<4",
+]
+
+[tool.uv]
+# Legacy v0.1 reproduction (S00) needs numpy/pandas; install them by default.
+default-groups = ["dev", "legacy"]
 
 [build-system]
 requires = ["setuptools>=77"]
