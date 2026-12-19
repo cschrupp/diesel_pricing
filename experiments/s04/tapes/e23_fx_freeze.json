@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "tape_id": "E23_FX_FREEZE",
+  "title": "E23: prepaid cargo blocked by an FX freeze while BOB cash is ample, then a USD quota",
+  "evidence_class": "SYNTHETIC",
+  "start": "2026-12-01",
+  "end": "2026-12-16",
+  "storage_capacity_l": "2000000",
+  "opening_stock": [
+    {
+      "layer_id": "OPEN-IMP",
+      "litres": "600000",
+      "origin": "IMPORTED",
+      "cost_currency": "USD",
+      "cost_per_l": "0.70",
+      "evidence_class": "SYNTHETIC"
+    }
+  ],
+  "opening_cash_bob": "50000000",
+  "opening_cash_usd": "0",
+  "routes": [
+    "ROUTE_A"
+  ],
+  "rationing": "PRO_RATA",
+  "fx": {
+    "event_id": "FX0",
+    "on": "2026-12-01",
+    "type": "FX_REGIME",
+    "bob_per_usd": "11.80",
+    "daily_quota_usd": "0",
+    "frozen": true,
+    "fee_rate": "0",
+    "provider": "FX_PROVIDER_SYNTH",
+    "evidence_class": "SYNTHETIC",
+    "note": "SYNTHETIC: provider sells no USD"
+  },
+  "demand": {
+    "event_id": "D0",
+    "on": "2026-12-01",
+    "type": "DEMAND_RATE",
+    "litres_per_day": "100000",
+    "eligible_share": "0.80",
+    "cash_bob_per_l": "16.41",
+    "evidence_class": "SYNTHETIC",
+    "note": ""
+  },
+  "domestic": {
+    "event_id": "DOM0",
+    "on": "2026-12-01",
+    "type": "DOMESTIC_RATE",
+    "litres_per_day": "0",
+    "cost_bob_per_l": "9.00",
+    "pay_within_days": 5,
+    "producer": "DOMESTIC_REFINERY_SYNTH",
+    "evidence_class": "SYNTHETIC"
+  },
+  "events": [
+    {
+      "event_id": "P1",
+      "on": "2026-12-01",
+      "type": "ORDER",
+      "lot_id": "P1",
+      "supplier": "SUPPLIER_SYNTH_1",
+      "route": "ROUTE_A",
+      "litres": "500000",
+      "usd_per_l": "0.72",
+      "term": "PREPAY",
+      "pay_within_days": 0,
+      "lead_time_days": 5,
+      "evidence_class": "SYNTHETIC"
+    },
+    {
+      "event_id": "FX1",
+      "on": "2026-12-08",
+      "type": "FX_REGIME",
+      "bob_per_usd": "12.50",
+      "daily_quota_usd": "200000",
+      "frozen": false,
+      "fee_rate": "0.005",
+      "provider": "FX_PROVIDER_SYNTH",
+      "evidence_class": "SYNTHETIC",
+      "note": "SYNTHETIC: sales resume with a daily quota at a weaker executable rate"
+    }
+  ],
+  "source_note": "P1 (360,000 USD prepaid) should leave 1 Dec and arrive 6 Dec. FX frozen 1\u20137 Dec although the importer holds BOB 50 M; 8 Dec quota 200,000 at 12.50 (+0.5% fee) buys 200,000, 9 Dec the remaining 160,000. P1 leaves 9 Dec, arrives 14 Dec (8 days late). Stock runs out 6 Dec: 7\u201313 Dec unserved, 700,000 L."
+}

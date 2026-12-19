@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "tape_id": "E26_PAYMENT",
+  "title": "E26: prepayment then supplier default, quality rejections on prepaid and credit cargo, refunds and a write-off",
+  "evidence_class": "SYNTHETIC",
+  "start": "2026-12-01",
+  "end": "2026-12-20",
+  "storage_capacity_l": "2000000",
+  "opening_stock": [
+    {
+      "layer_id": "OPEN-IMP",
+      "litres": "1200000",
+      "origin": "IMPORTED",
+      "cost_currency": "USD",
+      "cost_per_l": "0.70",
+      "evidence_class": "SYNTHETIC"
+    }
+  ],
+  "opening_cash_bob": "0",
+  "opening_cash_usd": "2000000",
+  "routes": [
+    "ROUTE_A"
+  ],
+  "rationing": "PRO_RATA",
+  "fx": {
+    "event_id": "FX0",
+    "on": "2026-12-01",
+    "type": "FX_REGIME",
+    "bob_per_usd": "11.80",
+    "daily_quota_usd": null,
+    "frozen": false,
+    "fee_rate": "0",
+    "provider": "FX_PROVIDER_SYNTH",
+    "evidence_class": "SYNTHETIC",
+    "note": ""
+  },
+  "demand": {
+    "event_id": "D0",
+    "on": "2026-12-01",
+    "type": "DEMAND_RATE",
+    "litres_per_day": "50000",
+    "eligible_share": "0.80",
+    "cash_bob_per_l": "16.41",
+    "evidence_class": "SYNTHETIC",
+    "note": ""
+  },
+  "domestic": {
+    "event_id": "DOM0",
+    "on": "2026-12-01",
+    "type": "DOMESTIC_RATE",
+    "litres_per_day": "0",
+    "cost_bob_per_l": "9.00",
+    "pay_within_days": 5,
+    "producer": "DOMESTIC_REFINERY_SYNTH",
+    "evidence_class": "SYNTHETIC"
+  },
+  "events": [
+    {
+      "event_id": "PP1",
+      "on": "2026-12-01",
+      "type": "ORDER",
+      "lot_id": "PP1",
+      "supplier": "SUPPLIER_SYNTH_1",
+      "route": "ROUTE_A",
+      "litres": "500000",
+      "usd_per_l": "0.70",
+      "term": "PREPAY",
+      "pay_within_days": 0,
+      "lead_time_days": 5,
+      "evidence_class": "SYNTHETIC"
+    },
+    {
+      "event_id": "PP2",
+      "on": "2026-12-02",
+      "type": "ORDER",
+      "lot_id": "PP2",
+      "supplier": "SUPPLIER_SYNTH_2",
+      "route": "ROUTE_A",
+      "litres": "300000",
+      "usd_per_l": "0.72",
+      "term": "PREPAY",
+      "pay_within_days": 0,
+      "lead_time_days": 4,
+      "evidence_class": "SYNTHETIC"
+    },
+    {
+      "event_id": "CR1",
+      "on": "2026-12-03",
+      "type": "ORDER",
+      "lot_id": "CR1",
+      "supplier": "SUPPLIER_SYNTH_3",
+      "route": "ROUTE_A",
+      "litres": "400000",
+      "usd_per_l": "0.71",
+      "term": "ON_ARRIVAL",
+      "pay_within_days": 10,
+      "lead_time_days": 5,
+      "evidence_class": "SYNTHETIC"
+    },
+    {
+      "event_id": "CR2",
+      "on": "2026-12-03",
+      "type": "ORDER",
+      "lot_id": "CR2",
+      "supplier": "SUPPLIER_SYNTH_3",
+      "route": "ROUTE_A",
+      "litres": "400000",
+      "usd_per_l": "0.71",
+      "term": "ON_ARRIVAL",
+      "pay_within_days": 10,
+      "lead_time_days": 6,
+      "evidence_class": "SYNTHETIC"
+    },
+    {
+      "event_id": "DEF_PP1",
+      "on": "2026-12-04",
+      "type": "SUPPLIER_DEFAULT",
+      "lot_id": "PP1",
+      "reason": "SYNTHETIC supplier insolvency"
+    },
+    {
+      "event_id": "REJ_PP2",
+      "on": "2026-12-05",
+      "type": "QUALITY_REJECTION",
+      "lot_id": "PP2",
+      "reason": "SYNTHETIC sulphur above specification"
+    },
+    {
+      "event_id": "REJ_CR1",
+      "on": "2026-12-07",
+      "type": "QUALITY_REJECTION",
+      "lot_id": "CR1",
+      "reason": "SYNTHETIC water content"
+    },
+    {
+      "event_id": "DEF_CR2",
+      "on": "2026-12-12",
+      "type": "SUPPLIER_DEFAULT",
+      "lot_id": "CR2",
+      "reason": "SYNTHETIC: a default after arrival must be rejected"
+    },
+    {
+      "event_id": "REF_PP1",
+      "on": "2026-12-15",
+      "type": "SUPPLIER_REFUND",
+      "lot_id": "PP1",
+      "usd_amount": "200000"
+    },
+    {
+      "event_id": "REF_PP2",
+      "on": "2026-12-18",
+      "type": "SUPPLIER_REFUND",
+      "lot_id": "PP2",
+      "usd_amount": "216000"
+    },
+    {
+      "event_id": "WO_PP1",
+      "on": "2026-12-20",
+      "type": "WRITE_OFF",
+      "lot_id": "PP1",
+      "usd_amount": "50000",
+      "authorization": "SYNTHETIC: board resolution for the fixture"
+    }
+  ],
+  "source_note": "PP1 350,000 USD prepaid 1 Dec, supplier defaults 4 Dec: claim 350,000, refund 200,000, write-off 50,000, 100,000 open. PP2 216,000 prepaid, rejected on arrival 6 Dec: claim, refunded 18 Dec. CR1 rejected on arrival 8 Dec: no invoice. CR2 arrives 9 Dec, invoice 284,000 paid 19 Dec; a default after arrival is rejected. USD 2,000,000 \u2212 350,000 \u2212 216,000 + 200,000 + 216,000 \u2212 284,000 = 1,566,000."
+}

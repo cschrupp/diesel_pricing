@@ -1,4 +1,4 @@
-"""BDPL command line: ``status`` (default), ``reproduce`` (S00), ``data`` (S01), ``price`` (S02) and ``ledger`` (S03)."""
+"""BDPL command line: ``status`` (default), ``reproduce`` (S00), ``data`` (S01), ``price`` (S02), ``ledger`` (S03) and ``supply`` (S04)."""
 
 from __future__ import annotations
 
@@ -116,6 +116,20 @@ def _add_ledger(sub: argparse._SubParsersAction) -> None:
     rn.add_argument("--dry-run", action="store_true", help="print the report instead of writing a run")
 
 
+def _add_supply(sub: argparse._SubParsersAction) -> None:
+    from bdpl.ledger.supply.runner import DEFAULT_PLAN
+
+    sup = sub.add_parser("supply", help="S04: cargo lots, inventory, unmet demand and USD availability")
+    ssub = sup.add_subparsers(dest="supply_command", required=True)
+    one = ssub.add_parser("tape", help="simulate one supply tape (JSON on stdout, nothing written)")
+    one.add_argument("file", type=Path)
+    one.add_argument("--full", action="store_true", help="print the full book instead of a summary")
+    rn = ssub.add_parser("run", help="run a supply plan: tapes -> supply, unmet demand and cash failure causes")
+    rn.add_argument("plan", type=Path, nargs="?", default=DEFAULT_PLAN)
+    rn.add_argument("--out", type=Path, default=Path("experiments/runs/s04"), help="run root (never overwritten)")
+    rn.add_argument("--dry-run", action="store_true", help="print the report instead of writing a run")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="bdpl", description=__doc__)
     sub = parser.add_subparsers(dest="command")
@@ -127,6 +141,7 @@ def main(argv: list[str] | None = None) -> int:
     _add_data(sub)
     _add_price(sub)
     _add_ledger(sub)
+    _add_supply(sub)
     args = parser.parse_args(argv)
     if args.command == "reproduce":
         return _reproduce(args)
@@ -140,6 +155,10 @@ def main(argv: list[str] | None = None) -> int:
         from bdpl.ledger import cli as ledger_cli
 
         return ledger_cli.run(args)
+    if args.command == "supply":
+        from bdpl.ledger.supply import cli as supply_cli
+
+        return supply_cli.run(args)
     print(ProjectStatus().model_dump_json(indent=2))
     return 0
 

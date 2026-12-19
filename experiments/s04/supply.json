@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "plan_id": "S04_EVIDENCE",
+  "title": "S04 evidence: physical and FX supply constraint on synthetic fixtures (E22-E26) and a national USD-quota scenario",
+  "tapes": [
+    "tapes/e22_mass_balance.json",
+    "tapes/e23_fx_freeze.json",
+    "tapes/e24_disruption.json",
+    "tapes/e25_volume.json",
+    "tapes/e26_payment.json",
+    "tapes/national_usd_quota.json"
+  ]
+}

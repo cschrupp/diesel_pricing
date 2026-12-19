@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "tape_id": "E24_DISRUPTION",
+  "title": "E24: a route outage holds one cargo, a port delay holds another; stockout and unserved litres",
+  "evidence_class": "SYNTHETIC",
+  "start": "2026-12-01",
+  "end": "2026-12-15",
+  "storage_capacity_l": "2000000",
+  "opening_stock": [
+    {
+      "layer_id": "OPEN-IMP",
+      "litres": "300000",
+      "origin": "IMPORTED",
+      "cost_currency": "USD",
+      "cost_per_l": "0.70",
+      "evidence_class": "SYNTHETIC"
+    }
+  ],
+  "opening_cash_bob": "5000000",
+  "opening_cash_usd": "1000000",
+  "routes": [
+    "ROUTE_A",
+    "ROUTE_B"
+  ],
+  "rationing": "PRO_RATA",
+  "fx": {
+    "event_id": "FX0",
+    "on": "2026-12-01",
+    "type": "FX_REGIME",
+    "bob_per_usd": "11.80",
+    "daily_quota_usd": null,
+    "frozen": false,
+    "fee_rate": "0",
+    "provider": "FX_PROVIDER_SYNTH",
+    "evidence_class": "SYNTHETIC",
+    "note": ""
+  },
+  "demand": {
+    "event_id": "D0",
+    "on": "2026-12-01",
+    "type": "DEMAND_RATE",
+    "litres_per_day": "100000",
+    "eligible_share": "0.80",
+    "cash_bob_per_l": "16.41",
+    "evidence_class": "SYNTHETIC",
+    "note": ""
+  },
+  "domestic": {
+    "event_id": "DOM0",
+    "on": "2026-12-01",
+    "type": "DOMESTIC_RATE",
+    "litres_per_day": "20000",
+    "cost_bob_per_l": "9.00",
+    "pay_within_days": 5,
+    "producer": "DOMESTIC_REFINERY_SYNTH",
+    "evidence_class": "SYNTHETIC"
+  },
+  "events": [
+    {
+      "event_id": "A1",
+      "on": "2026-12-01",
+      "type": "ORDER",
+      "lot_id": "A1",
+      "supplier": "SUPPLIER_SYNTH_1",
+      "route": "ROUTE_A",
+      "litres": "400000",
+      "usd_per_l": "0.70",
+      "term": "ON_ARRIVAL",
+      "pay_within_days": 2,
+      "lead_time_days": 5,
+      "evidence_class": "SYNTHETIC"
+    },
+    {
+      "event_id": "B1",
+      "on": "2026-12-01",
+      "type": "ORDER",
+      "lot_id": "B1",
+      "supplier": "SUPPLIER_SYNTH_2",
+      "route": "ROUTE_B",
+      "litres": "300000",
+      "usd_per_l": "0.70",
+      "term": "ON_ARRIVAL",
+      "pay_within_days": 2,
+      "lead_time_days": 7,
+      "evidence_class": "SYNTHETIC"
+    },
+    {
+      "event_id": "CLOSE_A",
+      "on": "2026-12-04",
+      "type": "ROUTE_STATUS",
+      "route": "ROUTE_A",
+      "open": false,
+      "reason": "SYNTHETIC road blockade"
+    },
+    {
+      "event_id": "DELAY_B1",
+      "on": "2026-12-05",
+      "type": "CARGO_DELAY",
+      "lot_id": "B1",
+      "days": 3,
+      "cause": "SYNTHETIC port congestion"
+    },
+    {
+      "event_id": "OPEN_A",
+      "on": "2026-12-09",
+      "type": "ROUTE_STATUS",
+      "route": "ROUTE_A",
+      "open": true,
+      "reason": "SYNTHETIC blockade lifted"
+    }
+  ],
+  "source_note": "A1 due 6 Dec on ROUTE_A, closed 4\u20138 Dec: arrives 9 Dec (3 days late). B1 due 8 Dec, delayed 3 days: arrives 11 Dec. Stock runs out 4 Dec: unserved 20,000 on 4 Dec and 80,000 a day 5\u20138 Dec (340,000)."
+}

@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "tape_id": "NATIONAL_USD_QUOTA",
+  "title": "Scenario: national aggregate December 2026 at 7 M L/day when USD is rationed to 6 M a day",
+  "evidence_class": "ASSUMPTION",
+  "start": "2026-12-01",
+  "end": "2026-12-31",
+  "storage_capacity_l": "120000000",
+  "opening_stock": [
+    {
+      "layer_id": "OPEN-NAT",
+      "litres": "40000000",
+      "origin": "IMPORTED",
+      "cost_currency": "USD",
+      "cost_per_l": "1.3285",
+      "evidence_class": "ASSUMPTION"
+    }
+  ],
+  "opening_cash_bob": "300000000",
+  "opening_cash_usd": "0",
+  "routes": [
+    "ROUTE_A",
+    "ROUTE_B"
+  ],
+  "rationing": "PRO_RATA",
+  "fx": {
+    "event_id": "FX0",
+    "on": "2026-12-01",
+    "type": "FX_REGIME",
+    "bob_per_usd": "12.50",
+    "daily_quota_usd": "6000000",
+    "frozen": false,
+    "fee_rate": "0.005",
+    "provider": "FX_PROVIDER_SYNTH",
+    "evidence_class": "ASSUMPTION",
+    "note": "ASSUMPTION: executable rate and daily quota for the scenario, not an observed BCB or bank figure"
+  },
+  "demand": {
+    "event_id": "D0",
+    "on": "2026-12-01",
+    "type": "DEMAND_RATE",
+    "litres_per_day": "7000000",
+    "eligible_share": "1",
+    "cash_bob_per_l": "16.41",
+    "evidence_class": "ASSUMPTION",
+    "note": "7 M L/day illustrative demand; 16.41 BOB/L is the reported 30 Nov pre-VAT cost used as importer cash"
+  },
+  "domestic": {
+    "event_id": "DOM0",
+    "on": "2026-12-01",
+    "type": "DOMESTIC_RATE",
+    "litres_per_day": "1500000",
+    "cost_bob_per_l": "9.00",
+    "pay_within_days": 15,
+    "producer": "DOMESTIC_REFINERY_SYNTH",
+    "evidence_class": "ASSUMPTION"
+  },
+  "events": [
+    {
+      "event_id": "N1",
+      "on": "2026-12-01",
+      "type": "ORDER",
+      "lot_id": "N1",
+      "supplier": "SUPPLIER_SCENARIO_1",
+      "route": "ROUTE_A",
+      "litres": "25000000",
+      "usd_per_l": "1.3285",
+      "term": "PREPAY",
+      "pay_within_days": 0,
+      "lead_time_days": 7,
+      "evidence_class": "ASSUMPTION"
+    },
+    {
+      "event_id": "N2",
+      "on": "2026-12-05",
+      "type": "ORDER",
+      "lot_id": "N2",
+      "supplier": "SUPPLIER_SCENARIO_2",
+      "route": "ROUTE_B",
+      "litres": "25000000",
+      "usd_per_l": "1.3285",
+      "term": "PREPAY",
+      "pay_within_days": 0,
+      "lead_time_days": 7,
+      "evidence_class": "ASSUMPTION"
+    },
+    {
+      "event_id": "N3",
+      "on": "2026-12-09",
+      "type": "ORDER",
+      "lot_id": "N3",
+      "supplier": "SUPPLIER_SCENARIO_3",
+      "route": "ROUTE_A",
+      "litres": "25000000",
+      "usd_per_l": "1.3285",
+      "term": "PREPAY",
+      "pay_within_days": 0,
+      "lead_time_days": 7,
+      "evidence_class": "ASSUMPTION"
+    },
+    {
+      "event_id": "N4",
+      "on": "2026-12-13",
+      "type": "ORDER",
+      "lot_id": "N4",
+      "supplier": "SUPPLIER_SCENARIO_1",
+      "route": "ROUTE_B",
+      "litres": "25000000",
+      "usd_per_l": "1.3285",
+      "term": "PREPAY",
+      "pay_within_days": 0,
+      "lead_time_days": 7,
+      "evidence_class": "ASSUMPTION"
+    },
+    {
+      "event_id": "N5",
+      "on": "2026-12-17",
+      "type": "ORDER",
+      "lot_id": "N5",
+      "supplier": "SUPPLIER_SCENARIO_2",
+      "route": "ROUTE_A",
+      "litres": "25000000",
+      "usd_per_l": "1.3285",
+      "term": "PREPAY",
+      "pay_within_days": 0,
+      "lead_time_days": 7,
+      "evidence_class": "ASSUMPTION"
+    },
+    {
+      "event_id": "N6",
+      "on": "2026-12-21",
+      "type": "ORDER",
+      "lot_id": "N6",
+      "supplier": "SUPPLIER_SCENARIO_3",
+      "route": "ROUTE_B",
+      "litres": "25000000",
+      "usd_per_l": "1.3285",
+      "term": "PREPAY",
+      "pay_within_days": 0,
+      "lead_time_days": 7,
+      "evidence_class": "ASSUMPTION"
+    },
+    {
+      "event_id": "N7",
+      "on": "2026-12-25",
+      "type": "ORDER",
+      "lot_id": "N7",
+      "supplier": "SUPPLIER_SCENARIO_1",
+      "route": "ROUTE_A",
+      "litres": "25000000",
+      "usd_per_l": "1.3285",
+      "term": "PREPAY",
+      "pay_within_days": 0,
+      "lead_time_days": 7,
+      "evidence_class": "ASSUMPTION"
+    },
+    {
+      "event_id": "N8",
+      "on": "2026-12-29",
+      "type": "ORDER",
+      "lot_id": "N8",
+      "supplier": "SUPPLIER_SCENARIO_2",
+      "route": "ROUTE_B",
+      "litres": "25000000",
+      "usd_per_l": "1.3285",
+      "term": "PREPAY",
+      "pay_within_days": 0,
+      "lead_time_days": 7,
+      "evidence_class": "ASSUMPTION"
+    }
+  ],
+  "source_note": "Illustration only: 7 M L/day demand, 1.5 M L/day domestic output, 40 M L opening stock, eight prepaid 25 M L cargoes at 1.3285 USD/L (15.61 BOB/L landed at 11.75 from the reported 30 Nov build-up), USD quota 6 M/day at 12.50. Importer BOB cash stays large; the USD quota decides when cargo leaves."
+}
