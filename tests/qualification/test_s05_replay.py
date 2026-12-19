@@ -313,3 +313,10 @@ def test_quote_type_is_strict():
     with pytest.raises(ValueError):
         Quote.model_validate({"role": "BENCHMARK", "period": "2027-01-05", "value": "-1",
                               "available_at": "2027-01-06T12:00:00Z"})
+
+
+def test_committed_evidence_matches(report):
+    """The committed report.json is this plan's report, field by field (only generated_at differs)."""
+    committed = json.loads((EVIDENCE / report["run_id"] / "report.json").read_text())
+    committed.pop("generated_at")
+    assert committed == json.loads(json.dumps(report, sort_keys=True))
