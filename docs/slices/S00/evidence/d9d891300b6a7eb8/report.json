@@ -1,0 +1,211 @@
+{
+  "checks": [
+    {
+      "check": "legacy v0.1 tests pass",
+      "expected": 9,
+      "id": "E01.tests",
+      "observed": 9,
+      "passed": true
+    },
+    {
+      "check": "unique policies reproduced",
+      "expected": 8,
+      "id": "E01.policies",
+      "observed": 8,
+      "passed": true
+    },
+    {
+      "check": "policy grid rows",
+      "expected": 90,
+      "id": "E01.grid",
+      "observed": 90,
+      "passed": true
+    },
+    {
+      "check": "nondominated grid rows (audit)",
+      "expected": 64,
+      "id": "E01.pareto",
+      "observed": 64,
+      "passed": true
+    },
+    {
+      "check": "forecast evaluation origins",
+      "expected": 183,
+      "id": "E01.forecast",
+      "observed": 183,
+      "passed": true
+    },
+    {
+      "check": "monthly observations",
+      "expected": 243,
+      "id": "E01.observations",
+      "observed": 243,
+      "passed": true
+    },
+    {
+      "check": "baseline_metrics.csv within atol=1e-09, rtol=1e-09",
+      "expected": true,
+      "id": "E01.diff.baseline_metrics.csv",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "policy_grid.csv within atol=1e-09, rtol=1e-09",
+      "expected": true,
+      "id": "E01.diff.policy_grid.csv",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "forecast_scores.csv within atol=1e-09, rtol=1e-09",
+      "expected": true,
+      "id": "E01.diff.forecast_scores.csv",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "legacy tree unchanged by test and run",
+      "expected": true,
+      "id": "E01.inputs_unchanged",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "v0.1 registry duplicates (finding A01)",
+      "expected": [
+        "risk_guard"
+      ],
+      "id": "E02.legacy_duplicates",
+      "observed": [
+        "risk_guard"
+      ],
+      "passed": true
+    },
+    {
+      "check": "successor registry rejects v0.1 duplicate",
+      "expected": true,
+      "id": "E02.successor_rejects",
+      "observed": true,
+      "passed": true
+    },
+    {
+      "check": "successor registry matches unique v0.1 policies",
+      "expected": [
+        "adaptive",
+        "anchor_adaptive",
+        "fixed_cap",
+        "instant_benchmark",
+        "moving_average",
+        "pass_through",
+        "risk_guard",
+        "tax_holiday"
+      ],
+      "id": "E02.successor_ids",
+      "observed": [
+        "adaptive",
+        "anchor_adaptive",
+        "fixed_cap",
+        "instant_benchmark",
+        "moving_average",
+        "pass_through",
+        "risk_guard",
+        "tax_holiday"
+      ],
+      "passed": true
+    }
+  ],
+  "claim": "Reproduction of v0.1 against its own saved outputs; not independent validation or policy qualification.",
+  "counts": {
+    "first_observation": "2006-06",
+    "forecast_origins": 183,
+    "grid_rows": 90,
+    "labels": {
+      "adaptive": "Adaptive cap + levy",
+      "anchor_adaptive": "Long-term anchor + adaptive cap",
+      "fixed_cap": "Fixed cap + levy",
+      "instant_benchmark": "Instant full-cost benchmark (oracle)",
+      "moving_average": "3-month moving average",
+      "pass_through": "Monthly pass-through (lagged)",
+      "risk_guard": "Stress-buffer reserve guard",
+      "tax_holiday": "12-month VAT holiday"
+    },
+    "last_observation": "2026-08",
+    "observations": 243,
+    "pareto_rows": 64,
+    "registry_entries": [
+      "instant_benchmark",
+      "pass_through",
+      "moving_average",
+      "fixed_cap",
+      "adaptive",
+      "anchor_adaptive",
+      "risk_guard",
+      "risk_guard",
+      "tax_holiday"
+    ],
+    "scenario_shape": [
+      3000,
+      36
+    ],
+    "unique_policies": [
+      "instant_benchmark",
+      "pass_through",
+      "moving_average",
+      "fixed_cap",
+      "adaptive",
+      "anchor_adaptive",
+      "risk_guard",
+      "tax_holiday"
+    ]
+  },
+  "diffs": {
+    "baseline_metrics.csv": {
+      "columns_match": true,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "passed": true,
+      "problem_count": 0,
+      "problems": [],
+      "rows_expected": 8,
+      "rows_observed": 8,
+      "values_compared": 96,
+      "worst": null
+    },
+    "forecast_scores.csv": {
+      "columns_match": true,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "passed": true,
+      "problem_count": 0,
+      "problems": [],
+      "rows_expected": 3,
+      "rows_observed": 3,
+      "values_compared": 6,
+      "worst": null
+    },
+    "policy_grid.csv": {
+      "columns_match": true,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "passed": true,
+      "problem_count": 0,
+      "problems": [],
+      "rows_expected": 90,
+      "rows_observed": 90,
+      "values_compared": 1170,
+      "worst": null
+    }
+  },
+  "legacy_tests": {
+    "errors": 0,
+    "failures": 0,
+    "passed": 9,
+    "returncode": 0,
+    "skipped": 0,
+    "stderr_tail": "",
+    "stdout_tail": ".........                                                                [100%]\n9 passed in 1.66s\n",
+    "tests": 9
+  },
+  "run_id": "d9d891300b6a7eb8",
+  "status": "PASS"
+}

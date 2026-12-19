@@ -1,0 +1,44 @@
+{
+  "archive": {
+    "file": "Bolivia_Diesel_Lab_v0.1.zip",
+    "members": 11,
+    "sha256": "da183314821793a08504306b7097fcf8795e5eff2e9fa581bcc180ce2cb109fd"
+  },
+  "created_utc": "2026-12-19T06:23:42Z",
+  "environment": {
+    "implementation": "CPython",
+    "machine": "x86_64",
+    "packages": {
+      "bdpl": "0.0.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pydantic": "2.14.4",
+      "pytest": "9.2.0"
+    },
+    "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+    "python": "3.14.10"
+  },
+  "input_digest": "d9d891300b6a7eb83711838cffca0adf51ef5ae7e0e1bebc07d165203c6ceb3d",
+  "run_id": "d9d891300b6a7eb8",
+  "runner_sha256": "b9d573be3729e8ccb13af40a00c666a64470ace932f18375f719bf25d5a1c5fc",
+  "schema_version": 1,
+  "slice": "S00",
+  "spec": {
+    "atol": 1e-09,
+    "expected": {
+      "forecast_origins": 183,
+      "grid_rows": 90,
+      "legacy_tests_passed": 9,
+      "observations": 243,
+      "pareto_rows": 64,
+      "registry_entries": 9,
+      "unique_policies": 8
+    },
+    "experiment": "v0.1-default-export",
+    "forecast_min_train": 60,
+    "months": 36,
+    "paths": 3000,
+    "rtol": 1e-09,
+    "seed": 42
+  }
+}

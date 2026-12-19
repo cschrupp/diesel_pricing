@@ -9,3 +9,4 @@ docs/communications/** -text
 docs/prototype/** -text
 # Preserve legacy archive bytes exactly.
 legacy/** -text
+docs/slices/S00/evidence/** -text

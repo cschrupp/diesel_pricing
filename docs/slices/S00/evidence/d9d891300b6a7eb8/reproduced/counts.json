@@ -1,0 +1,43 @@
+{
+  "first_observation": "2006-06",
+  "forecast_origins": 183,
+  "grid_rows": 90,
+  "labels": {
+    "adaptive": "Adaptive cap + levy",
+    "anchor_adaptive": "Long-term anchor + adaptive cap",
+    "fixed_cap": "Fixed cap + levy",
+    "instant_benchmark": "Instant full-cost benchmark (oracle)",
+    "moving_average": "3-month moving average",
+    "pass_through": "Monthly pass-through (lagged)",
+    "risk_guard": "Stress-buffer reserve guard",
+    "tax_holiday": "12-month VAT holiday"
+  },
+  "last_observation": "2026-08",
+  "observations": 243,
+  "pareto_rows": 64,
+  "registry_entries": [
+    "instant_benchmark",
+    "pass_through",
+    "moving_average",
+    "fixed_cap",
+    "adaptive",
+    "anchor_adaptive",
+    "risk_guard",
+    "risk_guard",
+    "tax_holiday"
+  ],
+  "scenario_shape": [
+    3000,
+    36
+  ],
+  "unique_policies": [
+    "instant_benchmark",
+    "pass_through",
+    "moving_average",
+    "fixed_cap",
+    "adaptive",
+    "anchor_adaptive",
+    "risk_guard",
+    "tax_holiday"
+  ]
+}

@@ -1,6 +1,7 @@
 # Documentation index
 
 - [G0 acceptance record](design/G0/G0_REVIEW.md): R2 + R2-A1 accepted with explicit residuals; S00 only.
+- [S00 baseline custody](slices/S00/README.md): v0.1 reproduction CLI, evidence, migration recommendation.
 
 - [R2-A1 candidate amendment](design/R2-A1/README.md): Chávez benchmark, R40, consolidated evaluation and staging inventories. Read alongside unchanged R2.
 
@@ -16,5 +17,5 @@
 The R1 and R2 review payloads are preserved byte for byte. Their original
 SHA256SUMS files cover only the respective original review payloads. The
 Spanish full translation is an additional companion and is not part of the
-original R2 manifest. Prototype source, data and generated outputs are not
-imported by this scaffold; custody of the prototype is reserved for S00.
+original R2 manifest. The v0.1 prototype archive is held unmodified in `legacy/v0.1/` (S00); it is
+not unpacked into the source tree.

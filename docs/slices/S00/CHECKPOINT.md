@@ -1,0 +1,22 @@
+# S00 checkpoint
+
+Updated 2026-12-19. Branch `claude/project-thread-kxvulz`; G0 accepted, S00 the only authorized slice.
+
+## Done
+- v0.1 archive in custody under `legacy/v0.1/` with member manifest.
+- `bdpl reproduce` CLI and `bdpl.baseline` (custody, registry, reproduce); 43 tests pass.
+- Author evidence run `d9d891300b6a7eb8`: PASS, bit-identical outputs. See EVIDENCE.md.
+- Migration recommendation in MIGRATION.md.
+
+## Open (needs a person)
+- Independent review of S00 (scientific/reproducibility reviewer) and the owner's S00 acceptance record.
+- Owner selects the migration strategy (MIGRATION.md).
+- Merge of the S00 PR. No automatic merges.
+
+## Not authorized
+S01 and later slices; real Beads backlog; publication beyond this public repo.
+
+## Resume
+`git fetch origin && git switch claude/project-thread-kxvulz` (or `main` after merge),
+`uv sync --locked`, `uv run pytest`, `uv run python -m bdpl reproduce --out /tmp/runs`.
+Expect run ID `d9d891300b6a7eb8` while the runner, spec and archive are unchanged.
