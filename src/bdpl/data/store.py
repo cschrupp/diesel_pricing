@@ -42,6 +42,7 @@ class RawStore:
         retrieved_from: str,
         access: Access,
         binding: SnapshotBinding | None = None,
+        derived_from: str | None = None,
         note: str = "",
     ) -> RawManifest:
         """Store bytes once. Re-ingesting identical bytes returns the existing manifest."""
@@ -63,6 +64,7 @@ class RawStore:
             access=access,
             ingest_code_version=__version__,
             binding=binding,
+            derived_from=derived_from,
             note=note,
         )
         if not blob.exists():

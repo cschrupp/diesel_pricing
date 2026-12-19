@@ -43,9 +43,14 @@ def _report(args: argparse.Namespace) -> int:
 
 
 def _acquire(args: argparse.Namespace) -> int:
-    from bdpl.data.acquire import acquire_fred
+    import urllib.error
 
-    m = acquire_fred(args.fred_id, catalogue=load_catalogue(args.catalogue), store=RawStore(args.store))
+    from bdpl.data.acquire import AcquisitionError, acquire_fred
+
+    try:
+        m = acquire_fred(args.fred_id, catalogue=load_catalogue(args.catalogue), store=RawStore(args.store))
+    except (AcquisitionError, urllib.error.URLError, OSError, KeyError) as exc:
+        return _err("ACQUISITION_FAILED", str(exc), 1)
     print(m.model_dump_json(indent=2))
     return 0
 

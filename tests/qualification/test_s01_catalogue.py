@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from bdpl.__main__ import main
-from bdpl.data.acquire import acquire_fred
+from bdpl.data.acquire import AcquisitionError, acquire_fred
 from bdpl.data.catalogue import CatalogueError, build_report, load, load_catalogue, report_digest, write_report
 from bdpl.data.contracts import Acquisition, EvidenceClass, VintageMode
 from bdpl.data.store import RawStore
@@ -75,15 +75,37 @@ def test_e04_blocked_offline(loaded):
     assert rec["status"] == "BLOCKED" and "REFERENCED" in rec["blocked_reason"]
 
 
-def fake_fred(change: dict[str, str] | None = None, missing: tuple[str, ...] = ()):
-    """A FRED-shaped CSV built from the fixture, with chosen synthetic edits."""
+def fake_fred(change: dict[str, str] | None = None, missing: tuple[str, ...] = (), series_id="MDFUELUSGULF",
+              units="Dollars per Gallon", drop_tail=0):
+    """A FRED-table-shaped HTML page built from the fixture, with chosen synthetic edits."""
     rows = FIXTURE.read_text().splitlines()[1:]
-    out = ["observation_date,MDFUELUSGULF"]
-    for r in rows:
+    meta = (f'<table><tbody><tr><th scope="row">Series ID</th><td>{series_id}</td></tr>'
+            f'<tr><th scope="row">Units</th><td>{units}</td></tr>'
+            '<tr><th scope="row">Date Range</th><td>2006-06-01 to 2026-09-01</td></tr>'
+            '<tr><th scope="row">Last Updated</th><td>2026-09-02 12:17 PM CDT</td></tr></tbody></table>')
+    body = ['<table><thead><tr><th scope="col">DATE</th><th scope="col">VALUE</th></tr></thead><tbody>']
+    extra = []
+    for i, r in enumerate([*rows, "2026-09-01,4.000"][:drop_tail or None]):
         d, v = r.split(",")
-        out.append(f"{d},{'' if d in missing else (change or {}).get(d, v)}")
-    out.append("2026-09-01,4.000")
-    return ("\n".join(out) + "\n").encode()
+        v = "" if d in missing else (change or {}).get(d, v)
+        if i < 200:
+            body.append(f'<tr><th scope="row" class="pe-5">{d}</th><td class="pe-5">{v}</td></tr>')
+        else:  # like FRED: rows past the first page in a hidden div
+            extra.append(f"#{d}|{v}")
+    body.append('</tbody></table><div id="extra-rows" style="display:none">' + "\n".join(extra) + "</div>")
+    return f"<html><body>{meta}{''.join(body)}</body></html>".encode()
+
+
+@pytest.mark.parametrize("kw, message", [
+    ({"series_id": "DDFUELUSGULF"}, "expected 'MDFUELUSGULF'"),
+    ({"units": "Dollars per Barrel"}, "units"),
+    ({"drop_tail": -1}, "do not span Date Range"),  # truncated page
+])
+def test_acquisition_fails_closed_on_unexpected_page(tmp_path, kw, message):
+    with pytest.raises(AcquisitionError, match=message):
+        acquire_fred("MDFUELUSGULF", catalogue=load_catalogue(CAT), store=RawStore(tmp_path),
+                     fetch=lambda url: fake_fred(**kw))
+    assert RawStore(tmp_path).manifests() == []
 
 
 def test_e04_acquired_reference_reconciles_and_lists_each_difference(tmp_path):
@@ -91,7 +113,10 @@ def test_e04_acquired_reference_reconciles_and_lists_each_difference(tmp_path):
     clock = lambda: datetime(2026, 12, 19, 15, tzinfo=UTC)  # noqa: E731
     m = acquire_fred("MDFUELUSGULF", catalogue=load_catalogue(CAT), store=store,
                      fetch=lambda url: fake_fred({"2022-06-01": "4.300"}, missing=("2008-01-01",)), now=clock)
-    assert m.retrieved_from.endswith("id=MDFUELUSGULF") and m.binding.vintage == "FRED-MDFUELUSGULF-20261219T150000Z"
+    assert m.retrieved_from == "https://fred.stlouisfed.org/data/MDFUELUSGULF"
+    assert m.binding.vintage == "FRED-MDFUELUSGULF-20261219T150000Z"
+    page = RawStore(tmp_path / "raw").manifest(m.derived_from)
+    assert page.media_type == "text/html" and page.binding is None and "2026-09-02" in page.note
     loaded = load(CAT, repo_root=ROOT, store=tmp_path / "raw")
     assert loaded.sources["FRED_MDFUELUSGULF"].acquisition is Acquisition.ARCHIVED
     report = build_report(loaded)

@@ -28,9 +28,10 @@ jobs:
           sha256sum data/fixtures/v01_diesel_monthly_proxy.csv
           uv run --locked pytest -q tests/unit/test_data_*.py tests/qualification/test_s01_catalogue.py
           uv run --locked python -m bdpl data --store s01-empty-store report --out s01-output
-          committed="$(ls docs/slices/S01/evidence)"
-          test -d "s01-output/$committed"   # same inputs and code give the committed run ID
-          (cd "docs/slices/S01/evidence/$committed" && sha256sum -c SHA256SUMS)
+          run_id="$(ls s01-output)"
+          # Same catalogue, fixture and code must give the committed offline run ID.
+          test -d "docs/slices/S01/evidence/$run_id"
+          for d in docs/slices/S01/evidence/*/; do (cd "$d" && sha256sum -c SHA256SUMS); done
       - name: Upload report
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

@@ -130,6 +130,7 @@ class RawManifest(_Frozen):
     access: Access
     ingest_code_version: str
     binding: SnapshotBinding | None = None
+    derived_from: Sha256 | None = None  # raw blob this one was deterministically extracted from
     note: str = ""
 
 
