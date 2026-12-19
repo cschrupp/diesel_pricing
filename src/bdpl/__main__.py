@@ -1,4 +1,4 @@
-"""BDPL command line: ``status`` (default), ``reproduce`` (S00), ``data`` (S01) and ``price`` (S02)."""
+"""BDPL command line: ``status`` (default), ``reproduce`` (S00), ``data`` (S01), ``price`` (S02) and ``ledger`` (S03)."""
 
 from __future__ import annotations
 
@@ -99,6 +99,23 @@ def _add_price(sub: argparse._SubParsersAction) -> None:
     ws.add_argument("--dry-run", action="store_true", help="print the report instead of writing a run")
 
 
+def _add_ledger(sub: argparse._SubParsersAction) -> None:
+    from bdpl.data.catalogue import DEFAULT_CATALOGUE, DEFAULT_STORE
+    from bdpl.ledger.runner import DEFAULT_PLAN
+
+    led = sub.add_parser("ledger", help="S03: fund settlement, BOB/USD cash, claims, fiscal bridge and audit")
+    led.add_argument("--catalogue", type=Path, default=DEFAULT_CATALOGUE)
+    led.add_argument("--store", type=Path, default=DEFAULT_STORE, help="local raw snapshot store (git-ignored)")
+    lsub = led.add_subparsers(dest="ledger_command", required=True)
+    one = lsub.add_parser("tape", help="settle one tape with explicit costs (JSON on stdout, nothing written)")
+    one.add_argument("file", type=Path)
+    one.add_argument("--full", action="store_true", help="print the full book instead of a summary")
+    rn = lsub.add_parser("run", help="run a ledger plan: S02 prices + tapes -> cash ladder, NAV, claims, fiscal bridge")
+    rn.add_argument("plan", type=Path, nargs="?", default=DEFAULT_PLAN)
+    rn.add_argument("--out", type=Path, default=Path("experiments/runs/s03"), help="run root (never overwritten)")
+    rn.add_argument("--dry-run", action="store_true", help="print the report instead of writing a run")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="bdpl", description=__doc__)
     sub = parser.add_subparsers(dest="command")
@@ -109,6 +126,7 @@ def main(argv: list[str] | None = None) -> int:
     rep.add_argument("--out", type=Path, default=DEFAULT_OUT, help="run records root (never overwritten)")
     _add_data(sub)
     _add_price(sub)
+    _add_ledger(sub)
     args = parser.parse_args(argv)
     if args.command == "reproduce":
         return _reproduce(args)
@@ -118,6 +136,10 @@ def main(argv: list[str] | None = None) -> int:
         from bdpl.pricing import cli as price_cli
 
         return price_cli.run(args)
+    if args.command == "ledger":
+        from bdpl.ledger import cli as ledger_cli
+
+        return ledger_cli.run(args)
     print(ProjectStatus().model_dump_json(indent=2))
     return 0
 

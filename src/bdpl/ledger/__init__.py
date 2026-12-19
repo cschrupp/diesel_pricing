@@ -1,1 +1,1 @@
-"""Financial settlement and inventory. Reserved for approved R2 slices."""
+"""S03 settlement: inter-entity journal, claims, BOB/USD cash, FX, collateral, credit and fiscal bridge."""

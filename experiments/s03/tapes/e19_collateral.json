@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "tape_id": "E19_COLLATERAL",
+  "title": "E19: the same USD claimed by a margin call and a supplier invoice",
+  "evidence_class": "SYNTHETIC",
+  "start": "2026-12-01",
+  "end": "2026-12-31",
+  "mark": {
+    "event_id": "MARK0",
+    "on": "2026-12-01",
+    "type": "FX_MARK",
+    "bob_per_usd": "11.75",
+    "kind": "REFERENCE",
+    "evidence_class": "REPORTED_CLAIM",
+    "source_ref": "Reference FX of the reported 30 Nov 2026 calibration (S02 residual: BCB series not acquired)"
+  },
+  "events": [
+    {
+      "event_id": "OPEN_T",
+      "on": "2026-12-01",
+      "type": "OPENING",
+      "entity": "TREASURY",
+      "currency": "USD",
+      "amount": "2000000"
+    },
+    {
+      "event_id": "SEED",
+      "on": "2026-12-01",
+      "type": "CAPITAL_INJECTION",
+      "currency": "USD",
+      "amount": "1000000",
+      "authorization": "SYNTHETIC: reserve inception for the test fixture"
+    },
+    {
+      "event_id": "CALL1",
+      "on": "2026-12-05",
+      "type": "COLLATERAL_CALL",
+      "entity": "FUND",
+      "currency": "USD",
+      "amount": "600000",
+      "counterparty": "CLEARING_BROKER_SYNTH"
+    },
+    {
+      "event_id": "INV1",
+      "on": "2026-12-06",
+      "type": "PURCHASE",
+      "entity": "FUND",
+      "supplier": "SUPPLIER_SYNTH",
+      "currency": "USD",
+      "net_amount": "700000",
+      "input_vat_bob": "0",
+      "due": "2026-12-10"
+    },
+    {
+      "event_id": "REL1",
+      "on": "2026-12-15",
+      "type": "COLLATERAL_RELEASE",
+      "entity": "FUND",
+      "currency": "USD",
+      "amount": "600000",
+      "counterparty": "CLEARING_BROKER_SYNTH"
+    }
+  ],
+  "source_note": "1,000,000 USD; 600,000 posted as margin on 5 Dec leaves 400,000 unrestricted; the 700,000 invoice due 10 Dec is short 300,000 until the release on 15 Dec."
+}

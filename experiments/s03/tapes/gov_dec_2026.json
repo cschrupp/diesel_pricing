@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "tape_id": "GOV_DEC_2026",
+  "title": "Posted Bs 18.86 against the government's reported 16.41 net cost, four weeks at 7 M L/day",
+  "evidence_class": "ASSUMPTION",
+  "start": "2026-12-01",
+  "end": "2027-01-31",
+  "mark": {
+    "event_id": "MARK0",
+    "on": "2026-12-01",
+    "type": "FX_MARK",
+    "bob_per_usd": "11.75",
+    "kind": "REFERENCE",
+    "evidence_class": "REPORTED_CLAIM",
+    "source_ref": "Reference FX of the reported 30 Nov 2026 calibration (S02 residual: BCB series not acquired)"
+  },
+  "events": [
+    {
+      "event_id": "OPEN_T",
+      "on": "2026-12-01",
+      "type": "OPENING",
+      "entity": "TREASURY",
+      "currency": "BOB",
+      "amount": "10000000"
+    },
+    {
+      "event_id": "OPEN_I",
+      "on": "2026-12-01",
+      "type": "OPENING",
+      "entity": "IMPORTER",
+      "currency": "BOB",
+      "amount": "50000000"
+    },
+    {
+      "event_id": "SEED",
+      "on": "2026-12-01",
+      "type": "CAPITAL_INJECTION",
+      "currency": "BOB",
+      "amount": "5000000",
+      "authorization": "SYNTHETIC: reserve inception for the test fixture"
+    },
+    {
+      "event_id": "WK1",
+      "on": "2026-12-07",
+      "type": "SALE",
+      "litres": "49000000",
+      "pump_price_bob_per_l": "18.86",
+      "settlement_lag_days": 7,
+      "cost_ref": "GOV_2026_11_30"
+    },
+    {
+      "event_id": "WK2",
+      "on": "2026-12-14",
+      "type": "SALE",
+      "litres": "49000000",
+      "pump_price_bob_per_l": "18.86",
+      "settlement_lag_days": 7,
+      "cost_ref": "GOV_2026_11_30"
+    },
+    {
+      "event_id": "WK3",
+      "on": "2026-12-21",
+      "type": "SALE",
+      "litres": "49000000",
+      "pump_price_bob_per_l": "18.86",
+      "settlement_lag_days": 7,
+      "cost_ref": "GOV_2026_11_30"
+    },
+    {
+      "event_id": "WK4",
+      "on": "2026-12-28",
+      "type": "SALE",
+      "litres": "49000000",
+      "pump_price_bob_per_l": "18.86",
+      "settlement_lag_days": 7,
+      "cost_ref": "GOV_2026_11_30"
+    },
+    {
+      "event_id": "V_DEC",
+      "on": "2026-12-31",
+      "type": "VAT_DECLARATION",
+      "period_end": "2026-12-31",
+      "due": "2027-01-20"
+    }
+  ],
+  "source_note": "Volumes illustrative (7 M L/day, R2 baseline). Cost and VAT rule from S02 sheet GOV_2026_11_30 (REPORTED, tax ASSUMED \u2192 SCENARIO). J per litre = 18.86 \u2212 2.4518 \u2212 16.41 = \u22120.0018: the two-decimal rounding of 18.862068\u2026 leaves the fund paying 0.0018 BOB/L. IEHD excluded."
+}

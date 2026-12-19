@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "tape_id": "E15_JOURNAL",
+  "title": "E15: known sales, VAT, settlement lag and claims in both directions",
+  "evidence_class": "SYNTHETIC",
+  "start": "2026-12-01",
+  "end": "2027-01-20",
+  "mark": {
+    "event_id": "MARK0",
+    "on": "2026-12-01",
+    "type": "FX_MARK",
+    "bob_per_usd": "11.75",
+    "kind": "REFERENCE",
+    "evidence_class": "REPORTED_CLAIM",
+    "source_ref": "Reference FX of the reported 30 Nov 2026 calibration (S02 residual: BCB series not acquired)"
+  },
+  "events": [
+    {
+      "event_id": "OPEN_T",
+      "on": "2026-12-01",
+      "type": "OPENING",
+      "entity": "TREASURY",
+      "currency": "BOB",
+      "amount": "10000000"
+    },
+    {
+      "event_id": "OPEN_I",
+      "on": "2026-12-01",
+      "type": "OPENING",
+      "entity": "IMPORTER",
+      "currency": "BOB",
+      "amount": "1000000"
+    },
+    {
+      "event_id": "SEED",
+      "on": "2026-12-01",
+      "type": "CAPITAL_INJECTION",
+      "currency": "BOB",
+      "amount": "2000000",
+      "authorization": "SYNTHETIC: reserve inception for the test fixture"
+    },
+    {
+      "event_id": "S1",
+      "on": "2026-12-02",
+      "type": "SALE",
+      "litres": "1000000",
+      "pump_price_bob_per_l": "18.86",
+      "settlement_lag_days": 5,
+      "compensated_cost_bob_per_l": "15.00",
+      "vat_rate": "0.13",
+      "cost_evidence": "SYNTHETIC"
+    },
+    {
+      "event_id": "P1",
+      "on": "2026-12-02",
+      "type": "PURCHASE",
+      "entity": "IMPORTER",
+      "supplier": "SUPPLIER_SYNTH",
+      "currency": "BOB",
+      "net_amount": "30000000",
+      "input_vat_bob": "3900000",
+      "due": "2026-12-20"
+    },
+    {
+      "event_id": "S2",
+      "on": "2026-12-03",
+      "type": "SALE",
+      "litres": "1000000",
+      "pump_price_bob_per_l": "18.86",
+      "settlement_lag_days": 5,
+      "compensated_cost_bob_per_l": "17.50",
+      "vat_rate": "0.13",
+      "cost_evidence": "SYNTHETIC"
+    },
+    {
+      "event_id": "V1",
+      "on": "2026-12-31",
+      "type": "VAT_DECLARATION",
+      "period_end": "2026-12-31",
+      "due": "2027-01-15"
+    }
+  ],
+  "source_note": "Round synthetic numbers for an independent hand ledger. J1 = 1e6 \u00d7 (18.86 \u2212 2.4518 \u2212 15.00) = +1,408,200 owed to the fund; J2 = 1e6 \u00d7 (18.86 \u2212 2.4518 \u2212 17.50) = \u22121,091,800 owed by the fund."
+}
