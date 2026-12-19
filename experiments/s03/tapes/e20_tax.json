@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "tape_id": "E20_TAX",
+  "title": "E20: gross VAT, input credits carried forward and the treasury's cash lag",
+  "evidence_class": "SYNTHETIC",
+  "start": "2026-11-01",
+  "end": "2027-01-31",
+  "mark": {
+    "event_id": "MARK0",
+    "on": "2026-11-01",
+    "type": "FX_MARK",
+    "bob_per_usd": "11.75",
+    "kind": "REFERENCE",
+    "evidence_class": "REPORTED_CLAIM",
+    "source_ref": "Reference FX of the reported 30 Nov 2026 calibration (S02 residual: BCB series not acquired)"
+  },
+  "events": [
+    {
+      "event_id": "OPEN_T",
+      "on": "2026-11-01",
+      "type": "OPENING",
+      "entity": "TREASURY",
+      "currency": "BOB",
+      "amount": "1000000"
+    },
+    {
+      "event_id": "OPEN_I",
+      "on": "2026-11-01",
+      "type": "OPENING",
+      "entity": "IMPORTER",
+      "currency": "BOB",
+      "amount": "40000000"
+    },
+    {
+      "event_id": "SEED",
+      "on": "2026-11-01",
+      "type": "CAPITAL_INJECTION",
+      "currency": "BOB",
+      "amount": "100000",
+      "authorization": "SYNTHETIC: reserve inception for the test fixture"
+    },
+    {
+      "event_id": "S_NOV",
+      "on": "2026-11-10",
+      "type": "SALE",
+      "litres": "1000000",
+      "pump_price_bob_per_l": "18.86",
+      "settlement_lag_days": 5,
+      "compensated_cost_bob_per_l": "16.41",
+      "vat_rate": "0.13",
+      "cost_evidence": "SYNTHETIC"
+    },
+    {
+      "event_id": "P_NOV",
+      "on": "2026-11-12",
+      "type": "PURCHASE",
+      "entity": "IMPORTER",
+      "supplier": "SUPPLIER_SYNTH",
+      "currency": "BOB",
+      "net_amount": "20000000",
+      "input_vat_bob": "3000000",
+      "due": "2026-11-30"
+    },
+    {
+      "event_id": "V_NOV",
+      "on": "2026-12-05",
+      "type": "VAT_DECLARATION",
+      "period_end": "2026-11-30",
+      "due": "2026-12-20"
+    },
+    {
+      "event_id": "S_DEC",
+      "on": "2026-12-10",
+      "type": "SALE",
+      "litres": "1000000",
+      "pump_price_bob_per_l": "18.86",
+      "settlement_lag_days": 5,
+      "compensated_cost_bob_per_l": "16.41",
+      "vat_rate": "0.13",
+      "cost_evidence": "SYNTHETIC"
+    },
+    {
+      "event_id": "P_DEC",
+      "on": "2026-12-12",
+      "type": "PURCHASE",
+      "entity": "IMPORTER",
+      "supplier": "SUPPLIER_SYNTH",
+      "currency": "BOB",
+      "net_amount": "10000000",
+      "input_vat_bob": "1500000",
+      "due": "2026-12-31"
+    },
+    {
+      "event_id": "V_DEC",
+      "on": "2027-01-05",
+      "type": "VAT_DECLARATION",
+      "period_end": "2026-12-31",
+      "due": "2027-01-20"
+    }
+  ],
+  "source_note": "November credits (3,000,000) exceed output VAT (2,451,800): nothing is paid and 548,200 carries forward. December: 2,451,800 \u2212 (1,500,000 + 548,200) = 403,600 paid on 20 Jan."
+}

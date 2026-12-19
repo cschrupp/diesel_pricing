@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "tape_id": "E21_TIMING",
+  "title": "E21: mid-month shortfall cured by a later receipt",
+  "evidence_class": "SYNTHETIC",
+  "start": "2026-12-01",
+  "end": "2026-12-31",
+  "mark": {
+    "event_id": "MARK0",
+    "on": "2026-12-01",
+    "type": "FX_MARK",
+    "bob_per_usd": "11.75",
+    "kind": "REFERENCE",
+    "evidence_class": "REPORTED_CLAIM",
+    "source_ref": "Reference FX of the reported 30 Nov 2026 calibration (S02 residual: BCB series not acquired)"
+  },
+  "events": [
+    {
+      "event_id": "OPEN_T",
+      "on": "2026-12-01",
+      "type": "OPENING",
+      "entity": "TREASURY",
+      "currency": "BOB",
+      "amount": "5000000"
+    },
+    {
+      "event_id": "OPEN_I",
+      "on": "2026-12-01",
+      "type": "OPENING",
+      "entity": "IMPORTER",
+      "currency": "BOB",
+      "amount": "1000000"
+    },
+    {
+      "event_id": "SEED",
+      "on": "2026-12-01",
+      "type": "CAPITAL_INJECTION",
+      "currency": "BOB",
+      "amount": "1000000",
+      "authorization": "SYNTHETIC: reserve inception for the test fixture"
+    },
+    {
+      "event_id": "S_POS",
+      "on": "2026-12-01",
+      "type": "SALE",
+      "litres": "1000000",
+      "pump_price_bob_per_l": "18.86",
+      "settlement_lag_days": 19,
+      "compensated_cost_bob_per_l": "15.00",
+      "vat_rate": "0.13",
+      "cost_evidence": "SYNTHETIC"
+    },
+    {
+      "event_id": "S_NEG",
+      "on": "2026-12-02",
+      "type": "SALE",
+      "litres": "1000000",
+      "pump_price_bob_per_l": "18.86",
+      "settlement_lag_days": 13,
+      "compensated_cost_bob_per_l": "17.50",
+      "vat_rate": "0.13",
+      "cost_evidence": "SYNTHETIC"
+    }
+  ],
+  "source_note": "J = \u22121,091,800 due 15 Dec against 1,000,000 cash: 91,800 unpaid 15\u201319 Dec. J = +1,408,200 arrives 20 Dec and cures it; the month ends with positive NAV and no arrears, and the shortfall stays on record."
+}

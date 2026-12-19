@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "tape_id": "E18_FX",
+  "title": "E18: USD purchase and sale with fees, then a mark change",
+  "evidence_class": "SYNTHETIC",
+  "start": "2026-12-01",
+  "end": "2026-12-31",
+  "mark": {
+    "event_id": "MARK0",
+    "on": "2026-12-01",
+    "type": "FX_MARK",
+    "bob_per_usd": "11.75",
+    "kind": "REFERENCE",
+    "evidence_class": "REPORTED_CLAIM",
+    "source_ref": "Reference FX of the reported 30 Nov 2026 calibration (S02 residual: BCB series not acquired)"
+  },
+  "events": [
+    {
+      "event_id": "OPEN_T",
+      "on": "2026-12-01",
+      "type": "OPENING",
+      "entity": "TREASURY",
+      "currency": "BOB",
+      "amount": "10000000"
+    },
+    {
+      "event_id": "SEED",
+      "on": "2026-12-01",
+      "type": "CAPITAL_INJECTION",
+      "currency": "BOB",
+      "amount": "5000000",
+      "authorization": "SYNTHETIC: reserve inception for the test fixture"
+    },
+    {
+      "event_id": "FX1",
+      "on": "2026-12-02",
+      "type": "FX_TRADE",
+      "entity": "FUND",
+      "buy": "USD",
+      "usd_amount": "100000",
+      "bob_per_usd": "11.80",
+      "fee_bob": "1180",
+      "provider": "FX_PROVIDER_SYNTH"
+    },
+    {
+      "event_id": "MARK1",
+      "on": "2026-12-10",
+      "type": "FX_MARK",
+      "bob_per_usd": "12.00",
+      "kind": "REFERENCE",
+      "evidence_class": "SYNTHETIC",
+      "source_ref": "synthetic depreciation for the test"
+    },
+    {
+      "event_id": "FX2",
+      "on": "2026-12-15",
+      "type": "FX_TRADE",
+      "entity": "FUND",
+      "buy": "BOB",
+      "usd_amount": "40000",
+      "bob_per_usd": "11.95",
+      "fee_bob": "478",
+      "provider": "FX_PROVIDER_SYNTH"
+    }
+  ],
+  "source_note": "Buy 100,000 USD at 11.80 (+1,180 BOB fee); mark 11.75 \u2192 12.00 is a 25,000 BOB valuation memo, not cash; sell 40,000 USD at 11.95 (\u2212478 BOB fee)."
+}
