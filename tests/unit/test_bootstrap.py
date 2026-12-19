@@ -9,16 +9,16 @@ from bdpl.__main__ import main
 from bdpl.status import ProjectStatus
 
 
-def test_owner_authorized_s00_and_s01_only():
+def test_owner_authorized_s00_to_s02_only():
     status = ProjectStatus()
     assert status.gate == "G0_ACCEPTED"
-    assert status.authorized_slices == ("S00", "S01")
+    assert status.authorized_slices == ("S00", "S01", "S02")
     assert status.policy_use_authorized is False
 
 
 @pytest.mark.parametrize(
     "override",
-    [{"policy_use_authorized": True}, {"authorized_slices": ("S00", "S01", "S02")}, {"gate": "G1_PASS"}],
+    [{"policy_use_authorized": True}, {"authorized_slices": ("S00", "S01", "S02", "S03")}, {"gate": "G1_PASS"}],
 )
 def test_authorization_cannot_be_widened_in_model(override):
     with pytest.raises(ValidationError):

@@ -244,12 +244,14 @@ def run_plan(plan_path: Path, loaded: Loaded) -> dict[str, Any]:
         "report_schema": REPORT_SCHEMA,
         "instruments": {i: loaded.instruments[i].model_dump(mode="json") for i in instruments_used
                         if i in loaded.instruments},
-        "snapshots": sorted(r["sha256"] for r in loaded.snapshot_records),
+        # Only the S01 observations actually used (with raw digest and row), so unrelated
+        # snapshots in a local raw store do not change the run ID.
+        "observations_used": sorted({ln.observation for r in results.values() for ln in r.lines if ln.observation}),
     }
     run_id = sha256_bytes(canonical_json(payload))[:16]
     return {
         "run_id": run_id, "plan_id": plan.plan_id, "title": plan.title, "bdpl_version": __version__,
-        "inputs": inputs, "code": code,
+        "inputs": inputs, "code": code, "observations_used": payload["observations_used"],
         "sheets": [result_json(r) for r in results.values()],
         "books": [mix_json(m) for m in mixes.values()],
         "comparisons": comps, "shocks": shocks, "parity_vs_actual": pairs,

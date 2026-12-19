@@ -1,1 +1,1 @@
-"""Economic price, cost and tax models. Reserved for approved R2 slices."""
+"""S02 auditable economic price: cost lines, FX, tax boundary, worksheet. Research arithmetic only."""

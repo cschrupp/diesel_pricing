@@ -146,7 +146,7 @@ def convert_volume_price(amount: Decimal, from_unit: Unit, to_unit: Unit) -> Dec
 def legal_gate(rule: TaxRuleVersion, instruments: Mapping[str, LegalInstrument], on: date | None) -> list[str]:
     """Problems that stop ``rule`` from being used as VERIFIED / authoritative on date ``on``."""
     problems: list[str] = []
-    claimed = list(rule.instruments)
+    claimed = list(rule.instruments) if rule.legal_status is LegalStatus.VERIFIED else []
     if rule.rounding.authoritative and rule.rounding.instrument_id:
         claimed.append(rule.rounding.instrument_id)
     for iid in claimed:

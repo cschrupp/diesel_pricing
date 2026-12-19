@@ -1,0 +1,40 @@
+name: S02 auditable economic price
+on:
+  push:
+    branches: [main, claude/project-thread-9w6da3]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  worksheet:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned uv and Python
+        run: |
+          python3 -m pip install --user uv==0.13.13
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Locked environment, S02 tests and evidence worksheet
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv python install "$(cat .python-version)"
+          uv sync --locked
+          uv run --locked pytest -q tests/unit/test_pricing_*.py tests/qualification/test_s02_price.py
+          uv run --locked python -m bdpl price --store s02-empty-store worksheet --out s02-output
+          run_id="$(ls s02-output)"
+          # Same plan, sheets, catalogue and code must give the committed evidence run ID.
+          test -d "docs/slices/S02/evidence/$run_id"
+          for d in docs/slices/S02/evidence/*/; do (cd "$d" && sha256sum -c SHA256SUMS); done
+      - name: Upload worksheet
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: s02-worksheet
+          path: s02-output/
+          if-no-files-found: warn
