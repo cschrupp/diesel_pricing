@@ -1,7 +1,8 @@
 # S00 — component migration recommendation (v0.1 → BDPL)
 
-**Proposed; the owner selects the migration strategy** (SLICES.md S00 "human selects
-migration strategy"). Nothing here changes v0.1; the archive stays frozen as the legacy comparator.
+**Decision (owner, 2026-12-19 12:12 UTC): rewrite behind typed contracts, with v0.1 frozen
+as the comparator.** The per-component table below is the recommended application of that
+strategy (SLICES.md S00 "human selects migration strategy"). Nothing here changes v0.1; the archive stays frozen as the legacy comparator.
 
 | v0.1 component | Recommendation | Reason / target slice |
 |---|---|---|
