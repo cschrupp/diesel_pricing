@@ -11,7 +11,9 @@ Updated 2026-12-19. S00 merged to `main` and accepted; G0 authorized S00 only.
 
 ## Open (needs a person)
 - Owner's go-ahead for S01. Independent reviewer still needed before G1.
-- Whether to track `diesel_monthly.csv` as a labelled proxy fixture under `data/fixtures/` ("sanitized fixture data" in the S00 build list); `data/fixtures/README.md` requires review before tracking, so it stays inside the archive for now.
+
+## Decided
+- `diesel_monthly.csv` stays inside the v0.1 archive only (owner, 2026-12-19); S01 decides fixtures.
 
 ## Not authorized
 S01 and later slices; real Beads backlog; publication beyond this public repo.
