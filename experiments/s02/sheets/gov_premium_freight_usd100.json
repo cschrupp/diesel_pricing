@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "sheet_id": "GOV_PREM_FREIGHT_USD100",
+  "title": "Government breakdown with premium and freight at USD 100/m3 each",
+  "basis": "REPORTED_BREAKDOWN",
+  "grade": "diesel (ULSD reference)",
+  "delivery_point": "Bolivia, pump-price build-up as reported",
+  "incoterm": null,
+  "price_date": "2026-11-30",
+  "fx": {
+    "fx_id": "FX_REF_11_75",
+    "kind": "REFERENCE",
+    "bob_per_usd": "11.75",
+    "as_of": "2026-11-30",
+    "evidence_class": "REPORTED_CLAIM",
+    "source_ref": "Rate used in the reported 30 Nov 2026 calibration (TC 11.75); BCB series not acquired (S01 residual)",
+    "includes_spread": false,
+    "inverted_from": null
+  },
+  "components": [
+    {
+      "component_id": "GOVUSD_BENCHMARK",
+      "category": "BENCHMARK",
+      "amount": "11.67",
+      "unit": "BOB/L",
+      "evidence_class": "REPORTED_CLAIM",
+      "source_ref": "U01/U02 government breakdown, reconciled in docs/design/R2/DESIGN_PROPOSAL_R2.md §2.3; ANH notice 30 Nov 2026 [R06]"
+    },
+    {
+      "component_id": "GOVUSD_PREMIUM",
+      "category": "PREMIUM",
+      "amount": "100",
+      "unit": "USD/m3",
+      "evidence_class": "ASSUMPTION",
+      "source_ref": "R2 §2.3 what-if: premium at USD 100 per 1,000 L"
+    },
+    {
+      "component_id": "GOVUSD_FREIGHT",
+      "category": "FREIGHT",
+      "amount": "100",
+      "unit": "USD/m3",
+      "evidence_class": "ASSUMPTION",
+      "source_ref": "R2 §2.3 what-if: freight at USD 100 per 1,000 L"
+    },
+    {
+      "component_id": "GOVUSD_IMPORT",
+      "category": "IMPORT_COSTS",
+      "amount": "0.36",
+      "unit": "BOB/L",
+      "evidence_class": "REPORTED_CLAIM",
+      "source_ref": "U01/U02 government breakdown, reconciled in docs/design/R2/DESIGN_PROPOSAL_R2.md §2.3; ANH notice 30 Nov 2026 [R06]",
+      "includes": [
+        "STORAGE",
+        "INSPECTION",
+        "FINANCING",
+        "CUSTOMS",
+        "OTHER_LOCAL"
+      ],
+      "note": "Coverage of the aggregate assumed from the DS 5716 formula (CAlm+CInsp+CFin+CAd+OCL); to verify."
+    },
+    {
+      "component_id": "GOVUSD_MARGIN",
+      "category": "MARGIN",
+      "amount": "0.80",
+      "unit": "BOB/L",
+      "evidence_class": "REPORTED_CLAIM",
+      "source_ref": "U01/U02 government breakdown, reconciled in docs/design/R2/DESIGN_PROPOSAL_R2.md §2.3; ANH notice 30 Nov 2026 [R06]"
+    }
+  ],
+  "tax_rule": {
+    "rule_id": "TAX_IVA13_INCL_ASSUMED",
+    "legal_status": "ASSUMED",
+    "instruments": [
+      "DS_5716"
+    ],
+    "vat_rate": "0.13",
+    "vat_status": "ASSUMED",
+    "iehd_bob_per_l": null,
+    "iehd_status": "UNAVAILABLE",
+    "iehd_in_vat_base": null,
+    "rounding": {
+      "final_quantum": "0.01",
+      "mode": "ROUND_HALF_UP",
+      "authoritative": false,
+      "instrument_id": "DS_5716",
+      "note": "DS 5716 Art. 3 reportedly sets USD/L to four decimals and the final price to two; text not archived, sequence and tie rule unverified."
+    },
+    "note": "13% IVA on the gross (inclusive) convention, gross = net / 0.87, as used in R2 §2.3. IEHD amount and its position in the VAT base not verified (DS 5716 Art. 6 reportedly preserves IEHD)."
+  },
+  "source_note": "R2 §2.3: if premium and freight each reach USD 100/1,000 L at 11.75 BOB/USD, gross is about 17.45. Mixed units: USD/m3 lines use FX, BOB/L lines do not."
+}

@@ -1,4 +1,4 @@
-"""BDPL command line: ``status`` (default), ``reproduce`` (S00) and ``data`` (S01)."""
+"""BDPL command line: ``status`` (default), ``reproduce`` (S00), ``data`` (S01) and ``price`` (S02)."""
 
 from __future__ import annotations
 
@@ -83,6 +83,22 @@ def _add_data(sub: argparse._SubParsersAction) -> None:
     exp.add_argument("--strict", action="store_true", help="fail instead of redacting")
 
 
+def _add_price(sub: argparse._SubParsersAction) -> None:
+    from bdpl.data.catalogue import DEFAULT_CATALOGUE, DEFAULT_STORE
+    from bdpl.pricing.worksheet import DEFAULT_PLAN
+
+    price = sub.add_parser("price", help="S02: auditable cost build-up, tax boundary and comparisons")
+    price.add_argument("--catalogue", type=Path, default=DEFAULT_CATALOGUE)
+    price.add_argument("--store", type=Path, default=DEFAULT_STORE, help="local raw snapshot store (git-ignored)")
+    psub = price.add_subparsers(dest="price_command", required=True)
+    one = psub.add_parser("sheet", help="price one cost sheet (JSON on stdout, nothing written)")
+    one.add_argument("file", type=Path)
+    ws = psub.add_parser("worksheet", help="run a worksheet plan: waterfall, sources, comparisons, shocks, mix")
+    ws.add_argument("plan", type=Path, nargs="?", default=DEFAULT_PLAN)
+    ws.add_argument("--out", type=Path, default=Path("experiments/runs/s02"), help="run root (never overwritten)")
+    ws.add_argument("--dry-run", action="store_true", help="print the report instead of writing a run")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="bdpl", description=__doc__)
     sub = parser.add_subparsers(dest="command")
@@ -92,11 +108,16 @@ def main(argv: list[str] | None = None) -> int:
     rep.add_argument("--manifest", type=Path, default=None, help="default: MANIFEST.json beside the archive")
     rep.add_argument("--out", type=Path, default=DEFAULT_OUT, help="run records root (never overwritten)")
     _add_data(sub)
+    _add_price(sub)
     args = parser.parse_args(argv)
     if args.command == "reproduce":
         return _reproduce(args)
     if args.command == "data":
         return _data(args)
+    if args.command == "price":
+        from bdpl.pricing import cli as price_cli
+
+        return price_cli.run(args)
     print(ProjectStatus().model_dump_json(indent=2))
     return 0
 

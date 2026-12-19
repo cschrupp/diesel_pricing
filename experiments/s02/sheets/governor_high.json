@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "sheet_id": "GOVERNOR_HIGH",
+  "title": "Governor's proposal as stated, margins 0.90 (high end)",
+  "basis": "REPORTED_BREAKDOWN",
+  "grade": "diesel (ULSD reference)",
+  "delivery_point": "Bolivia, pump-price build-up as reported",
+  "incoterm": null,
+  "price_date": null,
+  "fx": null,
+  "components": [
+    {
+      "component_id": "GVN_HIGH_BENCHMARK",
+      "category": "BENCHMARK",
+      "amount": "11.32",
+      "unit": "BOB/L",
+      "evidence_class": "REPORTED_CLAIM",
+      "source_ref": "U02 column, governor's proposal as stated, reconciled in R2 §2.3; corroborated as a reported proposal [R08]"
+    },
+    {
+      "component_id": "GVN_HIGH_PREMIUM",
+      "category": "PREMIUM",
+      "amount": "1.67",
+      "unit": "BOB/L",
+      "evidence_class": "REPORTED_CLAIM",
+      "source_ref": "U02 column, governor's proposal as stated, reconciled in R2 §2.3; corroborated as a reported proposal [R08]"
+    },
+    {
+      "component_id": "GVN_HIGH_FREIGHT",
+      "category": "FREIGHT",
+      "amount": "1.83",
+      "unit": "BOB/L",
+      "evidence_class": "REPORTED_CLAIM",
+      "source_ref": "U02 column, governor's proposal as stated, reconciled in R2 §2.3; corroborated as a reported proposal [R08]"
+    },
+    {
+      "component_id": "GVN_HIGH_IMPORT",
+      "category": "IMPORT_COSTS",
+      "amount": "0.08",
+      "unit": "BOB/L",
+      "evidence_class": "REPORTED_CLAIM",
+      "source_ref": "U02 column, governor's proposal as stated, reconciled in R2 §2.3; corroborated as a reported proposal [R08]",
+      "includes": [
+        "STORAGE",
+        "INSPECTION",
+        "FINANCING",
+        "CUSTOMS",
+        "OTHER_LOCAL"
+      ],
+      "note": "Coverage of the aggregate assumed from the DS 5716 formula (CAlm+CInsp+CFin+CAd+OCL); to verify."
+    },
+    {
+      "component_id": "GVN_HIGH_MARGIN",
+      "category": "MARGIN",
+      "amount": "0.90",
+      "unit": "BOB/L",
+      "evidence_class": "REPORTED_CLAIM",
+      "source_ref": "U02 column, governor's proposal as stated, reconciled in R2 §2.3; corroborated as a reported proposal [R08]"
+    }
+  ],
+  "tax_rule": {
+    "rule_id": "TAX_IVA13_INCL_ASSUMED",
+    "legal_status": "ASSUMED",
+    "instruments": [
+      "DS_5716"
+    ],
+    "vat_rate": "0.13",
+    "vat_status": "ASSUMED",
+    "iehd_bob_per_l": null,
+    "iehd_status": "UNAVAILABLE",
+    "iehd_in_vat_base": null,
+    "rounding": {
+      "final_quantum": "0.01",
+      "mode": "ROUND_HALF_UP",
+      "authoritative": false,
+      "instrument_id": "DS_5716",
+      "note": "DS 5716 Art. 3 reportedly sets USD/L to four decimals and the final price to two; text not archived, sequence and tie rule unverified."
+    },
+    "note": "13% IVA on the gross (inclusive) convention, gross = net / 0.87, as used in R2 §2.3. IEHD amount and its position in the VAT base not verified (DS 5716 Art. 6 reportedly preserves IEHD)."
+  },
+  "source_note": "E10 oracle: 15.30-15.80 net; 17.5862-18.1609 gross at 13% inclusive. A reported proposal, not shown attainable."
+}

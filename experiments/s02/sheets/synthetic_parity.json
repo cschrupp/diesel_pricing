@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "sheet_id": "SYN_PARITY",
+  "title": "Synthetic import parity for shock tests",
+  "basis": "IMPORT_PARITY",
+  "grade": "diesel (ULSD reference)",
+  "delivery_point": "synthetic",
+  "incoterm": null,
+  "price_date": null,
+  "fx": {
+    "fx_id": "FX_SYN_10",
+    "kind": "REFERENCE",
+    "bob_per_usd": "10.00",
+    "as_of": null,
+    "evidence_class": "SYNTHETIC",
+    "source_ref": "Synthetic test value (S02 E13 fixture)",
+    "includes_spread": false,
+    "inverted_from": null
+  },
+  "components": [
+    {
+      "component_id": "SYN_BENCHMARK",
+      "category": "BENCHMARK",
+      "amount": "1.00",
+      "unit": "USD/L",
+      "evidence_class": "SYNTHETIC",
+      "source_ref": "Synthetic test value (S02 E13 fixture)"
+    },
+    {
+      "component_id": "SYN_PREMIUM",
+      "category": "PREMIUM",
+      "amount": "0.15",
+      "unit": "USD/L",
+      "evidence_class": "SYNTHETIC",
+      "source_ref": "Synthetic test value (S02 E13 fixture)"
+    },
+    {
+      "component_id": "SYN_FREIGHT",
+      "category": "FREIGHT",
+      "amount": "0.12",
+      "unit": "USD/L",
+      "evidence_class": "SYNTHETIC",
+      "source_ref": "Synthetic test value (S02 E13 fixture)"
+    },
+    {
+      "component_id": "SYN_STORAGE",
+      "category": "STORAGE",
+      "amount": "0.10",
+      "unit": "BOB/L",
+      "evidence_class": "SYNTHETIC",
+      "source_ref": "Synthetic test value (S02 E13 fixture)"
+    },
+    {
+      "component_id": "SYN_INSPECTION",
+      "category": "INSPECTION",
+      "amount": "0.02",
+      "unit": "BOB/L",
+      "evidence_class": "SYNTHETIC",
+      "source_ref": "Synthetic test value (S02 E13 fixture)"
+    },
+    {
+      "component_id": "SYN_FINANCING",
+      "category": "FINANCING",
+      "amount": "0.10",
+      "unit": "BOB/L",
+      "evidence_class": "SYNTHETIC",
+      "source_ref": "Synthetic test value (S02 E13 fixture)"
+    },
+    {
+      "component_id": "SYN_CUSTOMS",
+      "category": "CUSTOMS",
+      "amount": "0.04",
+      "unit": "BOB/L",
+      "evidence_class": "SYNTHETIC",
+      "source_ref": "Synthetic test value (S02 E13 fixture)"
+    },
+    {
+      "component_id": "SYN_OTHER_LOCAL",
+      "category": "OTHER_LOCAL",
+      "amount": "0.10",
+      "unit": "BOB/L",
+      "evidence_class": "SYNTHETIC",
+      "source_ref": "Synthetic test value (S02 E13 fixture)"
+    },
+    {
+      "component_id": "SYN_MARGIN",
+      "category": "MARGIN",
+      "amount": "0.80",
+      "unit": "BOB/L",
+      "evidence_class": "SYNTHETIC",
+      "source_ref": "Synthetic test value (S02 E13 fixture)"
+    }
+  ],
+  "tax_rule": {
+    "rule_id": "TAX_IVA13_INCL_ASSUMED",
+    "legal_status": "ASSUMED",
+    "instruments": [
+      "DS_5716"
+    ],
+    "vat_rate": "0.13",
+    "vat_status": "ASSUMED",
+    "iehd_bob_per_l": null,
+    "iehd_status": "UNAVAILABLE",
+    "iehd_in_vat_base": null,
+    "rounding": {
+      "final_quantum": "0.01",
+      "mode": "ROUND_HALF_UP",
+      "authoritative": false,
+      "instrument_id": "DS_5716",
+      "note": "DS 5716 Art. 3 reportedly sets USD/L to four decimals and the final price to two; text not archived, sequence and tie rule unverified."
+    },
+    "note": "13% IVA on the gross (inclusive) convention, gross = net / 0.87, as used in R2 §2.3. IEHD amount and its position in the VAT base not verified (DS 5716 Art. 6 reportedly preserves IEHD)."
+  },
+  "source_note": "E13: commodity +30% and FX +20% must give +56% on the benchmark line, +20% on USD premium/freight, 0% on BOB lines."
+}
