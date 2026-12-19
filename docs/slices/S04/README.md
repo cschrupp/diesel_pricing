@@ -1,6 +1,6 @@
 # S04 — Physical and FX supply constraint
 
-Status: **candidate, awaiting owner review and merge** (authorized by the owner on 2026-12-19, "proceed").
+Status: **accepted by the owner with explicit residuals on 2026-12-19** ([record](ACCEPTANCE.md)).
 Contract in [R2 SLICES.md §S04](../../design/R2/SLICES.md) and R2 §4.4; evaluations E22–E26 in the
 [consolidated matrix](../../design/R2-A1/EVALUATION_MATRIX.csv); decisions D03 and D06 in the
 [G0 record](../../design/G0/G0_REVIEW.md).
@@ -58,4 +58,4 @@ It is a sub-package, so the S03 run digest (`ledger/*.py`) and S03 evidence are 
 5. **Domestic output**: a flat rate and cost per litre. Is a refinery's cost or transfer price available, and does output vary with crude supply?
 6. **Cash per litre**: the importer's cash per sold litre is an input (the S03 compensated cost). Should S05 drive it from S02/S03 directly?
 
-See [EVIDENCE.md](EVIDENCE.md) and [CHECKPOINT.md](CHECKPOINT.md).
+See [ACCEPTANCE.md](ACCEPTANCE.md), [EVIDENCE.md](EVIDENCE.md) and [CHECKPOINT.md](CHECKPOINT.md).
