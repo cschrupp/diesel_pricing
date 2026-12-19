@@ -4,7 +4,7 @@ A reproducible, politically neutral research platform for evaluating diesel pric
 
 Bolivia cannot control international diesel prices, but it can evaluate how external volatility reaches citizens and productive sectors. BDPL will compare automatic price adjustments, stabilization funds, long-term price anchors, hedging, procurement alternatives and targeted compensation under common economic and geopolitical scenarios. It will assess price predictability, full cost recovery, fiscal exposure, BOB/USD liquidity, physical supply and resilience.
 
-**Status: Design R2 candidate — G0 review pending.** This repository is a scaffold, not a qualified scientific engine, official pricing calculator or policy recommendation. No Beads tasks or implementation slices are authorized by initialization.
+**Status: Design R2 + R2-A1 accepted at G0 with explicit residuals (2026-12-19); only S00 is authorized.** See [G0 record](docs/design/G0/G0_REVIEW.md). This repository is a scaffold, not a qualified scientific engine, official pricing calculator or policy recommendation. No Beads tasks or implementation slices are authorized by initialization.
 
 ## Getting started
 
@@ -23,7 +23,7 @@ Python 3.14.10 is the initial interpreter pin; the project targets the 3.14 seri
 
 ## Documentation
 
-- [R2-A1 benchmark amendment (EN/ES)](docs/design/R2-A1/README.md) — additional candidate requirements; G0 pending.
+- [R2-A1 benchmark amendment (EN/ES)](docs/design/R2-A1/README.md) — additional requirements, accepted at G0.
 
 - [Design R2 (English)](docs/design/R2/DESIGN_PROPOSAL_R2.md) — current candidate.
 - [Diseño R2 (español)](docs/design/R2/PROPUESTA_DISENO_R2_ES.md) — translation of the main proposal.
