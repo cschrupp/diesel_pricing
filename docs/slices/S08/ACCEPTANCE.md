@@ -20,7 +20,7 @@ came near the 1% candidate limit.
 
 | Residual | Owner | Expiry | Affected claims |
 |---|---|---|---|
-| **The assumed exchange rate is too calm.** Found after the run: public USDT/BOB offers (Aug 2024 to Dec 2026) moved about 6.6% a month; the median 28-month `BASE` path moves about 1.0%, `FX_SEVERE` 2.2%, `FX_V01` 4.3%. The owner asked for observed history on 2026-12-22. | Carlos | Follow-up to S08, before any use of the S08 shares | Every S08 share |
+| **The assumed exchange rate is too calm.** Found after the run: public USDT/BOB offers (Aug 2024 to Dec 2026) moved about 6.6% a month; the median 28-month `BASE` path moves about 1.0%, `FX_SEVERE` 2.2%, `FX_V01` 4.3%. The owner asked for observed history on 2026-12-22. Follow-up run: [observed exchange rate](fx_history/README.md). | Carlos | Review of the follow-up, before any use of the S08 shares | Every S08 share |
 | Quotas, logistics, demand and dependence are invented; only diesel returns are observed. | Carlos | Before G3 qualification | Every S08 share |
 | No real challenge seed. A reviewer, not the author, must create it with `bdpl risk challenge`. | Carlos | Before S11 selects anything | Any selection claim |
 | No independent reviewer (statistician); evidence is author-produced and owner-accepted. | Carlos | Before G3 qualification | G3 gate claim for S08 |

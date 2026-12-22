@@ -28,7 +28,10 @@ jobs:
           uv run --locked python -m bdpl risk run --out s08-output
           # The same plan, history and code must give the committed evidence, field by field.
           BDPL_S08_RUN=s08-output uv run --locked pytest -q tests/unit/test_risk.py tests/qualification/test_s08_risk.py
-          for d in docs/slices/S08/evidence/*/; do (cd "$d" && sha256sum -c SHA256SUMS); done
+          # Follow-up: exchange-rate conditions fitted to observed USDT/BOB.
+          uv run --locked python -m bdpl risk run experiments/s08/fx_history/risk.json --out s08-output/fx_history
+          BDPL_S08_FX_RUN=s08-output/fx_history uv run --locked pytest -q tests/qualification/test_s08_fx_history.py
+          for d in docs/slices/S08/evidence/*/ docs/slices/S08/fx_history/evidence/*/; do (cd "$d" && sha256sum -c SHA256SUMS); done
       - name: Upload risk run
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
