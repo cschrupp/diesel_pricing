@@ -40,6 +40,7 @@ class Frame:
     vat: float
     initial_price: float
     supply: SupplyTerms
+    material_bob: float = 0.0  # unpaid claims above this count as arrears
 
     @property
     def days(self) -> int:
@@ -89,7 +90,7 @@ def supported(arm: Arm) -> None:
 
 
 # Accumulators reported at each horizon. Money in BOB, prices in BOB/L, days counted from 0.
-FIELDS = ("arrears_days", "max_arrears", "first_arrears", "last_arrears", "end_arrears", "end_position", "prefunding",
+FIELDS = ("arrears_days", "max_arrears", "first_arrears", "last_arrears", "end_arrears", "owes_at_end", "end_position", "prefunding",
           "infeasible", "emergencies", "unserved_l", "requested_l", "stockout_days", "first_stockout", "usd_blocked_days",
           "bob_short_days", "max_rise", "abs_change", "changes", "max_below_cost", "end_price", "end_gap", "paid_by_consumers")
 TRACE = ("price", "cash", "arrears", "position", "sold", "stock", "importer_cash")
@@ -211,11 +212,11 @@ def simulate(p: Paths, frame: Frame, arm: Arm, horizons: list[int], *, trace: bo
         no_usd = short & (limit - buy <= 0)
         a["usd_blocked_days"] += no_usd
         a["bob_short_days"] += short & ~no_usd
-        bad = arrears > 0.005
+        bad = arrears > max(frame.material_bob, 0.005)
         a["arrears_days"] += bad
         a["first_arrears"] = np.where(bad & (a["first_arrears"] < 0), t, a["first_arrears"])
         a["last_arrears"] = np.where(bad, t, a["last_arrears"])
-        np.maximum(a["max_arrears"], np.where(bad, arrears, 0), out=a["max_arrears"])
+        np.maximum(a["max_arrears"], np.where(arrears > 0.005, arrears, 0), out=a["max_arrears"])
         running += claim
         np.maximum(a["prefunding"], -running, out=a["prefunding"])
         dry = sold < req
@@ -229,7 +230,8 @@ def simulate(p: Paths, frame: Frame, arm: Arm, horizons: list[int], *, trace: bo
             for k, v in zip(TRACE, (price, cash, arrears, position, sold, stock, money)):
                 tr[k][:, t] = v
         if t in ends:
-            a["end_arrears"], a["end_position"] = np.where(bad, arrears, 0), position
+            a["end_arrears"], a["end_position"] = np.where(arrears > 0.005, arrears, 0), position
+            a["owes_at_end"] = bad.astype(float)
             a["end_price"], a["end_gap"] = price, margin / keep
             out[ends[t]] = {k: v.copy() for k, v in a.items()}
     return out, tr

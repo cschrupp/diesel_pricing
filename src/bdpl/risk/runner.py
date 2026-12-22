@@ -101,15 +101,22 @@ def context(plan: RiskPlan, *, secret: str | None = None, release: HoldoutReleas
     return experiment.Context(plan, history, book), digests
 
 
+def identity(plan_path: Path) -> tuple[str, dict[str, str], dict[str, str]]:
+    """(run ID, input digests, code digests), without running anything."""
+    plan = load_plan(plan_path)
+    code = code_digests()
+    inputs = diesel_history(plan)[1] | {f"catalogue:{plan.catalogue}": sha256_file(Path(plan.catalogue))}
+    payload = {"code": code, "plan": plan.model_dump(mode="json"), "inputs": inputs, "bdpl": __version__, "report_schema": REPORT_SCHEMA}
+    return sha256_bytes(canonical_json(payload))[:16], inputs, code
+
+
 def run_plan(plan_path: Path, *, secret: str | None = None, release: HoldoutRelease | None = None) -> dict[str, Any]:
     plan = load_plan(plan_path)
-    ctx, digests = context(plan, secret=secret, release=release)
-    code = code_digests()
-    inputs = digests | {f"catalogue:{plan.catalogue}": sha256_file(Path(plan.catalogue))}
-    payload = {"code": code, "plan": plan.model_dump(mode="json"), "inputs": inputs, "bdpl": __version__, "report_schema": REPORT_SCHEMA}
+    ctx, _ = context(plan, secret=secret, release=release)
+    run_id, inputs, code = identity(plan_path)
     h = ctx.history
     rep: dict[str, Any] = {
-        "run_id": sha256_bytes(canonical_json(payload))[:16], "plan_id": plan.plan_id, "title": plan.title, "bdpl_version": __version__,
+        "run_id": run_id, "plan_id": plan.plan_id, "title": plan.title, "bdpl_version": __version__,
         "inputs": inputs, "code": code, "candidate_digest": candidate_digest(plan, code), "namespace": plan.namespace.value,
         "plan": plan.model_dump(mode="json", exclude={"calendar"}),
         "history": {"series_id": plan.series_id, "first": h.months[0].isoformat(), "last": h.months[-1].isoformat(), "months": len(h.months),
@@ -145,8 +152,10 @@ def _csv(rows: list[dict[str, Any]]) -> bytes:
 
 
 def drilldown_rows(rep: dict[str, Any]) -> list[dict[str, Any]]:
-    return [{"source": r["source"], "name": r["name"], "arm_id": r["arm_id"], **m} for r in [*rep["exact"], *rep["stress_full"]]
-            if r["source"] != "STRESS" or r in rep["stress_full"] for m in r["monthly"]]
+    """Stress tapes and the replayed paths of the base condition; any other path: ``bdpl risk path``."""
+    full, base = {r["name"] for r in rep["stress_full"]}, rep["plan"]["base_condition"]
+    return [{"source": r["source"], "name": r["name"], "arm_id": r["arm_id"], **m} for r in [*(x for x in rep["exact"] if x["source"] != "STRESS"), *rep["stress_full"]]
+            if r["name"] in full or r["name"].startswith(f"{base}_") for m in r["monthly"]]
 
 
 def stored(rep: dict[str, Any]) -> dict[str, Any]:
@@ -172,5 +181,5 @@ def write_run(rep: dict[str, Any], out_root: Path) -> Path:
     return run_dir
 
 
-__all__ = ["DEFAULT_PLAN", "RiskRunError", "candidate_digest", "code_digests", "context", "diesel_history", "load_plan", "run_plan",
+__all__ = ["DEFAULT_PLAN", "RiskRunError", "candidate_digest", "code_digests", "context", "diesel_history", "identity", "load_plan", "run_plan",
            "stored", "write_run"]

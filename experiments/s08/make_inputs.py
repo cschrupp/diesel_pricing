@@ -22,6 +22,9 @@ _spec.loader.exec_module(s06)
 
 SEED_BOB = "1500000000"  # one-off treasury seed, equal to the S06 reserve target; the launch arm starts empty
 MONTHS = 121  # month 0 plus ten years
+# Added after the first full run: an empty fund "missed" BOB 12,000 a day because the starting price rounds down by
+# 0.2 centavos. BOB 10M is about two hours of the starting daily cost of supply (BOB 115M).
+MATERIAL = 10_000_000
 
 
 def calendar() -> dict:
@@ -143,7 +146,7 @@ def plan() -> dict:
                                 "S06 illustrative import programme; premium, freight and import costs are paid in USD here"},
         "arms": ARMS, "paired_with": "PASS_THROUGH", "base_condition": "BASE", "conditions": CONDITIONS,
         "monte_carlo": {"paths": 10_000, "batch": 2500, "horizons_months": [36, 120], "tail_levels": [0.95, 0.99],
-                        "confidence": 0.95, "bootstrap": 500},
+                        "confidence": 0.95, "bootstrap": 500, "material_arrears_bob": MATERIAL},
         "stress": STRESS,
         "fixture": {"paths": 20_000, "months": 60, "max_standard_errors": 4.5, "tail_quantile": 0.99},
         "exact": {"conditions": ["BASE", "FAT_TAILS", "FX_SEVERE"], "months": 37, "random_paths": [0, 7777],

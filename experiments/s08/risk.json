@@ -1839,7 +1839,8 @@
    0.99
   ],
   "confidence": 0.95,
-  "bootstrap": 500
+  "bootstrap": 500,
+  "material_arrears_bob": 10000000
  },
  "stress": [
   {

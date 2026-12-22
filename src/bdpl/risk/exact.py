@@ -104,7 +104,8 @@ def frame(w: World) -> Frame:
     lead, step = w.plan.supply.lead_time_days, w.plan.supply.cargo_every_days
     orders = {i: float(litres[i + lead:i + lead + step].sum()) for i in range(0, len(litres) - lead, step)}
     month = np.array([(d.year - s.start.year) * 12 + d.month - s.start.month for d in env.dates])
-    return Frame(month, decide, litres, orders, float(env.tax_rule.vat_rate), float(w.initial_price), w.plan.supply)
+    return Frame(month, decide, litres, orders, float(env.tax_rule.vat_rate), float(w.initial_price), w.plan.supply,
+                 w.plan.monte_carlo.material_arrears_bob)
 
 
 def _with_quota(st: SupplyTape, w: World, quota: np.ndarray) -> SupplyTape:

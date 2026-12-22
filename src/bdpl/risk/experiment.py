@@ -22,8 +22,9 @@ from bdpl.scenarios.sampler import DieselHistory, Paths, diagnostics, levels, sa
 from bdpl.scenarios.seeds import Channel, SeedBook
 
 FAILURES = {
-    "fund_arrears": lambda m: m["arrears_days"] > 0,
-    "fund_unpaid_at_end": lambda m: m["end_arrears"] > 0,
+    "fund_arrears": lambda m: m["arrears_days"] > 0,  # above the plan's material amount
+    "fund_arrears_any": lambda m: m["max_arrears"] > 0,  # any amount, even a rounding difference on an empty fund
+    "fund_unpaid_at_end": lambda m: m["owes_at_end"] > 0,
     "stockout": lambda m: m["stockout_days"] > 0,
     "usd_blocked": lambda m: m["usd_blocked_days"] > 0,
     "infeasible_decision": lambda m: m["infeasible"] > 0,
@@ -71,7 +72,7 @@ def _join(parts: Sequence[dict[str, np.ndarray]]) -> dict[str, np.ndarray]:
 def summarize(ctx: Context, m: dict[str, np.ndarray], other: dict[str, np.ndarray] | None, draws: np.ndarray, months: int) -> dict[str, Any]:
     mc = ctx.plan.monte_carlo
     hit = m["arrears_days"] > 0
-    cleared = hit & (m["end_arrears"] == 0)
+    cleared = hit & (m["owes_at_end"] == 0)
     span = (m["last_arrears"] - m["first_arrears"] + 1)[cleared]
     med = lambda x: float(np.median(x)) if len(x) else None
     out = {
@@ -156,7 +157,7 @@ def replay(ctx: Context, source: str, name: str, condition: Condition | None, in
     if engines:
         got = exact.compare(w, exact.tape(w, p, 0, [arm], name, name), arm, p.quota[0], tr, 0)
         rep = got.pop("report")
-        row |= {"exact": got | {"summary": rep["summary"]}}
+        row |= {"exact": got | {"engine_status": rep["status"]}}
     return row
 
 

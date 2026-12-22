@@ -192,6 +192,7 @@ class MonteCarlo(_Frozen):
     tail_levels: tuple[Annotated[float, Field(gt=0.5, lt=1)], ...] = Field(min_length=1)
     confidence: Annotated[float, Field(gt=0.5, lt=1)] = 0.95
     bootstrap: Annotated[int, Field(ge=100, le=10_000)] = 500
+    material_arrears_bob: NonNeg = 0.0  # unpaid claims up to this amount do not count as a missed payment
 
     @model_validator(mode="after")
     def _whole(self) -> MonteCarlo:

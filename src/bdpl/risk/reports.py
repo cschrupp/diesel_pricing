@@ -9,10 +9,6 @@ from __future__ import annotations
 
 from typing import Any
 
-FAIL_LABEL = {"fund_arrears": "Fund misses a payment", "fund_unpaid_at_end": "Still owes at the end", "stockout": "Litres not served",
-              "usd_blocked": "USD not available for a cargo", "infeasible_decision": "A decision it cannot fund"}
-
-
 def checks(rep: dict[str, Any]) -> list[dict[str, Any]]:
     out = []
     add = lambda cid, ok, detail: out.append({"id": cid, "passed": bool(ok), "detail": detail})
@@ -87,17 +83,19 @@ def risk_markdown(rep: dict[str, Any]) -> str:
         block = base["horizons"][h]
         L += ["", f"## Condition `{base['condition_id']}`, first {h} months", "",
               f"{base['title']}. {base['paths']:,} paths. 95% intervals measure sampling error only.", "",
-              "| Arm | Misses a payment | Still owes at the end | Litres not served | Cannot fund a decision | Largest rise, mean / worst 5% (BOB/L) | "
-              "Unpaid claims, mean of worst 5% (BOB bn) |", "|---|---|---:|---|---:|---|---|"]
+              "| Arm | Misses a payment | Still owes at the end | Litres not served | USD not available for a cargo | Cannot fund a decision | Largest rise, mean / worst 5% (BOB/L) | "
+              "Unpaid claims, mean of worst 5% (BOB bn) |", "|---|---|---:|---|---:|---:|---|---|"]
         for aid, a in block["arms"].items():
             f, s = a["failures"], a["losses"]
             ci = lambda k: f"{_pct(f[k]['share'])} ({_pct(f[k]['low'])}–{_pct(f[k]['high'])})"
             t = s["max_arrears_bob"]
             L.append(f"| `{aid}` {title[aid]} | {ci('fund_arrears')} | {_pct(f['fund_unpaid_at_end']['share'])} | {ci('stockout')} | "
-                     f"{_pct(f['infeasible_decision']['share'])} | {s['largest_rise_bob_per_l']['mean']:.2f} / {s['largest_rise_bob_per_l']['cvar_95']:.2f} | "
+                     f"{_pct(f['usd_blocked']['share'])} | {_pct(f['infeasible_decision']['share'])} | {s['largest_rise_bob_per_l']['mean']:.2f} / {s['largest_rise_bob_per_l']['cvar_95']:.2f} | "
                      f"{_bn(t['cvar_95'])} ({_bn(t['cvar_95_low'])}–{_bn(t['cvar_95_high'])}) |")
         L += ["", f"Litres go unserved under **every** arm in {_pct(block['stockout_in_every_arm']['share'])} of paths and under none in "
-              f"{_pct(block['stockout_in_no_arm']['share'])}. The first figure is what no pricing rule here avoids."]
+              f"{_pct(block['stockout_in_no_arm']['share'])}. The first figure is what no pricing rule here avoids.", "",
+              f"A missed payment means unpaid claims above BOB {mc['material_arrears_bob'] / 1e6:g}M. A fund that sells less fuel also owes less, so read "
+              "unpaid claims together with litres not served. The importer has no credit in this model: an unpaid claim is a cargo it cannot buy."]
         L += ["", f"Same paths, against `{plan['paired_with']}` (percentage points, paired standard error):", "",
               "| Arm | Misses a payment | Litres not served |", "|---|---:|---:|"]
         for aid, a in block["arms"].items():
