@@ -1,4 +1,4 @@
-"""BDPL command line: ``status`` (default), ``reproduce`` (S00), ``data`` (S01), ``price`` (S02), ``ledger`` (S03), ``supply`` (S04), ``replay`` (S05), ``control`` (S06), ``forecast`` (S07) and ``risk`` (S08)."""
+"""BDPL command line: ``status`` (default), ``reproduce`` (S00), ``data`` (S01), ``price`` (S02), ``ledger`` (S03), ``supply`` (S04), ``replay`` (S05), ``control`` (S06), ``forecast`` (S07), ``risk`` (S08) and ``geo`` (S08-GEO)."""
 
 from __future__ import annotations
 
@@ -194,6 +194,25 @@ def _add_risk(sub: argparse._SubParsersAction) -> None:
     rn.add_argument("--release", type=Path, default=None, help="reviewer's release file for a CHALLENGE plan; the secret is read from stdin")
 
 
+def _add_geo(sub: argparse._SubParsersAction) -> None:
+    from bdpl.geo.runner import DEFAULT_PLAN
+
+    ge = sub.add_parser("geo", help="S08-GEO: external crises, dollar shortage, reverse stress and stress atlas")
+    gsub = ge.add_subparsers(dest="geo_command", required=True)
+    one = gsub.add_parser("case", help="one atlas case and one rule, month by month (JSON, nothing written)")
+    one.add_argument("case")
+    one.add_argument("--arm", required=True)
+    one.add_argument("--plan", type=Path, default=DEFAULT_PLAN)
+    cm = gsub.add_parser("commit", help="reviewer: digest of a file of unseen cases (nothing stored)")
+    cm.add_argument("file", type=Path)
+    un = gsub.add_parser("unseen", help="run the reviewer's committed cases, all of them")
+    un.add_argument("file", type=Path)
+    un.add_argument("--plan", type=Path, default=DEFAULT_PLAN)
+    rn = gsub.add_parser("run", help="run the full plan and record it (several minutes)")
+    rn.add_argument("plan", type=Path, nargs="?", default=DEFAULT_PLAN)
+    rn.add_argument("--out", type=Path, default=Path("experiments/runs/s08_geo"), help="run root (never overwritten)")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="bdpl", description=__doc__)
     sub = parser.add_subparsers(dest="command")
@@ -210,6 +229,7 @@ def main(argv: list[str] | None = None) -> int:
     _add_control(sub)
     _add_forecast(sub)
     _add_risk(sub)
+    _add_geo(sub)
     args = parser.parse_args(argv)
     if args.command == "reproduce":
         return _reproduce(args)
@@ -243,6 +263,10 @@ def main(argv: list[str] | None = None) -> int:
         from bdpl.risk import cli as risk_cli
 
         return risk_cli.run(args)
+    if args.command == "geo":
+        from bdpl.geo import cli as geo_cli
+
+        return geo_cli.run(args)
     print(ProjectStatus().model_dump_json(indent=2))
     return 0
 

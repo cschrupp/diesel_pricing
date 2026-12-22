@@ -1,0 +1,1983 @@
+{
+ "schema_version": 1,
+ "plan_id": "S08_GEO",
+ "title": "S08-GEO external geopolitical stress laboratory (GEO-01 to GEO-12)",
+ "base_plan": "experiments/s08/risk.json",
+ "crude_file": "experiments/s08_geo/data/brent_monthly.csv",
+ "crude_sha256": "869cc8cc3217b6b903d1e02f7af3b38cd20cce07a6d9dd7dd4642d618ec60baa",
+ "months": 25,
+ "baseline": {
+  "crude": 0.601683,
+  "crack": 0.391508,
+  "premium": 0.166809,
+  "freight": 0.137872,
+  "import_costs": 0.030638,
+  "evidence_class": "ASSUMPTION",
+  "source_ref": "30 Nov 2026 cost breakdown at 11.75 (S08 start). Crude: Brent average of November 2026; the rest of the diesel price is the margin, about 0.39 USD/L"
+ },
+ "exposure": {
+  "routes": [
+   {
+    "name": "ROUTE_A",
+    "share": 0.5
+   },
+   {
+    "name": "ROUTE_B",
+    "share": 0.3
+   },
+   {
+    "name": "ROUTE_C",
+    "share": 0.2
+   }
+  ],
+  "suppliers": [
+   {
+    "name": "SUPPLIER_A",
+    "share": 0.4
+   },
+   {
+    "name": "SUPPLIER_B",
+    "share": 0.4
+   },
+   {
+    "name": "SUPPLIER_C",
+    "share": 0.2
+   }
+  ],
+  "evidence_class": "ASSUMPTION",
+  "source_ref": "Invented shares. No shipment or contract record of the Bolivian importer is held"
+ },
+ "reserves": {
+  "opening_musd": 776.0,
+  "maps": [
+   {
+    "map_id": "BASE",
+    "comfort_musd": 400.0,
+    "floor_musd": 50.0,
+    "full_quota_usd": 12000000.0,
+    "fuel_share": 1.0
+   },
+   {
+    "map_id": "EARLY",
+    "comfort_musd": 700.0,
+    "floor_musd": 100.0,
+    "full_quota_usd": 12000000.0,
+    "fuel_share": 1.0
+   },
+   {
+    "map_id": "LATE",
+    "comfort_musd": 250.0,
+    "floor_musd": 0.0,
+    "full_quota_usd": 12000000.0,
+    "fuel_share": 1.0
+   },
+   {
+    "map_id": "HALF_BILL",
+    "comfort_musd": 400.0,
+    "floor_musd": 50.0,
+    "full_quota_usd": 12000000.0,
+    "fuel_share": 0.5
+   }
+  ],
+  "evidence_class": "ASSUMPTION",
+  "source_ref": "Level: BCB monthly reserves by component, foreign currency (divisas), USD 776M at end November 2026, preliminary. The link from reserves to daily dollar sales is an assumption",
+  "note": "Rationing starts at USD 400M because divisas fell through that level in January 2023, when dollars became scarce, and stops all sales at 50M, about the lowest months of 2024 and 2025. Full quota: the S08 STRESS regime. Outflows of 75, 150 and 300 a month compare with an observed worst six-month average of 157 since 2022 and 338 since 2014"
+ },
+ "families": [
+  {
+   "family": "GS01",
+   "title": "Crude supply shock, Gulf conflict",
+   "mode": "DECOMPOSED",
+   "severity_labels": [
+    "LOW",
+    "MID",
+    "HIGH"
+   ],
+   "duration_labels": [
+    "1M",
+    "3M",
+    "6M",
+    "12M"
+   ],
+   "events": [
+    {
+     "event_id": "GULF_CONFLICT",
+     "title": "Crude jumps and refining margins widen",
+     "geography": "Middle East Gulf",
+     "exposure": "Reaches Bolivia through world prices. No direct route through the affected area is assumed.",
+     "evidence_ids": [
+      "R25",
+      "R26",
+      "R31",
+      "R38"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      30,
+      91,
+      183,
+      365
+     ],
+     "effects": [
+      {
+       "channel": "CRUDE",
+       "driver": "GULF",
+       "magnitudes": [
+        0.1,
+        0.3,
+        0.6
+       ]
+      },
+      {
+       "channel": "CRACK",
+       "driver": "GULF",
+       "magnitudes": [
+        0.0,
+        0.05,
+        0.1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "family": "GS02",
+   "title": "Major transit chokepoint disrupted",
+   "mode": "DECOMPOSED",
+   "severity_labels": [
+    "LOW",
+    "MID",
+    "HIGH"
+   ],
+   "duration_labels": [
+    "14D",
+    "30D",
+    "90D"
+   ],
+   "events": [
+    {
+     "event_id": "CHOKEPOINT",
+     "title": "A transit chokepoint loses 20, 50 or 100% of its traffic",
+     "geography": "Hormuz or equivalent",
+     "exposure": "Hypothetical: it assumes ROUTE_A or the named supplier is exposed. Shipment records are needed to know.",
+     "evidence_ids": [
+      "R28",
+      "R29",
+      "R39"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      14,
+      30,
+      90
+     ],
+     "effects": [
+      {
+       "channel": "CRUDE",
+       "driver": "TRANSIT",
+       "magnitudes": [
+        0.1,
+        0.25,
+        0.5
+       ]
+      },
+      {
+       "channel": "FREIGHT",
+       "driver": "TRANSIT",
+       "magnitudes": [
+        0.1,
+        0.25,
+        0.5
+       ]
+      },
+      {
+       "channel": "INSURANCE",
+       "driver": "TRANSIT",
+       "magnitudes": [
+        0.005,
+        0.01,
+        0.02
+       ]
+      },
+      {
+       "channel": "ROUTE_CAPACITY",
+       "driver": "TRANSIT",
+       "magnitudes": [
+        0.2,
+        0.5,
+        1.0
+       ],
+       "scope": "ROUTE_A"
+      },
+      {
+       "channel": "LEAD_TIME",
+       "driver": "TRANSIT",
+       "magnitudes": [
+        7,
+        14,
+        30
+       ],
+       "scope": "ROUTE_A"
+      }
+     ],
+     "recovery_days": 28
+    }
+   ]
+  },
+  {
+   "family": "GS03",
+   "title": "Shipping disruption, diversion",
+   "mode": "DECOMPOSED",
+   "severity_labels": [
+    "LOW",
+    "MID",
+    "HIGH"
+   ],
+   "duration_labels": [
+    "1M",
+    "3M",
+    "6M"
+   ],
+   "events": [
+    {
+     "event_id": "DIVERSION",
+     "title": "One route is longer and dearer",
+     "geography": "Red Sea or other",
+     "exposure": "Hypothetical: it assumes ROUTE_A or the named supplier is exposed. Shipment records are needed to know.",
+     "evidence_ids": [
+      "R28",
+      "R29"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      30,
+      91,
+      183
+     ],
+     "effects": [
+      {
+       "channel": "FREIGHT",
+       "driver": "SHIPPING",
+       "magnitudes": [
+        0.25,
+        0.5,
+        1.0
+       ],
+       "scope": "ROUTE_A"
+      },
+      {
+       "channel": "LEAD_TIME",
+       "driver": "SHIPPING",
+       "magnitudes": [
+        7,
+        14,
+        30
+       ],
+       "scope": "ROUTE_A"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "family": "GS04",
+   "title": "Sanctions or trade restrictions",
+   "mode": "DECOMPOSED",
+   "severity_labels": [
+    "LOW",
+    "MID",
+    "HIGH"
+   ],
+   "duration_labels": [
+    "30D",
+    "90D",
+    "180D"
+   ],
+   "events": [
+    {
+     "event_id": "SANCTIONS",
+     "title": "10, 30 or 60% of cargoes lose their legal supplier; no substitute",
+     "geography": "Any supplier country",
+     "exposure": "Hypothetical: it assumes ROUTE_A or the named supplier is exposed. Shipment records are needed to know.",
+     "evidence_ids": [
+      "R34",
+      "R31"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      30,
+      90,
+      180
+     ],
+     "effects": [
+      {
+       "channel": "SUPPLIER_CAPACITY",
+       "driver": "SANCTIONS",
+       "magnitudes": [
+        0.1,
+        0.3,
+        0.6
+       ]
+      },
+      {
+       "channel": "PREMIUM",
+       "driver": "SANCTIONS",
+       "magnitudes": [
+        0.05,
+        0.1,
+        0.25
+       ]
+      }
+     ],
+     "default_in_transit": true
+    }
+   ]
+  },
+  {
+   "family": "GS05",
+   "title": "Refinery shock: diesel dearer, crude unchanged",
+   "mode": "DECOMPOSED",
+   "severity_labels": [
+    "LOW",
+    "MID",
+    "HIGH"
+   ],
+   "duration_labels": [
+    "1M",
+    "3M",
+    "6M"
+   ],
+   "events": [
+    {
+     "event_id": "REFINERY",
+     "title": "The diesel margin jumps",
+     "geography": "US Gulf Coast or world",
+     "exposure": "Reaches Bolivia through world prices. No direct route through the affected area is assumed.",
+     "evidence_ids": [
+      "R27",
+      "R30",
+      "R31",
+      "R38"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      30,
+      91,
+      183
+     ],
+     "effects": [
+      {
+       "channel": "CRACK",
+       "driver": "REFINING",
+       "magnitudes": [
+        0.1,
+        0.25,
+        0.5
+       ]
+      },
+      {
+       "channel": "BASIS",
+       "driver": "REFINING",
+       "magnitudes": [
+        0.02,
+        0.05,
+        0.1
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "family": "GS06",
+   "title": "Coordinated production restraint",
+   "mode": "DECOMPOSED",
+   "severity_labels": [
+    "LOW",
+    "MID",
+    "HIGH"
+   ],
+   "duration_labels": [
+    "6M",
+    "12M",
+    "TO_END"
+   ],
+   "events": [
+    {
+     "event_id": "RESTRAINT",
+     "title": "Crude rises over three months; half of it stays",
+     "geography": "Producer group",
+     "exposure": "Reaches Bolivia through world prices. No direct route through the affected area is assumed.",
+     "evidence_ids": [
+      "R26",
+      "R33"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      183,
+      365,
+      null
+     ],
+     "effects": [
+      {
+       "channel": "CRUDE",
+       "driver": "PRODUCERS",
+       "magnitudes": [
+        0.1,
+        0.2,
+        0.4
+       ],
+       "residual": 0.5
+      }
+     ],
+     "ramp_days": 91,
+     "recovery_days": 182
+    }
+   ]
+  },
+  {
+   "family": "GS07",
+   "title": "Regional export restrictions",
+   "mode": "DECOMPOSED",
+   "severity_labels": [
+    "LOW",
+    "MID",
+    "HIGH"
+   ],
+   "duration_labels": [
+    "15D",
+    "60D",
+    "180D"
+   ],
+   "events": [
+    {
+     "event_id": "EXPORT_BAN",
+     "title": "A supplier withholds 20, 50 or 100%; half can be replaced",
+     "geography": "Neighbouring exporter",
+     "exposure": "Hypothetical: it assumes ROUTE_A or the named supplier is exposed. Shipment records are needed to know.",
+     "evidence_ids": [
+      "R30",
+      "R31",
+      "LOCAL_PENDING"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      15,
+      60,
+      180
+     ],
+     "effects": [
+      {
+       "channel": "SUPPLIER_CAPACITY",
+       "driver": "EXPORT_BAN",
+       "magnitudes": [
+        0.2,
+        0.5,
+        1.0
+       ],
+       "scope": "SUPPLIER_B"
+      }
+     ]
+    }
+   ],
+   "substitutes": [
+    {
+     "supplier": "SUPPLIER_C",
+     "replaces": "SUPPLIER_B",
+     "max_share": 0.5,
+     "premium": 0.1,
+     "extra_days": 10
+    }
+   ]
+  },
+  {
+   "family": "GS08",
+   "title": "Import corridor or supplier failure",
+   "mode": "DECOMPOSED",
+   "severity_labels": [
+    "LOW",
+    "MID",
+    "HIGH"
+   ],
+   "duration_labels": [
+    "7D",
+    "30D",
+    "90D"
+   ],
+   "events": [
+    {
+     "event_id": "CORRIDOR",
+     "title": "The main corridor loses 25, 50 or 100%; a supplier defaults on cargoes at sea",
+     "geography": "Land or river corridor to Bolivia",
+     "exposure": "Hypothetical: it assumes ROUTE_A or the named supplier is exposed. Shipment records are needed to know.",
+     "evidence_ids": [
+      "LOCAL_PENDING"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      7,
+      30,
+      90
+     ],
+     "effects": [
+      {
+       "channel": "ROUTE_CAPACITY",
+       "driver": "CORRIDOR",
+       "magnitudes": [
+        0.25,
+        0.5,
+        1.0
+       ],
+       "scope": "ROUTE_A"
+      },
+      {
+       "channel": "SUPPLIER_CAPACITY",
+       "driver": "CORRIDOR",
+       "magnitudes": [
+        0.25,
+        0.5,
+        1.0
+       ],
+       "scope": "SUPPLIER_C"
+      }
+     ],
+     "default_in_transit": true
+    }
+   ],
+   "substitutes": [
+    {
+     "supplier": "SUPPLIER_A",
+     "replaces": "SUPPLIER_C",
+     "max_share": 0.5,
+     "premium": 0.1,
+     "extra_days": 10
+    }
+   ]
+  },
+  {
+   "family": "GS09",
+   "title": "World recession: diesel and demand fall, then rebound",
+   "mode": "DIRECT",
+   "severity_labels": [
+    "LOW",
+    "MID",
+    "HIGH"
+   ],
+   "duration_labels": [
+    "1M",
+    "3M",
+    "6M",
+    "12M"
+   ],
+   "events": [
+    {
+     "event_id": "RECESSION",
+     "title": "Diesel 20, 40 or 60% cheaper; less fuel asked",
+     "geography": "World",
+     "exposure": "Reaches Bolivia through world prices. No direct route through the affected area is assumed.",
+     "evidence_ids": [
+      "R26",
+      "R30",
+      "R31"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      30,
+      91,
+      183,
+      365
+     ],
+     "effects": [
+      {
+       "channel": "DIESEL",
+       "driver": "RECESSION",
+       "magnitudes": [
+        -0.2,
+        -0.4,
+        -0.6
+       ]
+      },
+      {
+       "channel": "DEMAND",
+       "driver": "RECESSION",
+       "magnitudes": [
+        -0.03,
+        -0.06,
+        -0.12
+       ]
+      }
+     ],
+     "recovery_days": 91
+    }
+   ]
+  },
+  {
+   "family": "GS10",
+   "title": "Financial shock: devaluation and rationed dollars",
+   "mode": "DIRECT",
+   "severity_labels": [
+    "LOW",
+    "MID",
+    "HIGH"
+   ],
+   "duration_labels": [
+    "7D",
+    "30D",
+    "90D"
+   ],
+   "events": [
+    {
+     "event_id": "FX_SHOCK",
+     "title": "The rate jumps for good and banks sell fewer dollars",
+     "geography": "World finance, Bolivia",
+     "exposure": "Direct: every cargo is paid in USD.",
+     "evidence_ids": [
+      "R20",
+      "R35",
+      "RIN_HISTORY"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      7,
+      30,
+      90
+     ],
+     "effects": [
+      {
+       "channel": "FX",
+       "driver": "DOLLARS",
+       "magnitudes": [
+        0.1,
+        0.2,
+        0.5
+       ],
+       "residual": 1.0
+      },
+      {
+       "channel": "USD_QUOTA",
+       "driver": "DOLLARS",
+       "magnitudes": [
+        0.25,
+        0.5,
+        1.0
+       ]
+      },
+      {
+       "channel": "USD_OUTFLOW",
+       "driver": "DOLLARS",
+       "magnitudes": [
+        75,
+        150,
+        300
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "family": "GS11",
+   "title": "Compound crisis: war, shipping and dollars together",
+   "mode": "DIRECT",
+   "severity_labels": [
+    "LOW",
+    "MID",
+    "HIGH"
+   ],
+   "duration_labels": [
+    "3M",
+    "6M",
+    "12M"
+   ],
+   "events": [
+    {
+     "event_id": "WAR",
+     "title": "Diesel, supplier premium and freight rise",
+     "geography": "Oil-producing region",
+     "exposure": "Reaches Bolivia through world prices. No direct route through the affected area is assumed.",
+     "evidence_ids": [
+      "R25",
+      "R26",
+      "R31",
+      "R38"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      91,
+      183,
+      365
+     ],
+     "effects": [
+      {
+       "channel": "DIESEL",
+       "driver": "WAR",
+       "magnitudes": [
+        0.15,
+        0.3,
+        0.6
+       ]
+      },
+      {
+       "channel": "PREMIUM",
+       "driver": "WAR",
+       "magnitudes": [
+        0.125,
+        0.25,
+        0.5
+       ]
+      },
+      {
+       "channel": "FREIGHT",
+       "driver": "WAR",
+       "magnitudes": [
+        0.25,
+        0.5,
+        1.0
+       ],
+       "overlap": "SHARED"
+      }
+     ]
+    },
+    {
+     "event_id": "SHIPPING",
+     "title": "Two months later the same war disrupts shipping",
+     "geography": "Sea routes",
+     "exposure": "Hypothetical: it assumes ROUTE_A or the named supplier is exposed. Shipment records are needed to know.",
+     "evidence_ids": [
+      "R28",
+      "R29"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-05-01",
+     "durations_days": [
+      91,
+      183,
+      365
+     ],
+     "effects": [
+      {
+       "channel": "FREIGHT",
+       "driver": "WAR",
+       "magnitudes": [
+        0.4,
+        0.75,
+        1.5
+       ],
+       "scope": "ROUTE_A",
+       "overlap": "SHARED"
+      },
+      {
+       "channel": "LEAD_TIME",
+       "driver": "WAR",
+       "magnitudes": [
+        7,
+        14,
+        30
+       ],
+       "scope": "ROUTE_A"
+      }
+     ]
+    },
+    {
+     "event_id": "DOLLAR_SHORTAGE",
+     "title": "Dollars leave the reserves and the rate jumps",
+     "geography": "Bolivia",
+     "exposure": "Direct: every cargo is paid in USD.",
+     "evidence_ids": [
+      "R20",
+      "R35",
+      "RIN_HISTORY"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      91,
+      183,
+      365
+     ],
+     "effects": [
+      {
+       "channel": "FX",
+       "driver": "DOLLARS",
+       "magnitudes": [
+        0.1,
+        0.2,
+        0.5
+       ],
+       "residual": 1.0
+      },
+      {
+       "channel": "USD_OUTFLOW",
+       "driver": "DOLLARS",
+       "magnitudes": [
+        75,
+        150,
+        300
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "family": "GS12",
+   "title": "Recovery, then a second crisis",
+   "mode": "DIRECT",
+   "severity_labels": [
+    "BACK_FULLY",
+    "BACK_HALF",
+    "NOT_BACK"
+   ],
+   "duration_labels": [
+    "GAP_1M",
+    "GAP_3M",
+    "GAP_6M"
+   ],
+   "events": [
+    {
+     "event_id": "FIRST",
+     "title": "Diesel +30% for three months, then full, half or no recovery",
+     "geography": "World",
+     "exposure": "Reaches Bolivia through world prices. No direct route through the affected area is assumed.",
+     "evidence_ids": [
+      "R26",
+      "R31",
+      "LOCAL_PENDING"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      92,
+      92,
+      92
+     ],
+     "effects": [
+      {
+       "channel": "DIESEL",
+       "driver": "FIRST",
+       "magnitudes": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "residuals": [
+        0.0,
+        0.5,
+        1.0
+       ],
+       "overlap": "COMPOUND"
+      }
+     ]
+    },
+    {
+     "event_id": "SECOND",
+     "title": "A separate +30% shock one, three or six months after the first ends",
+     "geography": "World",
+     "exposure": "Reaches Bolivia through world prices. No direct route through the affected area is assumed.",
+     "evidence_ids": [
+      "R26",
+      "R31",
+      "LOCAL_PENDING"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      91,
+      91,
+      91
+     ],
+     "effects": [
+      {
+       "channel": "DIESEL",
+       "driver": "SECOND",
+       "magnitudes": [
+        0.3,
+        0.3,
+        0.3
+       ],
+       "overlap": "COMPOUND"
+      }
+     ],
+     "onset_step_days": [
+      122,
+      184,
+      275
+     ]
+    }
+   ]
+  }
+ ],
+ "traced": [
+  1,
+  1
+ ],
+ "variants": [
+  {
+   "variant_id": "TEMPORARY",
+   "title": "Back to normal after three months",
+   "event": {
+    "event_id": "SHOCK",
+    "title": "Diesel +30%",
+    "geography": "World",
+    "exposure": "Reaches Bolivia through world prices. No direct route through the affected area is assumed.",
+    "evidence_ids": [
+     "GEO-06"
+    ],
+    "evidence_class": "ASSUMPTION",
+    "onset": "2027-03-01",
+    "durations_days": [
+     92
+    ],
+    "effects": [
+     {
+      "channel": "DIESEL",
+      "driver": "SHOCK",
+      "magnitudes": [
+       0.3
+      ],
+      "residual": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "variant_id": "SLOW_RECOVERY",
+   "title": "Fades over six months after the third",
+   "event": {
+    "event_id": "SHOCK",
+    "title": "Diesel +30%",
+    "geography": "World",
+    "exposure": "Reaches Bolivia through world prices. No direct route through the affected area is assumed.",
+    "evidence_ids": [
+     "GEO-06"
+    ],
+    "evidence_class": "ASSUMPTION",
+    "onset": "2027-03-01",
+    "durations_days": [
+     92
+    ],
+    "effects": [
+     {
+      "channel": "DIESEL",
+      "driver": "SHOCK",
+      "magnitudes": [
+       0.3
+      ],
+      "residual": 0.0
+     }
+    ],
+    "recovery_days": 182
+   }
+  },
+  {
+   "variant_id": "PERMANENT",
+   "title": "Never comes back",
+   "event": {
+    "event_id": "SHOCK",
+    "title": "Diesel +30%",
+    "geography": "World",
+    "exposure": "Reaches Bolivia through world prices. No direct route through the affected area is assumed.",
+    "evidence_ids": [
+     "GEO-06"
+    ],
+    "evidence_class": "ASSUMPTION",
+    "onset": "2027-03-01",
+    "durations_days": [
+     null
+    ],
+    "effects": [
+     {
+      "channel": "DIESEL",
+      "driver": "SHOCK",
+      "magnitudes": [
+       0.3
+      ],
+      "residual": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "variant_id": "ESCALATION",
+   "title": "Doubles after three months and stays",
+   "event": {
+    "event_id": "SHOCK",
+    "title": "Diesel +30%",
+    "geography": "World",
+    "exposure": "Reaches Bolivia through world prices. No direct route through the affected area is assumed.",
+    "evidence_ids": [
+     "GEO-06"
+    ],
+    "evidence_class": "ASSUMPTION",
+    "onset": "2027-03-01",
+    "durations_days": [
+     null
+    ],
+    "effects": [
+     {
+      "channel": "DIESEL",
+      "driver": "SHOCK",
+      "magnitudes": [
+       0.3
+      ],
+      "residual": 0.0
+     }
+    ],
+    "escalation": [
+     [
+      92,
+      2.0
+     ]
+    ]
+   }
+  }
+ ],
+ "overlay_condition": "BASE",
+ "overlay_months": 36,
+ "overlay_paths": 10000,
+ "overlays": [
+  {
+   "overlay_id": "S08_AS_ACCEPTED",
+   "title": "Ordinary S08 paths, no reserves model",
+   "events": [],
+   "link": false
+  },
+  {
+   "overlay_id": "ORDINARY",
+   "title": "Ordinary paths with the reserves link",
+   "events": []
+  },
+  {
+   "overlay_id": "WAR_ONLY",
+   "title": "War, reserves link on",
+   "events": [
+    {
+     "event_id": "WAR",
+     "title": "Diesel +30%, premium +25%, freight +50% for six months",
+     "geography": "Oil-producing region",
+     "exposure": "Reaches Bolivia through world prices. No direct route through the affected area is assumed.",
+     "evidence_ids": [
+      "GEO-02"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      184
+     ],
+     "effects": [
+      {
+       "channel": "DIESEL",
+       "driver": "WAR",
+       "magnitudes": [
+        0.3
+       ]
+      },
+      {
+       "channel": "PREMIUM",
+       "driver": "WAR",
+       "magnitudes": [
+        0.25
+       ]
+      },
+      {
+       "channel": "FREIGHT",
+       "driver": "WAR",
+       "magnitudes": [
+        0.5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "overlay_id": "WAR_UNLINKED",
+   "title": "The same war if it did not touch the reserves",
+   "events": [
+    {
+     "event_id": "WAR",
+     "title": "Diesel +30%, premium +25%, freight +50% for six months",
+     "geography": "Oil-producing region",
+     "exposure": "Reaches Bolivia through world prices. No direct route through the affected area is assumed.",
+     "evidence_ids": [
+      "GEO-02"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      184
+     ],
+     "effects": [
+      {
+       "channel": "DIESEL",
+       "driver": "WAR",
+       "magnitudes": [
+        0.3
+       ]
+      },
+      {
+       "channel": "PREMIUM",
+       "driver": "WAR",
+       "magnitudes": [
+        0.25
+       ]
+      },
+      {
+       "channel": "FREIGHT",
+       "driver": "WAR",
+       "magnitudes": [
+        0.5
+       ]
+      }
+     ]
+    }
+   ],
+   "link": false
+  },
+  {
+   "overlay_id": "SHORTAGE_ONLY",
+   "title": "Dollar shortage without a war",
+   "events": [
+    {
+     "event_id": "DOLLAR_SHORTAGE",
+     "title": "USD 150M a month leaves the reserves for six months; the rate jumps 20% for good",
+     "geography": "Bolivia",
+     "exposure": "Direct: every cargo is paid in USD.",
+     "evidence_ids": [
+      "RIN_HISTORY"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      184
+     ],
+     "effects": [
+      {
+       "channel": "USD_OUTFLOW",
+       "driver": "DOLLARS",
+       "magnitudes": [
+        150.0
+       ]
+      },
+      {
+       "channel": "FX",
+       "driver": "DOLLARS",
+       "magnitudes": [
+        0.2
+       ],
+       "residual": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "overlay_id": "LINKED",
+   "title": "War and dollar shortage together",
+   "events": [
+    {
+     "event_id": "WAR",
+     "title": "Diesel +30%, premium +25%, freight +50% for six months",
+     "geography": "Oil-producing region",
+     "exposure": "Reaches Bolivia through world prices. No direct route through the affected area is assumed.",
+     "evidence_ids": [
+      "GEO-02"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      184
+     ],
+     "effects": [
+      {
+       "channel": "DIESEL",
+       "driver": "WAR",
+       "magnitudes": [
+        0.3
+       ]
+      },
+      {
+       "channel": "PREMIUM",
+       "driver": "WAR",
+       "magnitudes": [
+        0.25
+       ]
+      },
+      {
+       "channel": "FREIGHT",
+       "driver": "WAR",
+       "magnitudes": [
+        0.5
+       ]
+      }
+     ]
+    },
+    {
+     "event_id": "DOLLAR_SHORTAGE",
+     "title": "USD 150M a month leaves the reserves for six months; the rate jumps 20% for good",
+     "geography": "Bolivia",
+     "exposure": "Direct: every cargo is paid in USD.",
+     "evidence_ids": [
+      "RIN_HISTORY"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      184
+     ],
+     "effects": [
+      {
+       "channel": "USD_OUTFLOW",
+       "driver": "DOLLARS",
+       "magnitudes": [
+        150.0
+       ]
+      },
+      {
+       "channel": "FX",
+       "driver": "DOLLARS",
+       "magnitudes": [
+        0.2
+       ],
+       "residual": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "overlay_id": "LINKED_HALF_SIZE",
+   "title": "Together, both half as strong",
+   "events": [
+    {
+     "event_id": "WAR",
+     "title": "Diesel +30%, premium +25%, freight +50% for six months",
+     "geography": "Oil-producing region",
+     "exposure": "Reaches Bolivia through world prices. No direct route through the affected area is assumed.",
+     "evidence_ids": [
+      "GEO-02"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      184
+     ],
+     "effects": [
+      {
+       "channel": "DIESEL",
+       "driver": "WAR",
+       "magnitudes": [
+        0.15
+       ]
+      },
+      {
+       "channel": "PREMIUM",
+       "driver": "WAR",
+       "magnitudes": [
+        0.125
+       ]
+      },
+      {
+       "channel": "FREIGHT",
+       "driver": "WAR",
+       "magnitudes": [
+        0.25
+       ]
+      }
+     ]
+    },
+    {
+     "event_id": "DOLLAR_SHORTAGE",
+     "title": "USD 150M a month leaves the reserves for six months; the rate jumps 20% for good",
+     "geography": "Bolivia",
+     "exposure": "Direct: every cargo is paid in USD.",
+     "evidence_ids": [
+      "RIN_HISTORY"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      184
+     ],
+     "effects": [
+      {
+       "channel": "USD_OUTFLOW",
+       "driver": "DOLLARS",
+       "magnitudes": [
+        75.0
+       ]
+      },
+      {
+       "channel": "FX",
+       "driver": "DOLLARS",
+       "magnitudes": [
+        0.1
+       ],
+       "residual": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "overlay_id": "LINKED_EASY_MAP",
+   "title": "Together; dollars ration later (from USD 250M)",
+   "events": [
+    {
+     "event_id": "WAR",
+     "title": "Diesel +30%, premium +25%, freight +50% for six months",
+     "geography": "Oil-producing region",
+     "exposure": "Reaches Bolivia through world prices. No direct route through the affected area is assumed.",
+     "evidence_ids": [
+      "GEO-02"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      184
+     ],
+     "effects": [
+      {
+       "channel": "DIESEL",
+       "driver": "WAR",
+       "magnitudes": [
+        0.3
+       ]
+      },
+      {
+       "channel": "PREMIUM",
+       "driver": "WAR",
+       "magnitudes": [
+        0.25
+       ]
+      },
+      {
+       "channel": "FREIGHT",
+       "driver": "WAR",
+       "magnitudes": [
+        0.5
+       ]
+      }
+     ]
+    },
+    {
+     "event_id": "DOLLAR_SHORTAGE",
+     "title": "USD 150M a month leaves the reserves for six months; the rate jumps 20% for good",
+     "geography": "Bolivia",
+     "exposure": "Direct: every cargo is paid in USD.",
+     "evidence_ids": [
+      "RIN_HISTORY"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      184
+     ],
+     "effects": [
+      {
+       "channel": "USD_OUTFLOW",
+       "driver": "DOLLARS",
+       "magnitudes": [
+        150.0
+       ]
+      },
+      {
+       "channel": "FX",
+       "driver": "DOLLARS",
+       "magnitudes": [
+        0.2
+       ],
+       "residual": 1.0
+      }
+     ]
+    }
+   ],
+   "reserve_map": "LATE"
+  },
+  {
+   "overlay_id": "LINKED_HARD_MAP",
+   "title": "Together; dollars ration earlier (from USD 700M)",
+   "events": [
+    {
+     "event_id": "WAR",
+     "title": "Diesel +30%, premium +25%, freight +50% for six months",
+     "geography": "Oil-producing region",
+     "exposure": "Reaches Bolivia through world prices. No direct route through the affected area is assumed.",
+     "evidence_ids": [
+      "GEO-02"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      184
+     ],
+     "effects": [
+      {
+       "channel": "DIESEL",
+       "driver": "WAR",
+       "magnitudes": [
+        0.3
+       ]
+      },
+      {
+       "channel": "PREMIUM",
+       "driver": "WAR",
+       "magnitudes": [
+        0.25
+       ]
+      },
+      {
+       "channel": "FREIGHT",
+       "driver": "WAR",
+       "magnitudes": [
+        0.5
+       ]
+      }
+     ]
+    },
+    {
+     "event_id": "DOLLAR_SHORTAGE",
+     "title": "USD 150M a month leaves the reserves for six months; the rate jumps 20% for good",
+     "geography": "Bolivia",
+     "exposure": "Direct: every cargo is paid in USD.",
+     "evidence_ids": [
+      "RIN_HISTORY"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      184
+     ],
+     "effects": [
+      {
+       "channel": "USD_OUTFLOW",
+       "driver": "DOLLARS",
+       "magnitudes": [
+        150.0
+       ]
+      },
+      {
+       "channel": "FX",
+       "driver": "DOLLARS",
+       "magnitudes": [
+        0.2
+       ],
+       "residual": 1.0
+      }
+     ]
+    }
+   ],
+   "reserve_map": "EARLY"
+  },
+  {
+   "overlay_id": "LINKED_HALF_BILL",
+   "title": "Together; reserves pay half of the dearer fuel",
+   "events": [
+    {
+     "event_id": "WAR",
+     "title": "Diesel +30%, premium +25%, freight +50% for six months",
+     "geography": "Oil-producing region",
+     "exposure": "Reaches Bolivia through world prices. No direct route through the affected area is assumed.",
+     "evidence_ids": [
+      "GEO-02"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      184
+     ],
+     "effects": [
+      {
+       "channel": "DIESEL",
+       "driver": "WAR",
+       "magnitudes": [
+        0.3
+       ]
+      },
+      {
+       "channel": "PREMIUM",
+       "driver": "WAR",
+       "magnitudes": [
+        0.25
+       ]
+      },
+      {
+       "channel": "FREIGHT",
+       "driver": "WAR",
+       "magnitudes": [
+        0.5
+       ]
+      }
+     ]
+    },
+    {
+     "event_id": "DOLLAR_SHORTAGE",
+     "title": "USD 150M a month leaves the reserves for six months; the rate jumps 20% for good",
+     "geography": "Bolivia",
+     "exposure": "Direct: every cargo is paid in USD.",
+     "evidence_ids": [
+      "RIN_HISTORY"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      184
+     ],
+     "effects": [
+      {
+       "channel": "USD_OUTFLOW",
+       "driver": "DOLLARS",
+       "magnitudes": [
+        150.0
+       ]
+      },
+      {
+       "channel": "FX",
+       "driver": "DOLLARS",
+       "magnitudes": [
+        0.2
+       ],
+       "residual": 1.0
+      }
+     ]
+    }
+   ],
+   "reserve_map": "HALF_BILL"
+  },
+  {
+   "overlay_id": "LINKED_MORE_RESERVES",
+   "title": "Together; reserves start at USD 1,232M",
+   "events": [
+    {
+     "event_id": "WAR",
+     "title": "Diesel +30%, premium +25%, freight +50% for six months",
+     "geography": "Oil-producing region",
+     "exposure": "Reaches Bolivia through world prices. No direct route through the affected area is assumed.",
+     "evidence_ids": [
+      "GEO-02"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      184
+     ],
+     "effects": [
+      {
+       "channel": "DIESEL",
+       "driver": "WAR",
+       "magnitudes": [
+        0.3
+       ]
+      },
+      {
+       "channel": "PREMIUM",
+       "driver": "WAR",
+       "magnitudes": [
+        0.25
+       ]
+      },
+      {
+       "channel": "FREIGHT",
+       "driver": "WAR",
+       "magnitudes": [
+        0.5
+       ]
+      }
+     ]
+    },
+    {
+     "event_id": "DOLLAR_SHORTAGE",
+     "title": "USD 150M a month leaves the reserves for six months; the rate jumps 20% for good",
+     "geography": "Bolivia",
+     "exposure": "Direct: every cargo is paid in USD.",
+     "evidence_ids": [
+      "RIN_HISTORY"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      184
+     ],
+     "effects": [
+      {
+       "channel": "USD_OUTFLOW",
+       "driver": "DOLLARS",
+       "magnitudes": [
+        150.0
+       ]
+      },
+      {
+       "channel": "FX",
+       "driver": "DOLLARS",
+       "magnitudes": [
+        0.2
+       ],
+       "residual": 1.0
+      }
+     ]
+    }
+   ],
+   "opening_musd": 1232.0
+  },
+  {
+   "overlay_id": "LINKED_STOCK_20",
+   "title": "Together; 20 days of stock instead of 10",
+   "events": [
+    {
+     "event_id": "WAR",
+     "title": "Diesel +30%, premium +25%, freight +50% for six months",
+     "geography": "Oil-producing region",
+     "exposure": "Reaches Bolivia through world prices. No direct route through the affected area is assumed.",
+     "evidence_ids": [
+      "GEO-02"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      184
+     ],
+     "effects": [
+      {
+       "channel": "DIESEL",
+       "driver": "WAR",
+       "magnitudes": [
+        0.3
+       ]
+      },
+      {
+       "channel": "PREMIUM",
+       "driver": "WAR",
+       "magnitudes": [
+        0.25
+       ]
+      },
+      {
+       "channel": "FREIGHT",
+       "driver": "WAR",
+       "magnitudes": [
+        0.5
+       ]
+      }
+     ]
+    },
+    {
+     "event_id": "DOLLAR_SHORTAGE",
+     "title": "USD 150M a month leaves the reserves for six months; the rate jumps 20% for good",
+     "geography": "Bolivia",
+     "exposure": "Direct: every cargo is paid in USD.",
+     "evidence_ids": [
+      "RIN_HISTORY"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      184
+     ],
+     "effects": [
+      {
+       "channel": "USD_OUTFLOW",
+       "driver": "DOLLARS",
+       "magnitudes": [
+        150.0
+       ]
+      },
+      {
+       "channel": "FX",
+       "driver": "DOLLARS",
+       "magnitudes": [
+        0.2
+       ],
+       "residual": 1.0
+      }
+     ]
+    }
+   ],
+   "buffer_days": 20
+  },
+  {
+   "overlay_id": "LINKED_STOCK_30",
+   "title": "Together; 30 days of stock instead of 10",
+   "events": [
+    {
+     "event_id": "WAR",
+     "title": "Diesel +30%, premium +25%, freight +50% for six months",
+     "geography": "Oil-producing region",
+     "exposure": "Reaches Bolivia through world prices. No direct route through the affected area is assumed.",
+     "evidence_ids": [
+      "GEO-02"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      184
+     ],
+     "effects": [
+      {
+       "channel": "DIESEL",
+       "driver": "WAR",
+       "magnitudes": [
+        0.3
+       ]
+      },
+      {
+       "channel": "PREMIUM",
+       "driver": "WAR",
+       "magnitudes": [
+        0.25
+       ]
+      },
+      {
+       "channel": "FREIGHT",
+       "driver": "WAR",
+       "magnitudes": [
+        0.5
+       ]
+      }
+     ]
+    },
+    {
+     "event_id": "DOLLAR_SHORTAGE",
+     "title": "USD 150M a month leaves the reserves for six months; the rate jumps 20% for good",
+     "geography": "Bolivia",
+     "exposure": "Direct: every cargo is paid in USD.",
+     "evidence_ids": [
+      "RIN_HISTORY"
+     ],
+     "evidence_class": "ASSUMPTION",
+     "onset": "2027-03-01",
+     "durations_days": [
+      184
+     ],
+     "effects": [
+      {
+       "channel": "USD_OUTFLOW",
+       "driver": "DOLLARS",
+       "magnitudes": [
+        150.0
+       ]
+      },
+      {
+       "channel": "FX",
+       "driver": "DOLLARS",
+       "magnitudes": [
+        0.2
+       ],
+       "residual": 1.0
+      }
+     ]
+    }
+   ],
+   "buffer_days": 30
+  }
+ ],
+ "hypothetical_weights": [
+  0.0,
+  0.1,
+  0.25,
+  0.5,
+  1.0
+ ],
+ "reverse": [
+  {
+   "grid_id": "DIESEL_RISE",
+   "title": "How large a diesel rise, for how long",
+   "vary": "DIESEL",
+   "levels": [
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1.0
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    6,
+    9,
+    12,
+    21
+   ]
+  },
+  {
+   "grid_id": "DIESEL_RISE_AND_OUTFLOW",
+   "title": "The same, while USD 150M a month leaves the reserves",
+   "vary": "DIESEL",
+   "levels": [
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    1.0
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    6,
+    9,
+    12,
+    21
+   ],
+   "fixed_outflow_musd": 150.0
+  },
+  {
+   "grid_id": "OUTFLOW",
+   "title": "How large a drain of dollars, with diesel unchanged",
+   "vary": "USD_OUTFLOW",
+   "levels": [
+    0.0,
+    25.0,
+    50.0,
+    75.0,
+    100.0,
+    125.0,
+    150.0,
+    175.0,
+    200.0,
+    225.0,
+    250.0,
+    275.0,
+    300.0,
+    325.0,
+    350.0,
+    375.0,
+    400.0,
+    425.0,
+    450.0,
+    475.0,
+    500.0
+   ],
+   "months": [
+    1,
+    2,
+    3,
+    6,
+    9,
+    12,
+    21
+   ]
+  }
+ ],
+ "windows": [
+  {
+   "window_id": "W2008",
+   "title": "Commodity peak and financial crisis",
+   "first": "2007-07-01",
+   "last": "2010-06-01",
+   "fx_note": "Managed rate, 8.08 to 6.97 falling; not joined month by month",
+   "confounders": "Demand boom, then world recession"
+  },
+  {
+   "window_id": "W2014",
+   "title": "Shale and OPEC price war",
+   "first": "2014-06-01",
+   "last": "2017-06-01",
+   "fx_note": "Official rate fixed at 6.96 BOB/USD (sell) from Nov 2011 to Jun 2026",
+   "confounders": "Supply growth, weaker demand growth, strong dollar"
+  },
+  {
+   "window_id": "W2020",
+   "title": "Pandemic",
+   "first": "2019-12-01",
+   "last": "2021-06-01",
+   "fx_note": "Official rate fixed at 6.96 BOB/USD (sell) from Nov 2011 to Jun 2026",
+   "confounders": "Demand collapse and OPEC+ price war in the same weeks"
+  },
+  {
+   "window_id": "W2022",
+   "title": "War in Ukraine",
+   "first": "2021-12-01",
+   "last": "2023-12-01",
+   "fx_note": "Official rate fixed at 6.96 BOB/USD (sell) from Nov 2011 to Jun 2026; dollars scarce in Bolivia from early 2023",
+   "confounders": "Post-pandemic recovery, low stocks, sanctions, refinery closures"
+  },
+  {
+   "window_id": "W2026",
+   "title": "2026",
+   "first": "2025-12-01",
+   "last": "2026-08-01",
+   "fx_note": "Official rate fixed at 6.96 BOB/USD (sell) from Nov 2011 to Jun 2026, floating since; USDT/BOB 9.00 to 16.68 since Aug 2024 (not joined here)",
+   "confounders": "The diesel file ends in August 2026"
+  }
+ ],
+ "indicator_rule": {
+  "horizons": [
+   1,
+   3,
+   6
+  ],
+  "decision_horizon": 3,
+  "min_train": 60,
+  "max_t_statistic": -2.0,
+  "coverage_80_low": 0.7,
+  "coverage_80_high": 0.9,
+  "rise": 0.15
+ },
+ "indicators": [
+  {
+   "indicator_id": "BRENT",
+   "title": "Brent crude: 1- and 3-month change, and diesel over crude",
+   "status": "HELD",
+   "vintage": "Latest vintage, retrieved 2026-12-22; released with the diesel average"
+  },
+  {
+   "indicator_id": "GPR",
+   "title": "Geopolitical Risk index (Caldara and Iacoviello)",
+   "status": "MISSING",
+   "vintage": "Dated vintages are published under CC BY",
+   "reason": "www.matteoiacoviello.com is not reachable from the build environment"
+  },
+  {
+   "indicator_id": "OTHERS",
+   "title": "PortWatch, JODI, ACLED, OPEC and IEA indicators [R28-R33]",
+   "status": "MISSING",
+   "vintage": "Not checked",
+   "reason": "Not acquired; access, licence and vintages unreviewed"
+  }
+ ]
+}
