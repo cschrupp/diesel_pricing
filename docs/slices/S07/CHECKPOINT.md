@@ -13,16 +13,17 @@ S07 go-ahead). The standing OK covers the acceptance record and the Beads close 
   `c84668ae7a1998b2`.
 - `ProjectStatus.authorized_slices` now `S00` to `S07`.
 
+Accepted with explicit residuals after the owner merged PR #17 (2026-12-22 20:41 UTC); see ACCEPTANCE.md.
+
 ## Result to carry into S08
 - Forecast in use: `NO_CHANGE`. No anchor is retained, so P07 has no supporting evidence yet (H04 not supported on this data).
 - Log AR(1) would have passed the rule, but was not entered as a challenger. It is a lead for a new test, not a selection.
 
 ## Open (needs a person)
-- Owner review and merge.
 - Independent reviewer: econometrician (before G3). Questions in README.md.
 - A measured forward curve (CME or a licensed vendor) and archived first releases (ALFRED); neither is held.
 
-## Known limits
+## Known limits (accepted residuals, see ACCEPTANCE.md)
 - Retrospective data with assumed release dates: no out-of-sample claim (S01 residual, still open).
 - Monthly proxy only. No forecast of the exchange rate, freight, premium or volume; R2 §7.2 lists them as separate targets.
 - Not built: ETS, VAR, regime switching, GARCH, models with outside predictors, joint energy or variogram scores, and nested
@@ -33,8 +34,8 @@ S07 go-ahead). The standing OK covers the acceptance record and the Beads close 
   run through S04 in these comparisons; demand is served in full by assumption.
 - The S05 residual on the holiday calendar stays open: the 2011–2029 list uses the same assumed rules.
 
-## Not authorized
-S08 and later slices.
+## Next slice
+Not authorized by S07. S08 follows the owner's separate instruction.
 
 ## Resume
 `uv sync --locked`, `uv run pytest`, `uv run python -m bdpl forecast run --dry-run` → expect run ID `c84668ae7a1998b2` while
