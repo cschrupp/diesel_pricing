@@ -1,6 +1,7 @@
 # S07 — Point-in-time forecasts and anchors
 
-Status: **candidate, awaiting owner review** (authorized 2026-12-22, "done, lets move forward", after the S06 close-out).
+Status: **accepted with explicit residuals** (authorized 2026-12-22, "done, lets move forward"; PR #17 merged by the owner
+2026-12-22; see [ACCEPTANCE.md](ACCEPTANCE.md)).
 Contract in [R2 SLICES.md §S07](../../design/R2/SLICES.md), R2 §6.1 and §7.2, and the
 [R2-A1 amendment](../../design/R2-A1/AMENDMENT_EN.md); evaluations E38–E43 and CHV-04 in the
 [consolidated matrix](../../design/R2-A1/EVALUATION_MATRIX.csv); hypothesis H04.
