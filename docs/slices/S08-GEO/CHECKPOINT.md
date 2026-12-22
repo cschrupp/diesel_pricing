@@ -3,6 +3,8 @@
 Updated 2026-12-22. Owner authorized S08-GEO on 2026-12-22 ("yes, proceed"), with the dollar shortage as a linked stress. The
 standing OK covers the acceptance record and the Beads close after merge; the merge needs the owner.
 
+Merged by the owner in PR #21 and accepted with residuals: see [ACCEPTANCE.md](ACCEPTANCE.md).
+
 ## Done
 - `bdpl.geo`: contracts, shock tapes with overlap rules, reserves-to-dollars link, physical events, overlays, reverse stress,
   past windows, indicator test, `bdpl geo run|case|commit|unseen`.
@@ -10,7 +12,6 @@ standing OK covers the acceptance record and the Beads close after merge; the me
 - `ProjectStatus.authorized_slices` now includes `S08-GEO`. No S01–S08 engine file changed, so earlier run IDs hold.
 
 ## Open (needs a person)
-- Owner review and merge.
 - Reviewers named in SLICES.md: energy economist, logistics specialist, statistician. Questions in README.md.
 - **Unseen cases (GEO-12)**: a reviewer, not the author, writes them and hands over the digest from `bdpl geo commit`, before
   S11 selects anything. Status is `NOT_COMMITTED`.

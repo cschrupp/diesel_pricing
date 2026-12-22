@@ -1,6 +1,6 @@
 # S08-GEO — External geopolitical stress laboratory
 
-Status: **candidate, awaiting owner review** (authorized 2026-12-22, "yes, proceed", with the dollar shortage as one of its linked
+Status: **accepted with residuals**, see [ACCEPTANCE.md](ACCEPTANCE.md) (authorized 2026-12-22, "yes, proceed", with the dollar shortage as one of its linked
 stresses). Contract in [R2 SLICES.md §S08-GEO](../../design/R2/SLICES.md), R2 §7.4 and §9.1a, and the
 [stress catalogue](../../design/R2/GEO_SCENARIO_CATALOG.md); evaluations GEO-01 to GEO-12 in the
 [consolidated matrix](../../design/R2-A1/EVALUATION_MATRIX.csv).
