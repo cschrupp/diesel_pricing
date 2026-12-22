@@ -1,6 +1,6 @@
 # S08 follow-up: conditions fitted to the observed exchange rate
 
-Status: candidate, awaiting owner review. Requested by the owner on 2026-12-22. No S08 code or evidence changed.
+Status: merged by the owner on 2026-12-22 (PR #20). Requested by the owner on 2026-12-22. No S08 code or evidence changed.
 
 S08 assumed its exchange rate. This run repeats the experiment for 36 months with conditions fitted to public USDT/BOB
 offers. The shares stay conditional on the models: they are not probabilities for Bolivia.
