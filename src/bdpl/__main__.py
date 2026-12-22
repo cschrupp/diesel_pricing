@@ -1,4 +1,4 @@
-"""BDPL command line: ``status`` (default), ``reproduce`` (S00), ``data`` (S01), ``price`` (S02), ``ledger`` (S03), ``supply`` (S04), ``replay`` (S05), ``control`` (S06) and ``forecast`` (S07)."""
+"""BDPL command line: ``status`` (default), ``reproduce`` (S00), ``data`` (S01), ``price`` (S02), ``ledger`` (S03), ``supply`` (S04), ``replay`` (S05), ``control`` (S06), ``forecast`` (S07) and ``risk`` (S08)."""
 
 from __future__ import annotations
 
@@ -174,6 +174,26 @@ def _add_forecast(sub: argparse._SubParsersAction) -> None:
     one.add_argument("--dry-run", action="store_true", help="print the report instead of writing a run")
 
 
+def _add_risk(sub: argparse._SubParsersAction) -> None:
+    from bdpl.risk.runner import DEFAULT_PLAN
+
+    rk = sub.add_parser("risk", help="S08: joint scenarios, paired Monte Carlo, stress atlas and path drilldown")
+    rsub = rk.add_subparsers(dest="risk_command", required=True)
+    one = rsub.add_parser("path", help="regenerate one path and show one arm month by month (JSON, nothing written)")
+    one.add_argument("condition")
+    one.add_argument("path", type=int)
+    one.add_argument("--arm", required=True)
+    one.add_argument("--exact", action="store_true", help="also settle its first months with the accepted engines")
+    one.add_argument("--plan", type=Path, default=DEFAULT_PLAN)
+    ch = rsub.add_parser("challenge", help="reviewer: make a secret challenge seed and its public commitment (nothing stored)")
+    ch.add_argument("plan", type=Path, nargs="?", default=DEFAULT_PLAN)
+    rn = rsub.add_parser("run", help="run the full plan and record it (several minutes)")
+    rn.add_argument("plan", type=Path, nargs="?", default=DEFAULT_PLAN)
+    rn.add_argument("--out", type=Path, default=Path("experiments/runs/s08"), help="run root (never overwritten)")
+    rn.add_argument("--dry-run", action="store_true", help="print the report instead of writing a run")
+    rn.add_argument("--release", type=Path, default=None, help="reviewer's release file for a CHALLENGE plan; the secret is read from stdin")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="bdpl", description=__doc__)
     sub = parser.add_subparsers(dest="command")
@@ -189,6 +209,7 @@ def main(argv: list[str] | None = None) -> int:
     _add_replay(sub)
     _add_control(sub)
     _add_forecast(sub)
+    _add_risk(sub)
     args = parser.parse_args(argv)
     if args.command == "reproduce":
         return _reproduce(args)
@@ -218,6 +239,10 @@ def main(argv: list[str] | None = None) -> int:
         from bdpl.forecasts import cli as forecast_cli
 
         return forecast_cli.run(args)
+    if args.command == "risk":
+        from bdpl.risk import cli as risk_cli
+
+        return risk_cli.run(args)
     print(ProjectStatus().model_dump_json(indent=2))
     return 0
 

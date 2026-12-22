@@ -1,1 +1,1 @@
-"""Historical replay and Monte Carlo. Reserved for approved R2 slices."""
+"""S08 joint scenarios: seeds, samplers, stress tapes and known-distribution tests."""
