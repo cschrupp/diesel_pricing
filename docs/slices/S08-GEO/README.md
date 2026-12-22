@@ -73,5 +73,6 @@ No S01–S08 file changes except the command line and the status record, so earl
 
 1. Is USD 400M a sensible level for rationing to begin, and is a straight line down to 50M sensible?
 2. Which suppliers and routes does the importer use, and in what shares? Contract or customs records would replace the invented map.
-3. Are the severities wide enough? In 2022 and 2026 diesel roughly doubled; the largest crude shock here lifts it by 46%.
+3. Are the severities wide enough? In 2022 and 2026 diesel roughly doubled; the largest single shock in
+   the atlas lifts it by 60%, though the reverse-stress grid goes higher.
 4. Will one of you write the unseen cases (GEO-12) before S11 selects anything?
