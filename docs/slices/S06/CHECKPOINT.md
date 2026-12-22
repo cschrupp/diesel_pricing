@@ -13,12 +13,13 @@ go-ahead). The standing OK covers the acceptance record and the Beads close afte
 - `ProjectStatus.authorized_slices` now `S00` to `S06`.
 - Closes the S05 residual "decisions are not settled through S03 or driven into S04".
 
+Accepted with explicit residuals after the owner merged PR #15 (2026-12-22 07:03 UTC); see ACCEPTANCE.md.
+
 ## Open (needs a person)
-- Owner review and merge.
 - Independent reviewers: control engineer and fiscal economist (before G2).
 - Reviewer questions in README.md. D04 (emergency size and ceiling) and D10 (seed, surplus) still need values.
 
-## Known limits
+## Known limits (accepted residuals, see ACCEPTANCE.md)
 - Synthetic paths and candidate parameters. No probabilities: how often a shock happens is S08.
 - Demand has no price elasticity. S04's residual asked for this before the S06 comparison; it is carried forward, and all
   arms share the same demand so that comparisons stay paired.

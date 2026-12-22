@@ -1,6 +1,7 @@
 # S06 — Rule-based stabilization and phased launch
 
-Status: **candidate, awaiting owner review** (authorized 2026-12-22, "lets continue", after the S05 close-out).
+Status: **accepted with explicit residuals** (authorized 2026-12-22, "lets continue"; PR #15 merged by the owner
+2026-12-22; see [ACCEPTANCE.md](ACCEPTANCE.md)).
 Contract in [R2 SLICES.md §S06](../../design/R2/SLICES.md), R2 §4.3, §5, §6 and §6.1, and the
 [R2-A1 amendment](../../design/R2-A1/AMENDMENT_EN.md); evaluations E32–E37, CHV-02 and CHV-03 in the
 [consolidated matrix](../../design/R2-A1/EVALUATION_MATRIX.csv); decisions D04 and D10.
