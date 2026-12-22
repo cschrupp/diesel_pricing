@@ -19,7 +19,7 @@ from typing import Any
 import numpy as np
 
 from bdpl.geo import physical
-from bdpl.geo.contracts import ALL, Channel, DriverMode, GeoEventSpec, GeoPlan, Overlay, ReserveMap, ReverseGrid, Variant
+from bdpl.geo.contracts import ALL, PHYSICAL, Channel, DriverMode, GeoPlan, Overlay, ReserveMap, ReverseGrid, Variant
 from bdpl.geo.shocks import LABELS, Case, Lines, attribution, compose, expand, lines, reserve_path
 from bdpl.policies.calendar import days
 from bdpl.policies.stabilize.reports import arm_report
@@ -98,8 +98,6 @@ def run_case(g: Geo, case: Case, arm_id: str, traced: bool) -> dict[str, Any]:
 
 
 def physical_channels(case: Case) -> bool:
-    from bdpl.geo.contracts import PHYSICAL
-
     return any(x.channel in PHYSICAL or x.scope != ALL for e in case.events for x in e.effects)
 
 
@@ -350,4 +348,4 @@ def run_all(g: Geo) -> dict[str, Any]:
                   "hedge_interface": [hedge_residual(g, c) for c in cases if c.case_id.startswith("GS05")]}
 
 
-__all__ = ["Geo", "GeoEventSpec", "LikelihoodError", "likelihood", "run_all", "run_case", "run_reverse"]
+__all__ = ["Geo", "LikelihoodError", "likelihood", "run_all", "run_case", "run_reverse"]

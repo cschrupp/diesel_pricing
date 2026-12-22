@@ -207,7 +207,7 @@ def outcome(run: ArmRun, prog: Programme, material: float, horizon_from: date, k
         "usd_blocked_days": sum(any(s.cause.value in ("FX_FROZEN", "FX_QUOTA_EXHAUSTED") for s in d.shortfalls) for d in days),
         "bob_ready_but_no_usd_days": sum(d.usd_gap > 0 and d.bob_covers_usd_gap for d in days),
         "bob_short_days": sum(any(s.cause.value == "BOB_INSUFFICIENT" for s in d.shortfalls) for d in days),
-        "worst_usd_gap": max(f(d.usd_gap) for d in days), "supplier_claims_open_usd": f(claims),
+        "largest_unpaid_cargo_bill_usd": max(f(d.usd_gap) for d in days), "supplier_claims_open_usd": f(claims),
         "litres_not_eligible": f(sum((x["litres"] for x in prog.lots if x["status"] == "NOT_ELIGIBLE"), Decimal(0))),
         "litres_substituted": f(sum((x["litres"] for x in prog.lots if x["status"] == "SUBSTITUTED"), Decimal(0))),
         "litres_defaulted": f(sum((x["litres"] for x in prog.lots if x["status"] == "DEFAULTED"), Decimal(0))),
