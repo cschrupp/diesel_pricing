@@ -10,7 +10,8 @@ standing OK covers the acceptance record and the Beads close after merge; the me
 - `ProjectStatus.authorized_slices` now includes `S08-GEO`. No S01–S08 engine file changed, so earlier run IDs hold.
 
 ## Open (needs a person)
-- Owner review and merge.
+- Owner review and merge. The lines for this slice in `README.md` and `docs/README.md` come with the acceptance record, because PR #20
+  edits the same lines.
 - Reviewers named in SLICES.md: energy economist, logistics specialist, statistician. Questions in README.md.
 - **Unseen cases (GEO-12)**: a reviewer, not the author, writes them and hands over the digest from `bdpl geo commit`, before
   S11 selects anything. Status is `NOT_COMMITTED`.
