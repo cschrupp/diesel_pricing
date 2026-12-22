@@ -1,0 +1,7 @@
+{
+ "tape_id": "OBSERVED_2020_06",
+ "title": "Proxy price Jun 2020 to May 2023",
+ "start": "2020-06-01",
+ "end": "2023-05-31",
+ "note": "Real USD proxy path, fixed FX and local costs."
+}

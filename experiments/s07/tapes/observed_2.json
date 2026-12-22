@@ -1,0 +1,7 @@
+{
+ "tape_id": "OBSERVED_2014_06",
+ "title": "Proxy price Jun 2014 to May 2017",
+ "start": "2014-06-01",
+ "end": "2017-05-31",
+ "note": "Real USD proxy path, fixed FX and local costs."
+}

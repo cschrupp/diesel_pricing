@@ -1,0 +1,1188 @@
+{
+ "schema_version": 1,
+ "plan_id": "S07_FORECAST",
+ "catalogue": "data/catalogue/catalogue.json",
+ "title": "S07 rolling-origin forecasts, anchors, forward adapter and anchor ablation (E38-E43, CHV-04)",
+ "forecast": {
+  "series_id": "V01_EIA_GULF_ULSD_M_TRANSCRIBED",
+  "release": {
+   "day_of_next_month": 10,
+   "hour_utc": 15,
+   "evidence_class": "ASSUMPTION",
+   "source_ref": "Assumed: monthly averages known by the 10th of the next month. No release record archived"
+  },
+  "min_train": 60,
+  "horizons": [
+   1,
+   2,
+   3,
+   6,
+   12,
+   24
+  ],
+  "baselines": [
+   "NO_CHANGE",
+   "MEAN_12",
+   "SEASONAL_NAIVE",
+   "LOG_AR1"
+  ],
+  "challengers": [
+   "DIFF_AR1",
+   "EW_VOL"
+  ],
+  "ew_lambda": 0.97,
+  "tail_event_rise": 0.1,
+  "retention": {
+   "baseline": "NO_CHANGE",
+   "decision_horizon": 2,
+   "max_t_statistic": -1.645,
+   "coverage_80_low": 0.7,
+   "coverage_80_high": 0.9,
+   "coverage_horizons": [
+    1,
+    2,
+    3,
+    6,
+    12
+   ]
+  }
+ },
+ "anchor_history_months": [
+  6,
+  12,
+  24
+ ],
+ "anchor_model": {
+  "model": "LOG_AR1",
+  "horizon": 24
+ },
+ "anchor_targets_months": [
+  12,
+  24
+ ],
+ "forward": {
+  "target_benchmark": "US_GULF_ULSD_SPOT",
+  "tenor_months": [
+   12,
+   24
+  ],
+  "max_age_days": 14
+ },
+ "measured_curve_note": "No live or historical futures curve has been acquired or licensed (R2 §7.1, R21).",
+ "curve_checks": [
+  {
+   "check_id": "SYNTHETIC_COMPLETE",
+   "curve": "curves/synthetic_returns_to_base.json",
+   "cutoff": "2026-12-24T16:00:00Z",
+   "effective_from": "2027-01-01"
+  },
+  {
+   "check_id": "MISSING_MATURITY",
+   "curve": "curves/synthetic_missing_maturity.json",
+   "cutoff": "2026-12-24T16:00:00Z",
+   "effective_from": "2027-01-01"
+  },
+  {
+   "check_id": "NO_DECLARED_BASIS",
+   "curve": "curves/synthetic_returns_to_base.json",
+   "with_basis": false,
+   "cutoff": "2026-12-24T16:00:00Z",
+   "effective_from": "2027-01-01"
+  },
+  {
+   "check_id": "STALE_SETTLEMENT",
+   "curve": "curves/synthetic_returns_to_base.json",
+   "cutoff": "2029-07-24T16:00:00Z",
+   "effective_from": "2029-08-01"
+  },
+  {
+   "check_id": "BEFORE_FIRST_SETTLEMENT",
+   "curve": "curves/synthetic_returns_to_base.json",
+   "cutoff": "2026-11-24T16:00:00Z",
+   "effective_from": "2026-12-01"
+  },
+  {
+   "check_id": "NO_CURVE",
+   "curve": null,
+   "cutoff": "2026-12-24T16:00:00Z",
+   "effective_from": "2027-01-01"
+  }
+ ],
+ "bands": [
+  {
+   "band_id": "TAIL_MEAN_EXPANDING",
+   "method": "TAIL_MEAN",
+   "tail": 0.2727272727272727
+  },
+  {
+   "band_id": "TAIL_MEAN_36M",
+   "method": "TAIL_MEAN",
+   "tail": 0.2727272727272727,
+   "window_months": 36
+  },
+  {
+   "band_id": "QUANTILE_EXPANDING",
+   "method": "QUANTILE",
+   "tail": 0.1
+  },
+  {
+   "band_id": "QUANTILE_36M",
+   "method": "QUANTILE",
+   "tail": 0.1,
+   "window_months": 36
+  },
+  {
+   "band_id": "EW_QUANTILE_12M",
+   "method": "EW_QUANTILE",
+   "tail": 0.1,
+   "half_life_months": 12
+  },
+  {
+   "band_id": "VOL_ADJUSTED",
+   "method": "VOL_ADJUSTED",
+   "z": 1.2816
+  },
+  {
+   "band_id": "FORWARD_ANCHORED",
+   "method": "FORWARD_ANCHORED"
+  }
+ ],
+ "late_origins": 48,
+ "ablation": {
+  "calendar": {
+   "calendar_id": "BO_NATIONAL_2011_2029",
+   "timezone": "America/La_Paz",
+   "holidays": [
+    {
+     "on": "2011-01-01",
+     "name": "Año Nuevo"
+    },
+    {
+     "on": "2011-01-22",
+     "name": "Día del Estado Plurinacional"
+    },
+    {
+     "on": "2011-03-07",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2011-03-08",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2011-04-22",
+     "name": "Viernes Santo"
+    },
+    {
+     "on": "2011-05-01",
+     "name": "Día del Trabajo"
+    },
+    {
+     "on": "2011-06-21",
+     "name": "Año Nuevo Andino"
+    },
+    {
+     "on": "2011-06-23",
+     "name": "Corpus Christi"
+    },
+    {
+     "on": "2011-08-06",
+     "name": "Día de la Patria"
+    },
+    {
+     "on": "2011-11-02",
+     "name": "Todos Santos"
+    },
+    {
+     "on": "2011-12-25",
+     "name": "Navidad"
+    },
+    {
+     "on": "2012-01-01",
+     "name": "Año Nuevo"
+    },
+    {
+     "on": "2012-01-22",
+     "name": "Día del Estado Plurinacional"
+    },
+    {
+     "on": "2012-02-20",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2012-02-21",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2012-04-06",
+     "name": "Viernes Santo"
+    },
+    {
+     "on": "2012-05-01",
+     "name": "Día del Trabajo"
+    },
+    {
+     "on": "2012-06-07",
+     "name": "Corpus Christi"
+    },
+    {
+     "on": "2012-06-21",
+     "name": "Año Nuevo Andino"
+    },
+    {
+     "on": "2012-08-06",
+     "name": "Día de la Patria"
+    },
+    {
+     "on": "2012-11-02",
+     "name": "Todos Santos"
+    },
+    {
+     "on": "2012-12-25",
+     "name": "Navidad"
+    },
+    {
+     "on": "2013-01-01",
+     "name": "Año Nuevo"
+    },
+    {
+     "on": "2013-01-22",
+     "name": "Día del Estado Plurinacional"
+    },
+    {
+     "on": "2013-02-11",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2013-02-12",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2013-03-29",
+     "name": "Viernes Santo"
+    },
+    {
+     "on": "2013-05-01",
+     "name": "Día del Trabajo"
+    },
+    {
+     "on": "2013-05-30",
+     "name": "Corpus Christi"
+    },
+    {
+     "on": "2013-06-21",
+     "name": "Año Nuevo Andino"
+    },
+    {
+     "on": "2013-08-06",
+     "name": "Día de la Patria"
+    },
+    {
+     "on": "2013-11-02",
+     "name": "Todos Santos"
+    },
+    {
+     "on": "2013-12-25",
+     "name": "Navidad"
+    },
+    {
+     "on": "2014-01-01",
+     "name": "Año Nuevo"
+    },
+    {
+     "on": "2014-01-22",
+     "name": "Día del Estado Plurinacional"
+    },
+    {
+     "on": "2014-03-03",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2014-03-04",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2014-04-18",
+     "name": "Viernes Santo"
+    },
+    {
+     "on": "2014-05-01",
+     "name": "Día del Trabajo"
+    },
+    {
+     "on": "2014-06-19",
+     "name": "Corpus Christi"
+    },
+    {
+     "on": "2014-06-21",
+     "name": "Año Nuevo Andino"
+    },
+    {
+     "on": "2014-08-06",
+     "name": "Día de la Patria"
+    },
+    {
+     "on": "2014-11-02",
+     "name": "Todos Santos"
+    },
+    {
+     "on": "2014-12-25",
+     "name": "Navidad"
+    },
+    {
+     "on": "2015-01-01",
+     "name": "Año Nuevo"
+    },
+    {
+     "on": "2015-01-22",
+     "name": "Día del Estado Plurinacional"
+    },
+    {
+     "on": "2015-02-16",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2015-02-17",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2015-04-03",
+     "name": "Viernes Santo"
+    },
+    {
+     "on": "2015-05-01",
+     "name": "Día del Trabajo"
+    },
+    {
+     "on": "2015-06-04",
+     "name": "Corpus Christi"
+    },
+    {
+     "on": "2015-06-21",
+     "name": "Año Nuevo Andino"
+    },
+    {
+     "on": "2015-08-06",
+     "name": "Día de la Patria"
+    },
+    {
+     "on": "2015-11-02",
+     "name": "Todos Santos"
+    },
+    {
+     "on": "2015-12-25",
+     "name": "Navidad"
+    },
+    {
+     "on": "2016-01-01",
+     "name": "Año Nuevo"
+    },
+    {
+     "on": "2016-01-22",
+     "name": "Día del Estado Plurinacional"
+    },
+    {
+     "on": "2016-02-08",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2016-02-09",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2016-03-25",
+     "name": "Viernes Santo"
+    },
+    {
+     "on": "2016-05-01",
+     "name": "Día del Trabajo"
+    },
+    {
+     "on": "2016-05-26",
+     "name": "Corpus Christi"
+    },
+    {
+     "on": "2016-06-21",
+     "name": "Año Nuevo Andino"
+    },
+    {
+     "on": "2016-08-06",
+     "name": "Día de la Patria"
+    },
+    {
+     "on": "2016-11-02",
+     "name": "Todos Santos"
+    },
+    {
+     "on": "2016-12-25",
+     "name": "Navidad"
+    },
+    {
+     "on": "2017-01-01",
+     "name": "Año Nuevo"
+    },
+    {
+     "on": "2017-01-22",
+     "name": "Día del Estado Plurinacional"
+    },
+    {
+     "on": "2017-02-27",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2017-02-28",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2017-04-14",
+     "name": "Viernes Santo"
+    },
+    {
+     "on": "2017-05-01",
+     "name": "Día del Trabajo"
+    },
+    {
+     "on": "2017-06-15",
+     "name": "Corpus Christi"
+    },
+    {
+     "on": "2017-06-21",
+     "name": "Año Nuevo Andino"
+    },
+    {
+     "on": "2017-08-06",
+     "name": "Día de la Patria"
+    },
+    {
+     "on": "2017-11-02",
+     "name": "Todos Santos"
+    },
+    {
+     "on": "2017-12-25",
+     "name": "Navidad"
+    },
+    {
+     "on": "2018-01-01",
+     "name": "Año Nuevo"
+    },
+    {
+     "on": "2018-01-22",
+     "name": "Día del Estado Plurinacional"
+    },
+    {
+     "on": "2018-02-12",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2018-02-13",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2018-03-30",
+     "name": "Viernes Santo"
+    },
+    {
+     "on": "2018-05-01",
+     "name": "Día del Trabajo"
+    },
+    {
+     "on": "2018-05-31",
+     "name": "Corpus Christi"
+    },
+    {
+     "on": "2018-06-21",
+     "name": "Año Nuevo Andino"
+    },
+    {
+     "on": "2018-08-06",
+     "name": "Día de la Patria"
+    },
+    {
+     "on": "2018-11-02",
+     "name": "Todos Santos"
+    },
+    {
+     "on": "2018-12-25",
+     "name": "Navidad"
+    },
+    {
+     "on": "2019-01-01",
+     "name": "Año Nuevo"
+    },
+    {
+     "on": "2019-01-22",
+     "name": "Día del Estado Plurinacional"
+    },
+    {
+     "on": "2019-03-04",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2019-03-05",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2019-04-19",
+     "name": "Viernes Santo"
+    },
+    {
+     "on": "2019-05-01",
+     "name": "Día del Trabajo"
+    },
+    {
+     "on": "2019-06-20",
+     "name": "Corpus Christi"
+    },
+    {
+     "on": "2019-06-21",
+     "name": "Año Nuevo Andino"
+    },
+    {
+     "on": "2019-08-06",
+     "name": "Día de la Patria"
+    },
+    {
+     "on": "2019-11-02",
+     "name": "Todos Santos"
+    },
+    {
+     "on": "2019-12-25",
+     "name": "Navidad"
+    },
+    {
+     "on": "2020-01-01",
+     "name": "Año Nuevo"
+    },
+    {
+     "on": "2020-01-22",
+     "name": "Día del Estado Plurinacional"
+    },
+    {
+     "on": "2020-02-24",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2020-02-25",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2020-04-10",
+     "name": "Viernes Santo"
+    },
+    {
+     "on": "2020-05-01",
+     "name": "Día del Trabajo"
+    },
+    {
+     "on": "2020-06-11",
+     "name": "Corpus Christi"
+    },
+    {
+     "on": "2020-06-21",
+     "name": "Año Nuevo Andino"
+    },
+    {
+     "on": "2020-08-06",
+     "name": "Día de la Patria"
+    },
+    {
+     "on": "2020-11-02",
+     "name": "Todos Santos"
+    },
+    {
+     "on": "2020-12-25",
+     "name": "Navidad"
+    },
+    {
+     "on": "2021-01-01",
+     "name": "Año Nuevo"
+    },
+    {
+     "on": "2021-01-22",
+     "name": "Día del Estado Plurinacional"
+    },
+    {
+     "on": "2021-02-15",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2021-02-16",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2021-04-02",
+     "name": "Viernes Santo"
+    },
+    {
+     "on": "2021-05-01",
+     "name": "Día del Trabajo"
+    },
+    {
+     "on": "2021-06-03",
+     "name": "Corpus Christi"
+    },
+    {
+     "on": "2021-06-21",
+     "name": "Año Nuevo Andino"
+    },
+    {
+     "on": "2021-08-06",
+     "name": "Día de la Patria"
+    },
+    {
+     "on": "2021-11-02",
+     "name": "Todos Santos"
+    },
+    {
+     "on": "2021-12-25",
+     "name": "Navidad"
+    },
+    {
+     "on": "2022-01-01",
+     "name": "Año Nuevo"
+    },
+    {
+     "on": "2022-01-22",
+     "name": "Día del Estado Plurinacional"
+    },
+    {
+     "on": "2022-02-28",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2022-03-01",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2022-04-15",
+     "name": "Viernes Santo"
+    },
+    {
+     "on": "2022-05-01",
+     "name": "Día del Trabajo"
+    },
+    {
+     "on": "2022-06-16",
+     "name": "Corpus Christi"
+    },
+    {
+     "on": "2022-06-21",
+     "name": "Año Nuevo Andino"
+    },
+    {
+     "on": "2022-08-06",
+     "name": "Día de la Patria"
+    },
+    {
+     "on": "2022-11-02",
+     "name": "Todos Santos"
+    },
+    {
+     "on": "2022-12-25",
+     "name": "Navidad"
+    },
+    {
+     "on": "2023-01-01",
+     "name": "Año Nuevo"
+    },
+    {
+     "on": "2023-01-22",
+     "name": "Día del Estado Plurinacional"
+    },
+    {
+     "on": "2023-02-20",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2023-02-21",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2023-04-07",
+     "name": "Viernes Santo"
+    },
+    {
+     "on": "2023-05-01",
+     "name": "Día del Trabajo"
+    },
+    {
+     "on": "2023-06-08",
+     "name": "Corpus Christi"
+    },
+    {
+     "on": "2023-06-21",
+     "name": "Año Nuevo Andino"
+    },
+    {
+     "on": "2023-08-06",
+     "name": "Día de la Patria"
+    },
+    {
+     "on": "2023-11-02",
+     "name": "Todos Santos"
+    },
+    {
+     "on": "2023-12-25",
+     "name": "Navidad"
+    },
+    {
+     "on": "2024-01-01",
+     "name": "Año Nuevo"
+    },
+    {
+     "on": "2024-01-22",
+     "name": "Día del Estado Plurinacional"
+    },
+    {
+     "on": "2024-02-12",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2024-02-13",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2024-03-29",
+     "name": "Viernes Santo"
+    },
+    {
+     "on": "2024-05-01",
+     "name": "Día del Trabajo"
+    },
+    {
+     "on": "2024-05-30",
+     "name": "Corpus Christi"
+    },
+    {
+     "on": "2024-06-21",
+     "name": "Año Nuevo Andino"
+    },
+    {
+     "on": "2024-08-06",
+     "name": "Día de la Patria"
+    },
+    {
+     "on": "2024-11-02",
+     "name": "Todos Santos"
+    },
+    {
+     "on": "2024-12-25",
+     "name": "Navidad"
+    },
+    {
+     "on": "2025-01-01",
+     "name": "Año Nuevo"
+    },
+    {
+     "on": "2025-01-22",
+     "name": "Día del Estado Plurinacional"
+    },
+    {
+     "on": "2025-03-03",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2025-03-04",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2025-04-18",
+     "name": "Viernes Santo"
+    },
+    {
+     "on": "2025-05-01",
+     "name": "Día del Trabajo"
+    },
+    {
+     "on": "2025-06-19",
+     "name": "Corpus Christi"
+    },
+    {
+     "on": "2025-06-21",
+     "name": "Año Nuevo Andino"
+    },
+    {
+     "on": "2025-08-06",
+     "name": "Día de la Patria"
+    },
+    {
+     "on": "2025-11-02",
+     "name": "Todos Santos"
+    },
+    {
+     "on": "2025-12-25",
+     "name": "Navidad"
+    },
+    {
+     "on": "2026-01-01",
+     "name": "Año Nuevo"
+    },
+    {
+     "on": "2026-01-22",
+     "name": "Día del Estado Plurinacional"
+    },
+    {
+     "on": "2026-02-16",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2026-02-17",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2026-04-03",
+     "name": "Viernes Santo"
+    },
+    {
+     "on": "2026-05-01",
+     "name": "Día del Trabajo"
+    },
+    {
+     "on": "2026-06-04",
+     "name": "Corpus Christi"
+    },
+    {
+     "on": "2026-06-21",
+     "name": "Año Nuevo Andino"
+    },
+    {
+     "on": "2026-08-06",
+     "name": "Día de la Patria"
+    },
+    {
+     "on": "2026-11-02",
+     "name": "Todos Santos"
+    },
+    {
+     "on": "2026-12-25",
+     "name": "Navidad"
+    },
+    {
+     "on": "2027-01-01",
+     "name": "Año Nuevo"
+    },
+    {
+     "on": "2027-01-22",
+     "name": "Día del Estado Plurinacional"
+    },
+    {
+     "on": "2027-02-08",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2027-02-09",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2027-03-26",
+     "name": "Viernes Santo"
+    },
+    {
+     "on": "2027-05-01",
+     "name": "Día del Trabajo"
+    },
+    {
+     "on": "2027-05-27",
+     "name": "Corpus Christi"
+    },
+    {
+     "on": "2027-06-21",
+     "name": "Año Nuevo Andino"
+    },
+    {
+     "on": "2027-08-06",
+     "name": "Día de la Patria"
+    },
+    {
+     "on": "2027-11-02",
+     "name": "Todos Santos"
+    },
+    {
+     "on": "2027-12-25",
+     "name": "Navidad"
+    },
+    {
+     "on": "2028-01-01",
+     "name": "Año Nuevo"
+    },
+    {
+     "on": "2028-01-22",
+     "name": "Día del Estado Plurinacional"
+    },
+    {
+     "on": "2028-02-28",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2028-02-29",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2028-04-14",
+     "name": "Viernes Santo"
+    },
+    {
+     "on": "2028-05-01",
+     "name": "Día del Trabajo"
+    },
+    {
+     "on": "2028-06-15",
+     "name": "Corpus Christi"
+    },
+    {
+     "on": "2028-06-21",
+     "name": "Año Nuevo Andino"
+    },
+    {
+     "on": "2028-08-06",
+     "name": "Día de la Patria"
+    },
+    {
+     "on": "2028-11-02",
+     "name": "Todos Santos"
+    },
+    {
+     "on": "2028-12-25",
+     "name": "Navidad"
+    },
+    {
+     "on": "2029-01-01",
+     "name": "Año Nuevo"
+    },
+    {
+     "on": "2029-01-22",
+     "name": "Día del Estado Plurinacional"
+    },
+    {
+     "on": "2029-02-12",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2029-02-13",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2029-03-30",
+     "name": "Viernes Santo"
+    },
+    {
+     "on": "2029-05-01",
+     "name": "Día del Trabajo"
+    },
+    {
+     "on": "2029-05-31",
+     "name": "Corpus Christi"
+    },
+    {
+     "on": "2029-06-21",
+     "name": "Año Nuevo Andino"
+    },
+    {
+     "on": "2029-08-06",
+     "name": "Día de la Patria"
+    },
+    {
+     "on": "2029-11-02",
+     "name": "Todos Santos"
+    },
+    {
+     "on": "2029-12-25",
+     "name": "Navidad"
+    }
+   ],
+   "holidays_evidence": "ASSUMPTION",
+   "holidays_source": "National holidays as usually observed (fixed dates; Carnaval, Viernes Santo and Corpus Christi from the Easter date). Not taken from the annual official decree; regional holidays and Monday transfers are ignored. To verify before any exact replay."
+  },
+  "schedule": {
+   "kind": "MONTHLY",
+   "cutoff_local_time": "12:00:00",
+   "publication_local_time": "18:00:00",
+   "cutoff_days_before_effective": 7,
+   "roll": "PRECEDING",
+   "min_notice_days": 7
+  },
+  "tax_rule": {
+   "rule_id": "TAX_IVA13_INCL_ASSUMED",
+   "legal_status": "ASSUMED",
+   "instruments": [
+    "DS_5716"
+   ],
+   "vat_rate": "0.13",
+   "vat_status": "ASSUMED",
+   "iehd_bob_per_l": null,
+   "iehd_status": "UNAVAILABLE",
+   "iehd_in_vat_base": null,
+   "rounding": {
+    "final_quantum": "0.01",
+    "mode": "ROUND_HALF_UP",
+    "authoritative": false,
+    "instrument_id": "DS_5716",
+    "note": "DS 5716 Art. 3 reportedly sets USD/L to four decimals and the final price to two; text not archived, sequence and tie rule unverified."
+   },
+   "note": "13% IVA on the gross (inclusive) convention, gross = net / 0.87, as used in R2 §2.3. IEHD amount and its position in the VAT base not verified (DS 5716 Art. 6 reportedly preserves IEHD)."
+  },
+  "fx_bob_per_usd": "12.00",
+  "other_net_bob_per_l": "3.66",
+  "demand": {
+   "litres_per_day": 7000000,
+   "evidence_class": "ASSUMPTION",
+   "source_ref": "Project brief: 7M L/day illustrative demand"
+  },
+  "basis": {
+   "from_benchmark": "NYH_ULSD_FUTURES",
+   "to_benchmark": "US_GULF_ULSD_SPOT",
+   "usd_per_gal": "-0.05",
+   "available_at": "2026-11-20T15:00:00Z",
+   "evidence_class": "SYNTHETIC",
+   "source_ref": "experiments/s07/make_inputs.py: placeholder location basis, not estimated"
+  },
+  "chassis": [
+   {
+    "chassis_id": "CAP_060",
+    "title": "Fixed cap 0.60",
+    "controller": {
+     "family": "P04_FIXED_CAP",
+     "adopted_at": "2011-05-02T15:00:00Z",
+     "cap": {
+      "up_abs": "0.60",
+      "down_abs": "0.60"
+     }
+    },
+    "seed_bob": "1500000000"
+   },
+   {
+    "chassis_id": "ADAPTIVE",
+    "title": "Adaptive cap with levy and refund",
+    "controller": {
+     "family": "P05_ADAPTIVE_CAP",
+     "adopted_at": "2011-05-02T15:00:00Z",
+     "bands": [
+      {
+       "band_id": "HEALTH_80",
+       "min_health": "0.80",
+       "cap": {
+        "up_abs": "0.60",
+        "down_abs": "0.60"
+       }
+      },
+      {
+       "band_id": "HEALTH_50",
+       "min_health": "0.50",
+       "cap": {
+        "up_abs": "0.80",
+        "down_abs": "0.80"
+       }
+      },
+      {
+       "band_id": "HEALTH_25",
+       "min_health": "0.25",
+       "cap": {
+        "up_abs": "1.00",
+        "down_abs": "1.00"
+       }
+      },
+      {
+       "band_id": "HEALTH_LOW",
+       "min_health": null,
+       "cap": {
+        "up_abs": "1.50",
+        "down_abs": "1.50"
+       }
+      }
+     ],
+     "reserve": {
+      "target_bob": "1500000000",
+      "levy_min": "0.10",
+      "levy_max": "0.25",
+      "recovery_months": 12,
+      "refund_max": "0.25"
+     }
+    },
+    "seed_bob": "1500000000"
+   }
+  ],
+  "arms": [
+   {
+    "arm_id": "NO_ANCHOR",
+    "title": "S06 controller as accepted"
+   },
+   {
+    "arm_id": "HISTORY_12",
+    "title": "35% weight on the 12-month median",
+    "anchor": {
+     "w_history": "1",
+     "blend": "0.35",
+     "history_months": 12
+    }
+   },
+   {
+    "arm_id": "HISTORY_24",
+    "title": "35% weight on the 24-month median",
+    "anchor": {
+     "w_history": "1",
+     "blend": "0.35",
+     "history_months": 24
+    }
+   },
+   {
+    "arm_id": "MODEL_24",
+    "title": "35% weight on the AR(1) level 24 months ahead",
+    "anchor": {
+     "blend": "0.35",
+     "w_model": "1",
+     "model": {
+      "model": "LOG_AR1",
+      "horizon": 24
+     }
+    }
+   },
+   {
+    "arm_id": "FORECAST_2M",
+    "title": "Price the two-month forecast of the DIFF_AR1 challenger instead of the last month",
+    "anchor": {
+     "blend": "1",
+     "w_model": "1",
+     "model": {
+      "model": "DIFF_AR1",
+      "horizon": 2
+     }
+    }
+   },
+   {
+    "arm_id": "FORWARD_MIX",
+    "title": "35% weight on half 12-month median, half synthetic forward curve",
+    "synthetic_only": true,
+    "anchor": {
+     "blend": "0.35",
+     "w_history": "0.5",
+     "w_forward": "0.5",
+     "history_months": 12,
+     "forward": {
+      "target_benchmark": "US_GULF_ULSD_SPOT",
+      "tenor_months": [
+       12,
+       24
+      ],
+      "max_age_days": 14
+     },
+     "fallback": "HISTORY_ONLY"
+    }
+   }
+  ],
+  "tapes": [
+   "tapes/observed_1.json",
+   "tapes/observed_2.json",
+   "tapes/observed_3.json",
+   "tapes/observed_4.json",
+   "tapes/observed_5.json",
+   "tapes/synthetic_temporary.json",
+   "tapes/synthetic_persistent.json"
+  ],
+  "rule": {
+   "min_windows_steadier": 4,
+   "min_windows_not_costlier": 4,
+   "max_prefunding_ratio": "1.10",
+   "persistent_tape": "SYNTHETIC_PERSISTENT"
+  }
+ }
+}
