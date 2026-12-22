@@ -1,0 +1,410 @@
+{
+ "schema_version": 1,
+ "tape_id": "E34_CAPS",
+ "title": "Rise, fall and partial return: absolute, relative, combined, asymmetric and bimonthly caps",
+ "path": {
+  "source": "DECLARED",
+  "start": "2026-12-01",
+  "end": "2028-06-30",
+  "calendar": {
+   "calendar_id": "BO_NATIONAL_2026_2030",
+   "timezone": "America/La_Paz",
+   "holidays": [
+    {
+     "on": "2026-12-25",
+     "name": "Navidad"
+    },
+    {
+     "on": "2027-01-01",
+     "name": "Año Nuevo"
+    },
+    {
+     "on": "2027-01-22",
+     "name": "Día del Estado Plurinacional"
+    },
+    {
+     "on": "2027-02-08",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2027-02-09",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2027-03-26",
+     "name": "Viernes Santo"
+    },
+    {
+     "on": "2027-05-01",
+     "name": "Día del Trabajo"
+    },
+    {
+     "on": "2027-05-27",
+     "name": "Corpus Christi"
+    },
+    {
+     "on": "2027-06-21",
+     "name": "Año Nuevo Andino"
+    },
+    {
+     "on": "2027-08-06",
+     "name": "Día de la Patria"
+    },
+    {
+     "on": "2027-11-02",
+     "name": "Todos Santos"
+    },
+    {
+     "on": "2027-12-25",
+     "name": "Navidad"
+    },
+    {
+     "on": "2028-01-01",
+     "name": "Año Nuevo"
+    },
+    {
+     "on": "2028-01-22",
+     "name": "Día del Estado Plurinacional"
+    },
+    {
+     "on": "2028-02-28",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2028-02-29",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2028-04-14",
+     "name": "Viernes Santo"
+    },
+    {
+     "on": "2028-05-01",
+     "name": "Día del Trabajo"
+    },
+    {
+     "on": "2028-06-15",
+     "name": "Corpus Christi"
+    },
+    {
+     "on": "2028-06-21",
+     "name": "Año Nuevo Andino"
+    },
+    {
+     "on": "2028-08-06",
+     "name": "Día de la Patria"
+    },
+    {
+     "on": "2028-11-02",
+     "name": "Todos Santos"
+    },
+    {
+     "on": "2028-12-25",
+     "name": "Navidad"
+    },
+    {
+     "on": "2029-01-01",
+     "name": "Año Nuevo"
+    },
+    {
+     "on": "2029-01-22",
+     "name": "Día del Estado Plurinacional"
+    },
+    {
+     "on": "2029-02-12",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2029-02-13",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2029-03-30",
+     "name": "Viernes Santo"
+    },
+    {
+     "on": "2029-05-01",
+     "name": "Día del Trabajo"
+    },
+    {
+     "on": "2029-05-31",
+     "name": "Corpus Christi"
+    },
+    {
+     "on": "2029-06-21",
+     "name": "Año Nuevo Andino"
+    },
+    {
+     "on": "2029-08-06",
+     "name": "Día de la Patria"
+    },
+    {
+     "on": "2029-11-02",
+     "name": "Todos Santos"
+    },
+    {
+     "on": "2029-12-25",
+     "name": "Navidad"
+    },
+    {
+     "on": "2030-01-01",
+     "name": "Año Nuevo"
+    },
+    {
+     "on": "2030-01-22",
+     "name": "Día del Estado Plurinacional"
+    },
+    {
+     "on": "2030-03-04",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2030-03-05",
+     "name": "Carnaval"
+    },
+    {
+     "on": "2030-04-19",
+     "name": "Viernes Santo"
+    },
+    {
+     "on": "2030-05-01",
+     "name": "Día del Trabajo"
+    },
+    {
+     "on": "2030-06-20",
+     "name": "Corpus Christi"
+    },
+    {
+     "on": "2030-06-21",
+     "name": "Año Nuevo Andino"
+    },
+    {
+     "on": "2030-08-06",
+     "name": "Día de la Patria"
+    },
+    {
+     "on": "2030-11-02",
+     "name": "Todos Santos"
+    },
+    {
+     "on": "2030-12-25",
+     "name": "Navidad"
+    }
+   ],
+   "holidays_evidence": "ASSUMPTION",
+   "holidays_source": "National holidays as usually observed (fixed dates; Carnaval, Viernes Santo and Corpus Christi from the Easter date). Not taken from the annual official decree; regional holidays and Monday transfers are ignored. To verify before any exact replay."
+  },
+  "schedule": {
+   "kind": "MONTHLY",
+   "cutoff_local_time": "12:00:00",
+   "publication_local_time": "18:00:00",
+   "cutoff_days_before_effective": 7,
+   "roll": "PRECEDING",
+   "min_notice_days": 7
+  },
+  "tax_rule": {
+   "rule_id": "TAX_IVA13_INCL_ASSUMED",
+   "legal_status": "ASSUMED",
+   "instruments": [
+    "DS_5716"
+   ],
+   "vat_rate": "0.13",
+   "vat_status": "ASSUMED",
+   "iehd_bob_per_l": null,
+   "iehd_status": "UNAVAILABLE",
+   "iehd_in_vat_base": null,
+   "rounding": {
+    "final_quantum": "0.01",
+    "mode": "ROUND_HALF_UP",
+    "authoritative": false,
+    "instrument_id": "DS_5716",
+    "note": "DS 5716 Art. 3 reportedly sets USD/L to four decimals and the final price to two; text not archived, sequence and tie rule unverified."
+   },
+   "note": "13% IVA on the gross (inclusive) convention, gross = net / 0.87, as used in R2 §2.3. IEHD amount and its position in the VAT base not verified (DS 5716 Art. 6 reportedly preserves IEHD)."
+  },
+  "initial_price_bob_per_l": "18.00",
+  "points": [
+   {
+    "effective_on": "2026-12-01",
+    "reference_usd_per_l": "1.00",
+    "fx_bob_per_usd": "12.00",
+    "other_net_bob_per_l": "3.66",
+    "available_at": "2026-11-20T15:00:00Z"
+   },
+   {
+    "effective_on": "2027-01-01",
+    "reference_usd_per_l": "1.21",
+    "fx_bob_per_usd": "12.00",
+    "other_net_bob_per_l": "3.66",
+    "available_at": "2026-12-12T15:00:00Z"
+   },
+   {
+    "effective_on": "2027-07-01",
+    "reference_usd_per_l": "0.90",
+    "fx_bob_per_usd": "12.00",
+    "other_net_bob_per_l": "3.66",
+    "available_at": "2027-06-11T15:00:00Z"
+   },
+   {
+    "effective_on": "2028-01-01",
+    "reference_usd_per_l": "1.05",
+    "fx_bob_per_usd": "12.00",
+    "other_net_bob_per_l": "3.66",
+    "available_at": "2027-12-12T15:00:00Z"
+   }
+  ],
+  "evidence_class": "SYNTHETIC",
+  "source_ref": "experiments/s06/make_tapes.py deterministic challenge path (R2 §10.2)"
+ },
+ "demand": {
+  "litres_per_day": 7000000,
+  "evidence_class": "ASSUMPTION",
+  "source_ref": "Project brief: 7M L/day illustrative demand"
+ },
+ "arms": [
+  {
+   "arm_id": "ABSOLUTE_060",
+   "title": "±0.60 BOB/L",
+   "controller": {
+    "family": "P04_FIXED_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "cap": {
+     "up_abs": "0.60",
+     "down_abs": "0.60"
+    },
+    "reserve": {
+     "target_bob": "300000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "fund": {
+    "funding": [
+     {
+      "on": "2026-12-01",
+      "amount_bob": "2000000000",
+      "authorization": "Scenario: explicit one-off treasury transfer (D10)"
+     }
+    ]
+   }
+  },
+  {
+   "arm_id": "RELATIVE_3",
+   "title": "±3%",
+   "controller": {
+    "family": "P04_FIXED_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "cap": {
+     "up_rel": "0.03",
+     "down_rel": "0.03"
+    },
+    "reserve": {
+     "target_bob": "300000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "fund": {
+    "funding": [
+     {
+      "on": "2026-12-01",
+      "amount_bob": "2000000000",
+      "authorization": "Scenario: explicit one-off treasury transfer (D10)"
+     }
+    ]
+   }
+  },
+  {
+   "arm_id": "TIGHTER_OF_BOTH",
+   "title": "The tighter of ±0.60 and ±3%",
+   "controller": {
+    "family": "P04_FIXED_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "cap": {
+     "up_abs": "0.60",
+     "down_abs": "0.60",
+     "up_rel": "0.03",
+     "down_rel": "0.03"
+    },
+    "reserve": {
+     "target_bob": "300000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "fund": {
+    "funding": [
+     {
+      "on": "2026-12-01",
+      "amount_bob": "2000000000",
+      "authorization": "Scenario: explicit one-off treasury transfer (D10)"
+     }
+    ]
+   }
+  },
+  {
+   "arm_id": "SLOWER_DOWN",
+   "title": "+0.60 up, −0.30 down",
+   "controller": {
+    "family": "P04_FIXED_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "cap": {
+     "up_abs": "0.60",
+     "down_abs": "0.30"
+    },
+    "reserve": {
+     "target_bob": "300000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "fund": {
+    "funding": [
+     {
+      "on": "2026-12-01",
+      "amount_bob": "2000000000",
+      "authorization": "Scenario: explicit one-off treasury transfer (D10)"
+     }
+    ]
+   }
+  },
+  {
+   "arm_id": "BIMONTHLY_120",
+   "title": "±1.20 every two months (same cumulative speed)",
+   "controller": {
+    "family": "P04_FIXED_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "cap": {
+     "up_abs": "1.20",
+     "down_abs": "1.20"
+    },
+    "reserve": {
+     "target_bob": "300000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    },
+    "every_n_months": 2
+   },
+   "fund": {
+    "funding": [
+     {
+      "on": "2026-12-01",
+      "amount_bob": "2000000000",
+      "authorization": "Scenario: explicit one-off treasury transfer (D10)"
+     }
+    ]
+   }
+  }
+ ],
+ "source_note": "Levy, refund, VAT and rounding all sit inside the capped tariff."
+}

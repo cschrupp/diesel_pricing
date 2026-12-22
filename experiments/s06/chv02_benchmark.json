@@ -1,0 +1,71 @@
+{
+ "benchmark_id": "CHV_02",
+ "title": "R40 fixed USD corridors on a synthetic 22-quote fixture",
+ "replay_target": "P06_CHV_REPLAY",
+ "quotes_usd_per_l": [
+  "0.86",
+  "0.92",
+  "1.00",
+  "1.15",
+  "1.25",
+  "1.35",
+  "1.396",
+  "1.30",
+  "1.20",
+  "1.05",
+  "0.95",
+  "0.84",
+  "0.80",
+  "0.74",
+  "0.648",
+  "0.58",
+  "0.50",
+  "0.54",
+  "0.60",
+  "0.62",
+  "0.72",
+  "0.78"
+ ],
+ "quotes_evidence": "SYNTHETIC",
+ "tail_n": 6,
+ "annual_litres": "2000000000",
+ "horizon_months": 23,
+ "coverages": [
+  "1",
+  "0.5"
+ ],
+ "corridors": [
+  {
+   "corridor_id": "WIDE",
+   "corridor": {
+    "lower_usd_per_l": "0.581",
+    "upper_usd_per_l": "1.274"
+   },
+   "net_musd": "17.4",
+   "net_half_musd": "8.7",
+   "payment_musd": "28",
+   "collection_musd": "10.5"
+  },
+  {
+   "corridor_id": "INTERMEDIATE",
+   "corridor": {
+    "lower_usd_per_l": "0.65",
+    "upper_usd_per_l": "1.10"
+   },
+   "net_musd": "96.4",
+   "net_half_musd": "48.2"
+  },
+  {
+   "corridor_id": "NARROW",
+   "corridor": {
+    "lower_usd_per_l": "0.70",
+    "upper_usd_per_l": "0.95"
+   },
+   "net_musd": "224.4",
+   "net_half_musd": "112.2"
+  }
+ ],
+ "reported_high_tail_mean": "1.274333",
+ "reported_low_tail_mean": "0.581333",
+ "source_ref": "R40 (El Deber, 6 Dec 2026) as summarized in R2-A1; original quotes not supplied"
+}

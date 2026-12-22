@@ -1,0 +1,40 @@
+name: S06 stabilization controllers
+on:
+  push:
+    branches: [main, claude/project-thread-12qjms]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  control:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned uv and Python
+        run: |
+          python3 -m pip install --user uv==0.13.13
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Locked environment, S06 tests and evidence run
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv python install "$(cat .python-version)"
+          uv sync --locked
+          uv run --locked pytest -q tests/unit/test_stabilize.py tests/qualification/test_s06_control.py
+          uv run --locked python -m bdpl control run --out s06-output
+          run_id="$(ls s06-output)"
+          # Same plan, tapes, catalogue and code must give the committed evidence run ID.
+          test -d "docs/slices/S06/evidence/$run_id"
+          for d in docs/slices/S06/evidence/*/; do (cd "$d" && sha256sum -c SHA256SUMS); done
+      - name: Upload control run
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: s06-control
+          path: s06-output/
+          if-no-files-found: warn
