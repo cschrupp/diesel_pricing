@@ -1,4 +1,4 @@
-"""BDPL command line: ``status`` (default), ``reproduce`` (S00), ``data`` (S01), ``price`` (S02), ``ledger`` (S03), ``supply`` (S04) and ``replay`` (S05)."""
+"""BDPL command line: ``status`` (default), ``reproduce`` (S00), ``data`` (S01), ``price`` (S02), ``ledger`` (S03), ``supply`` (S04), ``replay`` (S05) and ``control`` (S06)."""
 
 from __future__ import annotations
 
@@ -146,6 +146,20 @@ def _add_replay(sub: argparse._SubParsersAction) -> None:
     rn.add_argument("--dry-run", action="store_true", help="print the report instead of writing a run")
 
 
+def _add_control(sub: argparse._SubParsersAction) -> None:
+    from bdpl.policies.stabilize.runner import DEFAULT_PLAN
+
+    ctl = sub.add_parser("control", help="S06: capped, adaptive, corridor and launch controllers with fund and supply")
+    csub = ctl.add_subparsers(dest="control_command", required=True)
+    one = csub.add_parser("tape", help="run one control tape (JSON on stdout, nothing written)")
+    one.add_argument("file", type=Path)
+    one.add_argument("--full", action="store_true", help="print the full report instead of a summary")
+    rn = csub.add_parser("run", help="run a control plan: tapes -> decisions, settlement traces, closure reports")
+    rn.add_argument("plan", type=Path, nargs="?", default=DEFAULT_PLAN)
+    rn.add_argument("--out", type=Path, default=Path("experiments/runs/s06"), help="run root (never overwritten)")
+    rn.add_argument("--dry-run", action="store_true", help="print the report instead of writing a run")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="bdpl", description=__doc__)
     sub = parser.add_subparsers(dest="command")
@@ -159,6 +173,7 @@ def main(argv: list[str] | None = None) -> int:
     _add_ledger(sub)
     _add_supply(sub)
     _add_replay(sub)
+    _add_control(sub)
     args = parser.parse_args(argv)
     if args.command == "reproduce":
         return _reproduce(args)
@@ -180,6 +195,10 @@ def main(argv: list[str] | None = None) -> int:
         from bdpl.policies import cli as replay_cli
 
         return replay_cli.run(args)
+    if args.command == "control":
+        from bdpl.policies.stabilize import cli as control_cli
+
+        return control_cli.run(args)
     print(ProjectStatus().model_dump_json(indent=2))
     return 0
 

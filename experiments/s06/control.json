@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "plan_id": "S06_CONTROL",
+  "catalogue": "data/catalogue/catalogue.json",
+  "title": "S06 capped, adaptive, corridor and launch controllers (E32-E37, CHV-02, CHV-03), synthetic paths",
+  "tapes": [
+    "tapes/e32_persistent.json",
+    "tapes/e32_midmonth_surprise.json",
+    "tapes/e33_temporary.json",
+    "tapes/e34_caps.json",
+    "tapes/e35_empty_fund.json",
+    "tapes/e36_cycles.json",
+    "tapes/e37_closure.json",
+    "tapes/p11_launch.json",
+    "tapes/chv03_corridor_and_cap.json",
+    "tapes/s05_baseline.json"
+  ],
+  "benchmark": "chv02_benchmark.json"
+}

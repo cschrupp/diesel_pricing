@@ -1,0 +1,231 @@
+{
+ "schema_version": 1,
+ "tape_id": "S05_BASELINE_CONTROLLED",
+ "title": "The S05 baseline quotes: +25% benchmark, FX 11.75 → 12.40",
+ "path": {
+  "source": "S05_REPLAY",
+  "tape": "../s05/tapes/baseline.json",
+  "signal_policy": "P03_MA7"
+ },
+ "demand": {
+  "litres_per_day": 7000000,
+  "evidence_class": "ASSUMPTION",
+  "source_ref": "Project brief: 7M L/day illustrative demand"
+ },
+ "arms": [
+  {
+   "arm_id": "PASS_THROUGH",
+   "title": "Full pass-through of the S05 signal",
+   "controller": {
+    "family": "P02_PASS_THROUGH",
+    "adopted_at": "2026-11-20T15:00:00Z"
+   },
+   "fund": {
+    "funding": [
+     {
+      "on": "2026-12-01",
+      "amount_bob": "600000000",
+      "authorization": "Scenario: explicit one-off treasury transfer (D10)"
+     }
+    ],
+    "settlement_lag_days": 7
+   }
+  },
+  {
+   "arm_id": "CAP_060",
+   "title": "Cap 0.60",
+   "controller": {
+    "family": "P04_FIXED_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "cap": {
+     "up_abs": "0.60",
+     "down_abs": "0.60"
+    }
+   },
+   "fund": {
+    "funding": [
+     {
+      "on": "2026-12-01",
+      "amount_bob": "600000000",
+      "authorization": "Scenario: explicit one-off treasury transfer (D10)"
+     }
+    ],
+    "settlement_lag_days": 7
+   }
+  },
+  {
+   "arm_id": "ADAPTIVE",
+   "title": "Adaptive cap by fund health",
+   "controller": {
+    "family": "P05_ADAPTIVE_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "bands": [
+     {
+      "band_id": "HEALTH_80",
+      "min_health": "0.80",
+      "cap": {
+       "up_abs": "0.60",
+       "down_abs": "0.60"
+      }
+     },
+     {
+      "band_id": "HEALTH_50",
+      "min_health": "0.50",
+      "cap": {
+       "up_abs": "0.80",
+       "down_abs": "0.80"
+      }
+     },
+     {
+      "band_id": "HEALTH_25",
+      "min_health": "0.25",
+      "cap": {
+       "up_abs": "1.00",
+       "down_abs": "1.00"
+      }
+     },
+     {
+      "band_id": "HEALTH_LOW",
+      "min_health": null,
+      "cap": {
+       "up_abs": "1.50",
+       "down_abs": "1.50"
+      }
+     }
+    ],
+    "reserve": {
+     "target_bob": "600000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "fund": {
+    "funding": [
+     {
+      "on": "2026-12-01",
+      "amount_bob": "600000000",
+      "authorization": "Scenario: explicit one-off treasury transfer (D10)"
+     }
+    ],
+    "settlement_lag_days": 7
+   }
+  },
+  {
+   "arm_id": "CORRIDOR_WIDE",
+   "title": "Corridor 0.581–1.274 USD/L",
+   "controller": {
+    "family": "P06_CORRIDOR",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "corridor": {
+     "lower_usd_per_l": "0.581",
+     "upper_usd_per_l": "1.274"
+    }
+   },
+   "fund": {
+    "funding": [
+     {
+      "on": "2026-12-01",
+      "amount_bob": "600000000",
+      "authorization": "Scenario: explicit one-off treasury transfer (D10)"
+     }
+    ],
+    "settlement_lag_days": 7
+   }
+  },
+  {
+   "arm_id": "CORRIDOR_AND_CAP",
+   "title": "Corridor 0.65–1.10 USD/L with the 0.60 cap",
+   "controller": {
+    "family": "P06_CORRIDOR",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "corridor": {
+     "lower_usd_per_l": "0.65",
+     "upper_usd_per_l": "1.10"
+    },
+    "cap": {
+     "up_abs": "0.60",
+     "down_abs": "0.60"
+    }
+   },
+   "fund": {
+    "funding": [
+     {
+      "on": "2026-12-01",
+      "amount_bob": "600000000",
+      "authorization": "Scenario: explicit one-off treasury transfer (D10)"
+     }
+    ],
+    "settlement_lag_days": 7
+   }
+  },
+  {
+   "arm_id": "LAUNCH",
+   "title": "Phased launch",
+   "controller": {
+    "family": "P11_LAUNCH",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "phases": [
+     {
+      "phase_id": "PHASE_1_WIDE",
+      "enter_at_bob": "0",
+      "leave_below_bob": "0",
+      "cap": {
+       "up_abs": "2.00",
+       "down_abs": "2.00"
+      }
+     },
+     {
+      "phase_id": "PHASE_2_MEDIUM",
+      "enter_at_bob": "400000000",
+      "leave_below_bob": "200000000",
+      "min_decisions_before": 3,
+      "cap": {
+       "up_abs": "1.20",
+       "down_abs": "1.20"
+      }
+     },
+     {
+      "phase_id": "PHASE_3_TIGHT",
+      "enter_at_bob": "1000000000",
+      "leave_below_bob": "600000000",
+      "min_decisions_before": 3,
+      "cap": {
+       "up_abs": "0.60",
+       "down_abs": "0.60"
+      }
+     }
+    ],
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "fund": {
+    "funding": [
+     {
+      "on": "2026-12-01",
+      "amount_bob": "600000000",
+      "authorization": "Scenario: explicit one-off treasury transfer (D10)"
+     }
+    ],
+    "settlement_lag_days": 7
+   }
+  }
+ ],
+ "source_note": "Signals are the S05 P03_MA7 decisions; costs settle at the S05 realized (oracle) cost.",
+ "supply": {
+  "cargo_every_days": 5,
+  "lead_time_days": 20,
+  "buffer_days": 10,
+  "storage_capacity_l": 400000000,
+  "opening_cash_bob": "700000000",
+  "local_cost_bob_per_l": "1.16",
+  "evidence_class": "ASSUMPTION",
+  "source_ref": "Illustrative import programme: prepaid cargoes every 5 days, 20 days' lead, 10 days' buffer; importer working capital BOB 700M; local cost 0.36 + 0.80 BOB/L (30 Nov 2026 breakdown)"
+ }
+}
