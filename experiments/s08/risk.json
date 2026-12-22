@@ -1,0 +1,1988 @@
+{
+ "schema_version": 1,
+ "plan_id": "S08_RISK",
+ "title": "S08 joint scenarios and risk experiment (E44-E49, CHV-05)",
+ "catalogue": "data/catalogue/catalogue.json",
+ "series_id": "V01_EIA_GULF_ULSD_M_TRANSCRIBED",
+ "seeds": {
+  "root": 20261222
+ },
+ "start": {
+  "start": "2026-12-01",
+  "months": 121,
+  "diesel_usd_per_l": 0.993191,
+  "fx_bob_per_usd": 11.75,
+  "logistics_usd_per_l": 0.335319,
+  "local_bob_per_l": 0.8,
+  "litres_per_day": 7000000,
+  "evidence_class": "ASSUMPTION",
+  "source_ref": "Project brief: 30 Nov 2026 cost breakdown at 11.75 BOB/USD; 7M L/day illustrative demand"
+ },
+ "calendar": {
+  "calendar_id": "BO_NATIONAL_2026_2037",
+  "timezone": "America/La_Paz",
+  "holidays": [
+   {
+    "on": "2026-12-25",
+    "name": "Navidad"
+   },
+   {
+    "on": "2027-01-01",
+    "name": "Año Nuevo"
+   },
+   {
+    "on": "2027-01-22",
+    "name": "Día del Estado Plurinacional"
+   },
+   {
+    "on": "2027-02-08",
+    "name": "Carnaval"
+   },
+   {
+    "on": "2027-02-09",
+    "name": "Carnaval"
+   },
+   {
+    "on": "2027-03-26",
+    "name": "Viernes Santo"
+   },
+   {
+    "on": "2027-05-01",
+    "name": "Día del Trabajo"
+   },
+   {
+    "on": "2027-05-27",
+    "name": "Corpus Christi"
+   },
+   {
+    "on": "2027-06-21",
+    "name": "Año Nuevo Andino"
+   },
+   {
+    "on": "2027-08-06",
+    "name": "Día de la Patria"
+   },
+   {
+    "on": "2027-11-02",
+    "name": "Todos Santos"
+   },
+   {
+    "on": "2027-12-25",
+    "name": "Navidad"
+   },
+   {
+    "on": "2028-01-01",
+    "name": "Año Nuevo"
+   },
+   {
+    "on": "2028-01-22",
+    "name": "Día del Estado Plurinacional"
+   },
+   {
+    "on": "2028-02-28",
+    "name": "Carnaval"
+   },
+   {
+    "on": "2028-02-29",
+    "name": "Carnaval"
+   },
+   {
+    "on": "2028-04-14",
+    "name": "Viernes Santo"
+   },
+   {
+    "on": "2028-05-01",
+    "name": "Día del Trabajo"
+   },
+   {
+    "on": "2028-06-15",
+    "name": "Corpus Christi"
+   },
+   {
+    "on": "2028-06-21",
+    "name": "Año Nuevo Andino"
+   },
+   {
+    "on": "2028-08-06",
+    "name": "Día de la Patria"
+   },
+   {
+    "on": "2028-11-02",
+    "name": "Todos Santos"
+   },
+   {
+    "on": "2028-12-25",
+    "name": "Navidad"
+   },
+   {
+    "on": "2029-01-01",
+    "name": "Año Nuevo"
+   },
+   {
+    "on": "2029-01-22",
+    "name": "Día del Estado Plurinacional"
+   },
+   {
+    "on": "2029-02-12",
+    "name": "Carnaval"
+   },
+   {
+    "on": "2029-02-13",
+    "name": "Carnaval"
+   },
+   {
+    "on": "2029-03-30",
+    "name": "Viernes Santo"
+   },
+   {
+    "on": "2029-05-01",
+    "name": "Día del Trabajo"
+   },
+   {
+    "on": "2029-05-31",
+    "name": "Corpus Christi"
+   },
+   {
+    "on": "2029-06-21",
+    "name": "Año Nuevo Andino"
+   },
+   {
+    "on": "2029-08-06",
+    "name": "Día de la Patria"
+   },
+   {
+    "on": "2029-11-02",
+    "name": "Todos Santos"
+   },
+   {
+    "on": "2029-12-25",
+    "name": "Navidad"
+   },
+   {
+    "on": "2030-01-01",
+    "name": "Año Nuevo"
+   },
+   {
+    "on": "2030-01-22",
+    "name": "Día del Estado Plurinacional"
+   },
+   {
+    "on": "2030-03-04",
+    "name": "Carnaval"
+   },
+   {
+    "on": "2030-03-05",
+    "name": "Carnaval"
+   },
+   {
+    "on": "2030-04-19",
+    "name": "Viernes Santo"
+   },
+   {
+    "on": "2030-05-01",
+    "name": "Día del Trabajo"
+   },
+   {
+    "on": "2030-06-20",
+    "name": "Corpus Christi"
+   },
+   {
+    "on": "2030-06-21",
+    "name": "Año Nuevo Andino"
+   },
+   {
+    "on": "2030-08-06",
+    "name": "Día de la Patria"
+   },
+   {
+    "on": "2030-11-02",
+    "name": "Todos Santos"
+   },
+   {
+    "on": "2030-12-25",
+    "name": "Navidad"
+   },
+   {
+    "on": "2031-01-01",
+    "name": "Año Nuevo"
+   },
+   {
+    "on": "2031-01-22",
+    "name": "Día del Estado Plurinacional"
+   },
+   {
+    "on": "2031-02-24",
+    "name": "Carnaval"
+   },
+   {
+    "on": "2031-02-25",
+    "name": "Carnaval"
+   },
+   {
+    "on": "2031-04-11",
+    "name": "Viernes Santo"
+   },
+   {
+    "on": "2031-05-01",
+    "name": "Día del Trabajo"
+   },
+   {
+    "on": "2031-06-12",
+    "name": "Corpus Christi"
+   },
+   {
+    "on": "2031-06-21",
+    "name": "Año Nuevo Andino"
+   },
+   {
+    "on": "2031-08-06",
+    "name": "Día de la Patria"
+   },
+   {
+    "on": "2031-11-02",
+    "name": "Todos Santos"
+   },
+   {
+    "on": "2031-12-25",
+    "name": "Navidad"
+   },
+   {
+    "on": "2032-01-01",
+    "name": "Año Nuevo"
+   },
+   {
+    "on": "2032-01-22",
+    "name": "Día del Estado Plurinacional"
+   },
+   {
+    "on": "2032-02-09",
+    "name": "Carnaval"
+   },
+   {
+    "on": "2032-02-10",
+    "name": "Carnaval"
+   },
+   {
+    "on": "2032-03-26",
+    "name": "Viernes Santo"
+   },
+   {
+    "on": "2032-05-01",
+    "name": "Día del Trabajo"
+   },
+   {
+    "on": "2032-05-27",
+    "name": "Corpus Christi"
+   },
+   {
+    "on": "2032-06-21",
+    "name": "Año Nuevo Andino"
+   },
+   {
+    "on": "2032-08-06",
+    "name": "Día de la Patria"
+   },
+   {
+    "on": "2032-11-02",
+    "name": "Todos Santos"
+   },
+   {
+    "on": "2032-12-25",
+    "name": "Navidad"
+   },
+   {
+    "on": "2033-01-01",
+    "name": "Año Nuevo"
+   },
+   {
+    "on": "2033-01-22",
+    "name": "Día del Estado Plurinacional"
+   },
+   {
+    "on": "2033-02-28",
+    "name": "Carnaval"
+   },
+   {
+    "on": "2033-03-01",
+    "name": "Carnaval"
+   },
+   {
+    "on": "2033-04-15",
+    "name": "Viernes Santo"
+   },
+   {
+    "on": "2033-05-01",
+    "name": "Día del Trabajo"
+   },
+   {
+    "on": "2033-06-16",
+    "name": "Corpus Christi"
+   },
+   {
+    "on": "2033-06-21",
+    "name": "Año Nuevo Andino"
+   },
+   {
+    "on": "2033-08-06",
+    "name": "Día de la Patria"
+   },
+   {
+    "on": "2033-11-02",
+    "name": "Todos Santos"
+   },
+   {
+    "on": "2033-12-25",
+    "name": "Navidad"
+   },
+   {
+    "on": "2034-01-01",
+    "name": "Año Nuevo"
+   },
+   {
+    "on": "2034-01-22",
+    "name": "Día del Estado Plurinacional"
+   },
+   {
+    "on": "2034-02-20",
+    "name": "Carnaval"
+   },
+   {
+    "on": "2034-02-21",
+    "name": "Carnaval"
+   },
+   {
+    "on": "2034-04-07",
+    "name": "Viernes Santo"
+   },
+   {
+    "on": "2034-05-01",
+    "name": "Día del Trabajo"
+   },
+   {
+    "on": "2034-06-08",
+    "name": "Corpus Christi"
+   },
+   {
+    "on": "2034-06-21",
+    "name": "Año Nuevo Andino"
+   },
+   {
+    "on": "2034-08-06",
+    "name": "Día de la Patria"
+   },
+   {
+    "on": "2034-11-02",
+    "name": "Todos Santos"
+   },
+   {
+    "on": "2034-12-25",
+    "name": "Navidad"
+   },
+   {
+    "on": "2035-01-01",
+    "name": "Año Nuevo"
+   },
+   {
+    "on": "2035-01-22",
+    "name": "Día del Estado Plurinacional"
+   },
+   {
+    "on": "2035-02-05",
+    "name": "Carnaval"
+   },
+   {
+    "on": "2035-02-06",
+    "name": "Carnaval"
+   },
+   {
+    "on": "2035-03-23",
+    "name": "Viernes Santo"
+   },
+   {
+    "on": "2035-05-01",
+    "name": "Día del Trabajo"
+   },
+   {
+    "on": "2035-05-24",
+    "name": "Corpus Christi"
+   },
+   {
+    "on": "2035-06-21",
+    "name": "Año Nuevo Andino"
+   },
+   {
+    "on": "2035-08-06",
+    "name": "Día de la Patria"
+   },
+   {
+    "on": "2035-11-02",
+    "name": "Todos Santos"
+   },
+   {
+    "on": "2035-12-25",
+    "name": "Navidad"
+   },
+   {
+    "on": "2036-01-01",
+    "name": "Año Nuevo"
+   },
+   {
+    "on": "2036-01-22",
+    "name": "Día del Estado Plurinacional"
+   },
+   {
+    "on": "2036-02-25",
+    "name": "Carnaval"
+   },
+   {
+    "on": "2036-02-26",
+    "name": "Carnaval"
+   },
+   {
+    "on": "2036-04-11",
+    "name": "Viernes Santo"
+   },
+   {
+    "on": "2036-05-01",
+    "name": "Día del Trabajo"
+   },
+   {
+    "on": "2036-06-12",
+    "name": "Corpus Christi"
+   },
+   {
+    "on": "2036-06-21",
+    "name": "Año Nuevo Andino"
+   },
+   {
+    "on": "2036-08-06",
+    "name": "Día de la Patria"
+   },
+   {
+    "on": "2036-11-02",
+    "name": "Todos Santos"
+   },
+   {
+    "on": "2036-12-25",
+    "name": "Navidad"
+   },
+   {
+    "on": "2037-01-01",
+    "name": "Año Nuevo"
+   },
+   {
+    "on": "2037-01-22",
+    "name": "Día del Estado Plurinacional"
+   },
+   {
+    "on": "2037-02-16",
+    "name": "Carnaval"
+   },
+   {
+    "on": "2037-02-17",
+    "name": "Carnaval"
+   },
+   {
+    "on": "2037-04-03",
+    "name": "Viernes Santo"
+   },
+   {
+    "on": "2037-05-01",
+    "name": "Día del Trabajo"
+   },
+   {
+    "on": "2037-06-04",
+    "name": "Corpus Christi"
+   },
+   {
+    "on": "2037-06-21",
+    "name": "Año Nuevo Andino"
+   },
+   {
+    "on": "2037-08-06",
+    "name": "Día de la Patria"
+   },
+   {
+    "on": "2037-11-02",
+    "name": "Todos Santos"
+   },
+   {
+    "on": "2037-12-25",
+    "name": "Navidad"
+   }
+  ],
+  "holidays_evidence": "ASSUMPTION",
+  "holidays_source": "National holidays as usually observed (fixed dates; Carnaval, Viernes Santo and Corpus Christi from the Easter date). Not taken from the annual official decree; regional holidays and Monday transfers are ignored. To verify before any exact replay."
+ },
+ "schedule": {
+  "kind": "MONTHLY",
+  "cutoff_local_time": "12:00:00",
+  "publication_local_time": "18:00:00",
+  "cutoff_days_before_effective": 7,
+  "roll": "PRECEDING",
+  "min_notice_days": 7
+ },
+ "tax_rule": {
+  "rule_id": "TAX_IVA13_INCL_ASSUMED",
+  "legal_status": "ASSUMED",
+  "instruments": [
+   "DS_5716"
+  ],
+  "vat_rate": "0.13",
+  "vat_status": "ASSUMED",
+  "iehd_bob_per_l": null,
+  "iehd_status": "UNAVAILABLE",
+  "iehd_in_vat_base": null,
+  "rounding": {
+   "final_quantum": "0.01",
+   "mode": "ROUND_HALF_UP",
+   "authoritative": false,
+   "instrument_id": "DS_5716",
+   "note": "DS 5716 Art. 3 reportedly sets USD/L to four decimals and the final price to two; text not archived, sequence and tie rule unverified."
+  },
+  "note": "13% IVA on the gross (inclusive) convention, gross = net / 0.87, as used in R2 §2.3. IEHD amount and its position in the VAT base not verified (DS 5716 Art. 6 reportedly preserves IEHD)."
+ },
+ "supply": {
+  "cargo_every_days": 5,
+  "lead_time_days": 20,
+  "buffer_days": 10,
+  "storage_capacity_l": 400000000,
+  "opening_cash_bob": "700000000",
+  "local_cost_bob_per_l": "0.80",
+  "evidence_class": "ASSUMPTION",
+  "source_ref": "S06 illustrative import programme; premium, freight and import costs are paid in USD here"
+ },
+ "arms": [
+  {
+   "arm_id": "PASS_THROUGH",
+   "title": "Full monthly pass-through",
+   "controller": {
+    "family": "P02_PASS_THROUGH",
+    "adopted_at": "2026-11-20T15:00:00Z"
+   },
+   "fund": {
+    "funding": [
+     {
+      "on": "2026-12-01",
+      "amount_bob": "1500000000",
+      "authorization": "Scenario: explicit one-off treasury transfer (D10)"
+     }
+    ],
+    "settlement_lag_days": 7
+   }
+  },
+  {
+   "arm_id": "CAP_060",
+   "title": "Fixed cap 0.60",
+   "controller": {
+    "family": "P04_FIXED_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "cap": {
+     "up_abs": "0.60",
+     "down_abs": "0.60"
+    }
+   },
+   "fund": {
+    "funding": [
+     {
+      "on": "2026-12-01",
+      "amount_bob": "1500000000",
+      "authorization": "Scenario: explicit one-off treasury transfer (D10)"
+     }
+    ],
+    "settlement_lag_days": 7
+   }
+  },
+  {
+   "arm_id": "CAP_060_LEVY",
+   "title": "Fixed cap 0.60 with levy and refund",
+   "controller": {
+    "family": "P04_FIXED_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "cap": {
+     "up_abs": "0.60",
+     "down_abs": "0.60"
+    },
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "fund": {
+    "funding": [
+     {
+      "on": "2026-12-01",
+      "amount_bob": "1500000000",
+      "authorization": "Scenario: explicit one-off treasury transfer (D10)"
+     }
+    ],
+    "settlement_lag_days": 7
+   }
+  },
+  {
+   "arm_id": "ADAPTIVE",
+   "title": "Adaptive cap by fund health",
+   "controller": {
+    "family": "P05_ADAPTIVE_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "bands": [
+     {
+      "band_id": "HEALTH_80",
+      "min_health": "0.80",
+      "cap": {
+       "up_abs": "0.60",
+       "down_abs": "0.60"
+      }
+     },
+     {
+      "band_id": "HEALTH_50",
+      "min_health": "0.50",
+      "cap": {
+       "up_abs": "0.80",
+       "down_abs": "0.80"
+      }
+     },
+     {
+      "band_id": "HEALTH_25",
+      "min_health": "0.25",
+      "cap": {
+       "up_abs": "1.00",
+       "down_abs": "1.00"
+      }
+     },
+     {
+      "band_id": "HEALTH_LOW",
+      "min_health": null,
+      "cap": {
+       "up_abs": "1.50",
+       "down_abs": "1.50"
+      }
+     }
+    ],
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "fund": {
+    "funding": [
+     {
+      "on": "2026-12-01",
+      "amount_bob": "1500000000",
+      "authorization": "Scenario: explicit one-off treasury transfer (D10)"
+     }
+    ],
+    "settlement_lag_days": 7
+   }
+  },
+  {
+   "arm_id": "ADAPTIVE_EMERGENCY",
+   "title": "Adaptive cap with the bounded +10% emergency band",
+   "controller": {
+    "family": "P05_ADAPTIVE_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "bands": [
+     {
+      "band_id": "HEALTH_80",
+      "min_health": "0.80",
+      "cap": {
+       "up_abs": "0.60",
+       "down_abs": "0.60"
+      }
+     },
+     {
+      "band_id": "HEALTH_50",
+      "min_health": "0.50",
+      "cap": {
+       "up_abs": "0.80",
+       "down_abs": "0.80"
+      }
+     },
+     {
+      "band_id": "HEALTH_25",
+      "min_health": "0.25",
+      "cap": {
+       "up_abs": "1.00",
+       "down_abs": "1.00"
+      }
+     },
+     {
+      "band_id": "HEALTH_LOW",
+      "min_health": null,
+      "cap": {
+       "up_abs": "1.50",
+       "down_abs": "1.50"
+      }
+     }
+    ],
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    },
+    "emergency": {
+     "up_rel": "0.10",
+     "max_consecutive": 2,
+     "max_uses": 3,
+     "window_decisions": 12,
+     "authority": "a published emergency rule (scenario; legal authority to be verified)"
+    }
+   },
+   "fund": {
+    "funding": [
+     {
+      "on": "2026-12-01",
+      "amount_bob": "1500000000",
+      "authorization": "Scenario: explicit one-off treasury transfer (D10)"
+     }
+    ],
+    "settlement_lag_days": 7
+   }
+  },
+  {
+   "arm_id": "CORRIDOR_WIDE",
+   "title": "Corridor 0.581-1.274 USD/L, no tariff cap",
+   "controller": {
+    "family": "P06_CORRIDOR",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "corridor": {
+     "lower_usd_per_l": "0.581",
+     "upper_usd_per_l": "1.274"
+    }
+   },
+   "fund": {
+    "funding": [
+     {
+      "on": "2026-12-01",
+      "amount_bob": "1500000000",
+      "authorization": "Scenario: explicit one-off treasury transfer (D10)"
+     }
+    ],
+    "settlement_lag_days": 7
+   }
+  },
+  {
+   "arm_id": "CORRIDOR_AND_CAP",
+   "title": "Corridor 0.581-1.274 USD/L with the 0.60 cap",
+   "controller": {
+    "family": "P06_CORRIDOR",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "corridor": {
+     "lower_usd_per_l": "0.581",
+     "upper_usd_per_l": "1.274"
+    },
+    "cap": {
+     "up_abs": "0.60",
+     "down_abs": "0.60"
+    }
+   },
+   "fund": {
+    "funding": [
+     {
+      "on": "2026-12-01",
+      "amount_bob": "1500000000",
+      "authorization": "Scenario: explicit one-off treasury transfer (D10)"
+     }
+    ],
+    "settlement_lag_days": 7
+   }
+  },
+  {
+   "arm_id": "LAUNCH_EMPTY",
+   "title": "Phased launch from an empty fund",
+   "controller": {
+    "family": "P11_LAUNCH",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "phases": [
+     {
+      "phase_id": "PHASE_1_WIDE",
+      "enter_at_bob": "0",
+      "leave_below_bob": "0",
+      "cap": {
+       "up_abs": "2.00",
+       "down_abs": "2.00"
+      }
+     },
+     {
+      "phase_id": "PHASE_2_MEDIUM",
+      "enter_at_bob": "400000000",
+      "leave_below_bob": "200000000",
+      "min_decisions_before": 3,
+      "cap": {
+       "up_abs": "1.20",
+       "down_abs": "1.20"
+      }
+     },
+     {
+      "phase_id": "PHASE_3_TIGHT",
+      "enter_at_bob": "1000000000",
+      "leave_below_bob": "600000000",
+      "min_decisions_before": 3,
+      "cap": {
+       "up_abs": "0.60",
+       "down_abs": "0.60"
+      }
+     }
+    ],
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "fund": {
+    "settlement_lag_days": 7
+   }
+  }
+ ],
+ "paired_with": "PASS_THROUGH",
+ "base_condition": "BASE",
+ "conditions": [
+  {
+   "condition_id": "BASE",
+   "title": "Six-month blocks of observed returns; mild exchange-rate regimes",
+   "diesel": {
+    "kind": "BLOCK",
+    "block_months": 6
+   },
+   "fx": {
+    "kind": "REGIME",
+    "regimes": [
+     {
+      "name": "CALM",
+      "monthly_drift": 0.001,
+      "monthly_vol": 0.008
+     },
+     {
+      "name": "STRESS",
+      "monthly_drift": 0.012,
+      "monthly_vol": 0.025,
+      "daily_usd_quota": 12000000
+     },
+     {
+      "name": "CRISIS",
+      "monthly_drift": 0.01,
+      "monthly_vol": 0.05,
+      "entry_jump_mean": 0.18,
+      "entry_jump_sd": 0.08,
+      "daily_usd_quota": 6000000
+     },
+     {
+      "name": "FREEZE",
+      "monthly_drift": 0.0,
+      "monthly_vol": 0.05,
+      "entry_jump_mean": 0.1,
+      "entry_jump_sd": 0.05,
+      "daily_usd_quota": 0
+     }
+    ],
+    "transition": [
+     [
+      0.97,
+      0.03,
+      0.0,
+      0.0
+     ],
+     [
+      0.15,
+      0.8,
+      0.05,
+      0.0
+     ],
+     [
+      0.0,
+      0.2,
+      0.75,
+      0.05
+     ],
+     [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    ],
+    "diesel_correlation": 0.3
+   },
+   "logistics": {
+    "persistence": 0.9,
+    "monthly_vol": 0.04,
+    "diesel_correlation": 0.3
+   }
+  },
+  {
+   "condition_id": "BLOCK_3",
+   "title": "Three-month blocks",
+   "diesel": {
+    "kind": "BLOCK",
+    "block_months": 3
+   },
+   "fx": {
+    "kind": "REGIME",
+    "regimes": [
+     {
+      "name": "CALM",
+      "monthly_drift": 0.001,
+      "monthly_vol": 0.008
+     },
+     {
+      "name": "STRESS",
+      "monthly_drift": 0.012,
+      "monthly_vol": 0.025,
+      "daily_usd_quota": 12000000
+     },
+     {
+      "name": "CRISIS",
+      "monthly_drift": 0.01,
+      "monthly_vol": 0.05,
+      "entry_jump_mean": 0.18,
+      "entry_jump_sd": 0.08,
+      "daily_usd_quota": 6000000
+     },
+     {
+      "name": "FREEZE",
+      "monthly_drift": 0.0,
+      "monthly_vol": 0.05,
+      "entry_jump_mean": 0.1,
+      "entry_jump_sd": 0.05,
+      "daily_usd_quota": 0
+     }
+    ],
+    "transition": [
+     [
+      0.97,
+      0.03,
+      0.0,
+      0.0
+     ],
+     [
+      0.15,
+      0.8,
+      0.05,
+      0.0
+     ],
+     [
+      0.0,
+      0.2,
+      0.75,
+      0.05
+     ],
+     [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    ],
+    "diesel_correlation": 0.3
+   },
+   "logistics": {
+    "persistence": 0.9,
+    "monthly_vol": 0.04,
+    "diesel_correlation": 0.3
+   }
+  },
+  {
+   "condition_id": "BLOCK_12",
+   "title": "Twelve-month blocks",
+   "diesel": {
+    "kind": "BLOCK",
+    "block_months": 12
+   },
+   "fx": {
+    "kind": "REGIME",
+    "regimes": [
+     {
+      "name": "CALM",
+      "monthly_drift": 0.001,
+      "monthly_vol": 0.008
+     },
+     {
+      "name": "STRESS",
+      "monthly_drift": 0.012,
+      "monthly_vol": 0.025,
+      "daily_usd_quota": 12000000
+     },
+     {
+      "name": "CRISIS",
+      "monthly_drift": 0.01,
+      "monthly_vol": 0.05,
+      "entry_jump_mean": 0.18,
+      "entry_jump_sd": 0.08,
+      "daily_usd_quota": 6000000
+     },
+     {
+      "name": "FREEZE",
+      "monthly_drift": 0.0,
+      "monthly_vol": 0.05,
+      "entry_jump_mean": 0.1,
+      "entry_jump_sd": 0.05,
+      "daily_usd_quota": 0
+     }
+    ],
+    "transition": [
+     [
+      0.97,
+      0.03,
+      0.0,
+      0.0
+     ],
+     [
+      0.15,
+      0.8,
+      0.05,
+      0.0
+     ],
+     [
+      0.0,
+      0.2,
+      0.75,
+      0.05
+     ],
+     [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    ],
+    "diesel_correlation": 0.3
+   },
+   "logistics": {
+    "persistence": 0.9,
+    "monthly_vol": 0.04,
+    "diesel_correlation": 0.3
+   }
+  },
+  {
+   "condition_id": "STATIONARY_6",
+   "title": "Random block lengths, six months on average",
+   "diesel": {
+    "kind": "STATIONARY",
+    "block_months": 6
+   },
+   "fx": {
+    "kind": "REGIME",
+    "regimes": [
+     {
+      "name": "CALM",
+      "monthly_drift": 0.001,
+      "monthly_vol": 0.008
+     },
+     {
+      "name": "STRESS",
+      "monthly_drift": 0.012,
+      "monthly_vol": 0.025,
+      "daily_usd_quota": 12000000
+     },
+     {
+      "name": "CRISIS",
+      "monthly_drift": 0.01,
+      "monthly_vol": 0.05,
+      "entry_jump_mean": 0.18,
+      "entry_jump_sd": 0.08,
+      "daily_usd_quota": 6000000
+     },
+     {
+      "name": "FREEZE",
+      "monthly_drift": 0.0,
+      "monthly_vol": 0.05,
+      "entry_jump_mean": 0.1,
+      "entry_jump_sd": 0.05,
+      "daily_usd_quota": 0
+     }
+    ],
+    "transition": [
+     [
+      0.97,
+      0.03,
+      0.0,
+      0.0
+     ],
+     [
+      0.15,
+      0.8,
+      0.05,
+      0.0
+     ],
+     [
+      0.0,
+      0.2,
+      0.75,
+      0.05
+     ],
+     [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    ],
+    "diesel_correlation": 0.3
+   },
+   "logistics": {
+    "persistence": 0.9,
+    "monthly_vol": 0.04,
+    "diesel_correlation": 0.3
+   }
+  },
+  {
+   "condition_id": "MEAN_REVERTING",
+   "title": "Diesel returns to its historical level (log AR(1))",
+   "diesel": {
+    "kind": "LOG_AR1",
+    "block_months": 6
+   },
+   "fx": {
+    "kind": "REGIME",
+    "regimes": [
+     {
+      "name": "CALM",
+      "monthly_drift": 0.001,
+      "monthly_vol": 0.008
+     },
+     {
+      "name": "STRESS",
+      "monthly_drift": 0.012,
+      "monthly_vol": 0.025,
+      "daily_usd_quota": 12000000
+     },
+     {
+      "name": "CRISIS",
+      "monthly_drift": 0.01,
+      "monthly_vol": 0.05,
+      "entry_jump_mean": 0.18,
+      "entry_jump_sd": 0.08,
+      "daily_usd_quota": 6000000
+     },
+     {
+      "name": "FREEZE",
+      "monthly_drift": 0.0,
+      "monthly_vol": 0.05,
+      "entry_jump_mean": 0.1,
+      "entry_jump_sd": 0.05,
+      "daily_usd_quota": 0
+     }
+    ],
+    "transition": [
+     [
+      0.97,
+      0.03,
+      0.0,
+      0.0
+     ],
+     [
+      0.15,
+      0.8,
+      0.05,
+      0.0
+     ],
+     [
+      0.0,
+      0.2,
+      0.75,
+      0.05
+     ],
+     [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    ],
+    "diesel_correlation": 0.3
+   },
+   "logistics": {
+    "persistence": 0.9,
+    "monthly_vol": 0.04,
+    "diesel_correlation": 0.3
+   }
+  },
+  {
+   "condition_id": "FAT_TAILS",
+   "title": "t(4) diesel returns with jumps; joint extremes with the exchange rate",
+   "diesel": {
+    "kind": "STUDENT_T",
+    "jump_probability": 0.02,
+    "jump_sd": 0.25
+   },
+   "fx": {
+    "kind": "REGIME",
+    "regimes": [
+     {
+      "name": "CALM",
+      "monthly_drift": 0.001,
+      "monthly_vol": 0.008
+     },
+     {
+      "name": "STRESS",
+      "monthly_drift": 0.012,
+      "monthly_vol": 0.025,
+      "daily_usd_quota": 12000000
+     },
+     {
+      "name": "CRISIS",
+      "monthly_drift": 0.01,
+      "monthly_vol": 0.05,
+      "entry_jump_mean": 0.18,
+      "entry_jump_sd": 0.08,
+      "daily_usd_quota": 6000000
+     },
+     {
+      "name": "FREEZE",
+      "monthly_drift": 0.0,
+      "monthly_vol": 0.05,
+      "entry_jump_mean": 0.1,
+      "entry_jump_sd": 0.05,
+      "daily_usd_quota": 0
+     }
+    ],
+    "transition": [
+     [
+      0.97,
+      0.03,
+      0.0,
+      0.0
+     ],
+     [
+      0.15,
+      0.8,
+      0.05,
+      0.0
+     ],
+     [
+      0.0,
+      0.2,
+      0.75,
+      0.05
+     ],
+     [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    ],
+    "diesel_correlation": 0.3,
+    "shared_tail": true
+   },
+   "logistics": {
+    "persistence": 0.9,
+    "monthly_vol": 0.04,
+    "diesel_correlation": 0.3
+   }
+  },
+  {
+   "condition_id": "TREND_KEPT",
+   "title": "Observed returns with their 2006-2026 trend",
+   "diesel": {
+    "kind": "BLOCK",
+    "block_months": 6,
+    "keep_trend": true
+   },
+   "fx": {
+    "kind": "REGIME",
+    "regimes": [
+     {
+      "name": "CALM",
+      "monthly_drift": 0.001,
+      "monthly_vol": 0.008
+     },
+     {
+      "name": "STRESS",
+      "monthly_drift": 0.012,
+      "monthly_vol": 0.025,
+      "daily_usd_quota": 12000000
+     },
+     {
+      "name": "CRISIS",
+      "monthly_drift": 0.01,
+      "monthly_vol": 0.05,
+      "entry_jump_mean": 0.18,
+      "entry_jump_sd": 0.08,
+      "daily_usd_quota": 6000000
+     },
+     {
+      "name": "FREEZE",
+      "monthly_drift": 0.0,
+      "monthly_vol": 0.05,
+      "entry_jump_mean": 0.1,
+      "entry_jump_sd": 0.05,
+      "daily_usd_quota": 0
+     }
+    ],
+    "transition": [
+     [
+      0.97,
+      0.03,
+      0.0,
+      0.0
+     ],
+     [
+      0.15,
+      0.8,
+      0.05,
+      0.0
+     ],
+     [
+      0.0,
+      0.2,
+      0.75,
+      0.05
+     ],
+     [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    ],
+    "diesel_correlation": 0.3
+   },
+   "logistics": {
+    "persistence": 0.9,
+    "monthly_vol": 0.04,
+    "diesel_correlation": 0.3
+   }
+  },
+  {
+   "condition_id": "FX_FIXED",
+   "title": "Exchange rate fixed, USD always available",
+   "diesel": {
+    "kind": "BLOCK",
+    "block_months": 6
+   },
+   "fx": {
+    "kind": "FIXED"
+   },
+   "logistics": {
+    "persistence": 0.9,
+    "monthly_vol": 0.04,
+    "diesel_correlation": 0.3
+   }
+  },
+  {
+   "condition_id": "FX_V01",
+   "title": "The v0.1 exchange-rate model: 5% drift, 15% volatility, USD always available",
+   "diesel": {
+    "kind": "BLOCK",
+    "block_months": 6
+   },
+   "fx": {
+    "kind": "LOGNORMAL",
+    "annual_drift": 0.05,
+    "annual_vol": 0.15,
+    "diesel_correlation": 0.3
+   },
+   "logistics": {
+    "persistence": 0.9,
+    "monthly_vol": 0.04,
+    "diesel_correlation": 0.3
+   }
+  },
+  {
+   "condition_id": "FX_SEVERE",
+   "title": "Crises and freezes more frequent and longer",
+   "diesel": {
+    "kind": "BLOCK",
+    "block_months": 6
+   },
+   "fx": {
+    "kind": "REGIME",
+    "regimes": [
+     {
+      "name": "CALM",
+      "monthly_drift": 0.001,
+      "monthly_vol": 0.008
+     },
+     {
+      "name": "STRESS",
+      "monthly_drift": 0.012,
+      "monthly_vol": 0.025,
+      "daily_usd_quota": 12000000
+     },
+     {
+      "name": "CRISIS",
+      "monthly_drift": 0.01,
+      "monthly_vol": 0.05,
+      "entry_jump_mean": 0.18,
+      "entry_jump_sd": 0.08,
+      "daily_usd_quota": 6000000
+     },
+     {
+      "name": "FREEZE",
+      "monthly_drift": 0.0,
+      "monthly_vol": 0.05,
+      "entry_jump_mean": 0.1,
+      "entry_jump_sd": 0.05,
+      "daily_usd_quota": 0
+     }
+    ],
+    "transition": [
+     [
+      0.94,
+      0.06,
+      0.0,
+      0.0
+     ],
+     [
+      0.1,
+      0.78,
+      0.12,
+      0.0
+     ],
+     [
+      0.0,
+      0.12,
+      0.78,
+      0.1
+     ],
+     [
+      0.0,
+      0.0,
+      0.4,
+      0.6
+     ]
+    ],
+    "diesel_correlation": 0.3
+   },
+   "logistics": {
+    "persistence": 0.9,
+    "monthly_vol": 0.04,
+    "diesel_correlation": 0.3
+   }
+  },
+  {
+   "condition_id": "FX_NO_QUOTA",
+   "title": "Same exchange rates as BASE, but USD always available",
+   "diesel": {
+    "kind": "BLOCK",
+    "block_months": 6
+   },
+   "fx": {
+    "kind": "REGIME",
+    "regimes": [
+     {
+      "name": "CALM",
+      "monthly_drift": 0.001,
+      "monthly_vol": 0.008
+     },
+     {
+      "name": "STRESS",
+      "monthly_drift": 0.012,
+      "monthly_vol": 0.025,
+      "daily_usd_quota": 12000000
+     },
+     {
+      "name": "CRISIS",
+      "monthly_drift": 0.01,
+      "monthly_vol": 0.05,
+      "entry_jump_mean": 0.18,
+      "entry_jump_sd": 0.08,
+      "daily_usd_quota": 6000000
+     },
+     {
+      "name": "FREEZE",
+      "monthly_drift": 0.0,
+      "monthly_vol": 0.05,
+      "entry_jump_mean": 0.1,
+      "entry_jump_sd": 0.05,
+      "daily_usd_quota": 0
+     }
+    ],
+    "transition": [
+     [
+      0.97,
+      0.03,
+      0.0,
+      0.0
+     ],
+     [
+      0.15,
+      0.8,
+      0.05,
+      0.0
+     ],
+     [
+      0.0,
+      0.2,
+      0.75,
+      0.05
+     ],
+     [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    ],
+    "diesel_correlation": 0.3
+   },
+   "logistics": {
+    "persistence": 0.9,
+    "monthly_vol": 0.04,
+    "diesel_correlation": 0.3
+   },
+   "ignore_quota": true
+  },
+  {
+   "condition_id": "INDEPENDENT",
+   "title": "Diesel and exchange rate independent",
+   "diesel": {
+    "kind": "BLOCK",
+    "block_months": 6
+   },
+   "fx": {
+    "kind": "REGIME",
+    "regimes": [
+     {
+      "name": "CALM",
+      "monthly_drift": 0.001,
+      "monthly_vol": 0.008
+     },
+     {
+      "name": "STRESS",
+      "monthly_drift": 0.012,
+      "monthly_vol": 0.025,
+      "daily_usd_quota": 12000000
+     },
+     {
+      "name": "CRISIS",
+      "monthly_drift": 0.01,
+      "monthly_vol": 0.05,
+      "entry_jump_mean": 0.18,
+      "entry_jump_sd": 0.08,
+      "daily_usd_quota": 6000000
+     },
+     {
+      "name": "FREEZE",
+      "monthly_drift": 0.0,
+      "monthly_vol": 0.05,
+      "entry_jump_mean": 0.1,
+      "entry_jump_sd": 0.05,
+      "daily_usd_quota": 0
+     }
+    ],
+    "transition": [
+     [
+      0.97,
+      0.03,
+      0.0,
+      0.0
+     ],
+     [
+      0.15,
+      0.8,
+      0.05,
+      0.0
+     ],
+     [
+      0.0,
+      0.2,
+      0.75,
+      0.05
+     ],
+     [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    ],
+    "diesel_correlation": 0.0
+   },
+   "logistics": {
+    "persistence": 0.9,
+    "monthly_vol": 0.04,
+    "diesel_correlation": 0.3
+   }
+  },
+  {
+   "condition_id": "TAIL_COUPLED",
+   "title": "A large diesel rise makes a worse exchange-rate regime five times likelier",
+   "diesel": {
+    "kind": "BLOCK",
+    "block_months": 6
+   },
+   "fx": {
+    "kind": "REGIME",
+    "regimes": [
+     {
+      "name": "CALM",
+      "monthly_drift": 0.001,
+      "monthly_vol": 0.008
+     },
+     {
+      "name": "STRESS",
+      "monthly_drift": 0.012,
+      "monthly_vol": 0.025,
+      "daily_usd_quota": 12000000
+     },
+     {
+      "name": "CRISIS",
+      "monthly_drift": 0.01,
+      "monthly_vol": 0.05,
+      "entry_jump_mean": 0.18,
+      "entry_jump_sd": 0.08,
+      "daily_usd_quota": 6000000
+     },
+     {
+      "name": "FREEZE",
+      "monthly_drift": 0.0,
+      "monthly_vol": 0.05,
+      "entry_jump_mean": 0.1,
+      "entry_jump_sd": 0.05,
+      "daily_usd_quota": 0
+     }
+    ],
+    "transition": [
+     [
+      0.97,
+      0.03,
+      0.0,
+      0.0
+     ],
+     [
+      0.15,
+      0.8,
+      0.05,
+      0.0
+     ],
+     [
+      0.0,
+      0.2,
+      0.75,
+      0.05
+     ],
+     [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    ],
+    "diesel_correlation": 0.3,
+    "worsening_multiplier": 5.0
+   },
+   "logistics": {
+    "persistence": 0.9,
+    "monthly_vol": 0.04,
+    "diesel_correlation": 0.3
+   }
+  },
+  {
+   "condition_id": "DEMAND_UP",
+   "title": "Demand grows 3% a year",
+   "diesel": {
+    "kind": "BLOCK",
+    "block_months": 6
+   },
+   "fx": {
+    "kind": "REGIME",
+    "regimes": [
+     {
+      "name": "CALM",
+      "monthly_drift": 0.001,
+      "monthly_vol": 0.008
+     },
+     {
+      "name": "STRESS",
+      "monthly_drift": 0.012,
+      "monthly_vol": 0.025,
+      "daily_usd_quota": 12000000
+     },
+     {
+      "name": "CRISIS",
+      "monthly_drift": 0.01,
+      "monthly_vol": 0.05,
+      "entry_jump_mean": 0.18,
+      "entry_jump_sd": 0.08,
+      "daily_usd_quota": 6000000
+     },
+     {
+      "name": "FREEZE",
+      "monthly_drift": 0.0,
+      "monthly_vol": 0.05,
+      "entry_jump_mean": 0.1,
+      "entry_jump_sd": 0.05,
+      "daily_usd_quota": 0
+     }
+    ],
+    "transition": [
+     [
+      0.97,
+      0.03,
+      0.0,
+      0.0
+     ],
+     [
+      0.15,
+      0.8,
+      0.05,
+      0.0
+     ],
+     [
+      0.0,
+      0.2,
+      0.75,
+      0.05
+     ],
+     [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    ],
+    "diesel_correlation": 0.3
+   },
+   "logistics": {
+    "persistence": 0.9,
+    "monthly_vol": 0.04,
+    "diesel_correlation": 0.3
+   },
+   "annual_demand_growth": 0.03
+  },
+  {
+   "condition_id": "DEMAND_DOWN",
+   "title": "Demand falls 3% a year",
+   "diesel": {
+    "kind": "BLOCK",
+    "block_months": 6
+   },
+   "fx": {
+    "kind": "REGIME",
+    "regimes": [
+     {
+      "name": "CALM",
+      "monthly_drift": 0.001,
+      "monthly_vol": 0.008
+     },
+     {
+      "name": "STRESS",
+      "monthly_drift": 0.012,
+      "monthly_vol": 0.025,
+      "daily_usd_quota": 12000000
+     },
+     {
+      "name": "CRISIS",
+      "monthly_drift": 0.01,
+      "monthly_vol": 0.05,
+      "entry_jump_mean": 0.18,
+      "entry_jump_sd": 0.08,
+      "daily_usd_quota": 6000000
+     },
+     {
+      "name": "FREEZE",
+      "monthly_drift": 0.0,
+      "monthly_vol": 0.05,
+      "entry_jump_mean": 0.1,
+      "entry_jump_sd": 0.05,
+      "daily_usd_quota": 0
+     }
+    ],
+    "transition": [
+     [
+      0.97,
+      0.03,
+      0.0,
+      0.0
+     ],
+     [
+      0.15,
+      0.8,
+      0.05,
+      0.0
+     ],
+     [
+      0.0,
+      0.2,
+      0.75,
+      0.05
+     ],
+     [
+      0.0,
+      0.0,
+      0.5,
+      0.5
+     ]
+    ],
+    "diesel_correlation": 0.3
+   },
+   "logistics": {
+    "persistence": 0.9,
+    "monthly_vol": 0.04,
+    "diesel_correlation": 0.3
+   },
+   "annual_demand_growth": -0.03
+  }
+ ],
+ "monte_carlo": {
+  "paths": 10000,
+  "batch": 2500,
+  "horizons_months": [
+   36,
+   120
+  ],
+  "tail_levels": [
+   0.95,
+   0.99
+  ],
+  "confidence": 0.95,
+  "bootstrap": 500
+ },
+ "stress": [
+  {
+   "tape_id": "DIESEL_JUMP_PERSISTENT",
+   "title": "Diesel +40% from month 4, for good",
+   "months": 37,
+   "steps": [
+    {
+     "from_month": 4,
+     "diesel": 1.4
+    }
+   ],
+   "note": "Synthetic; no probability."
+  },
+  {
+   "tape_id": "DIESEL_JUMP_TEMPORARY",
+   "title": "Diesel +40% for six months",
+   "months": 37,
+   "steps": [
+    {
+     "from_month": 4,
+     "to_month": 9,
+     "diesel": 1.4
+    }
+   ],
+   "note": "Synthetic; no probability."
+  },
+  {
+   "tape_id": "FX_JUMP_AND_FREEZE",
+   "title": "BOB/USD +30%, no USD for two months, then rationed for six",
+   "months": 37,
+   "steps": [
+    {
+     "from_month": 4,
+     "fx": 1.3
+    },
+    {
+     "from_month": 4,
+     "to_month": 5,
+     "daily_usd_quota": 0
+    },
+    {
+     "from_month": 6,
+     "to_month": 11,
+     "daily_usd_quota": 6000000
+    }
+   ],
+   "note": "Synthetic; no probability."
+  },
+  {
+   "tape_id": "JOINT_CRISIS",
+   "title": "The diesel jump and the exchange-rate crisis together",
+   "months": 37,
+   "steps": [
+    {
+     "from_month": 4,
+     "diesel": 1.4
+    },
+    {
+     "from_month": 4,
+     "fx": 1.3
+    },
+    {
+     "from_month": 4,
+     "to_month": 5,
+     "daily_usd_quota": 0
+    },
+    {
+     "from_month": 6,
+     "to_month": 11,
+     "daily_usd_quota": 6000000
+    }
+   ],
+   "note": "Synthetic; no probability."
+  },
+  {
+   "tape_id": "TEN_YEAR_DRIFT",
+   "title": "Diesel +5% and BOB/USD +8% a year for ten years",
+   "months": 121,
+   "diesel_annual_drift": 0.05,
+   "fx_annual_drift": 0.08,
+   "note": "Synthetic; no probability. CHV-05: persistent drift."
+  },
+  {
+   "tape_id": "FIVE_YEAR_PLATEAU",
+   "title": "Diesel +40% from month 12 to 71, then back",
+   "months": 121,
+   "steps": [
+    {
+     "from_month": 12,
+     "to_month": 71,
+     "diesel": 1.4
+    }
+   ],
+   "note": "Synthetic; no probability. CHV-05: long shift and recovery."
+  },
+  {
+   "tape_id": "HISTORY_2007_2010",
+   "title": "Shape of July 2007 to July 2010",
+   "months": 37,
+   "history_from": "2007-07-01",
+   "note": "Observed proxy months rescaled to the starting price. Fixed exchange rate: not a past Bolivian price."
+  },
+  {
+   "tape_id": "HISTORY_2014_2017",
+   "title": "Shape of June 2014 to June 2017",
+   "months": 37,
+   "history_from": "2014-06-01",
+   "note": "Observed proxy months rescaled to the starting price. Fixed exchange rate: not a past Bolivian price."
+  },
+  {
+   "tape_id": "HISTORY_2020_2023",
+   "title": "Shape of January 2020 to January 2023",
+   "months": 37,
+   "history_from": "2020-01-01",
+   "note": "Observed proxy months rescaled to the starting price. Fixed exchange rate: not a past Bolivian price."
+  },
+  {
+   "tape_id": "HISTORY_2023_2026",
+   "title": "Shape of August 2023 to August 2026",
+   "months": 37,
+   "history_from": "2023-08-01",
+   "note": "Observed proxy months rescaled to the starting price. Fixed exchange rate: not a past Bolivian price."
+  }
+ ],
+ "fixture": {
+  "paths": 20000,
+  "months": 60,
+  "max_standard_errors": 4.5,
+  "tail_quantile": 0.99
+ },
+ "exact": {
+  "conditions": [
+   "BASE",
+   "FAT_TAILS",
+   "FX_SEVERE"
+  ],
+  "months": 37,
+  "random_paths": [
+   0,
+   7777
+  ],
+  "worst_per_arm": 1,
+  "max_money_gap_bob": 1.0
+ }
+}

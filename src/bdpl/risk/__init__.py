@@ -1,1 +1,1 @@
-"""Hedging, reserves and liquidity. Reserved for approved R2 slices."""
+"""S08 paired risk experiment. Hedging and reserves (S09) are not built yet."""
