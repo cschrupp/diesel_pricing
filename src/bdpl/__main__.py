@@ -1,4 +1,4 @@
-"""BDPL command line: ``status`` (default), ``reproduce`` (S00), ``data`` (S01), ``price`` (S02), ``ledger`` (S03), ``supply`` (S04), ``replay`` (S05) and ``control`` (S06)."""
+"""BDPL command line: ``status`` (default), ``reproduce`` (S00), ``data`` (S01), ``price`` (S02), ``ledger`` (S03), ``supply`` (S04), ``replay`` (S05), ``control`` (S06) and ``forecast`` (S07)."""
 
 from __future__ import annotations
 
@@ -160,6 +160,20 @@ def _add_control(sub: argparse._SubParsersAction) -> None:
     rn.add_argument("--dry-run", action="store_true", help="print the report instead of writing a run")
 
 
+def _add_forecast(sub: argparse._SubParsersAction) -> None:
+    from bdpl.forecasts.runner import DEFAULT_PLAN
+
+    fc = sub.add_parser("forecast", help="S07: rolling-origin forecasts, anchors, forward curve and anchor ablation")
+    fsub = fc.add_subparsers(dest="forecast_command", required=True)
+    for name, text in (("scores", "backtest scores and retention only (JSON on stdout, nothing written)"),
+                       ("curve", "forward-curve adapter cases (JSON on stdout, nothing written)"),
+                       ("run", "run the full plan and record it")):
+        one = fsub.add_parser(name, help=text)
+        one.add_argument("plan", type=Path, nargs="?", default=DEFAULT_PLAN)
+    one.add_argument("--out", type=Path, default=Path("experiments/runs/s07"), help="run root (never overwritten)")
+    one.add_argument("--dry-run", action="store_true", help="print the report instead of writing a run")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="bdpl", description=__doc__)
     sub = parser.add_subparsers(dest="command")
@@ -174,6 +188,7 @@ def main(argv: list[str] | None = None) -> int:
     _add_supply(sub)
     _add_replay(sub)
     _add_control(sub)
+    _add_forecast(sub)
     args = parser.parse_args(argv)
     if args.command == "reproduce":
         return _reproduce(args)
@@ -199,6 +214,10 @@ def main(argv: list[str] | None = None) -> int:
         from bdpl.policies.stabilize import cli as control_cli
 
         return control_cli.run(args)
+    if args.command == "forecast":
+        from bdpl.forecasts import cli as forecast_cli
+
+        return forecast_cli.run(args)
     print(ProjectStatus().model_dump_json(indent=2))
     return 0
 

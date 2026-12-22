@@ -1,1 +1,1 @@
-"""Probabilistic forecasting. Reserved for approved R2 slices."""
+"""S07: point-in-time forecasts, long-run anchors, forward-curve adapter and the anchor ablation."""

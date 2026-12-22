@@ -1,0 +1,5437 @@
+{
+ "ablation": {
+  "arms": {
+   "FORECAST_2M": {
+    "anchor": {
+     "blend": "1",
+     "fallback": "NO_ANCHOR",
+     "forward": null,
+     "history_months": null,
+     "model": {
+      "horizon": 2,
+      "model": "DIFF_AR1"
+     },
+     "w_forward": "0",
+     "w_history": "0",
+     "w_model": "1"
+    },
+    "title": "Price the two-month forecast of the DIFF_AR1 challenger instead of the last month"
+   },
+   "FORWARD_MIX": {
+    "anchor": {
+     "blend": "0.35",
+     "fallback": "HISTORY_ONLY",
+     "forward": {
+      "max_age_days": 14,
+      "target_benchmark": "US_GULF_ULSD_SPOT",
+      "tenor_months": [
+       12,
+       24
+      ]
+     },
+     "history_months": 12,
+     "model": null,
+     "w_forward": "0.5",
+     "w_history": "0.5",
+     "w_model": "0"
+    },
+    "title": "35% weight on half 12-month median, half synthetic forward curve"
+   },
+   "HISTORY_12": {
+    "anchor": {
+     "blend": "0.35",
+     "fallback": "NO_ANCHOR",
+     "forward": null,
+     "history_months": 12,
+     "model": null,
+     "w_forward": "0",
+     "w_history": "1",
+     "w_model": "0"
+    },
+    "title": "35% weight on the 12-month median"
+   },
+   "HISTORY_24": {
+    "anchor": {
+     "blend": "0.35",
+     "fallback": "NO_ANCHOR",
+     "forward": null,
+     "history_months": 24,
+     "model": null,
+     "w_forward": "0",
+     "w_history": "1",
+     "w_model": "0"
+    },
+    "title": "35% weight on the 24-month median"
+   },
+   "MODEL_24": {
+    "anchor": {
+     "blend": "0.35",
+     "fallback": "NO_ANCHOR",
+     "forward": null,
+     "history_months": null,
+     "model": {
+      "horizon": 24,
+      "model": "LOG_AR1"
+     },
+     "w_forward": "0",
+     "w_history": "0",
+     "w_model": "1"
+    },
+    "title": "35% weight on the AR(1) level 24 months ahead"
+   },
+   "NO_ANCHOR": {
+    "anchor": null,
+    "title": "S06 controller as accepted"
+   }
+  },
+  "books": [
+   {
+    "arms": [
+     {
+      "anchor_status": {},
+      "arm_id": "NO_ANCHOR",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "0",
+       "end_price": "14.84",
+       "infeasible": "0",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "0.00",
+       "mean_abs_change": "0.3249",
+       "mean_abs_gap": "0.4889",
+       "net_settlement_bob": "314793444.00",
+       "prefunding_needed_bob": "310538774.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {},
+      "arm_id": "NO_ANCHOR",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "0",
+       "end_price": "14.84",
+       "infeasible": "0",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "0.00",
+       "mean_abs_change": "0.3694",
+       "mean_abs_gap": "0.5270",
+       "net_settlement_bob": "114249744.00",
+       "prefunding_needed_bob": "297749774.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "HISTORY_12",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "0",
+       "end_price": "14.85",
+       "infeasible": "0",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "0.00",
+       "mean_abs_change": "0.2549",
+       "mean_abs_gap": "0.4453",
+       "net_settlement_bob": "-104503056.00",
+       "prefunding_needed_bob": "679592774.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "HISTORY_12",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "0",
+       "end_price": "14.85",
+       "infeasible": "0",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "0.00",
+       "mean_abs_change": "0.2926",
+       "mean_abs_gap": "0.4903",
+       "net_settlement_bob": "26614644.00",
+       "prefunding_needed_bob": "481424174.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "HISTORY_24",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "434",
+       "end_price": "14.90",
+       "infeasible": "14",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "274940174.00",
+       "mean_abs_change": "0.2763",
+       "mean_abs_gap": "0.5797",
+       "net_settlement_bob": "-1333465056.00",
+       "prefunding_needed_bob": "1774940174.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "HISTORY_24",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "0",
+       "end_price": "15.00",
+       "infeasible": "0",
+       "largest_fall": "-0.66",
+       "largest_rise": "0.64",
+       "max_arrears_bob": "0.00",
+       "mean_abs_change": "0.2871",
+       "mean_abs_gap": "0.5739",
+       "net_settlement_bob": "-52920756.00",
+       "prefunding_needed_bob": "1410149174.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "MODEL_24",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "560",
+       "end_price": "14.58",
+       "infeasible": "20",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "893368656.00",
+       "mean_abs_change": "0.3020",
+       "mean_abs_gap": "0.5712",
+       "net_settlement_bob": "-2393368656.00",
+       "prefunding_needed_bob": "2393368656.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "MODEL_24",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "0",
+       "end_price": "14.83",
+       "infeasible": "0",
+       "largest_fall": "-0.80",
+       "largest_rise": "0.81",
+       "max_arrears_bob": "0.00",
+       "mean_abs_change": "0.3303",
+       "mean_abs_gap": "0.4968",
+       "net_settlement_bob": "-1025128356.00",
+       "prefunding_needed_bob": "1117735801.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "FORECAST_2M",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "0",
+       "end_price": "14.75",
+       "infeasible": "0",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "0.00",
+       "mean_abs_change": "0.4189",
+       "mean_abs_gap": "0.5178",
+       "net_settlement_bob": "621790344.00",
+       "prefunding_needed_bob": "219460094.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "FORECAST_2M",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "0",
+       "end_price": "14.75",
+       "infeasible": "0",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "0.00",
+       "mean_abs_change": "0.4309",
+       "mean_abs_gap": "0.5470",
+       "net_settlement_bob": "-56209356.00",
+       "prefunding_needed_bob": "219460094.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "arm_id": "FORWARD_MIX",
+      "chassis_id": "CAP_060",
+      "reason": "no measured forward curve is held for observed prices",
+      "status": "BLOCKED"
+     },
+     {
+      "arm_id": "FORWARD_MIX",
+      "chassis_id": "ADAPTIVE",
+      "reason": "no measured forward curve is held for observed prices",
+      "status": "BLOCKED"
+     }
+    ],
+    "end": "2014-05-31",
+    "initial_price": "15.19",
+    "note": "Real USD proxy path, fixed FX and local costs.",
+    "reference": "OBSERVED_PROXY",
+    "start": "2011-06-01",
+    "tape_id": "OBSERVED_2011_06",
+    "title": "Proxy price Jun 2011 to May 2014"
+   },
+   {
+    "arms": [
+     {
+      "anchor_status": {},
+      "arm_id": "NO_ANCHOR",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "0",
+       "end_price": "9.68",
+       "infeasible": "0",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "0.00",
+       "mean_abs_change": "0.3671",
+       "mean_abs_gap": "0.7242",
+       "net_settlement_bob": "2770752047.00",
+       "prefunding_needed_bob": "54390.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {},
+      "arm_id": "NO_ANCHOR",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "0",
+       "end_price": "9.43",
+       "infeasible": "0",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "0.00",
+       "mean_abs_change": "0.3743",
+       "mean_abs_gap": "0.6943",
+       "net_settlement_bob": "1287837047.00",
+       "prefunding_needed_bob": "54390.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "HISTORY_12",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "0",
+       "end_price": "9.61",
+       "infeasible": "0",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.42",
+       "max_arrears_bob": "0.00",
+       "mean_abs_change": "0.2629",
+       "mean_abs_gap": "0.8618",
+       "net_settlement_bob": "4298915747.00",
+       "prefunding_needed_bob": "54390.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "HISTORY_12",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "0",
+       "end_price": "9.36",
+       "infeasible": "0",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.42",
+       "max_arrears_bob": "0.00",
+       "mean_abs_change": "0.2700",
+       "mean_abs_gap": "0.8211",
+       "net_settlement_bob": "2816000747.00",
+       "prefunding_needed_bob": "54390.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "HISTORY_24",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "0",
+       "end_price": "9.60",
+       "infeasible": "0",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.40",
+       "max_arrears_bob": "0.00",
+       "mean_abs_change": "0.2757",
+       "mean_abs_gap": "1.1031",
+       "net_settlement_bob": "6600874847.00",
+       "prefunding_needed_bob": "54390.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "HISTORY_24",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "0",
+       "end_price": "9.35",
+       "infeasible": "0",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.40",
+       "max_arrears_bob": "0.00",
+       "mean_abs_change": "0.2829",
+       "mean_abs_gap": "1.0260",
+       "net_settlement_bob": "5117959847.00",
+       "prefunding_needed_bob": "54390.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "MODEL_24",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "0",
+       "end_price": "9.99",
+       "infeasible": "0",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "0.00",
+       "mean_abs_change": "0.3731",
+       "mean_abs_gap": "0.8004",
+       "net_settlement_bob": "4223399747.00",
+       "prefunding_needed_bob": "4291098.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "MODEL_24",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "0",
+       "end_price": "9.74",
+       "infeasible": "0",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "0.00",
+       "mean_abs_change": "0.3803",
+       "mean_abs_gap": "0.6956",
+       "net_settlement_bob": "2787682247.00",
+       "prefunding_needed_bob": "4291098.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "FORECAST_2M",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "0",
+       "end_price": "9.54",
+       "infeasible": "0",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "0.00",
+       "mean_abs_change": "0.3906",
+       "mean_abs_gap": "0.6922",
+       "net_settlement_bob": "2791397147.00",
+       "prefunding_needed_bob": "54390.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "FORECAST_2M",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "0",
+       "end_price": "9.29",
+       "infeasible": "0",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "0.00",
+       "mean_abs_change": "0.3977",
+       "mean_abs_gap": "0.6591",
+       "net_settlement_bob": "1308482147.00",
+       "prefunding_needed_bob": "54390.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "arm_id": "FORWARD_MIX",
+      "chassis_id": "CAP_060",
+      "reason": "no measured forward curve is held for observed prices",
+      "status": "BLOCKED"
+     },
+     {
+      "arm_id": "FORWARD_MIX",
+      "chassis_id": "ADAPTIVE",
+      "reason": "no measured forward curve is held for observed prices",
+      "status": "BLOCKED"
+     }
+    ],
+    "end": "2017-05-31",
+    "initial_price": "14.85",
+    "note": "Real USD proxy path, fixed FX and local costs.",
+    "reference": "OBSERVED_PROXY",
+    "start": "2014-06-01",
+    "tape_id": "OBSERVED_2014_06",
+    "title": "Proxy price Jun 2014 to May 2017"
+   },
+   {
+    "arms": [
+     {
+      "anchor_status": {},
+      "arm_id": "NO_ANCHOR",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "0",
+       "end_price": "9.46",
+       "infeasible": "0",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "0.00",
+       "mean_abs_change": "0.3343",
+       "mean_abs_gap": "0.6633",
+       "net_settlement_bob": "1368920602.00",
+       "prefunding_needed_bob": "1106737667.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {},
+      "arm_id": "NO_ANCHOR",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "0",
+       "end_price": "9.25",
+       "infeasible": "0",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.70",
+       "max_arrears_bob": "0.00",
+       "mean_abs_change": "0.3363",
+       "mean_abs_gap": "0.6459",
+       "net_settlement_bob": "1522571302.00",
+       "prefunding_needed_bob": "620832037.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "HISTORY_12",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "96",
+       "end_price": "9.67",
+       "infeasible": "4",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.45",
+       "max_arrears_bob": "251181467.00",
+       "mean_abs_change": "0.2506",
+       "mean_abs_gap": "0.6961",
+       "net_settlement_bob": "861928102.00",
+       "prefunding_needed_bob": "1751181467.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "HISTORY_12",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "0",
+       "end_price": "9.42",
+       "infeasible": "0",
+       "largest_fall": "-0.75",
+       "largest_rise": "0.53",
+       "max_arrears_bob": "0.00",
+       "mean_abs_change": "0.2834",
+       "mean_abs_gap": "0.6321",
+       "net_settlement_bob": "1629755302.00",
+       "prefunding_needed_bob": "1191388667.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "HISTORY_24",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "659",
+       "end_price": "9.71",
+       "infeasible": "22",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.42",
+       "max_arrears_bob": "870229967.00",
+       "mean_abs_change": "0.2483",
+       "mean_abs_gap": "0.7862",
+       "net_settlement_bob": "-130985498.00",
+       "prefunding_needed_bob": "2370229967.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "HISTORY_24",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "103",
+       "end_price": "9.81",
+       "infeasible": "4",
+       "largest_fall": "-0.71",
+       "largest_rise": "0.49",
+       "max_arrears_bob": "293567867.00",
+       "mean_abs_change": "0.2677",
+       "mean_abs_gap": "0.7589",
+       "net_settlement_bob": "1208692702.00",
+       "prefunding_needed_bob": "1793567867.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "MODEL_24",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "0",
+       "end_price": "9.66",
+       "infeasible": "0",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "0.00",
+       "mean_abs_change": "0.3074",
+       "mean_abs_gap": "0.6302",
+       "net_settlement_bob": "2219267302.00",
+       "prefunding_needed_bob": "650170367.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "MODEL_24",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "0",
+       "end_price": "9.41",
+       "infeasible": "0",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "0.00",
+       "mean_abs_change": "0.3146",
+       "mean_abs_gap": "0.6035",
+       "net_settlement_bob": "1902709102.00",
+       "prefunding_needed_bob": "392685167.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "FORECAST_2M",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "0",
+       "end_price": "9.41",
+       "infeasible": "0",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "0.00",
+       "mean_abs_change": "0.4140",
+       "mean_abs_gap": "0.6685",
+       "net_settlement_bob": "1611546202.00",
+       "prefunding_needed_bob": "995716967.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "FORECAST_2M",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "0",
+       "end_price": "9.16",
+       "infeasible": "0",
+       "largest_fall": "-0.75",
+       "largest_rise": "0.79",
+       "max_arrears_bob": "0.00",
+       "mean_abs_change": "0.4309",
+       "mean_abs_gap": "0.6517",
+       "net_settlement_bob": "1608501202.00",
+       "prefunding_needed_bob": "556631677.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "arm_id": "FORWARD_MIX",
+      "chassis_id": "CAP_060",
+      "reason": "no measured forward curve is held for observed prices",
+      "status": "BLOCKED"
+     },
+     {
+      "arm_id": "FORWARD_MIX",
+      "chassis_id": "ADAPTIVE",
+      "reason": "no measured forward curve is held for observed prices",
+      "status": "BLOCKED"
+     }
+    ],
+    "end": "2020-05-31",
+    "initial_price": "9.26",
+    "note": "Real USD proxy path, fixed FX and local costs.",
+    "reference": "OBSERVED_PROXY",
+    "start": "2017-06-01",
+    "tape_id": "OBSERVED_2017_06",
+    "title": "Proxy price Jun 2017 to May 2020"
+   },
+   {
+    "arms": [
+     {
+      "anchor_status": {},
+      "arm_id": "NO_ANCHOR",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "617",
+       "end_price": "14.69",
+       "infeasible": "19",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "5540031117.00",
+       "mean_abs_change": "0.4543",
+       "mean_abs_gap": "1.4086",
+       "net_settlement_bob": "-5190241245.00",
+       "prefunding_needed_bob": "7040031117.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {},
+      "arm_id": "NO_ANCHOR",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "398",
+       "end_price": "14.26",
+       "infeasible": "12",
+       "largest_fall": "-1.50",
+       "largest_rise": "1.50",
+       "max_arrears_bob": "2310287194.00",
+       "mean_abs_change": "0.7660",
+       "mean_abs_gap": "1.2212",
+       "net_settlement_bob": "-932965845.00",
+       "prefunding_needed_bob": "3810287194.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "HISTORY_12",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "690",
+       "end_price": "15.17",
+       "infeasible": "23",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "6588302817.00",
+       "mean_abs_change": "0.3966",
+       "mean_abs_gap": "1.6639",
+       "net_settlement_bob": "-5835294045.00",
+       "prefunding_needed_bob": "8088302817.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "HISTORY_12",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "679",
+       "end_price": "15.22",
+       "infeasible": "22",
+       "largest_fall": "-1.35",
+       "largest_rise": "1.50",
+       "max_arrears_bob": "4362590517.00",
+       "mean_abs_change": "0.5780",
+       "mean_abs_gap": "1.4339",
+       "net_settlement_bob": "-3280965345.00",
+       "prefunding_needed_bob": "5862590517.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "HISTORY_24",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "490",
+       "end_price": "14.14",
+       "infeasible": "16",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "6788187040.00",
+       "mean_abs_change": "0.3706",
+       "mean_abs_gap": "1.5786",
+       "net_settlement_bob": "-7514733345.00",
+       "prefunding_needed_bob": "8288187040.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "HISTORY_24",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "484",
+       "end_price": "14.39",
+       "infeasible": "15",
+       "largest_fall": "-1.50",
+       "largest_rise": "1.50",
+       "max_arrears_bob": "4809828777.00",
+       "mean_abs_change": "0.5457",
+       "mean_abs_gap": "1.3216",
+       "net_settlement_bob": "-5191154745.00",
+       "prefunding_needed_bob": "6309828777.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "MODEL_24",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "493",
+       "end_price": "13.95",
+       "infeasible": "17",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "5549215677.00",
+       "mean_abs_change": "0.4406",
+       "mean_abs_gap": "1.3214",
+       "net_settlement_bob": "-6083278845.00",
+       "prefunding_needed_bob": "7049215677.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "MODEL_24",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "450",
+       "end_price": "13.86",
+       "infeasible": "14",
+       "largest_fall": "-1.50",
+       "largest_rise": "1.50",
+       "max_arrears_bob": "2468832777.00",
+       "mean_abs_change": "0.6906",
+       "mean_abs_gap": "1.0816",
+       "net_settlement_bob": "-2841754545.00",
+       "prefunding_needed_bob": "3968832777.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "FORECAST_2M",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "589",
+       "end_price": "14.99",
+       "infeasible": "19",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "5764558077.00",
+       "mean_abs_change": "0.5217",
+       "mean_abs_gap": "1.4673",
+       "net_settlement_bob": "-5392551045.00",
+       "prefunding_needed_bob": "7264558077.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "FORECAST_2M",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "358",
+       "end_price": "14.14",
+       "infeasible": "12",
+       "largest_fall": "-1.50",
+       "largest_rise": "1.50",
+       "max_arrears_bob": "1780883494.00",
+       "mean_abs_change": "0.8791",
+       "mean_abs_gap": "1.1874",
+       "net_settlement_bob": "-510502545.00",
+       "prefunding_needed_bob": "3280883494.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "arm_id": "FORWARD_MIX",
+      "chassis_id": "CAP_060",
+      "reason": "no measured forward curve is held for observed prices",
+      "status": "BLOCKED"
+     },
+     {
+      "arm_id": "FORWARD_MIX",
+      "chassis_id": "ADAPTIVE",
+      "reason": "no measured forward curve is held for observed prices",
+      "status": "BLOCKED"
+     }
+    ],
+    "end": "2023-05-31",
+    "initial_price": "8.15",
+    "note": "Real USD proxy path, fixed FX and local costs.",
+    "reference": "OBSERVED_PROXY",
+    "start": "2020-06-01",
+    "tape_id": "OBSERVED_2020_06",
+    "title": "Proxy price Jun 2020 to May 2023"
+   },
+   {
+    "arms": [
+     {
+      "anchor_status": {},
+      "arm_id": "NO_ANCHOR",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "54",
+       "end_price": "13.10",
+       "infeasible": "2",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "1798867201.00",
+       "mean_abs_change": "0.4203",
+       "mean_abs_gap": "1.1647",
+       "net_settlement_bob": "-3298867201.00",
+       "prefunding_needed_bob": "3298867201.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {},
+      "arm_id": "NO_ANCHOR",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "50",
+       "end_price": "14.23",
+       "infeasible": "1",
+       "largest_fall": "-0.93",
+       "largest_rise": "1.50",
+       "max_arrears_bob": "1423053301.00",
+       "mean_abs_change": "0.5440",
+       "mean_abs_gap": "1.1491",
+       "net_settlement_bob": "-2923053301.00",
+       "prefunding_needed_bob": "2923053301.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "HISTORY_12",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "23",
+       "end_price": "13.07",
+       "infeasible": "1",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "722094301.00",
+       "mean_abs_change": "0.3349",
+       "mean_abs_gap": "1.1020",
+       "net_settlement_bob": "-2222094301.00",
+       "prefunding_needed_bob": "2222094301.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "HISTORY_12",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "46",
+       "end_price": "14.22",
+       "infeasible": "1",
+       "largest_fall": "-0.67",
+       "largest_rise": "1.50",
+       "max_arrears_bob": "1279268401.00",
+       "mean_abs_change": "0.4180",
+       "mean_abs_gap": "1.0490",
+       "net_settlement_bob": "-2779268401.00",
+       "prefunding_needed_bob": "2779268401.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "HISTORY_24",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "0",
+       "end_price": "13.09",
+       "infeasible": "0",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "0.00",
+       "mean_abs_change": "0.3383",
+       "mean_abs_gap": "1.1985",
+       "net_settlement_bob": "-1248242401.00",
+       "prefunding_needed_bob": "1248242401.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "HISTORY_24",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "15",
+       "end_price": "13.74",
+       "infeasible": "1",
+       "largest_fall": "-0.61",
+       "largest_rise": "1.50",
+       "max_arrears_bob": "402978301.00",
+       "mean_abs_change": "0.4100",
+       "mean_abs_gap": "1.1316",
+       "net_settlement_bob": "-1902978301.00",
+       "prefunding_needed_bob": "1902978301.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "MODEL_24",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "88",
+       "end_price": "13.09",
+       "infeasible": "5",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "2748298201.00",
+       "mean_abs_change": "0.3571",
+       "mean_abs_gap": "1.1198",
+       "net_settlement_bob": "-4248298201.00",
+       "prefunding_needed_bob": "4248298201.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "MODEL_24",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "51",
+       "end_price": "14.24",
+       "infeasible": "1",
+       "largest_fall": "-1.00",
+       "largest_rise": "1.50",
+       "max_arrears_bob": "1460019601.00",
+       "mean_abs_change": "0.4900",
+       "mean_abs_gap": "1.1122",
+       "net_settlement_bob": "-2960019601.00",
+       "prefunding_needed_bob": "2960019601.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "FORECAST_2M",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "60",
+       "end_price": "13.15",
+       "infeasible": "2",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "1990824001.00",
+       "mean_abs_change": "0.4480",
+       "mean_abs_gap": "1.1698",
+       "net_settlement_bob": "-3490824001.00",
+       "prefunding_needed_bob": "3490824001.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 35
+      },
+      "arm_id": "FORECAST_2M",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "51",
+       "end_price": "14.45",
+       "infeasible": "1",
+       "largest_fall": "-1.00",
+       "largest_rise": "1.50",
+       "max_arrears_bob": "1393029601.00",
+       "mean_abs_change": "0.5771",
+       "mean_abs_gap": "1.1499",
+       "net_settlement_bob": "-2893029601.00",
+       "prefunding_needed_bob": "2893029601.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "arm_id": "FORWARD_MIX",
+      "chassis_id": "CAP_060",
+      "reason": "no measured forward curve is held for observed prices",
+      "status": "BLOCKED"
+     },
+     {
+      "arm_id": "FORWARD_MIX",
+      "chassis_id": "ADAPTIVE",
+      "reason": "no measured forward curve is held for observed prices",
+      "status": "BLOCKED"
+     }
+    ],
+    "end": "2026-05-31",
+    "initial_price": "12.77",
+    "note": "Real USD proxy path, fixed FX and local costs.",
+    "reference": "OBSERVED_PROXY",
+    "start": "2023-06-01",
+    "tape_id": "OBSERVED_2023_06",
+    "title": "Proxy price Jun 2023 to May 2026"
+   },
+   {
+    "arms": [
+     {
+      "anchor_status": {},
+      "arm_id": "NO_ANCHOR",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "97",
+       "end_price": "18.00",
+       "infeasible": "3",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "607140000.00",
+       "mean_abs_change": "0.1241",
+       "mean_abs_gap": "0.5412",
+       "net_settlement_bob": "-1208256000.00",
+       "prefunding_needed_bob": "2107140000.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {},
+      "arm_id": "NO_ANCHOR",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "43",
+       "end_price": "17.75",
+       "infeasible": "2",
+       "largest_fall": "-0.80",
+       "largest_rise": "1.50",
+       "max_arrears_bob": "353552400.00",
+       "mean_abs_change": "0.3017",
+       "mean_abs_gap": "1.1089",
+       "net_settlement_bob": "1006555200.00",
+       "prefunding_needed_bob": "1853552400.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 29
+      },
+      "arm_id": "HISTORY_12",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "97",
+       "end_price": "18.00",
+       "infeasible": "3",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "607140000.00",
+       "mean_abs_change": "0.1241",
+       "mean_abs_gap": "0.5412",
+       "net_settlement_bob": "-1208256000.00",
+       "prefunding_needed_bob": "2107140000.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 29
+      },
+      "arm_id": "HISTORY_12",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "46",
+       "end_price": "18.00",
+       "infeasible": "3",
+       "largest_fall": "-1.00",
+       "largest_rise": "1.50",
+       "max_arrears_bob": "353552400.00",
+       "mean_abs_change": "0.1966",
+       "mean_abs_gap": "0.6674",
+       "net_settlement_bob": "-365400.00",
+       "prefunding_needed_bob": "1853552400.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 29
+      },
+      "arm_id": "HISTORY_24",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "97",
+       "end_price": "18.00",
+       "infeasible": "3",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "607140000.00",
+       "mean_abs_change": "0.1241",
+       "mean_abs_gap": "0.5412",
+       "net_settlement_bob": "-1208256000.00",
+       "prefunding_needed_bob": "2107140000.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 29
+      },
+      "arm_id": "HISTORY_24",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "46",
+       "end_price": "18.00",
+       "infeasible": "3",
+       "largest_fall": "-1.00",
+       "largest_rise": "1.50",
+       "max_arrears_bob": "353552400.00",
+       "mean_abs_change": "0.1966",
+       "mean_abs_gap": "0.6674",
+       "net_settlement_bob": "-365400.00",
+       "prefunding_needed_bob": "1853552400.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 29
+      },
+      "arm_id": "MODEL_24",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "97",
+       "end_price": "18.06",
+       "infeasible": "3",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "607140000.00",
+       "mean_abs_change": "0.1221",
+       "mean_abs_gap": "0.5852",
+       "net_settlement_bob": "-963803400.00",
+       "prefunding_needed_bob": "2107140000.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 29
+      },
+      "arm_id": "MODEL_24",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "43",
+       "end_price": "17.81",
+       "infeasible": "2",
+       "largest_fall": "-0.80",
+       "largest_rise": "1.50",
+       "max_arrears_bob": "353552400.00",
+       "mean_abs_change": "0.2997",
+       "mean_abs_gap": "1.0772",
+       "net_settlement_bob": "1182495300.00",
+       "prefunding_needed_bob": "1853552400.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 29
+      },
+      "arm_id": "FORECAST_2M",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "97",
+       "end_price": "18.00",
+       "infeasible": "3",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "607140000.00",
+       "mean_abs_change": "0.1241",
+       "mean_abs_gap": "0.5412",
+       "net_settlement_bob": "-1208256000.00",
+       "prefunding_needed_bob": "2107140000.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 29
+      },
+      "arm_id": "FORECAST_2M",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "43",
+       "end_price": "17.75",
+       "infeasible": "2",
+       "largest_fall": "-0.80",
+       "largest_rise": "1.50",
+       "max_arrears_bob": "353552400.00",
+       "mean_abs_change": "0.3017",
+       "mean_abs_gap": "1.1089",
+       "net_settlement_bob": "1006555200.00",
+       "prefunding_needed_bob": "1853552400.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 29
+      },
+      "arm_id": "FORWARD_MIX",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "97",
+       "end_price": "18.00",
+       "infeasible": "3",
+       "largest_fall": "-0.60",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "607140000.00",
+       "mean_abs_change": "0.1241",
+       "mean_abs_gap": "0.5412",
+       "net_settlement_bob": "-1208256000.00",
+       "prefunding_needed_bob": "2107140000.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 29
+      },
+      "arm_id": "FORWARD_MIX",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "46",
+       "end_price": "18.00",
+       "infeasible": "3",
+       "largest_fall": "-1.00",
+       "largest_rise": "1.50",
+       "max_arrears_bob": "353552400.00",
+       "mean_abs_change": "0.1966",
+       "mean_abs_gap": "0.6674",
+       "net_settlement_bob": "-365400.00",
+       "prefunding_needed_bob": "1853552400.00"
+      },
+      "status": "PASS"
+     }
+    ],
+    "end": "2029-06-30",
+    "initial_price": "18.00",
+    "note": "The curve's expectation of a return is right here.",
+    "reference": "SYNTHETIC",
+    "start": "2027-01-01",
+    "tape_id": "SYNTHETIC_TEMPORARY",
+    "title": "Three months at +4.00 gross, then back"
+   },
+   {
+    "arms": [
+     {
+      "anchor_status": {},
+      "arm_id": "NO_ANCHOR",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "761",
+       "end_price": "22.00",
+       "infeasible": "25",
+       "largest_fall": "0",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "2105280000.00",
+       "mean_abs_change": "0.1379",
+       "mean_abs_gap": "0.6491",
+       "net_settlement_bob": "-3605280000.00",
+       "prefunding_needed_bob": "3605280000.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {},
+      "arm_id": "NO_ANCHOR",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "383",
+       "end_price": "22.25",
+       "infeasible": "12",
+       "largest_fall": "0",
+       "largest_rise": "1.50",
+       "max_arrears_bob": "497032800.00",
+       "mean_abs_change": "0.1466",
+       "mean_abs_gap": "0.5514",
+       "net_settlement_bob": "-931282800.00",
+       "prefunding_needed_bob": "1997032800.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 29
+      },
+      "arm_id": "HISTORY_12",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "761",
+       "end_price": "22.00",
+       "infeasible": "25",
+       "largest_fall": "0",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "2291634000.00",
+       "mean_abs_change": "0.1379",
+       "mean_abs_gap": "0.6827",
+       "net_settlement_bob": "-3791634000.00",
+       "prefunding_needed_bob": "3791634000.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 29
+      },
+      "arm_id": "HISTORY_12",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "757",
+       "end_price": "22.25",
+       "infeasible": "25",
+       "largest_fall": "0",
+       "largest_rise": "1.50",
+       "max_arrears_bob": "1297197900.00",
+       "mean_abs_change": "0.1466",
+       "mean_abs_gap": "0.6621",
+       "net_settlement_bob": "-1917192900.00",
+       "prefunding_needed_bob": "2797197900.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 29
+      },
+      "arm_id": "HISTORY_24",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "761",
+       "end_price": "22.00",
+       "infeasible": "25",
+       "largest_fall": "0",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "3847020000.00",
+       "mean_abs_change": "0.1379",
+       "mean_abs_gap": "0.9627",
+       "net_settlement_bob": "-5347020000.00",
+       "prefunding_needed_bob": "5347020000.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 29
+      },
+      "arm_id": "HISTORY_24",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "757",
+       "end_price": "22.25",
+       "infeasible": "25",
+       "largest_fall": "0",
+       "largest_rise": "1.50",
+       "max_arrears_bob": "2574575400.00",
+       "mean_abs_change": "0.1466",
+       "mean_abs_gap": "0.8419",
+       "net_settlement_bob": "-3473187900.00",
+       "prefunding_needed_bob": "4074575400.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 29
+      },
+      "arm_id": "MODEL_24",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "761",
+       "end_price": "22.00",
+       "infeasible": "25",
+       "largest_fall": "0",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "2105280000.00",
+       "mean_abs_change": "0.1379",
+       "mean_abs_gap": "0.6491",
+       "net_settlement_bob": "-3605280000.00",
+       "prefunding_needed_bob": "3605280000.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 29
+      },
+      "arm_id": "MODEL_24",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "383",
+       "end_price": "22.25",
+       "infeasible": "12",
+       "largest_fall": "0",
+       "largest_rise": "1.50",
+       "max_arrears_bob": "497032800.00",
+       "mean_abs_change": "0.1466",
+       "mean_abs_gap": "0.5514",
+       "net_settlement_bob": "-931282800.00",
+       "prefunding_needed_bob": "1997032800.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 29
+      },
+      "arm_id": "FORECAST_2M",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "761",
+       "end_price": "22.00",
+       "infeasible": "25",
+       "largest_fall": "0",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "2105280000.00",
+       "mean_abs_change": "0.1379",
+       "mean_abs_gap": "0.6491",
+       "net_settlement_bob": "-3605280000.00",
+       "prefunding_needed_bob": "3605280000.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 29
+      },
+      "arm_id": "FORECAST_2M",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "383",
+       "end_price": "22.25",
+       "infeasible": "12",
+       "largest_fall": "0",
+       "largest_rise": "1.50",
+       "max_arrears_bob": "497032800.00",
+       "mean_abs_change": "0.1466",
+       "mean_abs_gap": "0.5514",
+       "net_settlement_bob": "-931282800.00",
+       "prefunding_needed_bob": "1997032800.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 29
+      },
+      "arm_id": "FORWARD_MIX",
+      "chassis_id": "CAP_060",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "761",
+       "end_price": "21.30",
+       "infeasible": "25",
+       "largest_fall": "0",
+       "largest_rise": "0.60",
+       "max_arrears_bob": "4763565000.00",
+       "mean_abs_change": "0.1138",
+       "mean_abs_gap": "1.1277",
+       "net_settlement_bob": "-6263565000.00",
+       "prefunding_needed_bob": "6263565000.00"
+      },
+      "status": "PASS"
+     },
+     {
+      "anchor_status": {
+       "ANCHORED": 29
+      },
+      "arm_id": "FORWARD_MIX",
+      "chassis_id": "ADAPTIVE",
+      "failed_checks": [],
+      "metrics": {
+       "days_in_arrears": "757",
+       "end_price": "21.55",
+       "infeasible": "25",
+       "largest_fall": "0",
+       "largest_rise": "1.50",
+       "max_arrears_bob": "2945151900.00",
+       "mean_abs_change": "0.1224",
+       "mean_abs_gap": "0.8003",
+       "net_settlement_bob": "-4445151900.00",
+       "prefunding_needed_bob": "4445151900.00"
+      },
+      "status": "PASS"
+     }
+    ],
+    "end": "2029-06-30",
+    "initial_price": "18.00",
+    "note": "The same curve is wrong here.",
+    "reference": "SYNTHETIC",
+    "start": "2027-01-01",
+    "tape_id": "SYNTHETIC_PERSISTENT",
+    "title": "+4.00 gross for good"
+   }
+  ],
+  "chassis": {
+   "ADAPTIVE": "Adaptive cap with levy and refund",
+   "CAP_060": "Fixed cap 0.60"
+  },
+  "fx_bob_per_usd": "12.00",
+  "other_net_bob_per_l": "3.66",
+  "rule": {
+   "max_prefunding_ratio": "1.10",
+   "min_windows_not_costlier": 4,
+   "min_windows_steadier": 4,
+   "persistent_tape": "SYNTHETIC_PERSISTENT"
+  },
+  "verdicts": [
+   {
+    "arm_id": "HISTORY_12",
+    "chassis_id": "CAP_060",
+    "not_costlier_windows": 2,
+    "persistent_not_costlier": true,
+    "steadier_windows": 5,
+    "verdict": "REJECTED",
+    "windows": 5
+   },
+   {
+    "arm_id": "HISTORY_24",
+    "chassis_id": "CAP_060",
+    "not_costlier_windows": 2,
+    "persistent_not_costlier": false,
+    "steadier_windows": 5,
+    "verdict": "REJECTED",
+    "windows": 5
+   },
+   {
+    "arm_id": "MODEL_24",
+    "chassis_id": "CAP_060",
+    "not_costlier_windows": 2,
+    "persistent_not_costlier": true,
+    "steadier_windows": 4,
+    "verdict": "REJECTED",
+    "windows": 5
+   },
+   {
+    "arm_id": "FORECAST_2M",
+    "chassis_id": "CAP_060",
+    "not_costlier_windows": 5,
+    "persistent_not_costlier": true,
+    "steadier_windows": 0,
+    "verdict": "REJECTED",
+    "windows": 5
+   },
+   {
+    "arm_id": "FORWARD_MIX",
+    "chassis_id": "CAP_060",
+    "persistent_not_costlier": false,
+    "reason": "synthetic curve only: no claim about a real forward anchor",
+    "verdict": "BLOCKED"
+   },
+   {
+    "arm_id": "HISTORY_12",
+    "chassis_id": "ADAPTIVE",
+    "not_costlier_windows": 2,
+    "persistent_not_costlier": false,
+    "steadier_windows": 5,
+    "verdict": "REJECTED",
+    "windows": 5
+   },
+   {
+    "arm_id": "HISTORY_24",
+    "chassis_id": "ADAPTIVE",
+    "not_costlier_windows": 2,
+    "persistent_not_costlier": false,
+    "steadier_windows": 5,
+    "verdict": "REJECTED",
+    "windows": 5
+   },
+   {
+    "arm_id": "MODEL_24",
+    "chassis_id": "ADAPTIVE",
+    "not_costlier_windows": 3,
+    "persistent_not_costlier": true,
+    "steadier_windows": 4,
+    "verdict": "REJECTED",
+    "windows": 5
+   },
+   {
+    "arm_id": "FORECAST_2M",
+    "chassis_id": "ADAPTIVE",
+    "not_costlier_windows": 5,
+    "persistent_not_costlier": true,
+    "steadier_windows": 0,
+    "verdict": "REJECTED",
+    "windows": 5
+   },
+   {
+    "arm_id": "FORWARD_MIX",
+    "chassis_id": "ADAPTIVE",
+    "persistent_not_costlier": false,
+    "reason": "synthetic curve only: no claim about a real forward anchor",
+    "verdict": "BLOCKED"
+   }
+  ]
+ },
+ "anchors": {
+  "model": {
+   "horizon": 24,
+   "model": "LOG_AR1"
+  },
+  "scores": {
+   "12": {
+    "H12": {
+     "bias": 0.0082388659,
+     "mae": 0.126089551,
+     "n": 172
+    },
+    "H24": {
+     "bias": 0.0028532885,
+     "mae": 0.1450807569,
+     "n": 172
+    },
+    "H6": {
+     "bias": 0.0068135655,
+     "mae": 0.106979314,
+     "n": 172
+    },
+    "MODEL": {
+     "bias": -0.0144684099,
+     "mae": 0.0933368555,
+     "n": 172
+    },
+    "SPOT": {
+     "bias": 0.0036442688,
+     "mae": 0.0923748488,
+     "n": 172
+    }
+   },
+   "24": {
+    "H12": {
+     "bias": 0.0176255043,
+     "mae": 0.1543478876,
+     "n": 160
+    },
+    "H24": {
+     "bias": 0.0087526255,
+     "mae": 0.1639546694,
+     "n": 160
+    },
+    "H6": {
+     "bias": 0.0179895664,
+     "mae": 0.1413185642,
+     "n": 160
+    },
+    "MODEL": {
+     "bias": -0.004237065,
+     "mae": 0.1119791541,
+     "n": 160
+    },
+    "SPOT": {
+     "bias": 0.0147699695,
+     "mae": 0.1303228153,
+     "n": 160
+    }
+   }
+  },
+  "targets_months": [
+   12,
+   24
+  ]
+ },
+ "backtest": {
+  "by_regime": {
+   "CALM": {
+    "DIFF_AR1": {
+     "1": {
+      "bias": 0.0052353777,
+      "brier_rise": 0.0457753526,
+      "coverage_80": 0.8571428571,
+      "coverage_90": 0.9285714286,
+      "crps": 0.0257874239,
+      "mae": 0.034655882,
+      "mase": 0.9507975932,
+      "n": 70,
+      "pinball": 0.009118064,
+      "pit_deciles": [
+       6,
+       11,
+       12,
+       4,
+       9,
+       8,
+       5,
+       4,
+       7,
+       4
+      ],
+      "rmse": 0.043726193,
+      "width_80": 0.1299392167
+     },
+     "12": {
+      "bias": 0.0173777778,
+      "brier_rise": 0.2862528372,
+      "coverage_80": 0.8484848485,
+      "coverage_90": 0.9545454545,
+      "crps": 0.1520506267,
+      "mae": 0.1511503499,
+      "mase": 4.160878583,
+      "n": 66,
+      "pinball": 0.0467132252,
+      "pit_deciles": [
+       5,
+       14,
+       19,
+       9,
+       3,
+       4,
+       2,
+       1,
+       5,
+       4
+      ],
+      "rmse": 0.2094794388,
+      "width_80": 0.6883139332
+     },
+     "2": {
+      "bias": 0.008467436,
+      "brier_rise": 0.12794123,
+      "coverage_80": 0.8142857143,
+      "coverage_90": 0.8857142857,
+      "crps": 0.0492496327,
+      "mae": 0.060734543,
+      "mase": 1.6741567946,
+      "n": 70,
+      "pinball": 0.0181995149,
+      "pit_deciles": [
+       8,
+       8,
+       11,
+       9,
+       7,
+       9,
+       5,
+       6,
+       3,
+       4
+      ],
+      "rmse": 0.0913946705,
+      "width_80": 0.2013301879
+     },
+     "24": {
+      "bias": 0.1677692714,
+      "brier_rise": 0.2218649855,
+      "coverage_80": 0.5185185185,
+      "coverage_90": 0.6296296296,
+      "crps": 0.2141083344,
+      "mae": 0.2402251411,
+      "mase": 6.6779846346,
+      "n": 54,
+      "pinball": 0.0750899054,
+      "pit_deciles": [
+       24,
+       5,
+       0,
+       0,
+       5,
+       8,
+       8,
+       0,
+       2,
+       2
+      ],
+      "rmse": 0.291387468,
+      "width_80": 0.8372340936
+     },
+     "3": {
+      "bias": 0.0103946954,
+      "brier_rise": 0.1574402504,
+      "coverage_80": 0.8142857143,
+      "coverage_90": 0.9,
+      "crps": 0.0637314353,
+      "mae": 0.0762209276,
+      "mase": 2.1135699679,
+      "n": 70,
+      "pinball": 0.0243576183,
+      "pit_deciles": [
+       9,
+       8,
+       11,
+       8,
+       13,
+       4,
+       5,
+       6,
+       3,
+       3
+      ],
+      "rmse": 0.1153217877,
+      "width_80": 0.2876067517
+     },
+     "6": {
+      "bias": -0.0156543624,
+      "brier_rise": 0.2401708045,
+      "coverage_80": 0.7571428571,
+      "coverage_90": 0.8714285714,
+      "crps": 0.1039284287,
+      "mae": 0.1146003928,
+      "mase": 3.2034609924,
+      "n": 70,
+      "pinball": 0.0393700481,
+      "pit_deciles": [
+       7,
+       12,
+       13,
+       13,
+       5,
+       6,
+       4,
+       2,
+       0,
+       8
+      ],
+      "rmse": 0.1752117354,
+      "width_80": 0.4129674314
+     }
+    },
+    "EW_VOL": {
+     "1": {
+      "bias": 0.0055627086,
+      "brier_rise": 0.039052486,
+      "coverage_80": 0.8285714286,
+      "coverage_90": 0.9285714286,
+      "crps": 0.0252868786,
+      "mae": 0.0338442138,
+      "mase": 0.930847484,
+      "n": 70,
+      "pinball": 0.0089994518,
+      "pit_deciles": [
+       9,
+       7,
+       13,
+       7,
+       8,
+       6,
+       5,
+       5,
+       7,
+       3
+      ],
+      "rmse": 0.0434952227,
+      "width_80": 0.1057733287
+     },
+     "12": {
+      "bias": 0.0181958508,
+      "brier_rise": 0.2433792782,
+      "coverage_80": 0.7424242424,
+      "coverage_90": 0.9090909091,
+      "crps": 0.1357866538,
+      "mae": 0.1485287351,
+      "mase": 4.094548994,
+      "n": 66,
+      "pinball": 0.0422328853,
+      "pit_deciles": [
+       9,
+       6,
+       16,
+       15,
+       4,
+       3,
+       3,
+       1,
+       3,
+       6
+      ],
+      "rmse": 0.2098385522,
+      "width_80": 0.5855962999
+     },
+     "2": {
+      "bias": 0.0088610854,
+      "brier_rise": 0.1029342996,
+      "coverage_80": 0.8142857143,
+      "coverage_90": 0.8857142857,
+      "crps": 0.0474837965,
+      "mae": 0.0571819277,
+      "mase": 1.5813098462,
+      "n": 70,
+      "pinball": 0.0182510008,
+      "pit_deciles": [
+       9,
+       9,
+       11,
+       9,
+       9,
+       4,
+       8,
+       6,
+       1,
+       4
+      ],
+      "rmse": 0.0901356215,
+      "width_80": 0.1885473568
+     },
+     "24": {
+      "bias": 0.1688646464,
+      "brier_rise": 0.2228135668,
+      "coverage_80": 0.5185185185,
+      "coverage_90": 0.6111111111,
+      "crps": 0.2115158382,
+      "mae": 0.2373928336,
+      "mase": 6.6066515307,
+      "n": 54,
+      "pinball": 0.0762876507,
+      "pit_deciles": [
+       23,
+       4,
+       2,
+       1,
+       6,
+       4,
+       10,
+       0,
+       1,
+       3
+      ],
+      "rmse": 0.2895270881,
+      "width_80": 0.6329028934
+     },
+     "3": {
+      "bias": 0.0108046369,
+      "brier_rise": 0.1293225791,
+      "coverage_80": 0.8142857143,
+      "coverage_90": 0.8857142857,
+      "crps": 0.0617150637,
+      "mae": 0.0724246551,
+      "mase": 2.0163953085,
+      "n": 70,
+      "pinball": 0.0242168957,
+      "pit_deciles": [
+       10,
+       12,
+       8,
+       9,
+       8,
+       8,
+       5,
+       5,
+       3,
+       2
+      ],
+      "rmse": 0.1132976399,
+      "width_80": 0.253853547
+     },
+     "6": {
+      "bias": -0.0152389535,
+      "brier_rise": 0.209508635,
+      "coverage_80": 0.7428571429,
+      "coverage_90": 0.8571428571,
+      "crps": 0.100783564,
+      "mae": 0.1107258288,
+      "mase": 3.1107213195,
+      "n": 70,
+      "pinball": 0.0393957784,
+      "pit_deciles": [
+       10,
+       12,
+       13,
+       8,
+       6,
+       7,
+       3,
+       3,
+       0,
+       8
+      ],
+      "rmse": 0.1764566655,
+      "width_80": 0.4031254794
+     }
+    },
+    "LOG_AR1": {
+     "1": {
+      "bias": 0.0028999868,
+      "brier_rise": 0.0413017819,
+      "coverage_80": 0.8571428571,
+      "coverage_90": 0.9285714286,
+      "crps": 0.0250974306,
+      "mae": 0.0337555654,
+      "mase": 0.9279913574,
+      "n": 70,
+      "pinball": 0.0089413298,
+      "pit_deciles": [
+       6,
+       11,
+       7,
+       10,
+       7,
+       4,
+       11,
+       2,
+       8,
+       4
+      ],
+      "rmse": 0.0435506094,
+      "width_80": 0.115703492
+     },
+     "12": {
+      "bias": -0.0064152067,
+      "brier_rise": 0.2001339676,
+      "coverage_80": 0.7575757576,
+      "coverage_90": 0.8939393939,
+      "crps": 0.1254301799,
+      "mae": 0.1469322818,
+      "mase": 4.0489866918,
+      "n": 66,
+      "pinball": 0.0399716203,
+      "pit_deciles": [
+       7,
+       8,
+       11,
+       14,
+       10,
+       6,
+       0,
+       0,
+       1,
+       9
+      ],
+      "rmse": 0.2067268859,
+      "width_80": 0.5223018237
+     },
+     "2": {
+      "bias": 0.0036893479,
+      "brier_rise": 0.1024099517,
+      "coverage_80": 0.8285714286,
+      "coverage_90": 0.9,
+      "crps": 0.0459570299,
+      "mae": 0.0569912585,
+      "mase": 1.5756875701,
+      "n": 70,
+      "pinball": 0.0176457878,
+      "pit_deciles": [
+       7,
+       9,
+       8,
+       7,
+       10,
+       8,
+       8,
+       5,
+       4,
+       4
+      ],
+      "rmse": 0.0901970972,
+      "width_80": 0.1963663368
+     },
+     "24": {
+      "bias": 0.1249108885,
+      "brier_rise": 0.1830271279,
+      "coverage_80": 0.4259259259,
+      "coverage_90": 0.5555555556,
+      "crps": 0.1792609577,
+      "mae": 0.2301928869,
+      "mase": 6.3995324876,
+      "n": 54,
+      "pinball": 0.0625410821,
+      "pit_deciles": [
+       27,
+       2,
+       1,
+       0,
+       2,
+       7,
+       7,
+       4,
+       1,
+       3
+      ],
+      "rmse": 0.2660857339,
+      "width_80": 0.4936381642
+     },
+     "3": {
+      "bias": 0.0032677573,
+      "brier_rise": 0.1167807827,
+      "coverage_80": 0.8285714286,
+      "coverage_90": 0.9,
+      "crps": 0.0584844195,
+      "mae": 0.0713848571,
+      "mase": 1.9894596166,
+      "n": 70,
+      "pinball": 0.0231548894,
+      "pit_deciles": [
+       9,
+       5,
+       8,
+       9,
+       11,
+       9,
+       6,
+       6,
+       4,
+       3
+      ],
+      "rmse": 0.1134777574,
+      "width_80": 0.2563066319
+     },
+     "6": {
+      "bias": -0.0290958452,
+      "brier_rise": 0.172792037,
+      "coverage_80": 0.7714285714,
+      "coverage_90": 0.8571428571,
+      "crps": 0.0950793289,
+      "mae": 0.1113198749,
+      "mase": 3.1239726342,
+      "n": 70,
+      "pinball": 0.0370645316,
+      "pit_deciles": [
+       8,
+       6,
+       8,
+       16,
+       10,
+       6,
+       5,
+       3,
+       0,
+       8
+      ],
+      "rmse": 0.178389194,
+      "width_80": 0.3664021062
+     }
+    },
+    "MEAN_12": {
+     "1": {
+      "bias": -0.0037830067,
+      "brier_rise": 0.2042109923,
+      "coverage_80": 0.9285714286,
+      "coverage_90": 0.9714285714,
+      "crps": 0.0537321578,
+      "mae": 0.0565331337,
+      "mase": 1.5697425936,
+      "n": 70,
+      "pinball": 0.0206209597,
+      "pit_deciles": [
+       3,
+       12,
+       19,
+       9,
+       6,
+       3,
+       7,
+       6,
+       3,
+       2
+      ],
+      "rmse": 0.0770533338,
+      "width_80": 0.3742008135
+     },
+     "12": {
+      "bias": 0.0086956634,
+      "brier_rise": 0.2498756959,
+      "coverage_80": 0.696969697,
+      "coverage_90": 0.8636363636,
+      "crps": 0.1536374678,
+      "mae": 0.1600475706,
+      "mase": 4.4199618244,
+      "n": 66,
+      "pinball": 0.0489081941,
+      "pit_deciles": [
+       11,
+       1,
+       7,
+       16,
+       8,
+       7,
+       6,
+       0,
+       1,
+       9
+      ],
+      "rmse": 0.2268028746,
+      "width_80": 0.6591439224
+     },
+     "2": {
+      "bias": -0.0004846299,
+      "brier_rise": 0.2017990742,
+      "coverage_80": 0.8857142857,
+      "coverage_90": 0.9714285714,
+      "crps": 0.0706130956,
+      "mae": 0.0735231705,
+      "mase": 2.051821113,
+      "n": 70,
+      "pinball": 0.0264265651,
+      "pit_deciles": [
+       4,
+       7,
+       20,
+       15,
+       3,
+       5,
+       3,
+       8,
+       2,
+       3
+      ],
+      "rmse": 0.1096714831,
+      "width_80": 0.4259319907
+     },
+     "24": {
+      "bias": 0.1505739931,
+      "brier_rise": 0.2079146164,
+      "coverage_80": 0.5555555556,
+      "coverage_90": 0.5925925926,
+      "crps": 0.2225395799,
+      "mae": 0.240399829,
+      "mase": 6.6850014599,
+      "n": 54,
+      "pinball": 0.0823328984,
+      "pit_deciles": [
+       23,
+       3,
+       3,
+       0,
+       0,
+       6,
+       6,
+       5,
+       7,
+       1
+      ],
+      "rmse": 0.2916868248,
+      "width_80": 0.6744833013
+     },
+     "3": {
+      "bias": 0.0014589216,
+      "brier_rise": 0.2379248207,
+      "coverage_80": 0.8428571429,
+      "coverage_90": 0.9428571429,
+      "crps": 0.0847671927,
+      "mae": 0.0876406508,
+      "mase": 2.4654476625,
+      "n": 70,
+      "pinball": 0.0313858195,
+      "pit_deciles": [
+       6,
+       6,
+       19,
+       14,
+       6,
+       5,
+       2,
+       4,
+       4,
+       4
+      ],
+      "rmse": 0.131799483,
+      "width_80": 0.4748076142
+     },
+     "6": {
+      "bias": -0.0245846689,
+      "brier_rise": 0.3149245767,
+      "coverage_80": 0.7857142857,
+      "coverage_90": 0.8857142857,
+      "crps": 0.1268216882,
+      "mae": 0.1301534818,
+      "mase": 3.6517106136,
+      "n": 70,
+      "pinball": 0.0453715938,
+      "pit_deciles": [
+       7,
+       5,
+       20,
+       14,
+       4,
+       7,
+       0,
+       0,
+       5,
+       8
+      ],
+      "rmse": 0.2028546497,
+      "width_80": 0.579893799
+     }
+    },
+    "NO_CHANGE": {
+     "1": {
+      "bias": 0.0055627086,
+      "brier_rise": 0.0436242573,
+      "coverage_80": 0.8428571429,
+      "coverage_90": 0.9285714286,
+      "crps": 0.0258487137,
+      "mae": 0.0338442138,
+      "mase": 0.930847484,
+      "n": 70,
+      "pinball": 0.0091827467,
+      "pit_deciles": [
+       7,
+       11,
+       12,
+       4,
+       11,
+       5,
+       8,
+       2,
+       7,
+       3
+      ],
+      "rmse": 0.0434952227,
+      "width_80": 0.1192468638
+     },
+     "12": {
+      "bias": 0.0181958508,
+      "brier_rise": 0.2902479956,
+      "coverage_80": 0.803030303,
+      "coverage_90": 0.9545454545,
+      "crps": 0.1519471017,
+      "mae": 0.1485287351,
+      "mase": 4.094548994,
+      "n": 66,
+      "pinball": 0.0462093433,
+      "pit_deciles": [
+       5,
+       11,
+       22,
+       8,
+       5,
+       4,
+       1,
+       1,
+       2,
+       7
+      ],
+      "rmse": 0.2098385522,
+      "width_80": 0.6876931767
+     },
+     "2": {
+      "bias": 0.0088610854,
+      "brier_rise": 0.1181842477,
+      "coverage_80": 0.8285714286,
+      "coverage_90": 0.9,
+      "crps": 0.0480226538,
+      "mae": 0.0571819277,
+      "mase": 1.5813098462,
+      "n": 70,
+      "pinball": 0.0181817037,
+      "pit_deciles": [
+       8,
+       8,
+       13,
+       9,
+       10,
+       2,
+       8,
+       7,
+       2,
+       3
+      ],
+      "rmse": 0.0901356215,
+      "width_80": 0.2108344493
+     },
+     "24": {
+      "bias": 0.1688646464,
+      "brier_rise": 0.2179603013,
+      "coverage_80": 0.5185185185,
+      "coverage_90": 0.5925925926,
+      "crps": 0.217105312,
+      "mae": 0.2373928336,
+      "mase": 6.6066515307,
+      "n": 54,
+      "pinball": 0.0751323036,
+      "pit_deciles": [
+       24,
+       5,
+       0,
+       1,
+       6,
+       7,
+       7,
+       1,
+       1,
+       2
+      ],
+      "rmse": 0.2895270881,
+      "width_80": 0.8061846759
+     },
+     "3": {
+      "bias": 0.0108046369,
+      "brier_rise": 0.1457837814,
+      "coverage_80": 0.8428571429,
+      "coverage_90": 0.9,
+      "crps": 0.062081056,
+      "mae": 0.0724246551,
+      "mase": 2.0163953085,
+      "n": 70,
+      "pinball": 0.024246503,
+      "pit_deciles": [
+       9,
+       8,
+       11,
+       10,
+       8,
+       9,
+       5,
+       5,
+       3,
+       2
+      ],
+      "rmse": 0.1132976399,
+      "width_80": 0.2794066519
+     },
+     "6": {
+      "bias": -0.0152389535,
+      "brier_rise": 0.2439464161,
+      "coverage_80": 0.7714285714,
+      "coverage_90": 0.8571428571,
+      "crps": 0.1056320006,
+      "mae": 0.1107258288,
+      "mase": 3.1107213195,
+      "n": 70,
+      "pinball": 0.0398665535,
+      "pit_deciles": [
+       7,
+       12,
+       14,
+       12,
+       5,
+       7,
+       4,
+       1,
+       0,
+       8
+      ],
+      "rmse": 0.1764566655,
+      "width_80": 0.4324446799
+     }
+    },
+    "SEASONAL_NAIVE": {
+     "1": {
+      "bias": -0.0226848315,
+      "brier_rise": 0.2645389849,
+      "coverage_80": 0.9428571429,
+      "coverage_90": 0.9714285714,
+      "crps": 0.0969885667,
+      "mae": 0.1054310661,
+      "mase": 2.8965968057,
+      "n": 70,
+      "pinball": 0.0350130718,
+      "pit_deciles": [
+       1,
+       7,
+       18,
+       11,
+       10,
+       4,
+       5,
+       7,
+       4,
+       3
+      ],
+      "rmse": 0.1380431631,
+      "width_80": 0.6530504117
+     },
+     "12": {
+      "bias": 0.0181958508,
+      "brier_rise": 0.2902479956,
+      "coverage_80": 0.803030303,
+      "coverage_90": 0.9545454545,
+      "crps": 0.1519471017,
+      "mae": 0.1485287351,
+      "mase": 4.094548994,
+      "n": 66,
+      "pinball": 0.0462093433,
+      "pit_deciles": [
+       5,
+       11,
+       22,
+       8,
+       5,
+       4,
+       1,
+       1,
+       2,
+       7
+      ],
+      "rmse": 0.2098385522,
+      "width_80": 0.6876931767
+     },
+     "2": {
+      "bias": -0.0144954979,
+      "brier_rise": 0.2430171253,
+      "coverage_80": 0.9,
+      "coverage_90": 0.9714285714,
+      "crps": 0.1054831546,
+      "mae": 0.1134241576,
+      "mase": 3.1326407237,
+      "n": 70,
+      "pinball": 0.0366087913,
+      "pit_deciles": [
+       3,
+       7,
+       19,
+       12,
+       6,
+       5,
+       5,
+       5,
+       4,
+       4
+      ],
+      "rmse": 0.1490148395,
+      "width_80": 0.6581252856
+     },
+     "24": {
+      "bias": 0.1688646464,
+      "brier_rise": 0.2179603013,
+      "coverage_80": 0.5185185185,
+      "coverage_90": 0.5925925926,
+      "crps": 0.217105312,
+      "mae": 0.2373928336,
+      "mase": 6.6066515307,
+      "n": 54,
+      "pinball": 0.0751323036,
+      "pit_deciles": [
+       24,
+       5,
+       0,
+       1,
+       6,
+       7,
+       7,
+       1,
+       1,
+       2
+      ],
+      "rmse": 0.2895270881,
+      "width_80": 0.8061846759
+     },
+     "3": {
+      "bias": -0.0088384421,
+      "brier_rise": 0.2747539726,
+      "coverage_80": 0.8714285714,
+      "coverage_90": 0.9428571429,
+      "crps": 0.1124316119,
+      "mae": 0.1169300981,
+      "mase": 3.2610259155,
+      "n": 70,
+      "pinball": 0.0387203026,
+      "pit_deciles": [
+       4,
+       7,
+       20,
+       10,
+       8,
+       5,
+       4,
+       4,
+       3,
+       5
+      ],
+      "rmse": 0.1601706951,
+      "width_80": 0.6620400409
+     },
+     "6": {
+      "bias": -0.0255907241,
+      "brier_rise": 0.3143248662,
+      "coverage_80": 0.8714285714,
+      "coverage_90": 0.9142857143,
+      "crps": 0.136642845,
+      "mae": 0.1373958844,
+      "mase": 3.8419258713,
+      "n": 70,
+      "pinball": 0.0461814666,
+      "pit_deciles": [
+       1,
+       12,
+       17,
+       13,
+       9,
+       4,
+       2,
+       2,
+       2,
+       8
+      ],
+      "rmse": 0.2072909681,
+      "width_80": 0.6723390777
+     }
+    }
+   },
+   "VOLATILE": {
+    "DIFF_AR1": {
+     "1": {
+      "bias": -0.0035049799,
+      "brier_rise": 0.1320776645,
+      "coverage_80": 0.7345132743,
+      "coverage_90": 0.8584070796,
+      "crps": 0.0331019312,
+      "mae": 0.0444260752,
+      "mase": 1.2184993292,
+      "n": 113,
+      "pinball": 0.0120054329,
+      "pit_deciles": [
+       12,
+       13,
+       16,
+       9,
+       8,
+       6,
+       9,
+       11,
+       11,
+       18
+      ],
+      "rmse": 0.0701588804,
+      "width_80": 0.1129284864
+     },
+     "12": {
+      "bias": -0.0084731737,
+      "brier_rise": 0.2696993881,
+      "coverage_80": 0.7452830189,
+      "coverage_90": 0.8301886792,
+      "crps": 0.1314664103,
+      "mae": 0.1581818042,
+      "mase": 4.5459117549,
+      "n": 106,
+      "pinball": 0.0444559872,
+      "pit_deciles": [
+       7,
+       14,
+       22,
+       7,
+       8,
+       6,
+       9,
+       10,
+       3,
+       20
+      ],
+      "rmse": 0.2098477296,
+      "width_80": 0.5583800971
+     },
+     "2": {
+      "bias": -0.0069323402,
+      "brier_rise": 0.2261037872,
+      "coverage_80": 0.6785714286,
+      "coverage_90": 0.8303571429,
+      "crps": 0.0485449011,
+      "mae": 0.0644245227,
+      "mase": 1.7698610672,
+      "n": 112,
+      "pinball": 0.0170662961,
+      "pit_deciles": [
+       10,
+       8,
+       22,
+       8,
+       7,
+       13,
+       7,
+       7,
+       4,
+       26
+      ],
+      "rmse": 0.0962385142,
+      "width_80": 0.1815609964
+     },
+     "24": {
+      "bias": -0.0588876553,
+      "brier_rise": 0.289180377,
+      "coverage_80": 0.8396226415,
+      "coverage_90": 0.8773584906,
+      "crps": 0.1704191464,
+      "mae": 0.2115864839,
+      "mase": 5.9790875084,
+      "n": 106,
+      "pinball": 0.0643808901,
+      "pit_deciles": [
+       3,
+       6,
+       13,
+       11,
+       12,
+       7,
+       14,
+       14,
+       12,
+       14
+      ],
+      "rmse": 0.2884710648,
+      "width_80": 0.6697765788
+     },
+     "3": {
+      "bias": -0.0079731596,
+      "brier_rise": 0.2251789119,
+      "coverage_80": 0.7657657658,
+      "coverage_90": 0.8468468468,
+      "crps": 0.0609521614,
+      "mae": 0.0809967339,
+      "mase": 2.230815856,
+      "n": 111,
+      "pinball": 0.0218036617,
+      "pit_deciles": [
+       9,
+       20,
+       9,
+       12,
+       9,
+       7,
+       6,
+       9,
+       14,
+       16
+      ],
+      "rmse": 0.1186173174,
+      "width_80": 0.2482060021
+     },
+     "6": {
+      "bias": -0.0003309652,
+      "brier_rise": 0.2499584,
+      "coverage_80": 0.7962962963,
+      "coverage_90": 0.8703703704,
+      "crps": 0.0807267916,
+      "mae": 0.1044207637,
+      "mase": 2.928826881,
+      "n": 108,
+      "pinball": 0.028171508,
+      "pit_deciles": [
+       7,
+       21,
+       12,
+       11,
+       5,
+       6,
+       10,
+       14,
+       7,
+       15
+      ],
+      "rmse": 0.1390440667,
+      "width_80": 0.3640273741
+     }
+    },
+    "EW_VOL": {
+     "1": {
+      "bias": -0.0062676573,
+      "brier_rise": 0.1229759513,
+      "coverage_80": 0.7787610619,
+      "coverage_90": 0.8938053097,
+      "crps": 0.0326147237,
+      "mae": 0.0444487012,
+      "mase": 1.2222127329,
+      "n": 113,
+      "pinball": 0.0116697633,
+      "pit_deciles": [
+       10,
+       17,
+       8,
+       12,
+       8,
+       10,
+       9,
+       11,
+       13,
+       15
+      ],
+      "rmse": 0.0686844594,
+      "width_80": 0.1230960905
+     },
+     "12": {
+      "bias": -0.0107189056,
+      "brier_rise": 0.2730550321,
+      "coverage_80": 0.7547169811,
+      "coverage_90": 0.7830188679,
+      "crps": 0.1297490043,
+      "mae": 0.1586004268,
+      "mase": 4.5585637922,
+      "n": 106,
+      "pinball": 0.0452695886,
+      "pit_deciles": [
+       2,
+       13,
+       21,
+       13,
+       12,
+       1,
+       5,
+       8,
+       7,
+       24
+      ],
+      "rmse": 0.2067738976,
+      "width_80": 0.5859595736
+     },
+     "2": {
+      "bias": -0.0104088506,
+      "brier_rise": 0.2051062847,
+      "coverage_80": 0.7857142857,
+      "coverage_90": 0.8839285714,
+      "crps": 0.0466917466,
+      "mae": 0.0621252472,
+      "mase": 1.7176130193,
+      "n": 112,
+      "pinball": 0.0166553035,
+      "pit_deciles": [
+       6,
+       18,
+       15,
+       10,
+       8,
+       8,
+       11,
+       9,
+       9,
+       18
+      ],
+      "rmse": 0.092108656,
+      "width_80": 0.2105924996
+     },
+     "24": {
+      "bias": -0.0611334004,
+      "brier_rise": 0.2964469983,
+      "coverage_80": 0.7735849057,
+      "coverage_90": 0.8301886792,
+      "crps": 0.1719133293,
+      "mae": 0.2105202038,
+      "mase": 5.9494821863,
+      "n": 106,
+      "pinball": 0.0657502992,
+      "pit_deciles": [
+       3,
+       0,
+       18,
+       17,
+       8,
+       4,
+       13,
+       14,
+       9,
+       20
+      ],
+      "rmse": 0.2854416339,
+      "width_80": 0.7016448877
+     },
+     "3": {
+      "bias": -0.01229947,
+      "brier_rise": 0.2157175889,
+      "coverage_80": 0.8018018018,
+      "coverage_90": 0.8828828829,
+      "crps": 0.0584865799,
+      "mae": 0.0772905547,
+      "mase": 2.1387294186,
+      "n": 111,
+      "pinball": 0.0215403374,
+      "pit_deciles": [
+       5,
+       21,
+       16,
+       7,
+       9,
+       10,
+       8,
+       7,
+       12,
+       16
+      ],
+      "rmse": 0.1112785181,
+      "width_80": 0.278458555
+     },
+     "6": {
+      "bias": -0.0024582677,
+      "brier_rise": 0.2458361241,
+      "coverage_80": 0.8240740741,
+      "coverage_90": 0.9351851852,
+      "crps": 0.0793838818,
+      "mae": 0.1013955934,
+      "mase": 2.8483771395,
+      "n": 108,
+      "pinball": 0.0281788461,
+      "pit_deciles": [
+       5,
+       20,
+       17,
+       5,
+       10,
+       6,
+       9,
+       13,
+       9,
+       14
+      ],
+      "rmse": 0.1352624183,
+      "width_80": 0.4169695135
+     }
+    },
+    "LOG_AR1": {
+     "1": {
+      "bias": -0.0078355658,
+      "brier_rise": 0.1245425288,
+      "coverage_80": 0.6991150442,
+      "coverage_90": 0.8584070796,
+      "crps": 0.0328114345,
+      "mae": 0.0441396899,
+      "mase": 1.2134724506,
+      "n": 113,
+      "pinball": 0.0117114312,
+      "pit_deciles": [
+       14,
+       14,
+       11,
+       10,
+       6,
+       9,
+       10,
+       8,
+       12,
+       19
+      ],
+      "rmse": 0.0688098534,
+      "width_80": 0.1051117103
+     },
+     "12": {
+      "bias": -0.0162938946,
+      "brier_rise": 0.2157303048,
+      "coverage_80": 0.7358490566,
+      "coverage_90": 0.7735849057,
+      "crps": 0.1121330176,
+      "mae": 0.1412005455,
+      "mase": 4.0720013153,
+      "n": 106,
+      "pinball": 0.0395053422,
+      "pit_deciles": [
+       11,
+       7,
+       22,
+       16,
+       13,
+       2,
+       8,
+       4,
+       6,
+       17
+      ],
+      "rmse": 0.187836692,
+      "width_80": 0.4653949025
+     },
+     "2": {
+      "bias": -0.0131182885,
+      "brier_rise": 0.2023694334,
+      "coverage_80": 0.7589285714,
+      "coverage_90": 0.8392857143,
+      "crps": 0.0458450678,
+      "mae": 0.0613758565,
+      "mase": 1.6962194981,
+      "n": 112,
+      "pinball": 0.0166467696,
+      "pit_deciles": [
+       9,
+       14,
+       20,
+       8,
+       6,
+       10,
+       7,
+       10,
+       10,
+       18
+      ],
+      "rmse": 0.091488099,
+      "width_80": 0.1709636101
+     },
+     "24": {
+      "bias": -0.0674317268,
+      "brier_rise": 0.2018406153,
+      "coverage_80": 0.7830188679,
+      "coverage_90": 0.8773584906,
+      "crps": 0.1304460768,
+      "mae": 0.1659625058,
+      "mase": 4.7107112097,
+      "n": 106,
+      "pinball": 0.0487078394,
+      "pit_deciles": [
+       5,
+       7,
+       5,
+       13,
+       25,
+       13,
+       10,
+       7,
+       4,
+       17
+      ],
+      "rmse": 0.2426267272,
+      "width_80": 0.4907047454
+     },
+     "3": {
+      "bias": -0.0158916938,
+      "brier_rise": 0.2032378298,
+      "coverage_80": 0.7747747748,
+      "coverage_90": 0.8828828829,
+      "crps": 0.0559003117,
+      "mae": 0.0744925304,
+      "mase": 2.0622094631,
+      "n": 111,
+      "pinball": 0.020677898,
+      "pit_deciles": [
+       7,
+       17,
+       20,
+       9,
+       9,
+       9,
+       3,
+       9,
+       11,
+       17
+      ],
+      "rmse": 0.1092023566,
+      "width_80": 0.2243365553
+     },
+     "6": {
+      "bias": -0.006153706,
+      "brier_rise": 0.2292351262,
+      "coverage_80": 0.7685185185,
+      "coverage_90": 0.8888888889,
+      "crps": 0.072468734,
+      "mae": 0.0942733437,
+      "mase": 2.650218782,
+      "n": 108,
+      "pinball": 0.0255067003,
+      "pit_deciles": [
+       9,
+       14,
+       26,
+       9,
+       7,
+       3,
+       8,
+       8,
+       9,
+       15
+      ],
+      "rmse": 0.1274834041,
+      "width_80": 0.3152928404
+     }
+    },
+    "MEAN_12": {
+     "1": {
+      "bias": -0.0082612212,
+      "brier_rise": 0.3012504935,
+      "coverage_80": 0.7256637168,
+      "coverage_90": 0.8495575221,
+      "crps": 0.0879244043,
+      "mae": 0.1130685607,
+      "mase": 3.1260742067,
+      "n": 113,
+      "pinball": 0.0304690224,
+      "pit_deciles": [
+       10,
+       21,
+       21,
+       10,
+       6,
+       6,
+       4,
+       10,
+       5,
+       20
+      ],
+      "rmse": 0.1554770209,
+      "width_80": 0.3225973586
+     },
+     "12": {
+      "bias": 0.0014134866,
+      "brier_rise": 0.3421313996,
+      "coverage_80": 0.7924528302,
+      "coverage_90": 0.820754717,
+      "crps": 0.1482139879,
+      "mae": 0.1781782342,
+      "mase": 5.0844417298,
+      "n": 106,
+      "pinball": 0.053410429,
+      "pit_deciles": [
+       9,
+       5,
+       24,
+       20,
+       1,
+       4,
+       8,
+       10,
+       12,
+       13
+      ],
+      "rmse": 0.2329817227,
+      "width_80": 0.5669249872
+     },
+     "2": {
+      "bias": -0.0100414863,
+      "brier_rise": 0.2710817819,
+      "coverage_80": 0.7678571429,
+      "coverage_90": 0.8660714286,
+      "crps": 0.0929085564,
+      "mae": 0.1184664237,
+      "mase": 3.2895712695,
+      "n": 112,
+      "pinball": 0.0321000604,
+      "pit_deciles": [
+       8,
+       19,
+       23,
+       10,
+       8,
+       3,
+       8,
+       8,
+       8,
+       17
+      ],
+      "rmse": 0.1623428952,
+      "width_80": 0.3633596149
+     },
+     "24": {
+      "bias": -0.0490010082,
+      "brier_rise": 0.3199081013,
+      "coverage_80": 0.7358490566,
+      "coverage_90": 0.7830188679,
+      "crps": 0.1737733915,
+      "mae": 0.2201176243,
+      "mase": 6.2032650761,
+      "n": 106,
+      "pinball": 0.0618312973,
+      "pit_deciles": [
+       10,
+       6,
+       17,
+       8,
+       4,
+       7,
+       7,
+       21,
+       9,
+       17
+      ],
+      "rmse": 0.2714744095,
+      "width_80": 0.657304048
+     },
+     "3": {
+      "bias": -0.0104564138,
+      "brier_rise": 0.3238326122,
+      "coverage_80": 0.7657657658,
+      "coverage_90": 0.8738738739,
+      "crps": 0.0983738308,
+      "mae": 0.1240884751,
+      "mase": 3.4509223047,
+      "n": 111,
+      "pinball": 0.0334579525,
+      "pit_deciles": [
+       6,
+       21,
+       24,
+       11,
+       5,
+       6,
+       3,
+       10,
+       6,
+       19
+      ],
+      "rmse": 0.1691930137,
+      "width_80": 0.402666612
+     },
+     "6": {
+      "bias": 0.0095691026,
+      "brier_rise": 0.3237522275,
+      "coverage_80": 0.787037037,
+      "coverage_90": 0.8703703704,
+      "crps": 0.109650252,
+      "mae": 0.1371205829,
+      "mase": 3.8600365742,
+      "n": 108,
+      "pinball": 0.0368779319,
+      "pit_deciles": [
+       7,
+       11,
+       36,
+       10,
+       0,
+       4,
+       5,
+       13,
+       7,
+       15
+      ],
+      "rmse": 0.1718924293,
+      "width_80": 0.4932665541
+     }
+    },
+    "NO_CHANGE": {
+     "1": {
+      "bias": -0.0062676573,
+      "brier_rise": 0.1247017294,
+      "coverage_80": 0.7079646018,
+      "coverage_90": 0.8672566372,
+      "crps": 0.032971461,
+      "mae": 0.0444487012,
+      "mase": 1.2222127329,
+      "n": 113,
+      "pinball": 0.0117866434,
+      "pit_deciles": [
+       15,
+       13,
+       10,
+       10,
+       7,
+       10,
+       6,
+       10,
+       14,
+       18
+      ],
+      "rmse": 0.0686844594,
+      "width_80": 0.1064191694
+     },
+     "12": {
+      "bias": -0.0107189056,
+      "brier_rise": 0.2732299865,
+      "coverage_80": 0.7641509434,
+      "coverage_90": 0.8018867925,
+      "crps": 0.131940854,
+      "mae": 0.1586004268,
+      "mase": 4.5585637922,
+      "n": 106,
+      "pinball": 0.0451562184,
+      "pit_deciles": [
+       5,
+       15,
+       21,
+       12,
+       8,
+       3,
+       8,
+       10,
+       4,
+       20
+      ],
+      "rmse": 0.2067738976,
+      "width_80": 0.5514807033
+     },
+     "2": {
+      "bias": -0.0104088506,
+      "brier_rise": 0.2110066722,
+      "coverage_80": 0.7589285714,
+      "coverage_90": 0.8214285714,
+      "crps": 0.0469602254,
+      "mae": 0.0621252472,
+      "mase": 1.7176130193,
+      "n": 112,
+      "pinball": 0.0167932003,
+      "pit_deciles": [
+       8,
+       14,
+       19,
+       9,
+       6,
+       8,
+       10,
+       8,
+       12,
+       18
+      ],
+      "rmse": 0.092108656,
+      "width_80": 0.1869650288
+     },
+     "24": {
+      "bias": -0.0611334004,
+      "brier_rise": 0.2924619364,
+      "coverage_80": 0.8396226415,
+      "coverage_90": 0.8490566038,
+      "crps": 0.1702994199,
+      "mae": 0.2105202038,
+      "mase": 5.9494821863,
+      "n": 106,
+      "pinball": 0.0642407296,
+      "pit_deciles": [
+       3,
+       5,
+       14,
+       16,
+       8,
+       4,
+       15,
+       14,
+       13,
+       14
+      ],
+      "rmse": 0.2854416339,
+      "width_80": 0.6652385188
+     },
+     "3": {
+      "bias": -0.01229947,
+      "brier_rise": 0.2205537447,
+      "coverage_80": 0.7837837838,
+      "coverage_90": 0.8648648649,
+      "crps": 0.0584493956,
+      "mae": 0.0772905547,
+      "mase": 2.1387294186,
+      "n": 111,
+      "pinball": 0.0212512476,
+      "pit_deciles": [
+       8,
+       18,
+       18,
+       4,
+       9,
+       11,
+       9,
+       5,
+       13,
+       16
+      ],
+      "rmse": 0.1112785181,
+      "width_80": 0.2417955605
+     },
+     "6": {
+      "bias": -0.0024582677,
+      "brier_rise": 0.250399261,
+      "coverage_80": 0.75,
+      "coverage_90": 0.8981481481,
+      "crps": 0.0799093834,
+      "mae": 0.1013955934,
+      "mase": 2.8483771395,
+      "n": 108,
+      "pinball": 0.0273707084,
+      "pit_deciles": [
+       8,
+       20,
+       15,
+       6,
+       9,
+       9,
+       7,
+       10,
+       6,
+       18
+      ],
+      "rmse": 0.1352624183,
+      "width_80": 0.3667052134
+     }
+    },
+    "SEASONAL_NAIVE": {
+     "1": {
+      "bias": -0.0007270576,
+      "brier_rise": 0.3217135079,
+      "coverage_80": 0.7345132743,
+      "coverage_90": 0.8407079646,
+      "crps": 0.1432520273,
+      "mae": 0.1856334674,
+      "mase": 5.1439451006,
+      "n": 113,
+      "pinball": 0.0456270362,
+      "pit_deciles": [
+       9,
+       16,
+       25,
+       11,
+       10,
+       2,
+       9,
+       6,
+       5,
+       20
+      ],
+      "rmse": 0.2390564204,
+      "width_80": 0.5755944193
+     },
+     "12": {
+      "bias": -0.0107189056,
+      "brier_rise": 0.2732299865,
+      "coverage_80": 0.7641509434,
+      "coverage_90": 0.8018867925,
+      "crps": 0.131940854,
+      "mae": 0.1586004268,
+      "mase": 4.5585637922,
+      "n": 106,
+      "pinball": 0.0451562184,
+      "pit_deciles": [
+       5,
+       15,
+       21,
+       12,
+       8,
+       3,
+       8,
+       10,
+       4,
+       20
+      ],
+      "rmse": 0.2067738976,
+      "width_80": 0.5514807033
+     },
+     "2": {
+      "bias": -0.0036134963,
+      "brier_rise": 0.2882529564,
+      "coverage_80": 0.75,
+      "coverage_90": 0.8392857143,
+      "crps": 0.1411393866,
+      "mae": 0.1800568405,
+      "mase": 5.0066106631,
+      "n": 112,
+      "pinball": 0.0454769337,
+      "pit_deciles": [
+       7,
+       16,
+       25,
+       9,
+       13,
+       2,
+       9,
+       7,
+       5,
+       19
+      ],
+      "rmse": 0.234794842,
+      "width_80": 0.5731124127
+     },
+     "24": {
+      "bias": -0.0611334004,
+      "brier_rise": 0.2924619364,
+      "coverage_80": 0.8396226415,
+      "coverage_90": 0.8490566038,
+      "crps": 0.1702994199,
+      "mae": 0.2105202038,
+      "mase": 5.9494821863,
+      "n": 106,
+      "pinball": 0.0642407296,
+      "pit_deciles": [
+       3,
+       5,
+       14,
+       16,
+       8,
+       4,
+       15,
+       14,
+       13,
+       14
+      ],
+      "rmse": 0.2854416339,
+      "width_80": 0.6652385188
+     },
+     "3": {
+      "bias": -0.0046551399,
+      "brier_rise": 0.3412356779,
+      "coverage_80": 0.7567567568,
+      "coverage_90": 0.8558558559,
+      "crps": 0.139419787,
+      "mae": 0.1769095977,
+      "mase": 4.9258483458,
+      "n": 111,
+      "pinball": 0.0448454128,
+      "pit_deciles": [
+       7,
+       17,
+       23,
+       9,
+       12,
+       2,
+       10,
+       7,
+       4,
+       20
+      ],
+      "rmse": 0.2296160465,
+      "width_80": 0.5713967968
+     },
+     "6": {
+      "bias": 0.0119342171,
+      "brier_rise": 0.3430810131,
+      "coverage_80": 0.7407407407,
+      "coverage_90": 0.8425925926,
+      "crps": 0.1312841315,
+      "mae": 0.1626981858,
+      "mase": 4.585859478,
+      "n": 108,
+      "pinball": 0.0421084855,
+      "pit_deciles": [
+       9,
+       12,
+       27,
+       10,
+       7,
+       3,
+       9,
+       8,
+       6,
+       17
+      ],
+      "rmse": 0.2042527709,
+      "width_80": 0.5659730862
+     }
+    }
+   }
+  },
+  "champion": "NO_CHANGE",
+  "evidence_class": "PROXY",
+  "first_month": "2006-06-01",
+  "first_origin": "2011-05-01",
+  "forecasts": 6336,
+  "last_month": "2026-08-01",
+  "last_origin": "2026-07-01",
+  "leaks": 0,
+  "months": 243,
+  "origins": 183,
+  "out_of_sample_claim": false,
+  "retention": [
+   {
+    "baseline": "NO_CHANGE",
+    "checks": {
+     "COVERAGE_IN_RANGE": true,
+     "LOWER_CRPS_AT_EVERY_HORIZON": false,
+     "LOWER_CRPS_IN_EVERY_REGIME": false,
+     "SIGNIFICANT_AT_DECISION_HORIZON": false
+    },
+    "coverage_80": {
+     "1": 0.781420765,
+     "12": 0.7848837209,
+     "2": 0.7307692308,
+     "3": 0.7845303867,
+     "6": 0.7808988764
+    },
+    "crps_change": {
+     "1": 0.001888438,
+     "12": -0.0018096921,
+     "2": 0.0305496106,
+     "24": -0.0050090228,
+     "3": 0.0363069642,
+     "6": -0.0019326679
+    },
+    "crps_difference_by_regime": {
+     "CALM": 0.0012269789,
+     "VOLATILE": 0.0015846756
+    },
+    "decides": true,
+    "decision_horizon": 2,
+    "hac_t": {
+     "1": 0.0607452607,
+     "12": -0.1718936212,
+     "2": 1.2062334089,
+     "24": -0.6458448082,
+     "3": 1.4687262461,
+     "6": -0.1762702829
+    },
+    "model": "DIFF_AR1",
+    "verdict": "NOT_RETAINED"
+   },
+   {
+    "baseline": "NO_CHANGE",
+    "checks": {
+     "COVERAGE_IN_RANGE": true,
+     "LOWER_CRPS_AT_EVERY_HORIZON": true,
+     "LOWER_CRPS_IN_EVERY_REGIME": true,
+     "SIGNIFICANT_AT_DECISION_HORIZON": false
+    },
+    "coverage_80": {
+     "1": 0.7978142077,
+     "12": 0.75,
+     "2": 0.7967032967,
+     "3": 0.8066298343,
+     "6": 0.7921348315
+    },
+    "crps_change": {
+     "1": -0.0143879133,
+     "12": -0.0540898095,
+     "2": -0.007863196,
+     "24": -0.0043914466,
+     "3": -0.0019838361,
+     "6": -0.0247212634
+    },
+    "crps_difference_by_regime": {
+     "CALM": -0.0005388573,
+     "VOLATILE": -0.0002684788
+    },
+    "decides": true,
+    "decision_horizon": 2,
+    "hac_t": {
+     "1": -2.7355171109,
+     "12": -1.832547336,
+     "2": -1.4940530194,
+     "24": -0.2623715741,
+     "3": -0.3179903606,
+     "6": -2.0762017318
+    },
+    "model": "EW_VOL",
+    "verdict": "NOT_RETAINED"
+   },
+   {
+    "baseline": "NO_CHANGE",
+    "checks": {
+     "COVERAGE_IN_RANGE": true,
+     "LOWER_CRPS_AT_EVERY_HORIZON": false,
+     "LOWER_CRPS_IN_EVERY_REGIME": false,
+     "SIGNIFICANT_AT_DECISION_HORIZON": false
+    },
+    "coverage_80": {
+     "1": 0.8032786885,
+     "12": 0.7558139535,
+     "2": 0.8131868132,
+     "3": 0.7955801105,
+     "6": 0.7865168539
+    },
+    "crps_change": {
+     "1": 1.4744807307,
+     "12": 0.0764761419,
+     "2": 0.780355151,
+     "24": 0.0222227373,
+     "3": 0.5556477864,
+     "6": 0.2930079303
+    },
+    "crps_difference_by_regime": {
+     "CALM": 0.0225904418,
+     "VOLATILE": 0.045948331
+    },
+    "decides": false,
+    "decision_horizon": 2,
+    "hac_t": {
+     "1": 10.6113640395,
+     "12": 0.9268057904,
+     "2": 7.1656931245,
+     "24": 0.3337592121,
+     "3": 5.7836993882,
+     "6": 3.7429411051
+    },
+    "model": "MEAN_12",
+    "verdict": "WOULD_NOT_PASS"
+   },
+   {
+    "baseline": "NO_CHANGE",
+    "checks": {
+     "COVERAGE_IN_RANGE": true,
+     "LOWER_CRPS_AT_EVERY_HORIZON": false,
+     "LOWER_CRPS_IN_EVERY_REGIME": false,
+     "SIGNIFICANT_AT_DECISION_HORIZON": false
+    },
+    "coverage_80": {
+     "1": 0.8142076503,
+     "12": 0.7790697674,
+     "2": 0.8076923077,
+     "3": 0.8011049724,
+     "6": 0.7921348315
+    },
+    "crps_change": {
+     "1": 3.1510226968,
+     "12": 0.0,
+     "2": 1.6900684013,
+     "24": 0.0,
+     "3": 1.1549533132,
+     "6": 0.4817157683
+    },
+    "crps_difference_by_regime": {
+     "CALM": 0.0574605008,
+     "VOLATILE": 0.0941791612
+    },
+    "decides": false,
+    "decision_horizon": 2,
+    "hac_t": {
+     "1": 16.2444857224,
+     "12": null,
+     "2": 11.0666668131,
+     "24": null,
+     "3": 8.7091624849,
+     "6": 5.6646949669
+    },
+    "model": "SEASONAL_NAIVE",
+    "verdict": "WOULD_NOT_PASS"
+   },
+   {
+    "baseline": "NO_CHANGE",
+    "checks": {
+     "COVERAGE_IN_RANGE": true,
+     "LOWER_CRPS_AT_EVERY_HORIZON": true,
+     "LOWER_CRPS_IN_EVERY_REGIME": true,
+     "SIGNIFICANT_AT_DECISION_HORIZON": true
+    },
+    "coverage_80": {
+     "1": 0.7595628415,
+     "12": 0.7441860465,
+     "2": 0.7857142857,
+     "3": 0.7955801105,
+     "6": 0.7696629213
+    },
+    "crps_change": {
+     "1": -0.012767921,
+     "12": -0.1603110327,
+     "2": -0.0312593937,
+     "24": -0.2105108299,
+     "3": -0.0493570926,
+     "6": -0.0962452269
+    },
+    "crps_difference_by_regime": {
+     "CALM": -0.0020656239,
+     "VOLATILE": -0.0011151576
+    },
+    "decides": false,
+    "decision_horizon": 2,
+    "hac_t": {
+     "1": -1.0736268465,
+     "12": -2.5767524329,
+     "2": -1.9557836209,
+     "24": -3.14937661,
+     "3": -2.4313793826,
+     "6": -2.4123034301
+    },
+    "model": "LOG_AR1",
+    "verdict": "WOULD_PASS"
+   }
+  ],
+  "scores": {
+   "DIFF_AR1": {
+    "1": {
+     "bias": -0.0001616737,
+     "brier_rise": 0.0990658512,
+     "coverage_80": 0.781420765,
+     "coverage_90": 0.8852459016,
+     "crps": 0.0303040322,
+     "mae": 0.0406888428,
+     "mase": 1.116099758,
+     "n": 183,
+     "pinball": 0.0109009749,
+     "pit_deciles": [
+      18,
+      24,
+      28,
+      13,
+      17,
+      14,
+      14,
+      15,
+      18,
+      22
+     ],
+     "rmse": 0.0614067749,
+     "width_80": 0.1194353231
+    },
+    "12": {
+     "bias": 0.0014463774,
+     "brier_rise": 0.276051293,
+     "coverage_80": 0.7848837209,
+     "coverage_90": 0.8779069767,
+     "crps": 0.139365005,
+     "mae": 0.155483688,
+     "mase": 4.398166468,
+     "n": 172,
+     "pinball": 0.0453221367,
+     "pit_deciles": [
+      12,
+      28,
+      41,
+      16,
+      11,
+      10,
+      11,
+      11,
+      8,
+      24
+     ],
+     "rmse": 0.2097064852,
+     "width_80": 0.6082384295
+    },
+    "2": {
+     "bias": -0.0010093494,
+     "brier_rise": 0.1883489575,
+     "coverage_80": 0.7307692308,
+     "coverage_90": 0.8516483516,
+     "crps": 0.0488159517,
+     "mae": 0.0630052997,
+     "mase": 1.7330517316,
+     "n": 182,
+     "pinball": 0.0175021495,
+     "pit_deciles": [
+      18,
+      16,
+      33,
+      17,
+      14,
+      22,
+      12,
+      13,
+      7,
+      30
+     ],
+     "rmse": 0.0944049143,
+     "width_80": 0.1891645316
+    },
+    "24": {
+     "bias": 0.0176090575,
+     "brier_rise": 0.2664614323,
+     "coverage_80": 0.73125,
+     "coverage_90": 0.79375,
+     "crps": 0.1851642473,
+     "mae": 0.2212520307,
+     "mase": 6.2149652885,
+     "n": 160,
+     "pinball": 0.0679951827,
+     "pit_deciles": [
+      27,
+      11,
+      13,
+      11,
+      17,
+      15,
+      22,
+      14,
+      14,
+      16
+     ],
+     "rmse": 0.2894586359,
+     "width_80": 0.72629349
+    },
+    "3": {
+     "bias": -0.0008695693,
+     "brier_rise": 0.1989816395,
+     "coverage_80": 0.7845303867,
+     "coverage_90": 0.8674033149,
+     "crps": 0.0620270187,
+     "mae": 0.079149737,
+     "mase": 2.1854721424,
+     "n": 181,
+     "pinball": 0.0227913797,
+     "pit_deciles": [
+      18,
+      28,
+      20,
+      20,
+      22,
+      11,
+      11,
+      15,
+      17,
+      19
+     ],
+     "rmse": 0.1173537782,
+     "width_80": 0.2634438611
+    },
+    "6": {
+     "bias": -0.0063570203,
+     "brier_rise": 0.2461093456,
+     "coverage_80": 0.7808988764,
+     "coverage_90": 0.8707865169,
+     "crps": 0.0898510309,
+     "mae": 0.1084239886,
+     "mase": 3.0368290596,
+     "n": 178,
+     "pinball": 0.0325754283,
+     "pit_deciles": [
+      14,
+      33,
+      25,
+      24,
+      10,
+      12,
+      14,
+      16,
+      7,
+      23
+     ],
+     "rmse": 0.1542821712,
+     "width_80": 0.3832734641
+    }
+   },
+   "EW_VOL": {
+    "1": {
+     "bias": -0.0017423807,
+     "brier_rise": 0.0908740794,
+     "coverage_80": 0.7978142077,
+     "coverage_90": 0.9071038251,
+     "crps": 0.0298117229,
+     "mae": 0.0403923399,
+     "mase": 1.1107615448,
+     "n": 183,
+     "pinball": 0.0106483326,
+     "pit_deciles": [
+      19,
+      24,
+      21,
+      19,
+      16,
+      16,
+      14,
+      16,
+      20,
+      18
+     ],
+     "rmse": 0.0603048774,
+     "width_80": 0.1164698974
+    },
+    "12": {
+     "bias": 0.0003762916,
+     "brier_rise": 0.2616678242,
+     "coverage_80": 0.75,
+     "coverage_90": 0.8313953488,
+     "crps": 0.1320657768,
+     "mae": 0.1547357079,
+     "mase": 4.3805116022,
+     "n": 172,
+     "pinball": 0.044104342,
+     "pit_deciles": [
+      11,
+      19,
+      37,
+      28,
+      16,
+      4,
+      8,
+      9,
+      10,
+      30
+     ],
+     "rmse": 0.20795521,
+     "width_80": 0.5858201779
+    },
+    "2": {
+     "bias": -0.0029973367,
+     "brier_rise": 0.1658093673,
+     "coverage_80": 0.7967032967,
+     "coverage_90": 0.8846153846,
+     "crps": 0.0469963812,
+     "mae": 0.0602239705,
+     "mase": 1.665188722,
+     "n": 182,
+     "pinball": 0.0172690332,
+     "pit_deciles": [
+      15,
+      27,
+      26,
+      19,
+      17,
+      12,
+      19,
+      15,
+      10,
+      22
+     ],
+     "rmse": 0.0913548396,
+     "width_80": 0.2021135986
+    },
+    "24": {
+     "bias": 0.0164909404,
+     "brier_rise": 0.2715957152,
+     "coverage_80": 0.6875,
+     "coverage_90": 0.75625,
+     "crps": 0.185279176,
+     "mae": 0.2195897164,
+     "mase": 6.17127684,
+     "n": 160,
+     "pinball": 0.0693066553,
+     "pit_deciles": [
+      26,
+      4,
+      20,
+      18,
+      14,
+      8,
+      23,
+      14,
+      10,
+      23
+     ],
+     "rmse": 0.2868269804,
+     "width_80": 0.6784444646
+    },
+    "3": {
+     "bias": -0.00336418,
+     "brier_rise": 0.1823051542,
+     "coverage_80": 0.8066298343,
+     "coverage_90": 0.8839779006,
+     "crps": 0.0597351648,
+     "mae": 0.0754087151,
+     "mase": 2.0914178843,
+     "n": 181,
+     "pinball": 0.0225754705,
+     "pit_deciles": [
+      15,
+      33,
+      24,
+      16,
+      17,
+      18,
+      13,
+      12,
+      15,
+      18
+     ],
+     "rmse": 0.1120637082,
+     "width_80": 0.2689428061
+    },
+    "6": {
+     "bias": -0.0074843801,
+     "brier_rise": 0.2315500328,
+     "coverage_80": 0.7921348315,
+     "coverage_90": 0.904494382,
+     "crps": 0.0877994872,
+     "mae": 0.1050647871,
+     "mase": 2.951546199,
+     "n": 178,
+     "pinball": 0.0325899993,
+     "pit_deciles": [
+      15,
+      32,
+      30,
+      13,
+      16,
+      13,
+      12,
+      16,
+      9,
+      22
+     ],
+     "rmse": 0.152793214,
+     "width_80": 0.4115252305
+    }
+   },
+   "LOG_AR1": {
+    "1": {
+     "bias": -0.0037290703,
+     "brier_rise": 0.092701806,
+     "coverage_80": 0.7595628415,
+     "coverage_90": 0.8852459016,
+     "crps": 0.0298607226,
+     "mae": 0.0401676204,
+     "mase": 1.1042720324,
+     "n": 183,
+     "pinball": 0.0106518296,
+     "pit_deciles": [
+      20,
+      25,
+      18,
+      20,
+      13,
+      13,
+      21,
+      10,
+      20,
+      23
+     ],
+     "rmse": 0.0604083477,
+     "width_80": 0.1091632115
+    },
+    "12": {
+     "bias": -0.0125032353,
+     "brier_rise": 0.2097456638,
+     "coverage_80": 0.7441860465,
+     "coverage_90": 0.8197674419,
+     "crps": 0.1172354171,
+     "mae": 0.1433999326,
+     "mase": 4.0631701226,
+     "n": 172,
+     "pinball": 0.0396842628,
+     "pit_deciles": [
+      18,
+      15,
+      33,
+      30,
+      23,
+      8,
+      8,
+      4,
+      7,
+      26
+     ],
+     "rmse": 0.1953014125,
+     "width_80": 0.4872312793
+    },
+    "2": {
+     "bias": -0.0066538129,
+     "brier_rise": 0.1639234789,
+     "coverage_80": 0.7857142857,
+     "coverage_90": 0.8626373626,
+     "crps": 0.0458881301,
+     "mae": 0.0596894727,
+     "mase": 1.6498610643,
+     "n": 182,
+     "pinball": 0.0170310074,
+     "pit_deciles": [
+      16,
+      23,
+      28,
+      15,
+      16,
+      18,
+      15,
+      15,
+      14,
+      22
+     ],
+     "rmse": 0.0909937275,
+     "width_80": 0.1807338896
+    },
+    "24": {
+     "bias": -0.0025160942,
+     "brier_rise": 0.1954910633,
+     "coverage_80": 0.6625,
+     "coverage_90": 0.76875,
+     "crps": 0.1469210991,
+     "mae": 0.1876402594,
+     "mase": 5.280688391,
+     "n": 160,
+     "pinball": 0.0533765588,
+     "pit_deciles": [
+      32,
+      9,
+      6,
+      13,
+      27,
+      20,
+      17,
+      11,
+      5,
+      20
+     ],
+     "rmse": 0.2507895857,
+     "width_80": 0.4916947743
+    },
+    "3": {
+     "bias": -0.0084819613,
+     "brier_rise": 0.1698014027,
+     "coverage_80": 0.7955801105,
+     "coverage_90": 0.8895027624,
+     "crps": 0.0568996904,
+     "mae": 0.0732906678,
+     "mase": 2.0340741634,
+     "n": 181,
+     "pinball": 0.0216358505,
+     "pit_deciles": [
+      16,
+      22,
+      28,
+      18,
+      20,
+      18,
+      9,
+      15,
+      15,
+      20
+     ],
+     "rmse": 0.1108753785,
+     "width_80": 0.2367006733
+    },
+    "6": {
+     "bias": -0.0151758956,
+     "brier_rise": 0.2070384057,
+     "coverage_80": 0.7696629213,
+     "coverage_90": 0.8764044944,
+     "crps": 0.081360541,
+     "mae": 0.1009770357,
+     "mase": 2.8365264767,
+     "n": 178,
+     "pinball": 0.0300519149,
+     "pit_deciles": [
+      17,
+      20,
+      34,
+      25,
+      17,
+      9,
+      13,
+      11,
+      9,
+      23
+     ],
+     "rmse": 0.149583829,
+     "width_80": 0.3353919899
+    }
+   },
+   "MEAN_12": {
+    "1": {
+     "bias": -0.0065482429,
+     "brier_rise": 0.2641315586,
+     "coverage_80": 0.8032786885,
+     "coverage_90": 0.8961748634,
+     "crps": 0.0748454029,
+     "mae": 0.0914429875,
+     "mase": 2.5307561033,
+     "n": 183,
+     "pinball": 0.0267020039,
+     "pit_deciles": [
+      13,
+      33,
+      40,
+      19,
+      12,
+      9,
+      11,
+      16,
+      8,
+      22
+     ],
+     "rmse": 0.1311397264,
+     "width_80": 0.3423363851
+    },
+    "12": {
+     "bias": 0.0042078103,
+     "brier_rise": 0.3067309552,
+     "coverage_80": 0.7558139535,
+     "coverage_90": 0.8372093023,
+     "crps": 0.1502950907,
+     "mae": 0.1712211191,
+     "mase": 4.8294668824,
+     "n": 172,
+     "pinball": 0.0516828272,
+     "pit_deciles": [
+      20,
+      6,
+      31,
+      36,
+      9,
+      11,
+      14,
+      10,
+      13,
+      22
+     ],
+     "rmse": 0.2306303433,
+     "width_80": 0.6023113228
+    },
+    "2": {
+     "bias": -0.0063657723,
+     "brier_rise": 0.2444345866,
+     "coverage_80": 0.8131868132,
+     "coverage_90": 0.9065934066,
+     "crps": 0.0843333792,
+     "mae": 0.1011805571,
+     "mase": 2.813513517,
+     "n": 182,
+     "pinball": 0.0299179468,
+     "pit_deciles": [
+      12,
+      26,
+      43,
+      25,
+      11,
+      8,
+      11,
+      16,
+      10,
+      20
+     ],
+     "rmse": 0.1443768829,
+     "width_80": 0.3874259133
+    },
+    "24": {
+     "bias": 0.0183555548,
+     "brier_rise": 0.2821103001,
+     "coverage_80": 0.675,
+     "coverage_90": 0.71875,
+     "crps": 0.1902319801,
+     "mae": 0.2269628684,
+     "mase": 6.3658511056,
+     "n": 160,
+     "pinball": 0.0687505877,
+     "pit_deciles": [
+      33,
+      9,
+      20,
+      8,
+      4,
+      13,
+      13,
+      26,
+      16,
+      18
+     ],
+     "rmse": 0.2784601703,
+     "width_80": 0.663102046
+    },
+    "3": {
+     "bias": -0.005848273,
+     "brier_rise": 0.2906086044,
+     "coverage_80": 0.7955801105,
+     "coverage_90": 0.9005524862,
+     "crps": 0.093111595,
+     "mae": 0.1099926315,
+     "mase": 3.0697995149,
+     "n": 181,
+     "pinball": 0.0326565751,
+     "pit_deciles": [
+      12,
+      27,
+      43,
+      25,
+      11,
+      11,
+      5,
+      14,
+      10,
+      23
+     ],
+     "rmse": 0.1557993802,
+     "width_80": 0.4305664471
+    },
+    "6": {
+     "bias": -0.0038621558,
+     "brier_rise": 0.3202806794,
+     "coverage_80": 0.7865168539,
+     "coverage_90": 0.8764044944,
+     "crps": 0.116403064,
+     "mae": 0.1343807117,
+     "mase": 3.7781106347,
+     "n": 178,
+     "pinball": 0.040218136,
+     "pit_deciles": [
+      14,
+      16,
+      56,
+      24,
+      4,
+      11,
+      5,
+      13,
+      12,
+      23
+     ],
+     "rmse": 0.1846888882,
+     "width_80": 0.5273334481
+    }
+   },
+   "NO_CHANGE": {
+    "1": {
+     "bias": -0.0017423807,
+     "brier_rise": 0.0936884887,
+     "coverage_80": 0.7595628415,
+     "coverage_90": 0.8907103825,
+     "crps": 0.0302469128,
+     "mae": 0.0403923399,
+     "mase": 1.1107615448,
+     "n": 183,
+     "pinball": 0.0107906173,
+     "pit_deciles": [
+      22,
+      24,
+      22,
+      14,
+      18,
+      15,
+      14,
+      12,
+      21,
+      21
+     ],
+     "rmse": 0.0603048774,
+     "width_80": 0.1113259377
+    },
+    "12": {
+     "bias": 0.0003762916,
+     "brier_rise": 0.2797601528,
+     "coverage_80": 0.7790697674,
+     "coverage_90": 0.8604651163,
+     "crps": 0.1396176699,
+     "mae": 0.1547357079,
+     "mase": 4.3805116022,
+     "n": 172,
+     "pinball": 0.0455603244,
+     "pit_deciles": [
+      10,
+      26,
+      43,
+      20,
+      13,
+      7,
+      9,
+      11,
+      6,
+      27
+     ],
+     "rmse": 0.20795521,
+     "width_80": 0.6037482803
+    },
+    "2": {
+     "bias": -0.0029973367,
+     "brier_rise": 0.1753057397,
+     "coverage_80": 0.7857142857,
+     "coverage_90": 0.8516483516,
+     "crps": 0.0473688517,
+     "mae": 0.0602239705,
+     "mase": 1.665188722,
+     "n": 182,
+     "pinball": 0.0173272401,
+     "pit_deciles": [
+      16,
+      22,
+      32,
+      18,
+      16,
+      10,
+      18,
+      15,
+      14,
+      21
+     ],
+     "rmse": 0.0913548396,
+     "width_80": 0.1961455751
+    },
+    "24": {
+     "bias": 0.0164909404,
+     "brier_rise": 0.2673176346,
+     "coverage_80": 0.73125,
+     "coverage_90": 0.7625,
+     "crps": 0.1860964085,
+     "mae": 0.2195897164,
+     "mase": 6.17127684,
+     "n": 160,
+     "pinball": 0.0679166358,
+     "pit_deciles": [
+      27,
+      10,
+      14,
+      17,
+      14,
+      11,
+      22,
+      15,
+      14,
+      16
+     ],
+     "rmse": 0.2868269804,
+     "width_80": 0.7128078469
+    },
+    "3": {
+     "bias": -0.00336418,
+     "brier_rise": 0.1916371843,
+     "coverage_80": 0.8066298343,
+     "coverage_90": 0.8784530387,
+     "crps": 0.0598539051,
+     "mae": 0.0754087151,
+     "mase": 2.0914178843,
+     "n": 181,
+     "pinball": 0.0224096337,
+     "pit_deciles": [
+      17,
+      26,
+      29,
+      14,
+      17,
+      20,
+      14,
+      10,
+      16,
+      18
+     ],
+     "rmse": 0.1120637082,
+     "width_80": 0.2563412864
+    },
+    "6": {
+     "bias": -0.0074843801,
+     "brier_rise": 0.2478616254,
+     "coverage_80": 0.7584269663,
+     "coverage_90": 0.8820224719,
+     "crps": 0.0900250194,
+     "mae": 0.1050647871,
+     "mase": 2.951546199,
+     "n": 178,
+     "pinball": 0.0322848048,
+     "pit_deciles": [
+      15,
+      32,
+      29,
+      18,
+      14,
+      16,
+      11,
+      11,
+      6,
+      26
+     ],
+     "rmse": 0.152793214,
+     "width_80": 0.3925578126
+    }
+   },
+   "SEASONAL_NAIVE": {
+    "1": {
+     "bias": -0.0091262061,
+     "brier_rise": 0.2998434718,
+     "coverage_80": 0.8142076503,
+     "coverage_90": 0.8907103825,
+     "crps": 0.1255556216,
+     "mae": 0.1549549532,
+     "mase": 4.2843036763,
+     "n": 183,
+     "pinball": 0.0415670498,
+     "pit_deciles": [
+      10,
+      23,
+      43,
+      22,
+      20,
+      6,
+      14,
+      13,
+      9,
+      23
+     ],
+     "rmse": 0.2063425304,
+     "width_80": 0.6052223946
+    },
+    "12": {
+     "bias": 0.0003762916,
+     "brier_rise": 0.2797601528,
+     "coverage_80": 0.7790697674,
+     "coverage_90": 0.8604651163,
+     "crps": 0.1396176699,
+     "mae": 0.1547357079,
+     "mase": 4.3805116022,
+     "n": 172,
+     "pinball": 0.0455603244,
+     "pit_deciles": [
+      10,
+      26,
+      43,
+      20,
+      13,
+      7,
+      9,
+      11,
+      6,
+      27
+     ],
+     "rmse": 0.20795521,
+     "width_80": 0.6037482803
+    },
+    "2": {
+     "bias": -0.0077988815,
+     "brier_rise": 0.2708545598,
+     "coverage_80": 0.8076923077,
+     "coverage_90": 0.8901098901,
+     "crps": 0.1274254513,
+     "mae": 0.1544288855,
+     "mase": 4.2858529941,
+     "n": 182,
+     "pinball": 0.0420661097,
+     "pit_deciles": [
+      10,
+      23,
+      44,
+      21,
+      19,
+      7,
+      14,
+      12,
+      9,
+      23
+     ],
+     "rmse": 0.2060724396,
+     "width_80": 0.6058096715
+    },
+    "24": {
+     "bias": 0.0164909404,
+     "brier_rise": 0.2673176346,
+     "coverage_80": 0.73125,
+     "coverage_90": 0.7625,
+     "crps": 0.1860964085,
+     "mae": 0.2195897164,
+     "mase": 6.17127684,
+     "n": 160,
+     "pinball": 0.0679166358,
+     "pit_deciles": [
+      27,
+      10,
+      14,
+      17,
+      14,
+      11,
+      22,
+      15,
+      14,
+      16
+     ],
+     "rmse": 0.2868269804,
+     "width_80": 0.7128078469
+    },
+    "3": {
+     "bias": -0.0062729916,
+     "brier_rise": 0.3155245211,
+     "coverage_80": 0.8011049724,
+     "coverage_90": 0.8895027624,
+     "crps": 0.1289823712,
+     "mae": 0.1537131061,
+     "mase": 4.2819943672,
+     "n": 181,
+     "pinball": 0.0424765857,
+     "pit_deciles": [
+      11,
+      24,
+      43,
+      19,
+      20,
+      7,
+      14,
+      11,
+      7,
+      25
+     ],
+     "rmse": 0.2055599724,
+     "width_80": 0.6064521951
+    },
+    "6": {
+     "bias": -0.0028227823,
+     "brier_rise": 0.331772416,
+     "coverage_80": 0.7921348315,
+     "coverage_90": 0.8707865169,
+     "crps": 0.1333914908,
+     "mae": 0.1527478425,
+     "mase": 4.2933013181,
+     "n": 178,
+     "pinball": 0.0437102196,
+     "pit_deciles": [
+      10,
+      24,
+      44,
+      23,
+      16,
+      7,
+      11,
+      10,
+      8,
+      25
+     ],
+     "rmse": 0.2054529277,
+     "width_80": 0.6078024087
+    }
+   }
+  },
+  "series_id": "V01_EIA_GULF_ULSD_M_TRANSCRIBED",
+  "vintage_mode": "RETROSPECTIVE"
+ },
+ "bands": {
+  "bands": [
+   {
+    "all_origins": {
+     "above": 0.1098901099,
+     "below": 0.1593406593,
+     "coverage_100": {
+      "collection": 2.2450053605,
+      "net_cost": 0.3807820327,
+      "payment": 2.6257873931,
+      "peak_outlay": 0.3807820327
+     },
+     "coverage_50": {
+      "collection": 1.1225026802,
+      "net_cost": 0.1903910163,
+      "payment": 1.3128936966,
+      "peak_outlay": 0.1903910163
+     },
+     "mean_monthly_move_of_upper": 0.0010190165,
+     "mean_width": 0.429356218,
+     "n": 182
+    },
+    "band_id": "TAIL_MEAN_EXPANDING",
+    "late_origins": {
+     "above": 0.2291666667,
+     "below": 0.0,
+     "coverage_100": {
+      "collection": 0.0,
+      "net_cost": 1.3899013882,
+      "payment": 1.3899013882,
+      "peak_outlay": 1.3899013882
+     },
+     "coverage_50": {
+      "collection": 0.0,
+      "net_cost": 0.6949506941,
+      "payment": 0.6949506941,
+      "peak_outlay": 0.6949506941
+     },
+     "mean_monthly_move_of_upper": 0.0009040772,
+     "mean_width": 0.4603339273,
+     "n": 48
+    },
+    "method": "TAIL_MEAN",
+    "status": "AS_OF"
+   },
+   {
+    "all_origins": {
+     "above": 0.2362637363,
+     "below": 0.2307692308,
+     "coverage_100": {
+      "collection": 3.9245400098,
+      "net_cost": 1.0053331625,
+      "payment": 4.9298731723,
+      "peak_outlay": 1.0053331625
+     },
+     "coverage_50": {
+      "collection": 1.9622700049,
+      "net_cost": 0.5026665812,
+      "payment": 2.4649365861,
+      "peak_outlay": 0.5026665812
+     },
+     "mean_monthly_move_of_upper": 0.0076606976,
+     "mean_width": 0.3002617286,
+     "n": 182
+    },
+    "band_id": "TAIL_MEAN_36M",
+    "late_origins": {
+     "above": 0.1666666667,
+     "below": 0.2083333333,
+     "coverage_100": {
+      "collection": 0.3303735687,
+      "net_cost": 1.2617913909,
+      "payment": 1.5921649596,
+      "peak_outlay": 1.2617913909
+     },
+     "coverage_50": {
+      "collection": 0.1651867843,
+      "net_cost": 0.6308956954,
+      "payment": 0.7960824798,
+      "peak_outlay": 0.6308956954
+     },
+     "mean_monthly_move_of_upper": 0.0106292717,
+     "mean_width": 0.4250093539,
+     "n": 48
+    },
+    "method": "TAIL_MEAN",
+    "status": "AS_OF"
+   },
+   {
+    "all_origins": {
+     "above": 0.1153846154,
+     "below": 0.1483516484,
+     "coverage_100": {
+      "collection": 1.9656514072,
+      "net_cost": 0.7906141183,
+      "payment": 2.7562655255,
+      "peak_outlay": 0.7906141183
+     },
+     "coverage_50": {
+      "collection": 0.9828257036,
+      "net_cost": 0.3953070591,
+      "payment": 1.3781327627,
+      "peak_outlay": 0.3953070591
+     },
+     "mean_monthly_move_of_upper": 0.0008222902,
+     "mean_width": 0.4317389979,
+     "n": 182
+    },
+    "band_id": "QUANTILE_EXPANDING",
+    "late_origins": {
+     "above": 0.2291666667,
+     "below": 0.0,
+     "coverage_100": {
+      "collection": 0.0,
+      "net_cost": 1.4503574019,
+      "payment": 1.4503574019,
+      "peak_outlay": 1.4503574019
+     },
+     "coverage_50": {
+      "collection": 0.0,
+      "net_cost": 0.7251787009,
+      "payment": 0.7251787009,
+      "peak_outlay": 0.7251787009
+     },
+     "mean_monthly_move_of_upper": 0.0009982331,
+     "mean_width": 0.4677050612,
+     "n": 48
+    },
+    "method": "QUANTILE",
+    "status": "AS_OF"
+   },
+   {
+    "all_origins": {
+     "above": 0.2087912088,
+     "below": 0.2197802198,
+     "coverage_100": {
+      "collection": 3.4791459296,
+      "net_cost": 1.2727809483,
+      "payment": 4.7519268778,
+      "peak_outlay": 1.2727809483
+     },
+     "coverage_50": {
+      "collection": 1.7395729648,
+      "net_cost": 0.6363904741,
+      "payment": 2.3759634389,
+      "peak_outlay": 0.6363904741
+     },
+     "mean_monthly_move_of_upper": 0.0081689004,
+     "mean_width": 0.3231172559,
+     "n": 182
+    },
+    "band_id": "QUANTILE_36M",
+    "late_origins": {
+     "above": 0.1458333333,
+     "below": 0.2083333333,
+     "coverage_100": {
+      "collection": 0.2937593222,
+      "net_cost": 1.1760939771,
+      "payment": 1.4698532993,
+      "peak_outlay": 1.1760939771
+     },
+     "coverage_50": {
+      "collection": 0.1468796611,
+      "net_cost": 0.5880469885,
+      "payment": 0.7349266497,
+      "peak_outlay": 0.5880469885
+     },
+     "mean_monthly_move_of_upper": 0.0105191063,
+     "mean_width": 0.4614590432,
+     "n": 48
+    },
+    "method": "QUANTILE",
+    "status": "AS_OF"
+   },
+   {
+    "all_origins": {
+     "above": 0.1483516484,
+     "below": 0.1208791209,
+     "coverage_100": {
+      "collection": 1.7879164504,
+      "net_cost": 0.8358403737,
+      "payment": 2.623756824,
+      "peak_outlay": 0.8358403737
+     },
+     "coverage_50": {
+      "collection": 0.8939582252,
+      "net_cost": 0.4179201868,
+      "payment": 1.311878412,
+      "peak_outlay": 0.4179201868
+     },
+     "mean_monthly_move_of_upper": 0.0094153255,
+     "mean_width": 0.3455675259,
+     "n": 182
+    },
+    "band_id": "EW_QUANTILE_12M",
+    "late_origins": {
+     "above": 0.125,
+     "below": 0.0416666667,
+     "coverage_100": {
+      "collection": 0.0158503231,
+      "net_cost": 0.8432371911,
+      "payment": 0.8590875143,
+      "peak_outlay": 0.8432371911
+     },
+     "coverage_50": {
+      "collection": 0.0079251616,
+      "net_cost": 0.4216185956,
+      "payment": 0.4295437571,
+      "peak_outlay": 0.4216185956
+     },
+     "mean_monthly_move_of_upper": 0.013821257,
+     "mean_width": 0.4477441108,
+     "n": 48
+    },
+    "method": "EW_QUANTILE",
+    "status": "AS_OF"
+   },
+   {
+    "all_origins": {
+     "above": 0.0549450549,
+     "below": 0.0659340659,
+     "coverage_100": {
+      "collection": 0.9433618487,
+      "net_cost": 0.0580649037,
+      "payment": 1.0014267523,
+      "peak_outlay": 0.0580649037
+     },
+     "coverage_50": {
+      "collection": 0.4716809243,
+      "net_cost": 0.0290324518,
+      "payment": 0.5007133762,
+      "peak_outlay": 0.0290324518
+     },
+     "mean_monthly_move_of_upper": 0.021007263,
+     "mean_width": 0.4792749892,
+     "n": 182
+    },
+    "band_id": "VOL_ADJUSTED",
+    "late_origins": {
+     "above": 0.0833333333,
+     "below": 0.0,
+     "coverage_100": {
+      "collection": 0.0,
+      "net_cost": 0.4092454178,
+      "payment": 0.4092454178,
+      "peak_outlay": 0.4092454178
+     },
+     "coverage_50": {
+      "collection": 0.0,
+      "net_cost": 0.2046227089,
+      "payment": 0.2046227089,
+      "peak_outlay": 0.2046227089
+     },
+     "mean_monthly_move_of_upper": 0.028816753,
+     "mean_width": 0.6670972303,
+     "n": 48
+    },
+    "method": "VOL_ADJUSTED",
+    "status": "AS_OF"
+   },
+   {
+    "band_id": "FORWARD_ANCHORED",
+    "method": "FORWARD_ANCHORED",
+    "reason": "no measured forward curve is held",
+    "status": "BLOCKED"
+   }
+  ],
+  "full_sample": {
+   "all_origins": {
+    "above": 0.0934065934,
+    "below": 0.1428571429,
+    "coverage_100": {
+     "collection": 1.7110984196,
+     "net_cost": 0.4503132841,
+     "payment": 2.1614117037,
+     "peak_outlay": 0.4503132841
+    },
+    "coverage_50": {
+     "collection": 0.8555492098,
+     "net_cost": 0.225156642,
+     "payment": 1.0807058519,
+     "peak_outlay": 0.225156642
+    },
+    "mean_monthly_move_of_upper": 0.0,
+    "mean_width": 0.466359735,
+    "n": 182
+   },
+   "band_id": "FULL_SAMPLE_TAIL_MEAN",
+   "lower": 0.389513686,
+   "method": "TAIL_MEAN",
+   "status": "DESCRIPTIVE_ONLY",
+   "upper": 0.855873421
+  },
+  "horizon": 2,
+  "late_origins": 48,
+  "origins": 182
+ },
+ "bdpl_version": "0.0.0",
+ "checks": [
+  {
+   "detail": "243 months, 183 one-month origins (E38: 243 and 183)",
+   "id": "KNOWN_ORIGINS",
+   "passed": true
+  },
+  {
+   "detail": "largest difference 3.8e-07 USD/L",
+   "id": "LEGACY_SCORES_REPRODUCED",
+   "passed": true
+  },
+  {
+   "detail": "0 of 6336 forecasts used data released after the cutoff",
+   "id": "NO_LOOK_AHEAD",
+   "passed": true
+  },
+  {
+   "detail": "vintage RETROSPECTIVE: out-of-sample claim False",
+   "id": "RETROSPECTIVE_LABEL",
+   "passed": true
+  },
+  {
+   "detail": "measured curve NOT_HELD",
+   "id": "NO_MEASURED_CURVE_CLAIM",
+   "passed": true
+  },
+  {
+   "detail": "an unavailable term has a reason and no value",
+   "id": "NO_INVENTED_CURVE",
+   "passed": true
+  },
+  {
+   "detail": "74 arm runs, all S06 checks",
+   "id": "S06_IDENTITIES",
+   "passed": true
+  },
+  {
+   "detail": "every arm of a tape settles the same daily cost and the same requested litres",
+   "id": "PAIRED_TAPES",
+   "passed": true
+  }
+ ],
+ "code": {
+  "data/asof.py": "cba79565fcbe1f3be5861992d008c273ffd9f6b18a430694eeb527eac95154eb",
+  "data/catalogue.py": "26d0c54b025200c182a6c278d3b4bd37f5afefc5218114899c45b2d0986ca009",
+  "data/contracts.py": "1b07efab608a927d4ebe4afbdc0ac874c137e8b2452eedf2dce280c9f64546f5",
+  "data/legal.py": "d61b64a9d334ae4aa7747e03206d54499c32ece696a87e7b43e5a649ab0e2194",
+  "data/normalize.py": "028ec93428cb014e956d20fdca23f366ba4bc9ddeda9ba94a6c4cc169dbecf77",
+  "forecasts/__init__.py": "7b5150b039bd4ca2527918eccadaad07b0daa7f43c5d8361c67f66be8da08b43",
+  "forecasts/ablation.py": "7720e211df0221736b954f4df637e66343f8a96ecb238eaddf48e9e80a279b94",
+  "forecasts/anchors.py": "cbe248a2a2656b2a8a923322d1a8f0624cc2d295a3f5463df931fbe6534ad49c",
+  "forecasts/backtest.py": "6e16aa4428723e0be7e18a879baf1ec289b5082370d9e5650b8038245b350454",
+  "forecasts/bands.py": "bcba91984b82cf651b4638ddc22b55333a7ec3ed2f435aeee1cf570ef91ad787",
+  "forecasts/cli.py": "743d1722ce8384b3559017dc39e5b60cb80d830ab0f9124671025bd3c1a2b032",
+  "forecasts/contracts.py": "cf0692206b76c7913169d2595986c2af973aacb45aaa691d408c5d64a45db216",
+  "forecasts/curves.py": "741ba409f81802c81a1e38d9c84a5149435b34c34e1272fc0b9cee16a2bd45d3",
+  "forecasts/models.py": "65233fdbb2df13b4e06531bff32009185a5a3da6cb18145817b045aa43f6658e",
+  "forecasts/reports.py": "483e759213b6fee553ad47636aad351c317a1931251c7ccfb6b5f45b66f19e8f",
+  "forecasts/runner.py": "a22d393e21e973a5b61ea302b8f85376cc76fc9dff89e2dc1fa3128a643e77c1",
+  "forecasts/scoring.py": "5616f14306eaaed20c422ba984ef5eed1193ada598bd71bbdda3ed9efb4a4e85",
+  "forecasts/vintage.py": "56abd171c4025639e944d4488c8e11e85be73356b73ac87c90a41e60160f7f48",
+  "ledger/__init__.py": "364542fff6b605f0908c800e03e428fbefba110d908f98a1c6b2088d99b7762d",
+  "ledger/cli.py": "5705ee29add4892068805e336e0c84aef61f595cf683708842aa951aa43b5d51",
+  "ledger/contracts.py": "475af31cface4568ec532d36f98c8b711a0f540c3b8a827bd7ff573a50fe963b",
+  "ledger/engine.py": "1e495094715077f27faaa0c06d341cc23b3063e487c7c4db790bcd43fb2d1b85",
+  "ledger/reports.py": "0c16b8de93e94c571f43a69cd82001e48790336b1807316ba2b4990a35538f59",
+  "ledger/runner.py": "4852261a8789af65e3c13aae1c7b1b98f12a301493569c239fe6180996f78682",
+  "ledger/supply/__init__.py": "94e2ecb6706e7c3e438a591a7dcbe91599513ec1c8bfaf2f8016b19b26a47708",
+  "ledger/supply/cli.py": "db353255f22372220cbda05be983cb0c62ae7bf765cbe48d5fcbc5858d6e8991",
+  "ledger/supply/contracts.py": "a93a466e89dd94179f537d1576a1830e645985d5c2a27730e85e6da838dc0a87",
+  "ledger/supply/engine.py": "db3ad47f62332ee7611810edab742654611cd75ff0918d24e5fee8a50ec140bd",
+  "ledger/supply/reports.py": "47c1966a36d480a6940854e4d1a199e3728940eedd5112f5f2c526a472122d09",
+  "ledger/supply/runner.py": "30da29d6c41cec1c435028cb2438f57390f5e5e1de53432405baf4da76f0f562",
+  "policies/__init__.py": "983493564df28991347d22fe4db716833dce16af4d5de1fb09cef00f3f741245",
+  "policies/calendar.py": "13eabd7edd05413c11d6c0c45bad05ca7d3a16e2b80a4eef57634afac053c871",
+  "policies/cli.py": "3e323d8a0248f42e9d648592b21b51a17b7a6dd5a2b5d0001056a2367b66afe3",
+  "policies/contracts.py": "5b7969b6a55965728f4f8bbd4be682419aedde9c062103ad0bd7c800e4101096",
+  "policies/costing.py": "e8f7b2eb99117bc49f678a732068d0395953fc0747bdfad636a4687a6986a2f6",
+  "policies/engine.py": "24cbd650052e85f323db14c537fb1c76465eb52204f76e0fb45111de8df0cf0b",
+  "policies/information.py": "1a83fa2aeccc0e355ab7dda91fa3f6a45923c40372caedc2900d5dd0c462f1fe",
+  "policies/oracle.py": "de89ea294dfe0b4374fc59c65566acbc3d644a59fcba261e5f7b658f1fcbb7d0",
+  "policies/reports.py": "aa034e7bcbbd1ed4509c63e84325fa703535bcc5300625d6b52ae3486b6bd0b4",
+  "policies/rules.py": "9dfa272403cedcac7abf0540cc8acd90526d79c2fd26108d689022223f6c1165",
+  "policies/runner.py": "ebadee909edd5d8c2521fcfdb18d8edf3369a13c8eab692abfc8d152f42ecf62",
+  "policies/stabilize/__init__.py": "76c1cfc1a5d4c04c489329a947c2a603e2bfccebba37b9ce997961ad02569669",
+  "policies/stabilize/benchmark.py": "b16ff48eec7a031e15b0b85e57a6e1ff2fa0952b7cf4121042353e98debcc129",
+  "policies/stabilize/cli.py": "6082aff5c0765f6d8d254060c676ced5ecaa1f8617adc6ad9aa0b7814f8f2317",
+  "policies/stabilize/contracts.py": "262c24408f6cd4a5b1adeccac73b41288a5176f7ec2117ef45070e8bb5eb7a6d",
+  "policies/stabilize/controllers.py": "0aac6f3894958e8e2915cf60631a7f36df3134e4becb02b3ea0063458c24c3a2",
+  "policies/stabilize/engine.py": "f93b2c2deffcc4a47bd110211e1597e3722d2a4ed2415c115a7066ddfb6d5cbf",
+  "policies/stabilize/reports.py": "c4da0753b4dd3e8a9200d600a29c1bcfe5c1d4912b8f40147a30d11549e966d1",
+  "policies/stabilize/runner.py": "5d3cf6b31afee44ce12e25d55830f7f3dba17c887bd2a23053c06ae3ddd6f011",
+  "pricing/contracts.py": "ee89a76045d10cd421f9f95baeab44f7ca97a693dad51866dce4ffcbc76258ca",
+  "pricing/engine.py": "4a02d64c1b7eb584f3381e5f38ab576183f9e3bc17dbbbab0ef6cf94478325e3"
+ },
+ "forward": {
+  "checks": [
+   {
+    "basis_usd_per_gal": "-0.05",
+    "check_id": "SYNTHETIC_COMPLETE",
+    "contracts": [
+     [
+      "2028-01-01",
+      "3.8354"
+     ],
+     [
+      "2029-01-01",
+      "3.8354"
+     ]
+    ],
+    "cutoff": "2026-12-24T16:00:00+00:00",
+    "effective_from": "2027-01-01",
+    "measured_claim": false,
+    "reasons": [],
+    "settled_on": "2026-12-15",
+    "status": "SYNTHETIC",
+    "usd_per_l": "0.9999968870"
+   },
+   {
+    "basis_usd_per_gal": null,
+    "check_id": "MISSING_MATURITY",
+    "contracts": [],
+    "cutoff": "2026-12-24T16:00:00+00:00",
+    "effective_from": "2027-01-01",
+    "measured_claim": false,
+    "reasons": [
+     "SYN_MISSING_MATURITY: no 2029-01 contract settled on 2026-12-15; not interpolated"
+    ],
+    "settled_on": null,
+    "status": "UNAVAILABLE",
+    "usd_per_l": null
+   },
+   {
+    "basis_usd_per_gal": null,
+    "check_id": "NO_DECLARED_BASIS",
+    "contracts": [],
+    "cutoff": "2026-12-24T16:00:00+00:00",
+    "effective_from": "2027-01-01",
+    "measured_claim": false,
+    "reasons": [
+     "no declared basis from NYH_ULSD_FUTURES to US_GULF_ULSD_SPOT"
+    ],
+    "settled_on": null,
+    "status": "UNAVAILABLE",
+    "usd_per_l": null
+   },
+   {
+    "basis_usd_per_gal": null,
+    "check_id": "STALE_SETTLEMENT",
+    "contracts": [],
+    "cutoff": "2029-07-24T16:00:00+00:00",
+    "effective_from": "2029-08-01",
+    "measured_claim": false,
+    "reasons": [
+     "SYN_RETURNS_TO_BASE: latest settlement 2029-06-15 is 39 days old (limit 14)"
+    ],
+    "settled_on": null,
+    "status": "UNAVAILABLE",
+    "usd_per_l": null
+   },
+   {
+    "basis_usd_per_gal": null,
+    "check_id": "BEFORE_FIRST_SETTLEMENT",
+    "contracts": [],
+    "cutoff": "2026-11-24T16:00:00+00:00",
+    "effective_from": "2026-12-01",
+    "measured_claim": false,
+    "reasons": [
+     "SYN_RETURNS_TO_BASE: no settlement available at the cutoff"
+    ],
+    "settled_on": null,
+    "status": "UNAVAILABLE",
+    "usd_per_l": null
+   },
+   {
+    "basis_usd_per_gal": null,
+    "check_id": "NO_CURVE",
+    "contracts": [],
+    "cutoff": "2026-12-24T16:00:00+00:00",
+    "effective_from": "2027-01-01",
+    "measured_claim": false,
+    "reasons": [
+     "no forward curve is held"
+    ],
+    "settled_on": null,
+    "status": "UNAVAILABLE",
+    "usd_per_l": null
+   }
+  ],
+  "measured_claim_enabled": false,
+  "measured_curve": "NOT_HELD",
+  "note": "No live or historical futures curve has been acquired or licensed (R2 \u00a77.1, R21).",
+  "tenor_months": [
+   12,
+   24
+  ]
+ },
+ "generated_at": "2026-12-22T13:17:41+00:00",
+ "inputs": {
+  "catalogue:data/catalogue/catalogue.json": "03c2acf7f727a65cc371667f84e7deba9d7424ac4e650683320b2327ac7b8c54",
+  "curves/synthetic_missing_maturity.json": "06245cc734f38966fb804da1690571ca2c0c3438e7034668ce37fa28e0f88eec",
+  "curves/synthetic_returns_to_base.json": "5f991d401bae71e841c12be6e915a7b024e2a5241e27ad35454ca33ac7867b3b",
+  "snapshot:V01_EIA_GULF_ULSD_M_TRANSCRIBED": "5a77055d70dabfcd1304ec696885378a5bfa09bdbd55487dac6f8b1f8207861d",
+  "tapes/observed_1.json": "675a3fe430f5a2d93bcf1f7d6cb7aca5e7f6ca337c3cfafa8c53f4d2fbea002e",
+  "tapes/observed_2.json": "fe7fda4981ddc76b7d5e3c22f4b1660a8e110c82ad9a8a057945016a3f73fc4c",
+  "tapes/observed_3.json": "d02af2dac100605aee6c773f10b5ef272059b0705688c290f463db634362b04f",
+  "tapes/observed_4.json": "005bde35a612d499a42bad3773663190029a3b27947e855d4beaa2446ab0a67f",
+  "tapes/observed_5.json": "7dcccd71a032bd3bae1d0a1936707dddf0e8e6b440c15d61dbadcf0851dbf4c0",
+  "tapes/synthetic_persistent.json": "8672e207331dcd8c0d8a636f8bf83bf08610a95faa5e1596b034de45a25b28ff",
+  "tapes/synthetic_temporary.json": "8f17766c1c5409ae49345a99f33c78be352e736715f8f36df55aa53424f16964"
+ },
+ "plan_id": "S07_FORECAST",
+ "run_id": "c84668ae7a1998b2",
+ "spec": {
+  "baselines": [
+   "NO_CHANGE",
+   "MEAN_12",
+   "SEASONAL_NAIVE",
+   "LOG_AR1"
+  ],
+  "challengers": [
+   "DIFF_AR1",
+   "EW_VOL"
+  ],
+  "ew_lambda": 0.97,
+  "horizons": [
+   1,
+   2,
+   3,
+   6,
+   12,
+   24
+  ],
+  "min_train": 60,
+  "release": {
+   "day_of_next_month": 10,
+   "evidence_class": "ASSUMPTION",
+   "hour_utc": 15,
+   "source_ref": "Assumed: monthly averages known by the 10th of the next month. No release record archived"
+  },
+  "retention": {
+   "baseline": "NO_CHANGE",
+   "coverage_80_high": 0.9,
+   "coverage_80_low": 0.7,
+   "coverage_horizons": [
+    1,
+    2,
+    3,
+    6,
+    12
+   ],
+   "decision_horizon": 2,
+   "max_t_statistic": -1.645
+  },
+  "series_id": "V01_EIA_GULF_ULSD_M_TRANSCRIBED",
+  "tail_event_rise": 0.1
+ },
+ "status": "PASS",
+ "title": "S07 rolling-origin forecasts, anchors, forward adapter and anchor ablation (E38-E43, CHV-04)"
+}

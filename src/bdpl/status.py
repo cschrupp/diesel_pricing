@@ -8,7 +8,7 @@ from bdpl import __version__
 
 
 class ProjectStatus(BaseModel):
-    """Current design gate. G0 accepted R2 + R2-A1 on 2026-12-19; the owner authorized S00, then S01, then S02, then S03, then S04, then S05 (2026-12-19), then S06 (2026-12-22)."""
+    """Current design gate. G0 accepted R2 + R2-A1 on 2026-12-19; the owner authorized S00, then S01, then S02, then S03, then S04, then S05 (2026-12-19), then S06 and S07 (2026-12-22)."""
 
     model_config = ConfigDict(extra="forbid", frozen=True, strict=True)
 
@@ -16,6 +16,6 @@ class ProjectStatus(BaseModel):
     version: Literal["0.0.0"] = __version__
     design: Literal["R2+R2-A1"] = "R2+R2-A1"
     gate: Literal["G0_ACCEPTED"] = "G0_ACCEPTED"
-    authorized_slices: tuple[Literal["S00", "S01", "S02", "S03", "S04", "S05", "S06"], ...] = (
-        "S00", "S01", "S02", "S03", "S04", "S05", "S06")
+    authorized_slices: tuple[Literal["S00", "S01", "S02", "S03", "S04", "S05", "S06", "S07"], ...] = (
+        "S00", "S01", "S02", "S03", "S04", "S05", "S06", "S07")
     policy_use_authorized: Literal[False] = False
