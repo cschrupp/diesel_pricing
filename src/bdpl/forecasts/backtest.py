@@ -98,7 +98,11 @@ def summarize(rows: Sequence[dict[str, Any]]) -> dict[str, Any]:
 
 
 def retention(rows: Sequence[dict[str, Any]], spec: ForecastSpec) -> list[dict[str, Any]]:
-    """Apply the prespecified rule. A failed challenger is a result, not an error."""
+    """Apply the prespecified rule. A failed challenger is a result, not an error.
+
+    The rule decides on challengers only. The other baselines go through the same conditions for
+    information (``decides`` false); this was added after the first run and changes no verdict.
+    """
     rule = spec.retention
     by: dict[tuple[str, int], list[dict[str, Any]]] = {}
     for r in rows:
@@ -109,7 +113,8 @@ def retention(rows: Sequence[dict[str, Any]], spec: ForecastSpec) -> list[dict[s
         return [a["crps"] - b["crps"] for a, b in pairs if reg is None or a["regime"] == reg]
 
     out = []
-    for m in (x.value for x in spec.challengers):
+    for x in (*spec.challengers, *(b for b in spec.baselines if b is not rule.baseline)):
+        m, decides = x.value, x in spec.challengers
         gain = {h: mean(diff(m, h)) / mean([r["crps"] for r in by[(rule.baseline.value, h)]]) for h in spec.horizons}
         t = {h: hac_t(diff(m, h), h - 1) for h in spec.horizons}
         regs = {g: mean(v) if (v := diff(m, rule.decision_horizon, g)) else None for g in REGIMES}
@@ -124,7 +129,8 @@ def retention(rows: Sequence[dict[str, Any]], spec: ForecastSpec) -> list[dict[s
         out.append({"model": m, "baseline": rule.baseline.value, "decision_horizon": rule.decision_horizon,
                     "crps_change": {str(h): v for h, v in gain.items()}, "hac_t": {str(h): v for h, v in t.items()},
                     "crps_difference_by_regime": regs, "coverage_80": {str(h): v for h, v in cov.items()},
-                    "checks": checks, "verdict": "RETAINED" if all(checks.values()) else "NOT_RETAINED"})
+                    "checks": checks, "decides": decides, "verdict": ("RETAINED" if all(checks.values()) else "NOT_RETAINED")
+                    if decides else ("WOULD_PASS" if all(checks.values()) else "WOULD_NOT_PASS")})
     return out
 
 

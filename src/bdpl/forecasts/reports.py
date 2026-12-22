@@ -65,11 +65,13 @@ def _backtest_md(b: dict[str, Any], spec: dict[str, Any]) -> list[str]:
             "| Regime | Model | n | MAE | CRPS | Coverage 80% |", "|---|---|---:|---:|---:|---:|"]
     out += [f"| {g} | `{m}` | {s[dh]['n']} | {_n(s[dh]['mae'])} | {_n(s[dh]['crps'])} | {_n(s[dh]['coverage_80'], 2)} |"
             for g, ms in b["by_regime"].items() for m, s in ms.items() if dh in s]
-    out += ["", "**Challengers against the baseline** (rule fixed in the plan)", "",
-            "| Challenger | Verdict | CRPS change by horizon | HAC t at decision horizon | Conditions failed |", "|---|---|---|---:|---|"]
+    out += ["", "**Against the baseline** (rule fixed in the plan; it decides on challengers only)", "",
+            "| Model | Verdict | CRPS change by horizon | HAC t at decision horizon | Conditions failed |", "|---|---|---|---:|---|"]
     for v in b["retention"]:
         out.append(f"| `{v['model']}` | **{v['verdict']}** | " + ", ".join(f"{h}m {x:+.1%}" for h, x in v["crps_change"].items())
                    + f" | {_n(v['hac_t'][dh], 2)} | {', '.join(k for k, ok in v['checks'].items() if not ok) or 'none'} |")
+    out += ["", "`WOULD_PASS` and `WOULD_NOT_PASS` put the other baselines through the same conditions. That comparison was added "
+            "after the first run, so it is a lead for a new test, not a selection."]
     return [*out, "", f"Forecast in use after this rule: **`{b['champion']}`**.", ""]
 
 

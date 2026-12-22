@@ -125,7 +125,7 @@ def run_plan(plan_path: Path) -> dict[str, Any]:
 
     spec = plan.forecast
     try:
-        books = [ablation.run_tape(t, ab, spec.release, obs, series, curves.get(t.curve), spec.ew_lambda) for t in tapes]
+        books = ablation.run_books(tapes, ab, spec.release, obs, series, curves, spec.ew_lambda)
     except ablation.AblationError as exc:
         raise ForecastRunError(str(exc)) from exc
     rep = {

@@ -14,10 +14,13 @@ effective month, the newest known monthly average is two months older than the m
 from __future__ import annotations
 
 import decimal
-from collections.abc import Sequence
+import os
+from collections.abc import Mapping, Sequence
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime
 from decimal import ROUND_HALF_UP, Decimal
+from multiprocessing import get_context
 from typing import Any
 
 from bdpl.data.contracts import EvidenceClass, Observation, Series
@@ -158,28 +161,42 @@ def _step(ep, s: AnchorStep) -> dict[str, Any]:
             "reasons": list(s.reasons)}
 
 
-def run_tape(tape: AblationTape, plan: AblationPlan, rule: ReleaseRule, observations: Sequence[Observation],
-             series: Series, curve: ForwardCurve | None, lam: float) -> dict[str, Any]:
+def run_one(tape: AblationTape, plan: AblationPlan, arm: AnchorArm, rule: ReleaseRule, observations: Sequence[Observation],
+            series: Series, curve: ForwardCurve | None, lam: float) -> list[dict[str, Any]]:
+    """One anchor variant on every chassis of one tape. Depends on nothing else, so runs may be parallel."""
+    if arm.synthetic_only and not tape.values:
+        return [{"chassis_id": c.chassis_id, "arm_id": arm.arm_id, "status": "BLOCKED",
+                 "reason": "no measured forward curve is held for observed prices"} for c in plan.chassis]
     mkt = market(tape, plan, rule, observations, series)
+    steps = steps_for(arm, mkt, plan, curve, lam)
     out = []
-    for arm in plan.arms:
-        if arm.synthetic_only and not tape.values:
-            out += [{"chassis_id": c.chassis_id, "arm_id": arm.arm_id, "status": "BLOCKED",
-                     "reason": "no measured forward curve is held for observed prices"} for c in plan.chassis]
-            continue
-        steps = steps_for(arm, mkt, plan, curve, lam)
-        for c in plan.chassis:
-            frame, env, run = run_pair(tape, plan, mkt, c, arm, steps)
-            rep = arm_report(frame, env, run)
-            out.append({"chassis_id": c.chassis_id, "arm_id": arm.arm_id, "status": rep["status"],
-                        "failed_checks": [k["id"] for k in rep["checks"] if not k["passed"]], "metrics": _metrics(rep, env.keep),
-                        "anchor_status": {k: sum(s.status == k for s in steps) for k in sorted({s.status for s in steps})},
-                        "anchor": [_step(ep, s) for ep, s in zip(mkt.base.epochs, steps)],
-                        "prices": [[d["effective_from"], d["price_after"], d["status"]] for d in rep["decisions"]],
-                        "daily": rep["daily"]})
-    return {"tape_id": tape.tape_id, "title": tape.title, "note": tape.note,
-            "reference": "OBSERVED_PROXY" if not tape.values else "SYNTHETIC", "start": tape.start.isoformat(),
-            "end": tape.end.isoformat(), "initial_price": str(mkt.base.initial_price), "arms": out}
+    for c in plan.chassis:
+        frame, env, run = run_pair(tape, plan, mkt, c, arm, steps)
+        rep = arm_report(frame, env, run)
+        out.append({"chassis_id": c.chassis_id, "arm_id": arm.arm_id, "status": rep["status"],
+                    "failed_checks": [k["id"] for k in rep["checks"] if not k["passed"]],
+                    "metrics": _metrics(rep, env.keep),
+                    "anchor_status": {k: sum(s.status == k for s in steps) for k in sorted({s.status for s in steps})},
+                    "anchor": [_step(ep, s) for ep, s in zip(mkt.base.epochs, steps)],
+                    "prices": [[d["effective_from"], d["price_after"], d["status"]] for d in rep["decisions"]],
+                    "daily": rep["daily"]})
+    return out
+
+
+def run_books(tapes: Sequence[AblationTape], plan: AblationPlan, rule: ReleaseRule, observations: Sequence[Observation],
+              series: Series, curves: Mapping[str, ForwardCurve], lam: float) -> list[dict[str, Any]]:
+    """Every tape and arm, on up to four processes. The result does not depend on how many."""
+    jobs = [(t, plan, a, rule, observations, series, curves[t.curve] if t.curve else None, lam) for t in tapes for a in plan.arms]
+    with ProcessPoolExecutor(max_workers=min(4, os.cpu_count() or 1), mp_context=get_context("spawn")) as pool:
+        done = iter(list(pool.map(run_one, *zip(*jobs))))
+    out = []
+    for t in tapes:
+        arms = [row for _ in plan.arms for row in next(done)]
+        first = market(t, plan, rule, observations, series).base.initial_price
+        out.append({"tape_id": t.tape_id, "title": t.title, "note": t.note,
+                    "reference": "SYNTHETIC" if t.values else "OBSERVED_PROXY", "start": t.start.isoformat(),
+                    "end": t.end.isoformat(), "initial_price": str(first), "arms": arms})
+    return out
 
 
 def verdicts(plan: AblationPlan, books: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -207,4 +224,4 @@ def verdicts(plan: AblationPlan, books: Sequence[dict[str, Any]]) -> list[dict[s
     return out
 
 
-__all__ = ["AblationError", "AnchoredCostDay", "anchored", "market", "run_pair", "run_tape", "steps_for", "verdicts"]
+__all__ = ["AblationError", "AnchoredCostDay", "anchored", "market", "run_books", "run_one", "run_pair", "steps_for", "verdicts"]
