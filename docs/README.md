@@ -2,7 +2,7 @@
 
 - [G0 acceptance record](design/G0/G0_REVIEW.md): R2 + R2-A1 accepted with explicit residuals; S00 only.
 - [S00 baseline custody](slices/S00/README.md): v0.1 reproduction CLI, evidence, migration recommendation.
-- [S08 risk scenarios](slices/S08/README.md): joint scenarios, Monte Carlo and stress atlas (candidate).
+- [S08 risk scenarios](slices/S08/README.md): joint scenarios, Monte Carlo and stress atlas ([accepted with residuals](slices/S08/ACCEPTANCE.md)).
 
 - [R2-A1 candidate amendment](design/R2-A1/README.md): Chávez benchmark, R40, consolidated evaluation and staging inventories. Read alongside unchanged R2.
 
