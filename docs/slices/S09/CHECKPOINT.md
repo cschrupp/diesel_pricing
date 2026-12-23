@@ -21,6 +21,8 @@ the acceptance record and the Beads close after merge; the merge needs the owner
 - The pricing rules do not see the dollar account. A rule designed with it belongs to S11.
 - Swaps and fixed-price physical contracts are not built.
 - Hedges on cases that lose cargoes are audited against the litres served; their payouts do not feed back into the fund.
+- Each atlas case starts on one fixed date. Where cargoes are lost, the litres depend on which cargoes are at sea that day (found in
+  S10), so read those rows as examples, not averages.
 - Overlays use the S08 `BASE` exchange-rate assumption, not the observed one.
 - The holding cost of extra fuel stock is not charged here (S10).
 - Futures on a quarter of the imports under pass-through are a lead for a new test fixed beforehand. Not to be promoted after the fact.
