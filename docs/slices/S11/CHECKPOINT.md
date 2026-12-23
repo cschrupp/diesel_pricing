@@ -2,7 +2,9 @@
 
 Updated 2026-12-23. The owner started S11 on 2026-12-23 and set its rule: a single fund with one starting contribution, whose amount
 has to be found, no later loans or payment approvals, and an explanation of when it breaks and with what effects. The standing OK covers the
-acceptance record and the Beads close after merge; the merge needs the owner.
+acceptance record and the Beads close after merge.
+
+Merged by the owner in PR #28 and accepted with residuals: see [ACCEPTANCE.md](ACCEPTANCE.md).
 
 ## Done
 - `bdpl.frontier`, `bdpl frontier run|story|challenge`, plan `experiments/s11/frontier.json`, trials in `experiments/s11/TUNING.md`.
@@ -20,8 +22,8 @@ acceptance record and the Beads close after merge; the merge needs the owner.
 - No interest on supplier credit, no smuggling, no wider inflation, no diesel contract seen.
 - S09 hedges and S10 measures are not combined with the rules.
 
-## After merge
-- Acceptance record, index lines in `README.md` and `docs/README.md`, then the Beads close.
+## Not authorized
+S12 and later slices.
 
 ## Resume
 `uv sync --locked`, `uv run pytest`, then `uv run python -m bdpl frontier run --out /tmp/s11` → expect run ID `77ec183a326d4bcf` while the

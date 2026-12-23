@@ -10,7 +10,9 @@ S08-GEO (external crises, dollar shortage and reverse stress, `uv run python -m 
 
 S09 (hedging fuel prices and holding dollars, hypothetical quotes only, `uv run python -m bdpl hedge run`) is accepted; see [S09](docs/slices/S09/README.md) and its [accepted limits](docs/slices/S09/ACCEPTANCE.md).
 
-S10 (taxes, fuel purchasing and targeted support, `uv run python -m bdpl measures run`) is accepted; see [S10](docs/slices/S10/README.md) and its [accepted limits](docs/slices/S10/ACCEPTANCE.md). S11 and later slices are not authorized.
+S10 (taxes, fuel purchasing and targeted support, `uv run python -m bdpl measures run`) is accepted; see [S10](docs/slices/S10/README.md) and its [accepted limits](docs/slices/S10/ACCEPTANCE.md).
+
+S11 (pricing rules on one self-sustaining fund and the size of its starting contribution, `uv run python -m bdpl frontier run`) is accepted; see [S11](docs/slices/S11/README.md) and its [accepted limits](docs/slices/S11/ACCEPTANCE.md). S12 and later slices are not authorized.
 
 ## Getting started
 
