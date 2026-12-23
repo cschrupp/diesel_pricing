@@ -1,0 +1,1284 @@
+{
+ "plan_id": "S10_MEASURES",
+ "title": "S10 purchasing, tax and support measures (E55 to E60)",
+ "geo_plan": "experiments/s08_geo/geo.json",
+ "paths": 10000,
+ "months": 36,
+ "bridge": {
+  "base_sheet": "experiments/s02/sheets/gov_2026_11_30.json",
+  "other_sheets": [
+   "experiments/s02/sheets/governor_low.json",
+   "experiments/s02/sheets/governor_high.json"
+  ],
+  "fx_bob_per_usd": "11.75",
+  "note": "The governor's table gives no date, grade certificate or exchange rate for its benchmark"
+ },
+ "tax": {
+  "credits": [
+   {
+    "case_id": "REFUNDED",
+    "title": "Zero rate: VAT paid on purchases is returned",
+    "rule": "REFUNDED",
+    "taxed_input_share": "0"
+   },
+   {
+    "case_id": "HALF_LOST",
+    "title": "Exempt sale, VAT already paid on half the cost",
+    "rule": "LOST",
+    "taxed_input_share": "0.5"
+   },
+   {
+    "case_id": "IMPORT_VAT_LOST",
+    "title": "Exempt sale, VAT paid at the border on all but the margin",
+    "rule": "LOST",
+    "taxed_input_share": "0.95"
+   }
+  ],
+  "capture": [
+   "0",
+   "0.5",
+   "1"
+  ],
+  "scopes": [
+   {
+    "scope_id": "EVERYONE",
+    "title": "Every seller exempt",
+    "share": "1",
+    "share_after": "1"
+   },
+   {
+    "scope_id": "PRIVATE_ONLY",
+    "title": "Private importers only: 20% of sales, 60% once buyers follow the price",
+    "share": "0.2",
+    "share_after": "0.6"
+   },
+   {
+    "scope_id": "PUBLIC_ONLY",
+    "title": "State company only: 80% of sales, 95% once buyers follow the price",
+    "share": "0.8",
+    "share_after": "0.95"
+   }
+  ],
+  "plans": [
+   {
+    "plan_id": "NO_HOLIDAY",
+    "title": "VAT stays at 13%"
+   },
+   {
+    "plan_id": "CLIFF",
+    "title": "No VAT for 12 months, then 13% at once",
+    "zero_from": 1,
+    "zero_months": 12
+   },
+   {
+    "plan_id": "GRADUAL",
+    "title": "No VAT for 12 months, then back in 12 equal steps",
+    "zero_from": 1,
+    "zero_months": 12,
+    "return_months": 12
+   }
+  ],
+  "cap_bob_per_l": 0.6,
+  "fund_seed_bob": 1500000000.0,
+  "note": "13% inside the price is ASSUMED (S02). IEHD is not known and is left out. Whether purchase VAT is refunded in a holiday is a question for the tax reviewer"
+ },
+ "purchasing": {
+  "suppliers": [
+   {
+    "name": "SUPPLIER_A",
+    "usd_per_l": "0.150",
+    "max_tenths": 7
+   },
+   {
+    "name": "SUPPLIER_B",
+    "usd_per_l": "0.170",
+    "max_tenths": 6
+   },
+   {
+    "name": "SUPPLIER_C",
+    "usd_per_l": "0.194045",
+    "max_tenths": 4
+   }
+  ],
+  "routes": [
+   {
+    "name": "ROUTE_A",
+    "usd_per_l": "0.120",
+    "max_tenths": 8
+   },
+   {
+    "name": "ROUTE_B",
+    "usd_per_l": "0.145",
+    "max_tenths": 5
+   },
+   {
+    "name": "ROUTE_C",
+    "usd_per_l": "0.17186",
+    "max_tenths": 4
+   }
+  ],
+  "stresses": [
+   {
+    "stress_id": "NONE",
+    "title": "All offers available"
+   },
+   {
+    "stress_id": "SUPPLIER_A_HALF",
+    "title": "Supplier A can deliver half as much",
+    "supplier_tenths": {
+     "SUPPLIER_A": 3
+    }
+   },
+   {
+    "stress_id": "SUPPLIER_A_LOST",
+    "title": "Supplier A is gone",
+    "supplier_tenths": {
+     "SUPPLIER_A": 0
+    }
+   },
+   {
+    "stress_id": "ROUTE_A_LOST",
+    "title": "Route A is closed",
+    "route_tenths": {
+     "ROUTE_A": 0
+    }
+   },
+   {
+    "stress_id": "A_AND_A_LOST",
+    "title": "Supplier A and route A are both gone",
+    "supplier_tenths": {
+     "SUPPLIER_A": 0
+    },
+    "route_tenths": {
+     "ROUTE_A": 0
+    }
+   }
+  ],
+  "limits_tenths": [
+   10,
+   6,
+   5,
+   4
+  ],
+  "stock_costs": [
+   {
+    "level": "LOW",
+    "finance_rate": 0.06,
+    "storage_usd_per_m3_month": 3.0
+   },
+   {
+    "level": "MID",
+    "finance_rate": 0.1,
+    "storage_usd_per_m3_month": 5.0
+   },
+   {
+    "level": "HIGH",
+    "finance_rate": 0.15,
+    "storage_usd_per_m3_month": 8.0
+   }
+  ],
+  "options": [
+   {
+    "option_id": "TODAY",
+    "title": "Today's programme",
+    "kind": "OFFERS",
+    "note": "Costs reported on 30 Nov 2026; invented supplier and route shares from S08-GEO"
+   },
+   {
+    "option_id": "CHEAPEST",
+    "title": "Cheapest mix, no concentration limit",
+    "kind": "OFFERS",
+    "limit_tenths": 10,
+    "note": "Buys as much as possible from the cheapest supplier and route"
+   },
+   {
+    "option_id": "SPREAD",
+    "title": "At most 40% per supplier and per route",
+    "kind": "OFFERS",
+    "limit_tenths": 4,
+    "note": "Moves cargoes off the largest route"
+   },
+   {
+    "option_id": "TODAY_STOCK_30",
+    "title": "Today's programme with 30 days of stock, not 10",
+    "kind": "OFFERS",
+    "extra_stock_days": 20,
+    "note": "The stock is bought before month 0; its yearly cost is in the price"
+   },
+   {
+    "option_id": "SPREAD_STOCK_30",
+    "title": "Both: 40% limit and 30 days of stock",
+    "kind": "OFFERS",
+    "limit_tenths": 4,
+    "extra_stock_days": 20,
+    "note": "As above"
+   },
+   {
+    "option_id": "GOVERNOR_LOW",
+    "title": "Governor's stated costs, margins 0.40",
+    "kind": "REPORTED",
+    "sheet": "experiments/s02/sheets/governor_low.json",
+    "note": "Reported, not shown attainable; today's benchmark kept"
+   },
+   {
+    "option_id": "GOVERNOR_HIGH",
+    "title": "Governor's stated costs, margins 0.90",
+    "kind": "REPORTED",
+    "sheet": "experiments/s02/sheets/governor_high.json",
+    "note": "As above"
+   }
+  ],
+  "rules": [
+   "PASS_THROUGH",
+   "CAP_060",
+   "ADAPTIVE"
+  ],
+  "overlays": [
+   "ORDINARY",
+   "WAR_ONLY",
+   "SHORTAGE_ONLY",
+   "LINKED"
+  ],
+  "physical_rules": [
+   "PASS_THROUGH"
+  ],
+  "physical_families": [
+   "GS03",
+   "GS04",
+   "GS08"
+  ],
+  "physical_start_shifts_days": [
+   0,
+   5,
+   10,
+   15,
+   20,
+   25,
+   30,
+   35,
+   40,
+   45
+  ],
+  "evidence_class": "SYNTHETIC",
+  "source_ref": "Invented offers. Weighted by the S08-GEO shares they give the reported premium and freight. No contract, tender or capacity record is held"
+ },
+ "programmes": [
+  {
+   "case_id": "ORDINARY",
+   "title": "Enough money",
+   "programme": {
+    "programme_id": "P_ORD",
+    "appropriation_bob": "2000.00",
+    "administration_bob": "160.00",
+    "benefit_bob_per_l": "2.0000",
+    "eligible_categories": [
+     "SMALL_FARM",
+     "TRANSIT"
+    ],
+    "fully_reserved": false,
+    "rule": "FIRST_COME",
+    "reimbursement_lag_days": 30
+   },
+   "entitlements": [
+    {
+     "voucher_id": "V1_01",
+     "holder": "H1",
+     "category": "TRANSIT",
+     "month": "2027-01-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V2_01",
+     "holder": "H2",
+     "category": "TRANSIT",
+     "month": "2027-01-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V3_01",
+     "holder": "H3",
+     "category": "TRANSIT",
+     "month": "2027-01-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V1_02",
+     "holder": "H1",
+     "category": "TRANSIT",
+     "month": "2027-02-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V2_02",
+     "holder": "H2",
+     "category": "TRANSIT",
+     "month": "2027-02-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V3_02",
+     "holder": "H3",
+     "category": "TRANSIT",
+     "month": "2027-02-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V1_03",
+     "holder": "H1",
+     "category": "TRANSIT",
+     "month": "2027-03-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V2_03",
+     "holder": "H2",
+     "category": "TRANSIT",
+     "month": "2027-03-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V3_03",
+     "holder": "H3",
+     "category": "TRANSIT",
+     "month": "2027-03-01",
+     "max_litres": "100"
+    }
+   ],
+   "claims": [
+    {
+     "claim_id": "C1",
+     "voucher_id": "V1_01",
+     "on": "2027-01-11",
+     "litres": "80",
+     "provider": "STATION_1",
+     "receipt": "R1"
+    },
+    {
+     "claim_id": "C2",
+     "voucher_id": "V2_01",
+     "on": "2027-01-12",
+     "litres": "80",
+     "provider": "STATION_1",
+     "receipt": "R2"
+    },
+    {
+     "claim_id": "C3",
+     "voucher_id": "V3_01",
+     "on": "2027-01-13",
+     "litres": "80",
+     "provider": "STATION_1",
+     "receipt": "R3"
+    },
+    {
+     "claim_id": "C4",
+     "voucher_id": "V1_02",
+     "on": "2027-02-11",
+     "litres": "80",
+     "provider": "STATION_1",
+     "receipt": "R4"
+    },
+    {
+     "claim_id": "C5",
+     "voucher_id": "V2_02",
+     "on": "2027-02-12",
+     "litres": "80",
+     "provider": "STATION_1",
+     "receipt": "R5"
+    },
+    {
+     "claim_id": "C6",
+     "voucher_id": "V3_02",
+     "on": "2027-02-13",
+     "litres": "80",
+     "provider": "STATION_1",
+     "receipt": "R6"
+    },
+    {
+     "claim_id": "C7",
+     "voucher_id": "V1_03",
+     "on": "2027-03-11",
+     "litres": "80",
+     "provider": "STATION_1",
+     "receipt": "R7"
+    },
+    {
+     "claim_id": "C8",
+     "voucher_id": "V2_03",
+     "on": "2027-03-12",
+     "litres": "80",
+     "provider": "STATION_1",
+     "receipt": "R8"
+    },
+    {
+     "claim_id": "C9",
+     "voucher_id": "V3_03",
+     "on": "2027-03-13",
+     "litres": "80",
+     "provider": "STATION_1",
+     "receipt": "R9"
+    }
+   ],
+   "closes_on": "2027-03-31"
+  },
+  {
+   "case_id": "MISUSE",
+   "title": "Repeated, late, over-limit and ineligible claims",
+   "programme": {
+    "programme_id": "P_MIS",
+    "appropriation_bob": "2000.00",
+    "administration_bob": "160.00",
+    "benefit_bob_per_l": "2.0000",
+    "eligible_categories": [
+     "SMALL_FARM",
+     "TRANSIT"
+    ],
+    "fully_reserved": false,
+    "rule": "FIRST_COME",
+    "reimbursement_lag_days": 30
+   },
+   "entitlements": [
+    {
+     "voucher_id": "V1_01",
+     "holder": "H1",
+     "category": "TRANSIT",
+     "month": "2027-01-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V2_01",
+     "holder": "H2",
+     "category": "TRANSIT",
+     "month": "2027-01-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V3_01",
+     "holder": "H3",
+     "category": "TRANSIT",
+     "month": "2027-01-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V1_02",
+     "holder": "H1",
+     "category": "TRANSIT",
+     "month": "2027-02-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V2_02",
+     "holder": "H2",
+     "category": "TRANSIT",
+     "month": "2027-02-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V3_02",
+     "holder": "H3",
+     "category": "TRANSIT",
+     "month": "2027-02-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V1_03",
+     "holder": "H1",
+     "category": "TRANSIT",
+     "month": "2027-03-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V2_03",
+     "holder": "H2",
+     "category": "TRANSIT",
+     "month": "2027-03-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V3_03",
+     "holder": "H3",
+     "category": "TRANSIT",
+     "month": "2027-03-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "F1_03",
+     "holder": "F1",
+     "category": "FREIGHT",
+     "month": "2027-03-01",
+     "max_litres": "100"
+    }
+   ],
+   "claims": [
+    {
+     "claim_id": "C1",
+     "voucher_id": "V1_01",
+     "on": "2027-01-05",
+     "litres": "60",
+     "provider": "STATION_1",
+     "receipt": "R1"
+    },
+    {
+     "claim_id": "C2",
+     "voucher_id": "V1_01",
+     "on": "2027-01-05",
+     "litres": "60",
+     "provider": "STATION_1",
+     "receipt": "R1"
+    },
+    {
+     "claim_id": "C3",
+     "voucher_id": "V1_01",
+     "on": "2027-01-20",
+     "litres": "70",
+     "provider": "STATION_1",
+     "receipt": "R3"
+    },
+    {
+     "claim_id": "C4",
+     "voucher_id": "V1_01",
+     "on": "2027-01-25",
+     "litres": "10",
+     "provider": "STATION_1",
+     "receipt": "R4"
+    },
+    {
+     "claim_id": "C5",
+     "voucher_id": "V2_01",
+     "on": "2027-02-02",
+     "litres": "50",
+     "provider": "STATION_1",
+     "receipt": "R5"
+    },
+    {
+     "claim_id": "C6",
+     "voucher_id": "V2_02",
+     "on": "2027-02-03",
+     "litres": "100",
+     "provider": "STATION_1",
+     "receipt": "R6",
+     "audited_ineligible": true
+    },
+    {
+     "claim_id": "C7",
+     "voucher_id": "V9_02",
+     "on": "2027-02-04",
+     "litres": "40",
+     "provider": "STATION_1",
+     "receipt": "R7"
+    },
+    {
+     "claim_id": "C8",
+     "voucher_id": "V3_03",
+     "on": "2027-03-10",
+     "litres": "99.99",
+     "provider": "STATION_1",
+     "receipt": "R8"
+    },
+    {
+     "claim_id": "C9",
+     "voucher_id": "F1_03",
+     "on": "2027-03-11",
+     "litres": "80",
+     "provider": "STATION_1",
+     "receipt": "R9"
+    }
+   ],
+   "closes_on": "2027-03-31"
+  },
+  {
+   "case_id": "OVERSUBSCRIBED_QUEUE",
+   "title": "Twice as many claims as money, first come first served",
+   "programme": {
+    "programme_id": "P_FCFS",
+    "appropriation_bob": "1000.00",
+    "administration_bob": "100.00",
+    "benefit_bob_per_l": "2.0000",
+    "eligible_categories": [
+     "SMALL_FARM",
+     "TRANSIT"
+    ],
+    "fully_reserved": false,
+    "rule": "FIRST_COME",
+    "reimbursement_lag_days": 30
+   },
+   "entitlements": [
+    {
+     "voucher_id": "V1_01",
+     "holder": "H1",
+     "category": "TRANSIT",
+     "month": "2027-01-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V2_01",
+     "holder": "H2",
+     "category": "TRANSIT",
+     "month": "2027-01-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V3_01",
+     "holder": "H3",
+     "category": "TRANSIT",
+     "month": "2027-01-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V1_02",
+     "holder": "H1",
+     "category": "TRANSIT",
+     "month": "2027-02-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V2_02",
+     "holder": "H2",
+     "category": "TRANSIT",
+     "month": "2027-02-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V3_02",
+     "holder": "H3",
+     "category": "TRANSIT",
+     "month": "2027-02-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V1_03",
+     "holder": "H1",
+     "category": "TRANSIT",
+     "month": "2027-03-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V2_03",
+     "holder": "H2",
+     "category": "TRANSIT",
+     "month": "2027-03-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V3_03",
+     "holder": "H3",
+     "category": "TRANSIT",
+     "month": "2027-03-01",
+     "max_litres": "100"
+    }
+   ],
+   "claims": [
+    {
+     "claim_id": "C1",
+     "voucher_id": "V1_01",
+     "on": "2027-01-11",
+     "litres": "100",
+     "provider": "STATION_1",
+     "receipt": "R1"
+    },
+    {
+     "claim_id": "C2",
+     "voucher_id": "V2_01",
+     "on": "2027-01-12",
+     "litres": "100",
+     "provider": "STATION_1",
+     "receipt": "R2"
+    },
+    {
+     "claim_id": "C3",
+     "voucher_id": "V3_01",
+     "on": "2027-01-13",
+     "litres": "100",
+     "provider": "STATION_1",
+     "receipt": "R3"
+    },
+    {
+     "claim_id": "C4",
+     "voucher_id": "V1_02",
+     "on": "2027-02-11",
+     "litres": "100",
+     "provider": "STATION_1",
+     "receipt": "R4"
+    },
+    {
+     "claim_id": "C5",
+     "voucher_id": "V2_02",
+     "on": "2027-02-12",
+     "litres": "100",
+     "provider": "STATION_1",
+     "receipt": "R5"
+    },
+    {
+     "claim_id": "C6",
+     "voucher_id": "V3_02",
+     "on": "2027-02-13",
+     "litres": "100",
+     "provider": "STATION_1",
+     "receipt": "R6"
+    },
+    {
+     "claim_id": "C7",
+     "voucher_id": "V1_03",
+     "on": "2027-03-11",
+     "litres": "100",
+     "provider": "STATION_1",
+     "receipt": "R7"
+    },
+    {
+     "claim_id": "C8",
+     "voucher_id": "V2_03",
+     "on": "2027-03-12",
+     "litres": "100",
+     "provider": "STATION_1",
+     "receipt": "R8"
+    },
+    {
+     "claim_id": "C9",
+     "voucher_id": "V3_03",
+     "on": "2027-03-13",
+     "litres": "100",
+     "provider": "STATION_1",
+     "receipt": "R9"
+    }
+   ],
+   "closes_on": "2027-03-31"
+  },
+  {
+   "case_id": "OVERSUBSCRIBED_SHARED",
+   "title": "The same claims, every claim of a month cut alike",
+   "programme": {
+    "programme_id": "P_PRO",
+    "appropriation_bob": "1000.00",
+    "administration_bob": "100.00",
+    "benefit_bob_per_l": "2.0000",
+    "eligible_categories": [
+     "SMALL_FARM",
+     "TRANSIT"
+    ],
+    "fully_reserved": false,
+    "rule": "PRO_RATA",
+    "reimbursement_lag_days": 30,
+    "monthly_ceiling_bob": "300.00"
+   },
+   "entitlements": [
+    {
+     "voucher_id": "V1_01",
+     "holder": "H1",
+     "category": "TRANSIT",
+     "month": "2027-01-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V2_01",
+     "holder": "H2",
+     "category": "TRANSIT",
+     "month": "2027-01-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V3_01",
+     "holder": "H3",
+     "category": "TRANSIT",
+     "month": "2027-01-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V1_02",
+     "holder": "H1",
+     "category": "TRANSIT",
+     "month": "2027-02-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V2_02",
+     "holder": "H2",
+     "category": "TRANSIT",
+     "month": "2027-02-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V3_02",
+     "holder": "H3",
+     "category": "TRANSIT",
+     "month": "2027-02-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V1_03",
+     "holder": "H1",
+     "category": "TRANSIT",
+     "month": "2027-03-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V2_03",
+     "holder": "H2",
+     "category": "TRANSIT",
+     "month": "2027-03-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V3_03",
+     "holder": "H3",
+     "category": "TRANSIT",
+     "month": "2027-03-01",
+     "max_litres": "100"
+    }
+   ],
+   "claims": [
+    {
+     "claim_id": "C1",
+     "voucher_id": "V1_01",
+     "on": "2027-01-11",
+     "litres": "100",
+     "provider": "STATION_1",
+     "receipt": "R1"
+    },
+    {
+     "claim_id": "C2",
+     "voucher_id": "V2_01",
+     "on": "2027-01-12",
+     "litres": "100",
+     "provider": "STATION_1",
+     "receipt": "R2"
+    },
+    {
+     "claim_id": "C3",
+     "voucher_id": "V3_01",
+     "on": "2027-01-13",
+     "litres": "100",
+     "provider": "STATION_1",
+     "receipt": "R3"
+    },
+    {
+     "claim_id": "C4",
+     "voucher_id": "V1_02",
+     "on": "2027-02-11",
+     "litres": "100",
+     "provider": "STATION_1",
+     "receipt": "R4"
+    },
+    {
+     "claim_id": "C5",
+     "voucher_id": "V2_02",
+     "on": "2027-02-12",
+     "litres": "100",
+     "provider": "STATION_1",
+     "receipt": "R5"
+    },
+    {
+     "claim_id": "C6",
+     "voucher_id": "V3_02",
+     "on": "2027-02-13",
+     "litres": "100",
+     "provider": "STATION_1",
+     "receipt": "R6"
+    },
+    {
+     "claim_id": "C7",
+     "voucher_id": "V1_03",
+     "on": "2027-03-11",
+     "litres": "100",
+     "provider": "STATION_1",
+     "receipt": "R7"
+    },
+    {
+     "claim_id": "C8",
+     "voucher_id": "V2_03",
+     "on": "2027-03-12",
+     "litres": "100",
+     "provider": "STATION_1",
+     "receipt": "R8"
+    },
+    {
+     "claim_id": "C9",
+     "voucher_id": "V3_03",
+     "on": "2027-03-13",
+     "litres": "100",
+     "provider": "STATION_1",
+     "receipt": "R9"
+    }
+   ],
+   "closes_on": "2027-03-31"
+  },
+  {
+   "case_id": "FULLY_RESERVED",
+   "title": "No voucher without money set aside; the rest wait",
+   "programme": {
+    "programme_id": "P_RES",
+    "appropriation_bob": "1000.00",
+    "administration_bob": "100.00",
+    "benefit_bob_per_l": "2.0000",
+    "eligible_categories": [
+     "SMALL_FARM",
+     "TRANSIT"
+    ],
+    "fully_reserved": true,
+    "rule": "FIRST_COME",
+    "reimbursement_lag_days": 30
+   },
+   "entitlements": [
+    {
+     "voucher_id": "V1_01",
+     "holder": "H1",
+     "category": "TRANSIT",
+     "month": "2027-01-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V2_01",
+     "holder": "H2",
+     "category": "TRANSIT",
+     "month": "2027-01-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V3_01",
+     "holder": "H3",
+     "category": "TRANSIT",
+     "month": "2027-01-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V1_02",
+     "holder": "H1",
+     "category": "TRANSIT",
+     "month": "2027-02-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V2_02",
+     "holder": "H2",
+     "category": "TRANSIT",
+     "month": "2027-02-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V3_02",
+     "holder": "H3",
+     "category": "TRANSIT",
+     "month": "2027-02-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V1_03",
+     "holder": "H1",
+     "category": "TRANSIT",
+     "month": "2027-03-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V2_03",
+     "holder": "H2",
+     "category": "TRANSIT",
+     "month": "2027-03-01",
+     "max_litres": "100"
+    },
+    {
+     "voucher_id": "V3_03",
+     "holder": "H3",
+     "category": "TRANSIT",
+     "month": "2027-03-01",
+     "max_litres": "100"
+    }
+   ],
+   "claims": [
+    {
+     "claim_id": "C1",
+     "voucher_id": "V1_01",
+     "on": "2027-01-11",
+     "litres": "100",
+     "provider": "STATION_1",
+     "receipt": "R1"
+    },
+    {
+     "claim_id": "C2",
+     "voucher_id": "V2_01",
+     "on": "2027-01-12",
+     "litres": "100",
+     "provider": "STATION_1",
+     "receipt": "R2"
+    },
+    {
+     "claim_id": "C3",
+     "voucher_id": "V3_01",
+     "on": "2027-01-13",
+     "litres": "100",
+     "provider": "STATION_1",
+     "receipt": "R3"
+    },
+    {
+     "claim_id": "C4",
+     "voucher_id": "V1_02",
+     "on": "2027-02-11",
+     "litres": "100",
+     "provider": "STATION_1",
+     "receipt": "R4"
+    },
+    {
+     "claim_id": "C5",
+     "voucher_id": "V2_02",
+     "on": "2027-02-12",
+     "litres": "100",
+     "provider": "STATION_1",
+     "receipt": "R5"
+    },
+    {
+     "claim_id": "C6",
+     "voucher_id": "V3_02",
+     "on": "2027-02-13",
+     "litres": "100",
+     "provider": "STATION_1",
+     "receipt": "R6"
+    },
+    {
+     "claim_id": "C7",
+     "voucher_id": "V1_03",
+     "on": "2027-03-11",
+     "litres": "100",
+     "provider": "STATION_1",
+     "receipt": "R7"
+    },
+    {
+     "claim_id": "C8",
+     "voucher_id": "V2_03",
+     "on": "2027-03-12",
+     "litres": "100",
+     "provider": "STATION_1",
+     "receipt": "R8"
+    },
+    {
+     "claim_id": "C9",
+     "voucher_id": "V3_03",
+     "on": "2027-03-13",
+     "litres": "100",
+     "provider": "STATION_1",
+     "receipt": "R9"
+    }
+   ],
+   "closes_on": "2027-03-31"
+  }
+ ],
+ "incidence": {
+  "groups": [
+   {
+    "group_id": "RURAL_HOMES",
+    "title": "Rural households buying diesel",
+    "litres_share": "0.04",
+    "vulnerable_users": {
+     "low": "0.40",
+     "mid": "0.60",
+     "high": "0.80"
+    },
+    "passed_on": {
+     "low": "0",
+     "mid": "0",
+     "high": "0"
+    },
+    "vulnerable_customers": {
+     "low": "0",
+     "mid": "0",
+     "high": "0"
+    }
+   },
+   {
+    "group_id": "SMALL_FARMS",
+    "title": "Small farms",
+    "litres_share": "0.10",
+    "vulnerable_users": {
+     "low": "0.30",
+     "mid": "0.50",
+     "high": "0.70"
+    },
+    "passed_on": {
+     "low": "0",
+     "mid": "0.25",
+     "high": "0.50"
+    },
+    "vulnerable_customers": {
+     "low": "0.15",
+     "mid": "0.25",
+     "high": "0.35"
+    }
+   },
+   {
+    "group_id": "TRANSIT",
+    "title": "Public transport",
+    "litres_share": "0.20",
+    "vulnerable_users": {
+     "low": "0.05",
+     "mid": "0.15",
+     "high": "0.30"
+    },
+    "passed_on": {
+     "low": "0",
+     "mid": "0.50",
+     "high": "1"
+    },
+    "vulnerable_customers": {
+     "low": "0.30",
+     "mid": "0.45",
+     "high": "0.60"
+    }
+   },
+   {
+    "group_id": "FREIGHT",
+    "title": "Commercial freight",
+    "litres_share": "0.36",
+    "vulnerable_users": {
+     "low": "0",
+     "mid": "0.05",
+     "high": "0.10"
+    },
+    "passed_on": {
+     "low": "0",
+     "mid": "0.50",
+     "high": "1"
+    },
+    "vulnerable_customers": {
+     "low": "0.10",
+     "mid": "0.20",
+     "high": "0.30"
+    }
+   },
+   {
+    "group_id": "LARGE_FIRMS",
+    "title": "Large farms, industry, mining and others",
+    "litres_share": "0.30",
+    "vulnerable_users": {
+     "low": "0",
+     "mid": "0",
+     "high": "0.02"
+    },
+    "passed_on": {
+     "low": "0",
+     "mid": "0.25",
+     "high": "0.50"
+    },
+    "vulnerable_customers": {
+     "low": "0.05",
+     "mid": "0.15",
+     "high": "0.25"
+    }
+   }
+  ],
+  "instruments": [
+   {
+    "kind": "VAT_CUT",
+    "title": "Lower VAT on all diesel",
+    "administration": {
+     "low": "0",
+     "mid": "0",
+     "high": "0"
+    },
+    "uptake": {
+     "low": "1",
+     "mid": "1",
+     "high": "1"
+    },
+    "leakage": {
+     "low": "0",
+     "mid": "0",
+     "high": "0"
+    },
+    "reaches_price": {
+     "low": "0",
+     "mid": "1",
+     "high": "1"
+    },
+    "capped": false
+   },
+   {
+    "kind": "CASH",
+    "title": "Cash to vulnerable people",
+    "administration": {
+     "low": "0.04",
+     "mid": "0.08",
+     "high": "0.15"
+    },
+    "uptake": {
+     "low": "0.50",
+     "mid": "0.80",
+     "high": "0.95"
+    },
+    "leakage": {
+     "low": "0.10",
+     "mid": "0.20",
+     "high": "0.40"
+    },
+    "reaches_price": {
+     "low": "1",
+     "mid": "1",
+     "high": "1"
+    },
+    "capped": true
+   },
+   {
+    "kind": "VOUCHER",
+    "title": "Capped litres for small farms, rural homes and transport",
+    "administration": {
+     "low": "0.06",
+     "mid": "0.12",
+     "high": "0.20"
+    },
+    "uptake": {
+     "low": "0.40",
+     "mid": "0.70",
+     "high": "0.90"
+    },
+    "leakage": {
+     "low": "0.05",
+     "mid": "0.15",
+     "high": "0.35"
+    },
+    "reaches_price": {
+     "low": "1",
+     "mid": "1",
+     "high": "1"
+    },
+    "groups": [
+     "RURAL_HOMES",
+     "SMALL_FARMS",
+     "TRANSIT"
+    ],
+    "capped": true
+   },
+   {
+    "kind": "TRANSIT",
+    "title": "Payment to public transport for lower fares",
+    "administration": {
+     "low": "0.03",
+     "mid": "0.05",
+     "high": "0.10"
+    },
+    "uptake": {
+     "low": "0.70",
+     "mid": "0.90",
+     "high": "1"
+    },
+    "leakage": {
+     "low": "0",
+     "mid": "0.10",
+     "high": "0.25"
+    },
+    "reaches_price": {
+     "low": "0.30",
+     "mid": "0.70",
+     "high": "1"
+    },
+    "groups": [
+     "TRANSIT"
+    ],
+    "capped": true
+   }
+  ],
+  "annual_budgets_bob": [
+   "250000000",
+   "500000000",
+   "1000000000"
+  ],
+  "demand_overrun": "0.10",
+  "crisis_overlay": "WAR_ONLY",
+  "evidence_class": "SYNTHETIC",
+  "source_ref": "Invented groups and delivery rates. No household, transport or sector survey is held"
+ }
+}
