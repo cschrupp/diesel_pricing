@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 
 import numpy as np
 
-from bdpl.frontier.contracts import FrontierPlan, Setting, World
+from bdpl.frontier.contracts import FrontierPlan, World
 from bdpl.frontier.kernel import Dollars
 from bdpl.geo.contracts import ALL, Channel, DriverMode, Overlay
 from bdpl.geo.experiment import Geo, overlay_paths
@@ -73,7 +73,15 @@ def world_paths(lab: Lab, w: World, batch: int) -> tuple[Paths, np.ndarray, np.n
     """(paths, USD million leaving the reserves per path and month, onset month of each path or -1)."""
     c, months = lab.geo.risk, lab.plan.months + 1
     start = c.plan.start.model_copy(update={"months": months})
-    p = sample(lab.condition(w.condition), start, c.history, lab.book, lab.plan.namespace, batch, lab.plan.batch)
+    if w.accepted_paths:  # the same path numbers as in the accepted run, whatever the batch size here
+        size, first = lab.fx.monte_carlo.batch, batch * lab.plan.batch
+        book = SeedBook(lab.fx.seeds)
+        need = range(first // size, (first + lab.plan.batch - 1) // size + 1)
+        parts = [sample(lab.condition(w.condition), lab.fx.start, c.history, book, lab.fx.namespace, i, size) for i in need]
+        rows = slice(first - need[0] * size, first - need[0] * size + lab.plan.batch)
+        p = Paths(*(np.vstack([getattr(x, f)[:, :months] for x in parts])[rows] for f in ("diesel", "fx", "quota", "logistics", "regime")))
+    else:
+        p = sample(lab.condition(w.condition), start, c.history, lab.book, lab.plan.namespace, batch, lab.plan.batch)
     drain, onset = np.zeros(p.diesel.shape), np.full(len(p), -1)
     o = lab.overlay(w.overlay)
     if not o.events:
@@ -89,12 +97,12 @@ def world_paths(lab: Lab, w: World, batch: int) -> tuple[Paths, np.ndarray, np.n
     return Paths(**out), drain, onset
 
 
-def flat(lab: Lab, rises: np.ndarray, fx_rises: np.ndarray, months_on: np.ndarray, onset: int, lasting_fx: bool = True) -> tuple[Paths, np.ndarray]:
+def flat(lab: Lab, rises: np.ndarray, fx_rises: np.ndarray, months_on: np.ndarray, onset: int) -> tuple[Paths, np.ndarray]:
     """One path per row: nothing moves but one shock. Used to find what size of shock breaks the fund."""
     s, months = lab.geo.risk.plan.start, lab.plan.months + 1
     m = np.arange(months)[None, :]
     on = (m >= onset) & (m < onset + months_on[:, None])
-    after = m >= onset if lasting_fx else on
+    after = m >= onset  # the exchange rate does not come back
     shape = on.shape
     d = np.round(s.diesel_usd_per_l * (1 + np.where(on, rises[:, None], 0)), 6)
     f = np.round(s.fx_bob_per_usd * (1 + np.where(after, fx_rises[:, None], 0)), 4)
@@ -102,9 +110,7 @@ def flat(lab: Lab, rises: np.ndarray, fx_rises: np.ndarray, months_on: np.ndarra
 
 
 def make_frame(geo: Geo, months: int, material_bob: float) -> Frame:
-    from dataclasses import replace
-
     return replace(exact.frame(geo.world(months)), material_bob=material_bob)
 
 
-__all__ = ["Lab", "Setting", "crisis", "flat", "make_frame", "moved", "world_paths"]
+__all__ = ["Lab", "crisis", "flat", "make_frame", "moved", "world_paths"]

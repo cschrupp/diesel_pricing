@@ -1,0 +1,853 @@
+{
+ "schema_version": 1,
+ "plan_id": "S11_FRONTIER",
+ "title": "S11 pricing rules on one self-sustaining fund (E61-E65, CHV-08)",
+ "risk_plan": "experiments/s08/risk.json",
+ "fx_plan": "experiments/s08/fx_history/risk.json",
+ "geo_plan": "experiments/s08_geo/geo.json",
+ "seeds": {
+  "root": 20261223
+ },
+ "namespace": "DESIGN",
+ "months": 36,
+ "batch": 5000,
+ "paths": 10000,
+ "paths_side": 5000,
+ "confidence": 0.95,
+ "material_bob": 10000000.0,
+ "big_rise_bob": 1.0,
+ "setting": {
+  "need_l_per_day": 6500000.0,
+  "home_l_per_day": 500000.0,
+  "elasticity": 0.1,
+  "credit_limit_usd": 500000000.0,
+  "credit_used": 0.43,
+  "stock_days": 10
+ },
+ "evidence_class": "ASSUMPTION",
+ "source_ref": "Proposed to the owner on 2026-12-23, not confirmed item by item. Need: YPFB 2025 supply, 6.56M L/day, 91% imported. Credit: press figure for one supplier's line, 43% used by YPFB's 2025 accounts. Price response: dispatch fell from 6.56M to 5.7M L/day while the price went from 3.74 to 18.86 (about -0.09); the first week after 9.80 the ministry reported -30% (about -0.37), smuggling included",
+ "base_target_bob": 1500000000.0,
+ "contributions_bob": [
+  0.0,
+  250000000.0,
+  500000000.0,
+  750000000.0,
+  1000000000.0,
+  1500000000.0,
+  2000000000.0,
+  3000000000.0,
+  4000000000.0,
+  6000000000.0,
+  8000000000.0,
+  12000000000.0,
+  16000000000.0
+ ],
+ "contributions_side_bob": [
+  500000000.0,
+  1000000000.0,
+  1500000000.0,
+  3000000000.0,
+  6000000000.0,
+  12000000000.0
+ ],
+ "contributions_break_bob": [
+  1500000000.0,
+  3000000000.0,
+  6000000000.0
+ ],
+ "onset_months": [
+  3,
+  9,
+  15
+ ],
+ "crisis_months": 6,
+ "policies": [
+  {
+   "policy_id": "PASS",
+   "title": "Full monthly pass-through, no charge",
+   "controller": {
+    "family": "P02_PASS_THROUGH",
+    "adopted_at": "2026-11-20T15:00:00Z"
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": null
+  },
+  {
+   "policy_id": "PASS_LEVY",
+   "title": "Pass-through with a charge or refund up to 0.25",
+   "controller": {
+    "family": "P02_PASS_THROUGH",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": null
+  },
+  {
+   "policy_id": "AVERAGE_4M",
+   "title": "Price follows the four-month average cost, with the charge",
+   "controller": {
+    "family": "P02_PASS_THROUGH",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 4,
+   "coverage": 1.0,
+   "valve": null
+  },
+  {
+   "policy_id": "CAP_060",
+   "title": "Cap 0.60 a month, with the charge",
+   "controller": {
+    "family": "P04_FIXED_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "cap": {
+     "up_abs": "0.60",
+     "down_abs": "0.60"
+    },
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": null
+  },
+  {
+   "policy_id": "CAP_100",
+   "title": "Cap 1.00 a month, with the charge",
+   "controller": {
+    "family": "P04_FIXED_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "cap": {
+     "up_abs": "1.00",
+     "down_abs": "1.00"
+    },
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": null
+  },
+  {
+   "policy_id": "CAP_200",
+   "title": "Cap 2.00 a month, with the charge",
+   "controller": {
+    "family": "P04_FIXED_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "cap": {
+     "up_abs": "2.00",
+     "down_abs": "2.00"
+    },
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": null
+  },
+  {
+   "policy_id": "ADAPTIVE",
+   "title": "Cap from 0.60 to 1.50 by the health of the fund",
+   "controller": {
+    "family": "P05_ADAPTIVE_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "bands": [
+     {
+      "band_id": "HEALTH_80",
+      "min_health": "0.80",
+      "cap": {
+       "up_abs": "0.60",
+       "down_abs": "0.60"
+      }
+     },
+     {
+      "band_id": "HEALTH_50",
+      "min_health": "0.50",
+      "cap": {
+       "up_abs": "0.80",
+       "down_abs": "0.80"
+      }
+     },
+     {
+      "band_id": "HEALTH_25",
+      "min_health": "0.25",
+      "cap": {
+       "up_abs": "1.00",
+       "down_abs": "1.00"
+      }
+     },
+     {
+      "band_id": "HEALTH_LOW",
+      "min_health": null,
+      "cap": {
+       "up_abs": "1.50",
+       "down_abs": "1.50"
+      }
+     }
+    ],
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": null
+  },
+  {
+   "policy_id": "LAUNCH",
+   "title": "Phased launch: cap 2.00, then 1.20, then 0.60",
+   "controller": {
+    "family": "P11_LAUNCH",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "phases": [
+     {
+      "phase_id": "PHASE_1_WIDE",
+      "enter_at_bob": "0",
+      "leave_below_bob": "0",
+      "cap": {
+       "up_abs": "2.00",
+       "down_abs": "2.00"
+      }
+     },
+     {
+      "phase_id": "PHASE_2_MEDIUM",
+      "enter_at_bob": "400000000",
+      "leave_below_bob": "200000000",
+      "min_decisions_before": 3,
+      "cap": {
+       "up_abs": "1.20",
+       "down_abs": "1.20"
+      }
+     },
+     {
+      "phase_id": "PHASE_3_TIGHT",
+      "enter_at_bob": "1000000000",
+      "leave_below_bob": "600000000",
+      "min_decisions_before": 3,
+      "cap": {
+       "up_abs": "0.60",
+       "down_abs": "0.60"
+      }
+     }
+    ],
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": null
+  },
+  {
+   "policy_id": "CORRIDOR_WIDE",
+   "title": "Chávez corridor 0.581-1.274 USD/L",
+   "controller": {
+    "family": "P06_CORRIDOR",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "corridor": {
+     "lower_usd_per_l": "0.581",
+     "upper_usd_per_l": "1.274"
+    }
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": null
+  },
+  {
+   "policy_id": "CORRIDOR_MIDDLE",
+   "title": "Corridor 0.65-1.10 USD/L",
+   "controller": {
+    "family": "P06_CORRIDOR",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "corridor": {
+     "lower_usd_per_l": "0.65",
+     "upper_usd_per_l": "1.10"
+    }
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": null
+  },
+  {
+   "policy_id": "CORRIDOR_NARROW",
+   "title": "Corridor 0.70-0.95 USD/L",
+   "controller": {
+    "family": "P06_CORRIDOR",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "corridor": {
+     "lower_usd_per_l": "0.70",
+     "upper_usd_per_l": "0.95"
+    }
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": null
+  },
+  {
+   "policy_id": "CORRIDOR_HALF",
+   "title": "Wide corridor on half of the litres",
+   "controller": {
+    "family": "P06_CORRIDOR",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "corridor": {
+     "lower_usd_per_l": "0.581",
+     "upper_usd_per_l": "1.274"
+    }
+   },
+   "average_months": 1,
+   "coverage": 0.5,
+   "valve": null
+  },
+  {
+   "policy_id": "CORRIDOR_CAP_060",
+   "title": "Wide corridor and cap 0.60",
+   "controller": {
+    "family": "P06_CORRIDOR",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "corridor": {
+     "lower_usd_per_l": "0.581",
+     "upper_usd_per_l": "1.274"
+    },
+    "cap": {
+     "up_abs": "0.60",
+     "down_abs": "0.60"
+    }
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": null
+  },
+  {
+   "policy_id": "PASS_SAFE",
+   "title": "Pass-through with the safety valve",
+   "controller": {
+    "family": "P02_PASS_THROUGH",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": {
+    "floor_bob": 1250000000.0,
+    "surcharge_max": 1.0,
+    "notice_days": 7
+   }
+  },
+  {
+   "policy_id": "AVERAGE_4M_SAFE",
+   "title": "Four-month average with the safety valve",
+   "controller": {
+    "family": "P02_PASS_THROUGH",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 4,
+   "coverage": 1.0,
+   "valve": {
+    "floor_bob": 1250000000.0,
+    "surcharge_max": 1.0,
+    "notice_days": 7
+   }
+  },
+  {
+   "policy_id": "CAP_060_SAFE",
+   "title": "Cap 0.60 with the safety valve",
+   "controller": {
+    "family": "P04_FIXED_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "cap": {
+     "up_abs": "0.60",
+     "down_abs": "0.60"
+    },
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": {
+    "floor_bob": 1250000000.0,
+    "surcharge_max": 1.0,
+    "notice_days": 7
+   }
+  },
+  {
+   "policy_id": "CAP_100_SAFE",
+   "title": "Cap 1.00 with the safety valve",
+   "controller": {
+    "family": "P04_FIXED_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "cap": {
+     "up_abs": "1.00",
+     "down_abs": "1.00"
+    },
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": {
+    "floor_bob": 1250000000.0,
+    "surcharge_max": 1.0,
+    "notice_days": 7
+   }
+  },
+  {
+   "policy_id": "CAP_150_SAFE",
+   "title": "Cap 1.50 with the safety valve",
+   "controller": {
+    "family": "P04_FIXED_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "cap": {
+     "up_abs": "1.50",
+     "down_abs": "1.50"
+    },
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": {
+    "floor_bob": 1250000000.0,
+    "surcharge_max": 1.0,
+    "notice_days": 7
+   }
+  },
+  {
+   "policy_id": "CAP_200_SAFE",
+   "title": "Cap 2.00 with the safety valve",
+   "controller": {
+    "family": "P04_FIXED_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "cap": {
+     "up_abs": "2.00",
+     "down_abs": "2.00"
+    },
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": {
+    "floor_bob": 1250000000.0,
+    "surcharge_max": 1.0,
+    "notice_days": 7
+   }
+  },
+  {
+   "policy_id": "CORRIDOR_SAFE",
+   "title": "Wide corridor with the charge and the safety valve",
+   "controller": {
+    "family": "P06_CORRIDOR",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "corridor": {
+     "lower_usd_per_l": "0.581",
+     "upper_usd_per_l": "1.274"
+    },
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": {
+    "floor_bob": 1250000000.0,
+    "surcharge_max": 1.0,
+    "notice_days": 7
+   }
+  },
+  {
+   "policy_id": "CAP_100_SAFE_MONTHLY",
+   "title": "Cap 1.00, valve opens only on the monthly date",
+   "controller": {
+    "family": "P04_FIXED_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "cap": {
+     "up_abs": "1.00",
+     "down_abs": "1.00"
+    },
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": {
+    "floor_bob": 1250000000.0,
+    "surcharge_max": 1.0,
+    "notice_days": null
+   }
+  },
+  {
+   "policy_id": "CAP_100_SAFE_STEP2",
+   "title": "Cap 1.00, valve opens by 2.00 at most",
+   "controller": {
+    "family": "P04_FIXED_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "cap": {
+     "up_abs": "1.00",
+     "down_abs": "1.00"
+    },
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": {
+    "floor_bob": 1250000000.0,
+    "surcharge_max": 1.0,
+    "notice_days": 7,
+    "step_max": 2.0
+   }
+  },
+  {
+   "policy_id": "CAP_100_SAFE_STEP4",
+   "title": "Cap 1.00, valve opens by 4.00 at most",
+   "controller": {
+    "family": "P04_FIXED_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "cap": {
+     "up_abs": "1.00",
+     "down_abs": "1.00"
+    },
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": {
+    "floor_bob": 1250000000.0,
+    "surcharge_max": 1.0,
+    "notice_days": 7,
+    "step_max": 4.0
+   }
+  },
+  {
+   "policy_id": "CAP_100_SAFE_KEEP075",
+   "title": "Cap 1.00 with the valve, keeping 0.75 billion for bills",
+   "controller": {
+    "family": "P04_FIXED_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "cap": {
+     "up_abs": "1.00",
+     "down_abs": "1.00"
+    },
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": {
+    "floor_bob": 750000000.0,
+    "surcharge_max": 1.0,
+    "notice_days": 7
+   }
+  },
+  {
+   "policy_id": "CAP_100_SAFE_LEVY50",
+   "title": "Cap 1.00 with the valve and a charge up to 0.50",
+   "controller": {
+    "family": "P04_FIXED_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "cap": {
+     "up_abs": "1.00",
+     "down_abs": "1.00"
+    },
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.50",
+     "recovery_months": 12,
+     "refund_max": "0.50"
+    }
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": {
+    "floor_bob": 1250000000.0,
+    "surcharge_max": 1.0,
+    "notice_days": 7
+   }
+  }
+ ],
+ "comparator": "PASS",
+ "worlds": [
+  {
+   "world_id": "ORDINARY",
+   "title": "Ordinary years",
+   "condition": "BASE",
+   "overlay": "ORDINARY",
+   "role": "ORDINARY"
+  },
+  {
+   "world_id": "FAT_TAILS",
+   "title": "Sudden large moves in diesel and the dollar",
+   "condition": "FAT_TAILS",
+   "overlay": "ORDINARY",
+   "role": "MODEL"
+  },
+  {
+   "world_id": "MEAN_REVERTING",
+   "title": "Diesel returns to its past level",
+   "condition": "MEAN_REVERTING",
+   "overlay": "ORDINARY",
+   "role": "MODEL"
+  },
+  {
+   "world_id": "FX_FIXED",
+   "title": "The exchange rate stays fixed",
+   "condition": "FX_FIXED",
+   "overlay": "ORDINARY",
+   "role": "MODEL"
+  },
+  {
+   "world_id": "FX_SEVERE",
+   "title": "More frequent and longer dollar crises",
+   "condition": "FX_SEVERE",
+   "overlay": "ORDINARY",
+   "role": "MODEL"
+  },
+  {
+   "world_id": "FX_OBSERVED",
+   "title": "The exchange rate moves as the parallel rate did since 2024",
+   "condition": "OBS_REGIMES",
+   "overlay": "ORDINARY",
+   "role": "MODEL",
+   "accepted_paths": true
+  },
+  {
+   "world_id": "WAR",
+   "title": "War: diesel +30% for six months",
+   "condition": "BASE",
+   "overlay": "WAR_ONLY",
+   "role": "CRISIS"
+  },
+  {
+   "world_id": "DOLLARS",
+   "title": "Dollar shortage: reserves drain, rate +20% for good",
+   "condition": "BASE",
+   "overlay": "SHORTAGE_ONLY",
+   "role": "CRISIS"
+  },
+  {
+   "world_id": "WAR_AND_DOLLARS",
+   "title": "War and dollar shortage together",
+   "condition": "BASE",
+   "overlay": "LINKED",
+   "role": "CRISIS"
+  }
+ ],
+ "variants": [
+  {
+   "variant_id": "NO_RESPONSE",
+   "title": "Demand ignores the price",
+   "change": {
+    "elasticity": 0.0
+   }
+  },
+  {
+   "variant_id": "STRONG_RESPONSE",
+   "title": "Demand reacts strongly (0.37)",
+   "change": {
+    "elasticity": 0.37
+   }
+  },
+  {
+   "variant_id": "NEED_LOW",
+   "title": "Need 5.7M litres a day",
+   "change": {
+    "need_l_per_day": 5700000.0
+   }
+  },
+  {
+   "variant_id": "NEED_HIGH",
+   "title": "Need 7.0M litres a day",
+   "change": {
+    "need_l_per_day": 7000000.0
+   }
+  },
+  {
+   "variant_id": "CREDIT_NEARLY_FULL",
+   "title": "Supplier credit 95% used",
+   "change": {
+    "credit_used": 0.95
+   }
+  },
+  {
+   "variant_id": "KEEPS_SHIPPING",
+   "title": "Suppliers accept new orders while a bill is late",
+   "change": {
+    "halt_when_overdue": false
+   }
+  },
+  {
+   "variant_id": "STOCK_20",
+   "title": "20 days of stock instead of 10",
+   "change": {
+    "stock_days": 20
+   }
+  },
+  {
+   "variant_id": "HALF_IN_DOLLARS",
+   "title": "Half of the fund held in dollars",
+   "change": {
+    "fund_usd_share": 0.5
+   }
+  }
+ ],
+ "limits": {
+  "broken_share_max": 0.01,
+  "looser": [
+   0.05,
+   0.1
+  ],
+  "served_min": 0.99,
+  "extra_unserved_max": 0.005
+ },
+ "epsilon": {
+  "unserved_share": 0.002,
+  "big_rises": 0.1,
+  "largest_rise": 0.25,
+  "average_price": 0.1,
+  "contribution": 0.0
+ },
+ "reverse": {
+  "levels": [
+   0.0,
+   0.1,
+   0.2,
+   0.3,
+   0.4,
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.9,
+   1.0,
+   1.1,
+   1.2
+  ],
+  "fx_levels": [
+   0.0,
+   0.1,
+   0.2,
+   0.3,
+   0.4,
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.9,
+   1.0,
+   1.1,
+   1.2
+  ],
+  "months": [
+   6,
+   33
+  ],
+  "onset_month": 3
+ },
+ "story_policies": [
+  "PASS",
+  "CAP_060",
+  "CAP_100",
+  "ADAPTIVE",
+  "PASS_SAFE",
+  "CAP_100_SAFE"
+ ],
+ "story_bob": 3000000000.0,
+ "note": "Limits, tolerances, policies and amounts were fixed after trials on the TUNING stream only (experiments/s11/TUNING.md) and before any DESIGN path of this plan was run. The FX_OBSERVED paths are the accepted S08 follow-up's and were seen in the trials"
+}

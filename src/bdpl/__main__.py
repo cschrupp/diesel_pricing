@@ -243,6 +243,23 @@ def _add_measures(sub: argparse._SubParsersAction) -> None:
     one.add_argument("--out", type=Path, default=Path("experiments/runs/s10"), help="run root (never overwritten)")
 
 
+def _add_frontier(sub: argparse._SubParsersAction) -> None:
+    from bdpl.frontier.runner import DEFAULT_PLAN
+
+    fr = sub.add_parser("frontier", help="S11: pricing rules on one self-sustaining fund, its size, and when it breaks")
+    fsub = fr.add_subparsers(dest="frontier_command", required=True)
+    st = fsub.add_parser("story", help="war and dollar shortage under one rule, month by month (JSON, nothing written)")
+    st.add_argument("policy")
+    st.add_argument("--contribution", type=float, default=None, help="BOB billions")
+    st.add_argument("--plan", type=Path, default=DEFAULT_PLAN)
+    ch = fsub.add_parser("challenge", help="reviewer: make a secret seed and its public commitment (nothing stored)")
+    ch.add_argument("plan", type=Path, nargs="?", default=DEFAULT_PLAN)
+    rn = fsub.add_parser("run", help="run the full plan and record it (about 15 minutes)")
+    rn.add_argument("plan", type=Path, nargs="?", default=DEFAULT_PLAN)
+    rn.add_argument("--out", type=Path, default=Path("experiments/runs/s11"), help="run root (never overwritten)")
+    rn.add_argument("--release", type=Path, default=None, help="reviewer's release file for a CHALLENGE plan; the secret is read from stdin")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="bdpl", description=__doc__)
     sub = parser.add_subparsers(dest="command")
@@ -262,6 +279,7 @@ def main(argv: list[str] | None = None) -> int:
     _add_geo(sub)
     _add_hedge(sub)
     _add_measures(sub)
+    _add_frontier(sub)
     args = parser.parse_args(argv)
     if args.command == "reproduce":
         return _reproduce(args)
@@ -307,6 +325,10 @@ def main(argv: list[str] | None = None) -> int:
         from bdpl.measures import cli as measures_cli
 
         return measures_cli.run(args)
+    if args.command == "frontier":
+        from bdpl.frontier import cli as frontier_cli
+
+        return frontier_cli.run(args)
     print(ProjectStatus().model_dump_json(indent=2))
     return 0
 

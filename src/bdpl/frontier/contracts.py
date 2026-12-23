@@ -7,7 +7,6 @@ payment approvals; the amount is an output, and a fund that breaks must be expla
 
 from __future__ import annotations
 
-from enum import StrEnum
 from typing import Annotated, Literal
 
 from pydantic import Field, model_validator
@@ -75,6 +74,7 @@ class World(_Frozen):
     condition: Ident
     overlay: Ident = "ORDINARY"
     role: Literal["ORDINARY", "MODEL", "CRISIS"]
+    accepted_paths: bool = False  # draw the paths of the accepted S08 follow-up instead of new ones; said in the report
 
 
 class Limits(_Frozen):
@@ -124,6 +124,8 @@ class FrontierPlan(_Frozen):
     source_ref: str
     base_target_bob: Pos  # the reserve target is the larger of this and the contribution
     contributions_bob: tuple[NonNeg, ...] = Field(min_length=2)
+    contributions_side_bob: tuple[NonNeg, ...] = Field(min_length=1)  # model families, crises and variants
+    contributions_break_bob: tuple[NonNeg, ...] = Field(min_length=1)  # where a break is studied against the bottomless fund
     onset_months: tuple[Annotated[int, Field(ge=1)], ...]
     crisis_months: Annotated[int, Field(ge=1)]
     policies: tuple[Policy, ...] = Field(min_length=2)
@@ -133,6 +135,8 @@ class FrontierPlan(_Frozen):
     limits: Limits
     epsilon: Epsilon
     reverse: Reverse
+    story_policies: tuple[Ident, ...]
+    story_bob: Pos
     note: str = ""
 
     @model_validator(mode="after")
@@ -147,6 +151,8 @@ class FrontierPlan(_Frozen):
             raise ValueError("the first world, and only it, is the ordinary one")
         if list(self.contributions_bob) != sorted(set(self.contributions_bob)):
             raise ValueError("contributions must rise")
+        if not set(self.contributions_side_bob) <= set(self.contributions_bob) or not set(self.contributions_break_bob) <= set(self.contributions_side_bob):
+            raise ValueError("side and break contributions must come from the main list")
         if self.paths % self.batch or self.paths_side % self.batch or self.paths_side > self.paths:
             raise ValueError("path counts must be whole batches, and the side runs no larger than the main one")
         for v in self.variants:
@@ -165,12 +171,4 @@ class FrontierPlan(_Frozen):
         return next(p for p in self.policies if p.policy_id == policy_id)
 
 
-class Stage(StrEnum):
-    """Why a path ran out of fuel first, if it did."""
-
-    NEVER = "NEVER"
-    BEFORE_BREAK = "BEFORE_BREAK"
-    AFTER_BREAK = "AFTER_BREAK"
-
-
-__all__ = ["Epsilon", "FrontierPlan", "Limits", "Policy", "Reverse", "Setting", "Stage", "Valve", "Variant", "World"]
+__all__ = ["Epsilon", "FrontierPlan", "Limits", "Policy", "Reverse", "Setting", "Valve", "Variant", "World"]
