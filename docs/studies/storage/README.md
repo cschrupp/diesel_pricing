@@ -19,7 +19,7 @@ It has its own command so that files shared with S09 and S10 stay untouched. No 
 
 ## Answers
 
-Evidence: [`e08071e95f921d92`](evidence/e08071e95f921d92/STORAGE.md), 10,000 paths of 36 months, full pass-through unless stated.
+Evidence: [`823f0a2620fd6af2`](evidence/823f0a2620fd6af2/STORAGE.md), 10,000 paths of 36 months, full pass-through unless stated.
 
 1. **Traders.** With 30 days of stock, a trader who knew every future price would save BOB 0.12 a litre on real 2007 to 2026 prices and
    0.25 on the simulated ones. That is a ceiling. The simple rule "fill when diesel is 5% below its 12-month average" lost money against
@@ -36,6 +36,37 @@ Evidence: [`e08071e95f921d92`](evidence/e08071e95f921d92/STORAGE.md), 10,000 pat
 
 The central case fixed beforehand (one crisis every 10 years, USD 2 of harm a litre) gives 15 days if only crises count and 90 if
 the shortages of ordinary simulated years count too. No single best size follows from the data held.
+
+## Suppliers' credit limit
+
+Added on 2026-12-23 after the owner pointed to the contracts with Vitol and Trafigura. Suppliers ship on credit up to a limit, bills fall due after
+120 days, and an order that does not fit is refused. War and dollar shortage, full pass-through, litres not served:
+
+| USD 500M limit | 10 days, fixed orders | 10 days, replace what was sold | 30 days, fixed orders | 30 days, replace what was sold |
+|---|---:|---:|---:|---:|
+| Line empty in normal times | 12.5% | 12.4% | 10.9% | 10.8% |
+| Half used | 14.5% | 14.4% | 12.7% | 12.4% |
+| Full | 17.4% | 17.5% | 15.3% | 15.3% |
+| No credit, unpaid orders wait (S08) | 43.0% | 17.7% | 24.2% | 15.1% |
+
+- **With a limit, the order habit stops mattering**: the pile-up of unpaid orders cannot happen. The 43% of S08-GEO and S10 needs orders that wait without
+  limit, which the press reports contradict. For S11 a credit line with a limit is the better assumption.
+- **A full line gives no cushion.** It does no better than paying before shipping. An empty one covers about 50 days of imports.
+- **The empty line is not free.** Paying down USD 500M takes dollars from reserves of USD 776M. The model starts with the line empty and
+  does not charge for that, so the rows compare situations, not choices.
+- **Late bills are the danger.** With USD 800M owed, and suppliers that stop everything while any bill is overdue, 78% is not served, against 17% if they keep
+  shipping. This is a harsh reading of an unknown contract term.
+
+What is known, all from the press; no contract was seen:
+
+| Fact | Source |
+|---|---|
+| Revolving line of USD 500M from Trafigura. Some tenders missed because it was in use. No gasoline from Trafigura since 2022 | [El Deber, 17 November 2026](https://eldeber.com.bo/economia/credito-us-500-millones-trafigura-respalda-abastecimiento-diesel_1794944005) |
+| "At least" USD 500M | [Visión 360, 2 December 2026](https://www.vision360.bo/noticias/2026/12/02/79910-velasco-acusa-al-gobierno-de-estar-amarrado-a-trafigura-ejecutivo-responde-que-debe-pagar-deudas-para-diversificar-proveedores) |
+| Just over USD 500M owed to Vitol and Trafigura in June, paid at 120 days | [eju.tv, June 2026](https://eju.tv/2026/06/vitol-y-trafigura-entregan-combustibles-a-credito-a-bolivia-la-deuda-llega-a-mas-de-us-500-millones/) |
+| Close to USD 800M owed to both in August, according to YPFB's president | [El Post, 31 August 2026](https://elpost.com.bo/2026/08/31/las-deudas-de-ypfb-alcanzan-a-toda-la-cadena-de-combustibles/) |
+
+No limit for Vitol was found. The interest or premium on this credit is not modelled.
 
 ## Pass rule fixed before the full run
 
@@ -70,7 +101,7 @@ From today's 5 days, a 30-day reserve needs USD 232M of fuel and about USD 45M o
 - A separate stock account pays for extra fuel. The dollars come from the same reserves and daily limit as all other fuel; S10 took them from outside.
 - A reserve of K days needs tanks for K + 5 days, because cargoes come every five days.
 - `storage/planner.py` finds the best possible trades by dynamic programming. It is checked against brute force.
-- `tests/qualification/storage_oracle.py` settles one path in plain Python without the package, for five rule and size combinations.
+- `tests/qualification/storage_oracle.py` settles one path in plain Python without the package, for five rule and size combinations and twelve credit cases.
 - Crises start in month 3, 9, 15 or 21, a quarter of the paths each.
 
 ## Limits
@@ -81,11 +112,12 @@ From today's 5 days, a 30-day reserve needs USD 232M of fuel and about USD 45M o
 - The harm of a litre not served and how often crises come are stated, not estimated.
 - The planner knows prices and dollar limits but not the importer's boliviano problems, so it is a ceiling for trading, not for supply.
 - The link from reserves to dollars for fuel is assumed, as in S08-GEO.
+- An earlier full run, `e08071e95f921d92` (in the branch history), had no credit part. All its other results are identical here.
 - Trial runs of 2,500 paths were seen before the plan was fixed. The 90-day size and the exclusion of price gains from the size choice were
   added after them, before the full run. Refill thresholds and pass rules did not change. The trial runs are not kept.
 
 ## Questions for reviewers
 
-1. Does the importer cancel or shrink orders it cannot pay for? This changes results more than any tank size.
+1. What are the credit limits of Vitol and Trafigura, how much is in use for diesel, and what happens when a bill is late?
 2. How much of the listed capacity is usable, and are the new Senkata tanks in service?
 3. What harm does a missing litre do, for example at harvest?

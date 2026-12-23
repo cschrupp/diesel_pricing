@@ -1,4 +1,4 @@
-# Storage and refill timing, run e08071e95f921d92
+# Storage and refill timing, run 823f0a2620fd6af2
 
 Status: **PASS**. 10,000 paths, 36 months, pump price rule PASS_THROUGH. Shares are conditional on the assumed model and event. They are **not probabilities for Bolivia**.
 
@@ -122,6 +122,53 @@ War and dollar shortage from month 3, stock in place from the first day. PLAN is
 | ADAPTIVE | PLAN | 66.4% | 46.1% |
 | ADAPTIVE | STEADY | 55.6% | 33.7% |
 
+## Suppliers' credit limit
+
+Litres not served. Bills fall due after 120 days. PREPAID is the S08 assumption: no cargo leaves before it is paid. Line used is the debt carried in normal times. Halt: suppliers ship nothing while a bill is overdue.
+
+| Scenario | Stock, days | Limit, USD M | Line used | Fixed orders, halt | Fixed orders, no halt | Replace what was sold, halt | Replace, no halt |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ORDINARY | 10 | PREPAID | | 10.4% | 10.4% | 8.4% | 8.4% |
+| ORDINARY | 10 | 300 | 0% | 7.1% | 7.1% | 7.1% | 7.1% |
+| ORDINARY | 10 | 300 | 50% | 7.7% | 7.7% | 7.7% | 7.7% |
+| ORDINARY | 10 | 300 | 100% | 8.7% | 8.6% | 8.6% | 8.5% |
+| ORDINARY | 10 | 500 | 0% | 6.4% | 6.4% | 6.4% | 6.4% |
+| ORDINARY | 10 | 500 | 50% | 7.5% | 7.3% | 7.5% | 7.3% |
+| ORDINARY | 10 | 500 | 100% | 9.4% | 8.6% | 9.6% | 8.5% |
+| ORDINARY | 10 | 800 | 0% | 5.8% | 5.6% | 5.8% | 5.5% |
+| ORDINARY | 10 | 800 | 50% | 7.9% | 6.7% | 7.9% | 6.7% |
+| ORDINARY | 10 | 800 | 100% | 20.8% | 8.5% | 21.7% | 8.5% |
+| ORDINARY | 30 | PREPAID | | 7.9% | 7.9% | 7.3% | 7.3% |
+| ORDINARY | 30 | 300 | 0% | 6.2% | 6.2% | 6.2% | 6.2% |
+| ORDINARY | 30 | 300 | 50% | 6.8% | 6.8% | 6.7% | 6.7% |
+| ORDINARY | 30 | 300 | 100% | 7.4% | 7.4% | 7.4% | 7.4% |
+| ORDINARY | 30 | 500 | 0% | 5.7% | 5.6% | 5.7% | 5.6% |
+| ORDINARY | 30 | 500 | 50% | 6.5% | 6.4% | 6.4% | 6.4% |
+| ORDINARY | 30 | 500 | 100% | 8.1% | 7.4% | 8.3% | 7.4% |
+| ORDINARY | 30 | 800 | 0% | 5.0% | 4.9% | 5.0% | 4.9% |
+| ORDINARY | 30 | 800 | 50% | 6.6% | 5.9% | 6.6% | 5.9% |
+| ORDINARY | 30 | 800 | 100% | 18.7% | 7.4% | 19.6% | 7.3% |
+| LINKED | 10 | PREPAID | | 43.0% | 43.0% | 17.7% | 17.7% |
+| LINKED | 10 | 300 | 0% | 13.8% | 13.8% | 13.8% | 13.7% |
+| LINKED | 10 | 300 | 50% | 15.1% | 15.1% | 15.0% | 14.9% |
+| LINKED | 10 | 300 | 100% | 17.0% | 16.8% | 16.9% | 16.7% |
+| LINKED | 10 | 500 | 0% | 12.5% | 12.4% | 12.4% | 12.3% |
+| LINKED | 10 | 500 | 50% | 14.5% | 14.2% | 14.4% | 14.1% |
+| LINKED | 10 | 500 | 100% | 17.4% | 16.8% | 17.5% | 16.7% |
+| LINKED | 10 | 800 | 0% | 11.2% | 10.6% | 11.1% | 10.5% |
+| LINKED | 10 | 800 | 50% | 16.9% | 13.1% | 16.7% | 13.0% |
+| LINKED | 10 | 800 | 100% | 78.3% | 16.7% | 78.3% | 16.6% |
+| LINKED | 30 | PREPAID | | 24.2% | 24.2% | 15.1% | 15.1% |
+| LINKED | 30 | 300 | 0% | 12.2% | 12.2% | 12.0% | 12.0% |
+| LINKED | 30 | 300 | 50% | 13.3% | 13.3% | 13.0% | 13.0% |
+| LINKED | 30 | 300 | 100% | 14.8% | 14.7% | 14.7% | 14.7% |
+| LINKED | 30 | 500 | 0% | 10.9% | 10.9% | 10.8% | 10.7% |
+| LINKED | 30 | 500 | 50% | 12.7% | 12.6% | 12.4% | 12.3% |
+| LINKED | 30 | 500 | 100% | 15.3% | 14.7% | 15.3% | 14.7% |
+| LINKED | 30 | 800 | 0% | 9.7% | 9.3% | 9.7% | 9.3% |
+| LINKED | 30 | 800 | 50% | 14.0% | 11.5% | 13.6% | 11.3% |
+| LINKED | 30 | 800 | 100% | 74.8% | 14.7% | 74.3% | 14.5% |
+
 ## One assumption changed
 
 Litres not served, tanks kept full.
@@ -150,3 +197,4 @@ Litres not served, tanks kept full.
 - PASS S08_GEO_AND_S10_HEADLINES_REPRODUCED: {10: 0.4305, 30: 0.242}
 - PASS NO_RULE_BEATS_PERFECT_FORESIGHT: 72 results
 - PASS NO_STOCK_NO_COST: the smallest size buys nothing extra
+- PASS DEBT_NEVER_ABOVE_THE_LIMIT: 144 credit cases
