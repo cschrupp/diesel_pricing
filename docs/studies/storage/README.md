@@ -65,6 +65,12 @@ What is known, all from the press; no contract was seen:
 | "At least" USD 500M | [Visión 360, 2 December 2026](https://www.vision360.bo/noticias/2026/12/02/79910-velasco-acusa-al-gobierno-de-estar-amarrado-a-trafigura-ejecutivo-responde-que-debe-pagar-deudas-para-diversificar-proveedores) |
 | Just over USD 500M owed to Vitol and Trafigura in June, paid at 120 days | [eju.tv, June 2026](https://eju.tv/2026/06/vitol-y-trafigura-entregan-combustibles-a-credito-a-bolivia-la-deuda-llega-a-mas-de-us-500-millones/) |
 | Close to USD 800M owed to both in August, according to YPFB's president | [El Post, 31 August 2026](https://elpost.com.bo/2026/08/31/las-deudas-de-ypfb-alcanzan-a-toda-la-cadena-de-combustibles/) |
+| Up to USD 1,056M owed in August according to the hydrocarbons minister: Vitol 583 (462 from 2025), Trafigura 473 (289 from 2025) | [Nueva Presencia, 28 August 2026](https://nuevapresencia.com/ypfb-acumula-deuda-de-us-1-056-millones-con-vitol-y-trafigura/) |
+
+The debt figures cover gasoline, diesel and crude, and differ between sources. They are amounts owed, not limits. The diesel share is not known yet.
+USD 751M dates from 2025, more than 120 days before August. If that debt was already late, suppliers kept shipping anyway, which would favour the "no halt" columns
+of the evidence. That is an inference. In those columns a full line leaves about 17% unserved at every limit tested (300 to 800), so that result does
+not wait for the exact figure.
 
 No limit for Vitol was found. The interest or premium on this credit is not modelled.
 
