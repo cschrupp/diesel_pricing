@@ -1,0 +1,590 @@
+{
+ "schema_version": 1,
+ "plan_id": "S11_PLANNING",
+ "title": "S11 follow-up: planning ahead, a recession and the borders",
+ "base_plan": "experiments/s11/frontier.json",
+ "seeds": {
+  "root": 20261224
+ },
+ "namespace": "DESIGN",
+ "paths": 5000,
+ "setting": {
+  "need_l_per_day": 6500000.0,
+  "home_l_per_day": 500000.0,
+  "elasticity": 0.1,
+  "credit_limit_usd": 500000000.0,
+  "credit_used": 0.43,
+  "stock_days": 10
+ },
+ "contributions_bob": [
+  500000000.0,
+  1000000000.0,
+  1500000000.0,
+  2000000000.0,
+  3000000000.0,
+  4000000000.0,
+  6000000000.0
+ ],
+ "policies": [
+  {
+   "policy_id": "PASS",
+   "title": "Full monthly pass-through, no charge",
+   "controller": {
+    "family": "P02_PASS_THROUGH",
+    "adopted_at": "2026-11-20T15:00:00Z"
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": null
+  },
+  {
+   "policy_id": "CAP_060",
+   "title": "Cap 0.60 a month, with the charge",
+   "controller": {
+    "family": "P04_FIXED_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "cap": {
+     "up_abs": "0.60",
+     "down_abs": "0.60"
+    },
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": null
+  },
+  {
+   "policy_id": "CAP_100",
+   "title": "Cap 1.00 a month, with the charge",
+   "controller": {
+    "family": "P04_FIXED_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "cap": {
+     "up_abs": "1.00",
+     "down_abs": "1.00"
+    },
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": null
+  },
+  {
+   "policy_id": "PASS_SAFE",
+   "title": "Pass-through with the safety valve",
+   "controller": {
+    "family": "P02_PASS_THROUGH",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": {
+    "floor_bob": 1250000000.0,
+    "surcharge_max": 1.0,
+    "notice_days": 7
+   }
+  },
+  {
+   "policy_id": "CAP_060_SAFE",
+   "title": "Cap 0.60 with the safety valve",
+   "controller": {
+    "family": "P04_FIXED_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "cap": {
+     "up_abs": "0.60",
+     "down_abs": "0.60"
+    },
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": {
+    "floor_bob": 1250000000.0,
+    "surcharge_max": 1.0,
+    "notice_days": 7
+   }
+  },
+  {
+   "policy_id": "CAP_100_SAFE",
+   "title": "Cap 1.00 with the safety valve",
+   "controller": {
+    "family": "P04_FIXED_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "cap": {
+     "up_abs": "1.00",
+     "down_abs": "1.00"
+    },
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": {
+    "floor_bob": 1250000000.0,
+    "surcharge_max": 1.0,
+    "notice_days": 7
+   }
+  },
+  {
+   "policy_id": "CAP_150_SAFE",
+   "title": "Cap 1.50 with the safety valve",
+   "controller": {
+    "family": "P04_FIXED_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "cap": {
+     "up_abs": "1.50",
+     "down_abs": "1.50"
+    },
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": {
+    "floor_bob": 1250000000.0,
+    "surcharge_max": 1.0,
+    "notice_days": 7
+   }
+  },
+  {
+   "policy_id": "AVERAGE_4M_SAFE",
+   "title": "Four-month average with the safety valve",
+   "controller": {
+    "family": "P02_PASS_THROUGH",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 4,
+   "coverage": 1.0,
+   "valve": {
+    "floor_bob": 1250000000.0,
+    "surcharge_max": 1.0,
+    "notice_days": 7
+   }
+  },
+  {
+   "policy_id": "CORRIDOR_SAFE",
+   "title": "Wide corridor with the charge and the safety valve",
+   "controller": {
+    "family": "P06_CORRIDOR",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "corridor": {
+     "lower_usd_per_l": "0.581",
+     "upper_usd_per_l": "1.274"
+    },
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": {
+    "floor_bob": 1250000000.0,
+    "surcharge_max": 1.0,
+    "notice_days": 7
+   }
+  },
+  {
+   "policy_id": "CAP_030_SAFE",
+   "title": "Cap 0.30 with the safety valve",
+   "controller": {
+    "family": "P04_FIXED_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "cap": {
+     "up_abs": "0.30",
+     "down_abs": "0.30"
+    },
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": {
+    "floor_bob": 1250000000.0,
+    "surcharge_max": 1.0,
+    "notice_days": 7
+   }
+  },
+  {
+   "policy_id": "CAP_060_DOWN_100_SAFE",
+   "title": "Cap 0.60 up and 1.00 down, with the safety valve",
+   "controller": {
+    "family": "P04_FIXED_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "cap": {
+     "up_abs": "0.60",
+     "down_abs": "1.00"
+    },
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 1,
+   "coverage": 1.0,
+   "valve": {
+    "floor_bob": 1250000000.0,
+    "surcharge_max": 1.0,
+    "notice_days": 7
+   }
+  },
+  {
+   "policy_id": "AVERAGE_6M_SAFE",
+   "title": "Six-month average with the safety valve",
+   "controller": {
+    "family": "P02_PASS_THROUGH",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 6,
+   "coverage": 1.0,
+   "valve": {
+    "floor_bob": 1250000000.0,
+    "surcharge_max": 1.0,
+    "notice_days": 7
+   }
+  },
+  {
+   "policy_id": "AVERAGE_12M_SAFE",
+   "title": "Twelve-month average with the safety valve",
+   "controller": {
+    "family": "P02_PASS_THROUGH",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 12,
+   "coverage": 1.0,
+   "valve": {
+    "floor_bob": 1250000000.0,
+    "surcharge_max": 1.0,
+    "notice_days": 7
+   }
+  },
+  {
+   "policy_id": "AVERAGE_6M_CAP_060_SAFE",
+   "title": "Six-month average, cap 0.60, with the safety valve",
+   "controller": {
+    "family": "P04_FIXED_CAP",
+    "adopted_at": "2026-11-20T15:00:00Z",
+    "cap": {
+     "up_abs": "0.60",
+     "down_abs": "0.60"
+    },
+    "reserve": {
+     "target_bob": "1500000000",
+     "levy_min": "0.10",
+     "levy_max": "0.25",
+     "recovery_months": 12,
+     "refund_max": "0.25"
+    }
+   },
+   "average_months": 6,
+   "coverage": 1.0,
+   "valve": {
+    "floor_bob": 1250000000.0,
+    "surcharge_max": 1.0,
+    "notice_days": 7
+   }
+  }
+ ],
+ "suggested": "CAP_100_SAFE",
+ "suggested_bob": 3000000000.0,
+ "cases": [
+  {
+   "case_id": "ORDINARY",
+   "title": "Ordinary years"
+  },
+  {
+   "case_id": "FAT_TAILS",
+   "title": "Sudden large moves in diesel and the dollar",
+   "condition": "FAT_TAILS"
+  },
+  {
+   "case_id": "WAR",
+   "title": "War: diesel +30% for six months",
+   "overlay": "WAR_ONLY"
+  },
+  {
+   "case_id": "DOLLARS",
+   "title": "Dollar shortage",
+   "overlay": "SHORTAGE_ONLY"
+  },
+  {
+   "case_id": "BOTH",
+   "title": "War and dollar shortage together",
+   "overlay": "LINKED"
+  },
+  {
+   "case_id": "RECESSION_5",
+   "title": "Recession: 5% less diesel needed for a year",
+   "contraction": {
+    "drop": 0.05,
+    "months": 12,
+    "recovery_months": 6
+   }
+  },
+  {
+   "case_id": "RECESSION_10",
+   "title": "Recession: 10% less for a year",
+   "contraction": {
+    "drop": 0.1,
+    "months": 12,
+    "recovery_months": 6
+   }
+  },
+  {
+   "case_id": "RECESSION_20_LONG",
+   "title": "Deep recession: 20% less for two years",
+   "contraction": {
+    "drop": 0.2,
+    "months": 24,
+    "recovery_months": 6
+   }
+  },
+  {
+   "case_id": "BORDER_GRADUAL",
+   "title": "Border: 4% of the need leaves for every 10 points of gap",
+   "border": {
+    "neighbour_usd_per_l": 1.56,
+    "follows": 1.0,
+    "threshold": 0.0,
+    "slope": 0.4,
+    "most": 0.3
+   }
+  },
+  {
+   "case_id": "BORDER_10",
+   "title": "Border: starts at a 10% gap, 30% of the need leaves at 30%",
+   "border": {
+    "neighbour_usd_per_l": 1.56,
+    "follows": 1.0,
+    "threshold": 0.1,
+    "slope": 1.5,
+    "most": 0.3
+   }
+  },
+  {
+   "case_id": "BORDER_20",
+   "title": "Border: starts at a 20% gap, 30% leaves at 40%",
+   "border": {
+    "neighbour_usd_per_l": 1.56,
+    "follows": 1.0,
+    "threshold": 0.2,
+    "slope": 1.5,
+    "most": 0.3
+   }
+  },
+  {
+   "case_id": "BORDER_30",
+   "title": "Border: starts at a 30% gap, 30% leaves at 50%",
+   "border": {
+    "neighbour_usd_per_l": 1.56,
+    "follows": 1.0,
+    "threshold": 0.3,
+    "slope": 1.5,
+    "most": 0.3
+   }
+  },
+  {
+   "case_id": "BORDER_PERU",
+   "title": "Border: the neighbour is Peru, much dearer; gradual",
+   "border": {
+    "neighbour_usd_per_l": 1.95,
+    "follows": 1.0,
+    "threshold": 0.0,
+    "slope": 0.4,
+    "most": 0.3
+   }
+  },
+  {
+   "case_id": "BORDER_NEIGHBOURS_HOLD",
+   "title": "Border: starts at 10%, neighbours keep their price fixed in dollars",
+   "border": {
+    "neighbour_usd_per_l": 1.56,
+    "follows": 0.0,
+    "threshold": 0.1,
+    "slope": 1.5,
+    "most": 0.3
+   }
+  },
+  {
+   "case_id": "DOLLARS_RECESSION_10",
+   "title": "Dollar shortage and recession of 10%",
+   "overlay": "SHORTAGE_ONLY",
+   "contraction": {
+    "drop": 0.1,
+    "months": 12,
+    "recovery_months": 6
+   }
+  },
+  {
+   "case_id": "BOTH_BORDER_GRADUAL",
+   "title": "War, dollar shortage and gradual border",
+   "overlay": "LINKED",
+   "border": {
+    "neighbour_usd_per_l": 1.56,
+    "follows": 1.0,
+    "threshold": 0.0,
+    "slope": 0.4,
+    "most": 0.3
+   }
+  },
+  {
+   "case_id": "BOTH_BORDER_10",
+   "title": "War, dollar shortage and border from a 10% gap",
+   "overlay": "LINKED",
+   "border": {
+    "neighbour_usd_per_l": 1.56,
+    "follows": 1.0,
+    "threshold": 0.1,
+    "slope": 1.5,
+    "most": 0.3
+   }
+  },
+  {
+   "case_id": "BOTH_BORDER_20",
+   "title": "War, dollar shortage and border from a 20% gap",
+   "overlay": "LINKED",
+   "border": {
+    "neighbour_usd_per_l": 1.56,
+    "follows": 1.0,
+    "threshold": 0.2,
+    "slope": 1.5,
+    "most": 0.3
+   }
+  },
+  {
+   "case_id": "EVERYTHING",
+   "title": "War, dollar shortage, recession of 10% and border from a 10% gap",
+   "overlay": "LINKED",
+   "contraction": {
+    "drop": 0.1,
+    "months": 12,
+    "recovery_months": 6
+   },
+   "border": {
+    "neighbour_usd_per_l": 1.56,
+    "follows": 1.0,
+    "threshold": 0.1,
+    "slope": 1.5,
+    "most": 0.3
+   }
+  }
+ ],
+ "horizons": [
+  3,
+  6,
+  12
+ ],
+ "main_horizon": 6,
+ "limits": {
+  "broken_share_max": 0.01,
+  "looser": [
+   0.05,
+   0.1
+  ],
+  "served_min": 0.99,
+  "extra_unserved_max": 0.005
+ },
+ "rank": {
+  "unserved_share": 0.002,
+  "range_80": 0.04,
+  "average_price": 0.25,
+  "big_rises": 0.1
+ },
+ "orders": {
+  "PLANNING_FIRST": [
+   "SHORTAGES",
+   "PLANNING",
+   "PRICE",
+   "JUMPS"
+  ],
+  "JUMPS_FIRST": [
+   "SHORTAGES",
+   "JUMPS",
+   "PLANNING",
+   "PRICE"
+  ],
+  "PRICE_FIRST": [
+   "SHORTAGES",
+   "PRICE",
+   "PLANNING",
+   "JUMPS"
+  ]
+ },
+ "unseen_border": "BORDER_GRADUAL",
+ "evidence_class": "ASSUMPTION",
+ "sources": {
+  "setting": "As in S11. The owner called need, price response and credit reasonable on 2026-12-23",
+  "neighbours": "Mean of Argentina 1.55-1.59, Brazil 1.24-1.35, Chile 1.51-1.52, Paraguay 1.44-1.51 and Peru 1.94-1.99 USD/L, press, November 2026 (eldiario.net and abyayala.tv.bo, 24 Nov 2026): 1.56. Peru alone 1.95",
+  "border_slope": "S. M. Medinaceli, Removing Fuel Subsidies (2026), as reported by eldeber.com.bo on 21 Sep 2026: diesel sales grew 2.6% for each USD 0.10 of gap with Peru. USD 0.10 is 6.4% of 1.56, so 0.4 for each unit of gap. UDAPE (2025) also finds that diesel demand follows the relative price across the border",
+  "border_most": "ANH director: about 30% of subsidized fuel, 'not official data' (correodelsur.com, 19 Nov 2025). The hydrocarbons minister later said just under half (eju.tv, 6 Jan 2026)",
+  "border_threshold": "Unknown. Tested at 0, 10, 20 and 30%",
+  "contraction": "IMF: GDP -3.0% in 2026 and -1.5% in 2027 (correodelsur.com, 14 Oct 2026). UDAPE (2025, table 1): diesel moves 1.56% for each 1% of GDP per person. That gives about 5%; 10 and 20% are harder cases"
+ }
+}
