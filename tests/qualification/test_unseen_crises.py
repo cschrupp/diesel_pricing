@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pytest
 
+from bdpl.planning import experiment
 from bdpl.planning.runner import DEFAULT_PLAN, bench, identity, load_plan
 from bdpl.planning.unseen import read_form, run_unseen
 
@@ -40,7 +41,15 @@ def test_the_stricter_reading_changes_one_line():
     assert made.not_replaced().__code__.co_filename == "not_replaced"
 
 
-def test_one_crisis_repeats(got, tmp_path):
+@pytest.fixture
+def own_paths():
+    """The simulator keeps its paths for the whole process, whatever the plan. Other tests use smaller plans."""
+    experiment._paths.cache_clear()
+    yield
+    experiment._paths.cache_clear()
+
+
+def test_one_crisis_repeats(got, tmp_path, own_paths):
     """The locked command alone, without the measures added for the explanation."""
     name = "H08 Sri Lanka FX crisis"
     head, *lines = FORM.read_text().splitlines()
