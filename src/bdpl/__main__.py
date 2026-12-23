@@ -1,4 +1,4 @@
-"""BDPL command line: ``status`` (default), ``reproduce`` (S00), ``data`` (S01), ``price`` (S02), ``ledger`` (S03), ``supply`` (S04), ``replay`` (S05), ``control`` (S06), ``forecast`` (S07), ``risk`` (S08) and ``geo`` (S08-GEO)."""
+"""BDPL command line: ``status`` (default), ``reproduce`` (S00), ``data`` (S01), ``price`` (S02), ``ledger`` (S03), ``supply`` (S04), ``replay`` (S05), ``control`` (S06), ``forecast`` (S07), ``risk`` (S08), ``geo`` (S08-GEO) and ``hedge`` (S09)."""
 
 from __future__ import annotations
 
@@ -213,6 +213,24 @@ def _add_geo(sub: argparse._SubParsersAction) -> None:
     rn.add_argument("--out", type=Path, default=Path("experiments/runs/s08_geo"), help="run root (never overwritten)")
 
 
+def _add_hedge(sub: argparse._SubParsersAction) -> None:
+    from bdpl.hedge.runner import DEFAULT_PLAN
+
+    he = sub.add_parser("hedge", help="S09: hedge account, dollar reserve and the equal-money comparison (no trading)")
+    hsub = he.add_subparsers(dest="hedge_command", required=True)
+    one = hsub.add_parser("tape", help="settle one hedge account tape exactly (JSON on stdout, nothing written)")
+    one.add_argument("file", type=Path)
+    one.add_argument("--full", action="store_true", help="print the journal too")
+    pa = hsub.add_parser("path", help="one stress tape or path number, month by month, settled by the exact engines")
+    pa.add_argument("name")
+    pa.add_argument("--arm", required=True)
+    pa.add_argument("--programme", required=True)
+    pa.add_argument("--plan", type=Path, default=DEFAULT_PLAN)
+    rn = hsub.add_parser("run", help="run the full plan and record it (several minutes)")
+    rn.add_argument("plan", type=Path, nargs="?", default=DEFAULT_PLAN)
+    rn.add_argument("--out", type=Path, default=Path("experiments/runs/s09"), help="run root (never overwritten)")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="bdpl", description=__doc__)
     sub = parser.add_subparsers(dest="command")
@@ -230,6 +248,7 @@ def main(argv: list[str] | None = None) -> int:
     _add_forecast(sub)
     _add_risk(sub)
     _add_geo(sub)
+    _add_hedge(sub)
     args = parser.parse_args(argv)
     if args.command == "reproduce":
         return _reproduce(args)
@@ -267,6 +286,10 @@ def main(argv: list[str] | None = None) -> int:
         from bdpl.geo import cli as geo_cli
 
         return geo_cli.run(args)
+    if args.command == "hedge":
+        from bdpl.hedge import cli as hedge_cli
+
+        return hedge_cli.run(args)
     print(ProjectStatus().model_dump_json(indent=2))
     return 0
 

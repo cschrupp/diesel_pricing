@@ -1,0 +1,38 @@
+name: S09 hedge and reserve
+on:
+  push:
+    branches: [main, claude/project-thread-96blrh]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  hedge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned uv and Python
+        run: |
+          python3 -m pip install --user uv==0.13.13
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Locked environment, S09 tests and evidence run
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv python install "$(cat .python-version)"
+          uv sync --locked
+          uv run --locked python -m bdpl hedge run --out s09-output
+          # The same plan, history and code must give the committed evidence, field by field.
+          BDPL_S09_RUN=s09-output uv run --locked pytest -q tests/qualification/test_s09_hedge.py
+          for d in docs/slices/S09/evidence/*/; do (cd "$d" && sha256sum -c SHA256SUMS); done
+      - name: Upload hedge run
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: s09
+          path: s09-output/
+          if-no-files-found: warn

@@ -1,0 +1,62 @@
+{
+ "tape_id": "E50_CALL",
+ "title": "Ten calls: premium first, payout ten days after expiry",
+ "start": "2027-01-01",
+ "end": "2027-06-30",
+ "margin": {
+  "initial_rate": "0.10"
+ },
+ "payout_lag_days": 10,
+ "events": [
+  {
+   "event_id": "E00",
+   "type": "FUND",
+   "on": "2027-01-01",
+   "usd": "500000",
+   "source": "FISCAL_USD",
+   "authorization": "hand fixture"
+  },
+  {
+   "event_id": "E01",
+   "type": "EXPOSURE",
+   "on": "2027-01-01",
+   "month": "2027-03-01",
+   "litres": "3000000",
+   "document": "hand fixture"
+  },
+  {
+   "event_id": "E02",
+   "type": "OPEN",
+   "on": "2027-01-01",
+   "trade_id": "C1",
+   "instrument": "CALL",
+   "contracts": 10,
+   "covers": "2027-03-01",
+   "forward": "1.00",
+   "counterparty": "seller (hypothetical)",
+   "call_strike": "1.05",
+   "premium_usd_per_l": "0.06",
+   "fee_usd": "200"
+  },
+  {
+   "event_id": "E03",
+   "type": "MARK",
+   "on": "2027-02-01",
+   "benchmark": "1.10",
+   "values": [
+    {
+     "trade_id": "C1",
+     "forward": "1.12",
+     "call": "0.09"
+    }
+   ]
+  },
+  {
+   "event_id": "E04",
+   "type": "MARK",
+   "on": "2027-03-01",
+   "benchmark": "1.30",
+   "values": []
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "tape_id": "E50_ROLL",
+ "title": "Futures rolled from March to April",
+ "start": "2027-01-01",
+ "end": "2027-06-30",
+ "margin": {
+  "initial_rate": "0.10"
+ },
+ "payout_lag_days": 10,
+ "events": [
+  {
+   "event_id": "E00",
+   "type": "FUND",
+   "on": "2027-01-01",
+   "usd": "900000",
+   "source": "FISCAL_USD",
+   "authorization": "hand fixture"
+  },
+  {
+   "event_id": "E01",
+   "type": "EXPOSURE",
+   "on": "2027-01-01",
+   "month": "2027-03-01",
+   "litres": "3000000",
+   "document": "hand fixture"
+  },
+  {
+   "event_id": "E02",
+   "type": "EXPOSURE",
+   "on": "2027-01-01",
+   "month": "2027-04-01",
+   "litres": "3000000",
+   "document": "hand fixture"
+  },
+  {
+   "event_id": "E03",
+   "type": "OPEN",
+   "on": "2027-01-01",
+   "trade_id": "F1",
+   "instrument": "FUTURES",
+   "contracts": 10,
+   "covers": "2027-03-01",
+   "forward": "1.00",
+   "counterparty": "exchange (hypothetical)",
+   "fee_usd": "200"
+  },
+  {
+   "event_id": "E04",
+   "type": "MARK",
+   "on": "2027-02-01",
+   "benchmark": "1.05",
+   "values": [
+    {
+     "trade_id": "F1",
+     "forward": "1.08"
+    }
+   ]
+  },
+  {
+   "event_id": "E05",
+   "type": "CLOSE",
+   "on": "2027-02-01",
+   "trade_id": "F1",
+   "fee_usd": "200"
+  },
+  {
+   "event_id": "E06",
+   "type": "OPEN",
+   "on": "2027-02-01",
+   "trade_id": "F2",
+   "instrument": "FUTURES",
+   "contracts": 10,
+   "covers": "2027-04-01",
+   "forward": "1.11",
+   "counterparty": "exchange (hypothetical)",
+   "fee_usd": "200"
+  },
+  {
+   "event_id": "E07",
+   "type": "MARK",
+   "on": "2027-03-01",
+   "benchmark": "1.10",
+   "values": [
+    {
+     "trade_id": "F2",
+     "forward": "1.12"
+    }
+   ]
+  },
+  {
+   "event_id": "E08",
+   "type": "MARK",
+   "on": "2027-04-01",
+   "benchmark": "1.20",
+   "values": []
+  }
+ ]
+}
