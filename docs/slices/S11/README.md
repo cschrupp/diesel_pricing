@@ -1,6 +1,6 @@
 # S11 — Pricing rules on one self-sustaining fund
 
-Status: **candidate, awaiting merge** (started by the owner on 2026-12-23). Contract in [R2 SLICES.md §S11](../../design/R2/SLICES.md);
+Status: **accepted with residuals**, see [ACCEPTANCE.md](ACCEPTANCE.md) (started by the owner on 2026-12-23). Contract in [R2 SLICES.md §S11](../../design/R2/SLICES.md);
 evaluations E61 to E65 and CHV-08 in the [consolidated matrix](../../design/R2-A1/EVALUATION_MATRIX.csv).
 
 Story: a decision maker wants a rule for the pump price that works with **one fund and one starting contribution**: no later treasury
