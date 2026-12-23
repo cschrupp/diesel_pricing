@@ -27,7 +27,7 @@ jobs:
           uv sync --locked
           uv run --locked python -m bdpl.planning run --out planning-output
           # The same plan, history and code must give the committed evidence, field by field.
-          BDPL_PLANNING_RUN=planning-output uv run --locked pytest -q tests/qualification/test_planning.py
+          BDPL_PLANNING_RUN=planning-output uv run --locked pytest -q tests/qualification/test_planning.py tests/qualification/test_unseen_crises.py
           for d in docs/studies/planning/evidence/*/; do (cd "$d" && sha256sum -c SHA256SUMS); done
       - name: Upload planning run
         if: always()

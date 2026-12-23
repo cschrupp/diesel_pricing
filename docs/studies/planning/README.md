@@ -79,7 +79,7 @@ rise (median 3.98 against 3.20). The gap is one or two points on each side, so t
 The [form](../../../experiments/planning/crisis_form/) lists all 14 types of crisis, the columns to fill, the sizes already tested and the past crises already used. The rules, amounts and limits are
 locked by commit `a43e5ab`. Every crisis in the form is run with every rule and amount, and all results are reported. The rules are not changed to pass them.
 
-The owner has seen these results, so the test is independent of the author of the rules but not blind. A second reviewer would make it stronger.
+The test was run on 2026-12-23: [results](../unseen-crises/README.md). The owner has seen these results, so the test is independent of the author of the rules but not blind. A second reviewer would make it stronger.
 
 ## Limits and next steps
 
