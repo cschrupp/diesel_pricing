@@ -240,13 +240,24 @@
    "LINKED"
   ],
   "physical_rules": [
-   "PASS_THROUGH",
-   "CAP_060"
+   "PASS_THROUGH"
   ],
   "physical_families": [
    "GS03",
    "GS04",
    "GS08"
+  ],
+  "physical_start_shifts_days": [
+   0,
+   5,
+   10,
+   15,
+   20,
+   25,
+   30,
+   35,
+   40,
+   45
   ],
   "evidence_class": "SYNTHETIC",
   "source_ref": "Invented offers. Weighted by the S08-GEO shares they give the reported premium and freight. No contract, tender or capacity record is held"

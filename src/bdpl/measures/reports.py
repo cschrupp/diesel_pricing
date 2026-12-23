@@ -98,11 +98,12 @@ def markdown(rep: dict[str, Any]) -> str:
         cell = {(r["option_id"], r["overlay_id"]): r for r in p["on_paths"] if r["rule"] == rule}
         out += _table(["Option", *plan["purchasing"]["overlays"]],
                       [[titles[o], *(f"{_pct(cell[(o, v)]['mean_unserved_share'], 1)} ({_pct(cell[(o, v)]['fund_missed_payment']['share'])})" for v in plan["purchasing"]["overlays"])] for o in titles])
-    out += ["**Lost suppliers and closed routes, middle and worst cases, with pass-through.** Million litres not served in 25 months.", ""]
+    out += [f"**Lost suppliers and closed routes, middle and worst cases, with pass-through.** Million litres not served in 25 months: mean over {len(plan['purchasing']['physical_start_shifts_days'])} start dates, lowest and highest in brackets. The date decides which cargoes are at sea, so one date alone can mislead.", ""]
     rows = [r for r in p["physical"] if r["rule"] == plan["purchasing"]["physical_rules"][0]]
     cases = sorted({r["case_id"] for r in rows if "_LOW_" not in r["case_id"]})
-    at = {(r["option_id"], r["case_id"]): r["unserved_l"] for r in rows}
-    out += _table(["Case", *(o for o in titles)], [[c, *(_m(at[(o, c)]) for o in titles)] for c in cases])
+    at = {(o, c): [r["unserved_l"] for r in rows if (r["option_id"], r["case_id"]) == (o, c)] for o in titles for c in cases}
+    spread = lambda v: f"{_m(sum(v) / len(v))} ({_m(min(v))} to {_m(max(v))})"
+    out += _table(["Case", *(o for o in titles)], [[c, *(spread(at[(o, c)]) for o in titles)] for c in cases])
     out += ["## 4. A voucher programme that cannot overspend (E58)", "", "Small worked examples in BOB.", ""]
     out += _table(["Case", "Appropriation", "Administration", "Paid", "Unspent", "Valid but unmet", "Leakage found later", "Waiting list", "Promised beyond the budget", "Owed beyond it"],
                   [[c["title"], *(_b(c[k]) for k in ("appropriation_bob", "administration_bob", "benefits_paid_bob", "unspent_bob", "unmet_bob", "leakage_bob")), c["waiting_list"], _b(c["promised_beyond_budget_bob"]),

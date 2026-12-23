@@ -163,7 +163,7 @@ def purchasing_part(plan: MeasuresPlan, g: Geo) -> dict[str, Any]:
     cases = [c for f in g.plan.families if f.family in s.physical_families for c in expand(f)]
     with ProcessPoolExecutor(max_workers=min(4, os.cpu_count() or 1), mp_context=get_context("spawn")) as pool:
         jobs = {(o.spec.option_id, v): [pool.submit(purchasing.run_batch, g, s, plan.months, o, v, b) for b in range(batches)] for o in options for v in s.overlays}
-        phys = [pool.submit(purchasing.run_physical, g, o, c, r) for o in options for c in cases for r in s.physical_rules]
+        phys = [pool.submit(purchasing.run_physical, g, o, c, r, k) for o in options for c in cases for r in s.physical_rules for k in s.physical_start_shifts_days]
         got = {k: [j.result() for j in v] for k, v in jobs.items()}
         physical = [j.result() for j in phys]
     conf = g.risk.plan.monte_carlo.confidence

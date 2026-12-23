@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from dataclasses import dataclass, replace
+from datetime import timedelta
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
@@ -186,9 +187,15 @@ def option_lines(g: Geo, case: Case, o: Option) -> Lines:
     return replace(ln, quota=now.quota, reserves=now.reserves, starts=tuple(int(i) for i in np.flatnonzero(change)), segment=np.cumsum(change) - 1)
 
 
-def run_physical(g: Geo, option: Option, case: Case, rule: str) -> dict[str, Any]:
+def shifted(case: Case, by: int) -> Case:
+    """The same events, ``by`` days later. Cargoes keep their order dates, so others are hit."""
+    return replace(case, events=tuple(e.model_copy(update={"onset": e.onset + timedelta(days=by)}) for e in case.events))
+
+
+def run_physical(g: Geo, option: Option, case: Case, rule: str, shift: int = 0) -> dict[str, Any]:
     """One case through the unmodified S04 and S06 engines. S08-GEO's middle case also goes through the S03 books and every identity."""
-    books = (case.severity, case.duration) == g.plan.traced
+    books = (case.severity, case.duration) == g.plan.traced and shift == 0
+    case = shifted(case, shift)
     plan = risk_plan(g, option)
     w = exact.world(plan, g.plan.months)
     arm = next(a for a in plan.arms if a.arm_id == rule)
@@ -198,9 +205,9 @@ def run_physical(g: Geo, option: Option, case: Case, rule: str) -> dict[str, Any
     got = physical.outcome(run, prog, plan.monte_carlo.material_arrears_bob, first, 1 - float(plan.tax_rule.vat_rate))
     keep = ("unserved_l", "unserved_share", "short_days", "first_short_day", "supply_restored_day", "fund_missed_payment", "largest_rise_bob_per_l",
             "highest_price_bob_per_l", "usd_blocked_days", "supplier_claims_open_usd", "litres_not_eligible", "litres_substituted", "litres_defaulted")
-    return {"option_id": option.spec.option_id, "case_id": case.case_id, "rule": rule, **{k: got[k] for k in keep},
+    return {"option_id": option.spec.option_id, "case_id": case.case_id, "rule": rule, "start_shift_days": shift, **{k: got[k] for k in keep},
             "requested_l": float(sum(d.requested_l for d in run.supply.days)),
             "failed_checks": [c["id"] for c in arm_report(t, env, run)["checks"] if not c["passed"]] if books else None}
 
 
-__all__ = ["Option", "PurchasingError", "build", "option_lines", "option_paths", "risk_plan", "run_batch", "run_physical", "stock_cost", "summary", "today"]
+__all__ = ["Option", "PurchasingError", "build", "option_lines", "option_paths", "risk_plan", "run_batch", "run_physical", "shifted", "stock_cost", "summary", "today"]

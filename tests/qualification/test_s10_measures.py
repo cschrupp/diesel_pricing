@@ -53,6 +53,7 @@ def small(tmp_path_factory):
     p = d["purchasing"]
     p["options"] = [o for o in p["options"] if o["option_id"] in ("TODAY", "CHEAPEST", "TODAY_STOCK_30", "GOVERNOR_LOW")]
     p["overlays"], p["physical_families"], p["physical_rules"] = ["ORDINARY", "LINKED"], ["GS08"], ["PASS_THROUGH"]
+    p["physical_start_shifts_days"] = [0, 5]
     f = tmp_path_factory.mktemp("s10") / "measures.json"
     f.write_text(json.dumps(d))
     return f
@@ -322,8 +323,17 @@ def test_e60_today_reproduces_the_accepted_overlays(report, g, plan):
 
 def test_e60_today_reproduces_the_accepted_physical_cases(report):
     kept = {(r["case_id"], r["arm_id"]): r["outcome"] for r in json.loads(GEO.read_text())["atlas"]}
-    rows = [r for r in report["purchasing"]["physical"] if r["option_id"] == "TODAY"]
+    rows = [r for r in report["purchasing"]["physical"] if r["option_id"] == "TODAY" and r["start_shift_days"] == 0]
     assert len(rows) == 9 and all(r["unserved_l"] == kept[r["case_id"], r["rule"]]["unserved_l"] for r in rows)
+
+
+def test_e60_only_the_start_date_moves(g, plan):
+    c = next(c for f in g.plan.families if f.family == "GS08" for c in expand(f) if c.case_id == "GS08_MID_30D")
+    moved = purchasing.shifted(c, 15)
+    assert [(b.onset - a.onset).days for a, b in zip(c.events, moved.events)] == [15] * len(c.events)
+    assert all(a.model_copy(update={"onset": b.onset}) == b for a, b in zip(c.events, moved.events)) and purchasing.shifted(c, 0) == c
+    with pytest.raises(ValidationError, match="accepted S08-GEO date first"):
+        edited(lambda d: d["purchasing"].update(physical_start_shifts_days=[5, 10]))
 
 
 def test_e60_every_option_faces_the_same_dollar_limit(plan, g):

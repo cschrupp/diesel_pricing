@@ -50,8 +50,9 @@ PURCHASING = {
     ],
     "rules": ["PASS_THROUGH", "CAP_060", "ADAPTIVE"],
     "overlays": ["ORDINARY", "WAR_ONLY", "SHORTAGE_ONLY", "LINKED"],
-    "physical_rules": ["PASS_THROUGH", "CAP_060"],
+    "physical_rules": ["PASS_THROUGH"],
     "physical_families": ["GS03", "GS04", "GS08"],
+    "physical_start_shifts_days": list(range(0, 50, 5)),
     "evidence_class": "SYNTHETIC",
     "source_ref": "Invented offers. Weighted by the S08-GEO shares they give the reported premium and freight. No contract, tender or capacity record is held",
 }

@@ -161,6 +161,7 @@ class PurchasingSpec(_Frozen):
     overlays: tuple[Ident, ...]  # S08-GEO overlays
     physical_rules: tuple[Ident, ...]  # S08 arms, on the physical cases
     physical_families: tuple[str, ...]
+    physical_start_shifts_days: tuple[Annotated[int, Field(ge=0, le=90)], ...] = Field(min_length=1)  # which cargo is at sea depends on the day an event starts
     evidence_class: EvidenceClass
     source_ref: str = Field(min_length=1)
 
@@ -175,6 +176,8 @@ class PurchasingSpec(_Frozen):
         s, r = {o.name for o in self.suppliers}, {o.name for o in self.routes}
         if any(set(x.supplier_tenths) - s or set(x.route_tenths) - r for x in self.stresses):
             raise ValueError("a stress names an unknown supplier or route")
+        if self.physical_start_shifts_days[0] != 0 or len(set(self.physical_start_shifts_days)) != len(self.physical_start_shifts_days):
+            raise ValueError("start shifts: the accepted S08-GEO date first, then other days")
         if [c.level for c in self.stock_costs] != ["LOW", "MID", "HIGH"]:
             raise ValueError("stock costs: LOW, MID, HIGH")
         if self.evidence_class not in (EvidenceClass.ASSUMPTION, EvidenceClass.SYNTHETIC):
