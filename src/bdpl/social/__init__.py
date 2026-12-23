@@ -1,1 +1,1 @@
-"""Targeted support and incidence. Reserved for approved R2 slices."""
+"""Targeted support: a budgeted entitlement ledger and who ends up with the money. No personal data, no real households."""
