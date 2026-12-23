@@ -1,0 +1,347 @@
+{
+ "schema_version": 1,
+ "plan_id": "S09_HEDGE",
+ "title": "S09 hedge lifecycle and reserve risk (E50-E54, CHV-06, CHV-07, GEO-08, GEO-09)",
+ "base_plan": "experiments/s08/risk.json",
+ "geo_plan": "experiments/s08_geo/geo.json",
+ "benchmark_file": "experiments/s09/data/nyh_ulsd_monthly.csv",
+ "benchmark_sha256": "781f444592b4add77751f3fd71559a930a18cba0edb636df018da439e6a6ae83",
+ "arms": [
+  "PASS_THROUGH",
+  "CAP_060",
+  "ADAPTIVE",
+  "LAUNCH_EMPTY"
+ ],
+ "months": 36,
+ "paths": 10000,
+ "base_condition": "BASE",
+ "conditions": [
+  "BLOCK_12",
+  "MEAN_REVERTING",
+  "FAT_TAILS",
+  "TREND_KEPT",
+  "FX_SEVERE",
+  "FX_NO_QUOTA",
+  "DEMAND_DOWN"
+ ],
+ "terms": {
+  "capital_usd": 128000000.0,
+  "initial_margin": 0.1,
+  "stress_buffer": 0.2,
+  "fee_usd_per_contract": 20.0,
+  "recovery": 0.4,
+  "recovery_days": 360,
+  "credit_rate": 0.07,
+  "commitment_rate": 0.005,
+  "evidence_class": "ASSUMPTION",
+  "source_ref": "No exchange, dealer or lender was asked. Margin, fees, recovery and credit terms are round numbers to be replaced by a treasury specialist"
+ },
+ "quotes": {
+  "paths": 2500,
+  "windows": 24,
+  "quote_class": "HYPOTHETICAL",
+  "note": "Average payoff on separate BASE pricing paths (TUNING seeds), 24 start months pooled. The seller adds 20% to what it sells and pays 20% less for what it buys. No interest-rate discounting"
+ },
+ "programmes": [
+  {
+   "programme_id": "NONE",
+   "title": "No extra money (S08 as accepted)",
+   "place": "NOWHERE",
+   "core": true
+  },
+  {
+   "programme_id": "FUND_BOB",
+   "title": "Bolivianos in the fund",
+   "place": "FUND_BOB",
+   "core": true
+  },
+  {
+   "programme_id": "IMPORTER_BOB",
+   "title": "Bolivianos as the importer's working capital",
+   "place": "IMPORTER_BOB",
+   "core": true
+  },
+  {
+   "programme_id": "USD_RESERVE",
+   "title": "Dollars in a separate account, no hedge",
+   "place": "USD",
+   "core": true
+  },
+  {
+   "programme_id": "CALL_6M",
+   "title": "Calls, 6 months ahead, half the imports",
+   "place": "USD",
+   "mandate": {
+    "instrument": "CALL",
+    "cover": 0.5,
+    "months_ahead": 6,
+    "loading": 0.2
+   },
+   "core": true
+  },
+  {
+   "programme_id": "CALL_6M_FAIR",
+   "title": "The same calls at a fair price, no seller's margin",
+   "place": "USD",
+   "mandate": {
+    "instrument": "CALL",
+    "cover": 0.5,
+    "months_ahead": 6,
+    "loading": 0.0
+   },
+   "core": true
+  },
+  {
+   "programme_id": "COLLAR_6M",
+   "title": "Collars, 6 months ahead, half the imports, put 15% below",
+   "place": "USD",
+   "mandate": {
+    "instrument": "COLLAR",
+    "cover": 0.5,
+    "months_ahead": 6,
+    "loading": 0.2,
+    "put_below": 0.15
+   },
+   "core": true
+  },
+  {
+   "programme_id": "FUTURES_6M",
+   "title": "Futures, 6 months ahead, half the imports",
+   "place": "USD",
+   "mandate": {
+    "instrument": "FUTURES",
+    "cover": 0.5,
+    "months_ahead": 6,
+    "loading": 0.0
+   },
+   "core": true
+  },
+  {
+   "programme_id": "CALL_6M_QUARTER",
+   "title": "Calls on a quarter of the imports",
+   "place": "USD",
+   "mandate": {
+    "instrument": "CALL",
+    "cover": 0.25,
+    "months_ahead": 6,
+    "loading": 0.2
+   }
+  },
+  {
+   "programme_id": "CALL_6M_ALL",
+   "title": "Calls on all the imports",
+   "place": "USD",
+   "mandate": {
+    "instrument": "CALL",
+    "cover": 1.0,
+    "months_ahead": 6,
+    "loading": 0.2
+   }
+  },
+  {
+   "programme_id": "CALL_3M",
+   "title": "Calls, 3 months ahead",
+   "place": "USD",
+   "mandate": {
+    "instrument": "CALL",
+    "cover": 0.5,
+    "months_ahead": 3,
+    "loading": 0.2
+   }
+  },
+  {
+   "programme_id": "CALL_12M",
+   "title": "Calls, 12 months ahead",
+   "place": "USD",
+   "mandate": {
+    "instrument": "CALL",
+    "cover": 0.5,
+    "months_ahead": 12,
+    "loading": 0.2
+   }
+  },
+  {
+   "programme_id": "CALL_6M_HIGH",
+   "title": "Calls that start paying 15% above the forward",
+   "place": "USD",
+   "mandate": {
+    "instrument": "CALL",
+    "cover": 0.5,
+    "months_ahead": 6,
+    "loading": 0.2,
+    "call_above": 0.15
+   }
+  },
+  {
+   "programme_id": "CALL_6M_DEAR",
+   "title": "Calls with a 50% seller's margin",
+   "place": "USD",
+   "mandate": {
+    "instrument": "CALL",
+    "cover": 0.5,
+    "months_ahead": 6,
+    "loading": 0.5
+   }
+  },
+  {
+   "programme_id": "CALL_6M_LATE",
+   "title": "Calls paid 60 days after expiry",
+   "place": "USD",
+   "mandate": {
+    "instrument": "CALL",
+    "cover": 0.5,
+    "months_ahead": 6,
+    "loading": 0.2,
+    "payout_lag_days": 60
+   }
+  },
+  {
+   "programme_id": "CALL_6M_SELLER_FAILS",
+   "title": "Calls whose seller fails once it owes over USD 30M in a month",
+   "place": "USD",
+   "mandate": {
+    "instrument": "CALL",
+    "cover": 0.5,
+    "months_ahead": 6,
+    "loading": 0.2,
+    "seller_fails_above_usd": 30000000.0
+   }
+  },
+  {
+   "programme_id": "FUTURES_6M_QUARTER",
+   "title": "Futures on a quarter of the imports",
+   "place": "USD",
+   "mandate": {
+    "instrument": "FUTURES",
+    "cover": 0.25,
+    "months_ahead": 6,
+    "loading": 0.0
+   },
+   "core": true
+  },
+  {
+   "programme_id": "USD_RESERVE_ABROAD",
+   "title": "Dollar reserve paid from abroad, not from the central bank",
+   "place": "USD",
+   "core": true,
+   "from_reserves": false
+  },
+  {
+   "programme_id": "CALL_6M_ABROAD",
+   "title": "Calls paid with dollars from abroad",
+   "place": "USD",
+   "mandate": {
+    "instrument": "CALL",
+    "cover": 0.5,
+    "months_ahead": 6,
+    "loading": 0.2
+   },
+   "core": true,
+   "from_reserves": false
+  }
+ ],
+ "retention": {
+  "against": [
+   "FUND_BOB",
+   "IMPORTER_BOB",
+   "USD_RESERVE"
+  ],
+  "standard_errors": 3.0,
+  "note": "R2 section 10: outperform the unhedged alternative at equal money, or reject. Four measures: share of paths with a missed payment, worst 5% of unpaid claims, mean litres not served, worst 5% of litres not served. Keep only if, in the base condition and against each alternative, at least one measure is better and none is worse, and none is worse in any other condition tested"
+ },
+ "crises": [
+  {
+   "crisis_id": "ORDINARY",
+   "title": "Ordinary paths with the reserves link",
+   "overlay": "ORDINARY"
+  },
+  {
+   "crisis_id": "WAR",
+   "title": "Diesel +30% for six months",
+   "overlay": "WAR_ONLY"
+  },
+  {
+   "crisis_id": "WAR_BASIS_FAILS",
+   "title": "The same war, but only half of the rise reaches the hedge benchmark",
+   "overlay": "WAR_ONLY",
+   "benchmark_share": 0.5
+  },
+  {
+   "crisis_id": "SHORTAGE",
+   "title": "Dollar shortage without a war",
+   "overlay": "SHORTAGE_ONLY"
+  },
+  {
+   "crisis_id": "BOTH",
+   "title": "War and dollar shortage together",
+   "overlay": "LINKED"
+  }
+ ],
+ "stress": [
+  "DIESEL_JUMP_TEMPORARY",
+  "DIESEL_JUMP_PERSISTENT",
+  "HISTORY_2007_2010",
+  "HISTORY_2014_2017",
+  "HISTORY_2020_2023"
+ ],
+ "extra_stress": [
+  {
+   "tape_id": "DIESEL_FALL",
+   "title": "Diesel -40% from month 3, for good",
+   "months": 37,
+   "steps": [
+    {
+     "from_month": 3,
+     "diesel": 0.6
+    }
+   ],
+   "note": "Synthetic; no probability."
+  }
+ ],
+ "geo_checks": [
+  {
+   "case_id": "GS01_HIGH_6M",
+   "arm_id": "PASS_THROUGH"
+  },
+  {
+   "case_id": "GS05_HIGH_6M",
+   "arm_id": "PASS_THROUGH"
+  },
+  {
+   "case_id": "GS10_HIGH_90D",
+   "arm_id": "PASS_THROUGH"
+  },
+  {
+   "case_id": "GS04_HIGH_180D",
+   "arm_id": "PASS_THROUGH"
+  },
+  {
+   "case_id": "GS09_HIGH_12M",
+   "arm_id": "PASS_THROUGH"
+  },
+  {
+   "case_id": "GS11_MID_6M",
+   "arm_id": "PASS_THROUGH"
+  }
+ ],
+ "exact_paths": [
+  0,
+  7777
+ ],
+ "max_money_gap": 1.0,
+ "hand_tapes": [
+  "experiments/s09/tapes/e50_call.json",
+  "experiments/s09/tapes/e50_collar.json",
+  "experiments/s09/tapes/e50_roll.json",
+  "experiments/s09/tapes/e52_margin_met.json",
+  "experiments/s09/tapes/e52_margin_unmet.json",
+  "experiments/s09/tapes/e52_haircut.json",
+  "experiments/s09/tapes/e53_volume_falls.json",
+  "experiments/s09/tapes/e54_seller_fails.json",
+  "experiments/s09/tapes/geo09_freeze.json",
+  "experiments/s09/tapes/chv06_pay_late.json",
+  "experiments/s09/tapes/chv06_pay_early.json",
+  "experiments/s09/tapes/chv07_credit.json",
+  "experiments/s09/tapes/chv07_no_credit.json"
+ ]
+}

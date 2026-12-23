@@ -1,0 +1,63 @@
+{
+ "tape_id": "E50_COLLAR",
+ "title": "Collar: the sold put is an obligation when diesel falls",
+ "start": "2027-01-01",
+ "end": "2027-06-30",
+ "margin": {
+  "initial_rate": "0.10"
+ },
+ "payout_lag_days": 10,
+ "events": [
+  {
+   "event_id": "E00",
+   "type": "FUND",
+   "on": "2027-01-01",
+   "usd": "900000",
+   "source": "FISCAL_USD",
+   "authorization": "hand fixture"
+  },
+  {
+   "event_id": "E01",
+   "type": "EXPOSURE",
+   "on": "2027-01-01",
+   "month": "2027-03-01",
+   "litres": "3000000",
+   "document": "hand fixture"
+  },
+  {
+   "event_id": "E02",
+   "type": "OPEN",
+   "on": "2027-01-01",
+   "trade_id": "K1",
+   "instrument": "COLLAR",
+   "contracts": 10,
+   "covers": "2027-03-01",
+   "forward": "1.00",
+   "counterparty": "seller (hypothetical)",
+   "call_strike": "1.05",
+   "put_strike": "0.90",
+   "premium_usd_per_l": "0.02"
+  },
+  {
+   "event_id": "E03",
+   "type": "MARK",
+   "on": "2027-02-01",
+   "benchmark": "0.80",
+   "values": [
+    {
+     "trade_id": "K1",
+     "forward": "0.82",
+     "put": "0.10",
+     "call": "0.01"
+    }
+   ]
+  },
+  {
+   "event_id": "E04",
+   "type": "MARK",
+   "on": "2027-03-01",
+   "benchmark": "0.70",
+   "values": []
+  }
+ ]
+}
