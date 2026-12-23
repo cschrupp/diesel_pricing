@@ -1,7 +1,9 @@
 # S10 checkpoint
 
 Updated 2026-12-23. Owner authorized S10 on 2026-12-22 ("yes, proceed with the next step"), together with S09. The standing OK covers
-the acceptance record and the Beads close after merge; the merge needs the owner.
+the acceptance record and the Beads close after merge.
+
+Merged by the owner in PR #23 and accepted with residuals: see [ACCEPTANCE.md](ACCEPTANCE.md).
 
 ## Done
 - `bdpl.measures` and `bdpl.social`, `bdpl measures run|bridge|tax|support`, plan `experiments/s10/measures.json`.
@@ -20,9 +22,8 @@ the acceptance record and the Beads close after merge; the merge needs the owner
 - The voucher ledger is not joined to the price fund: no measure here is paid from the stabilization fund.
 - Hedging is S09. Combining measures and choosing between them is S11.
 
-## After merge
-- Acceptance record, index lines in `README.md` and `docs/README.md` (left out here to avoid conflicts with S09), then the Beads close.
-- S09 and S10 share `src/bdpl/status.py`, `src/bdpl/__main__.py` and `tests/unit/test_bootstrap.py`. `__main__.py` is not part of the run ID.
+## Not authorized
+S11 and later slices.
 
 ## Resume
 `uv sync --locked`, `uv run pytest`, then `uv run python -m bdpl measures run --out /tmp/s10` → expect run ID `22264dee98530b26`

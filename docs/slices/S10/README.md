@@ -1,6 +1,6 @@
 # S10 — Taxes, fuel purchasing and targeted support
 
-Status: **candidate, awaiting merge** (authorized 2026-12-22, "yes, proceed with the next step", together with S09).
+Status: **accepted with residuals**, see [ACCEPTANCE.md](ACCEPTANCE.md) (authorized 2026-12-22, "yes, proceed with the next step", together with S09).
 Contract in [R2 SLICES.md §S10](../../design/R2/SLICES.md); evaluations E55 to E60 in the
 [consolidated matrix](../../design/R2-A1/EVALUATION_MATRIX.csv).
 
