@@ -4,6 +4,7 @@
 - [S00 baseline custody](slices/S00/README.md): v0.1 reproduction CLI, evidence, migration recommendation.
 - [S08 risk scenarios](slices/S08/README.md): joint scenarios, Monte Carlo and stress atlas ([accepted with residuals](slices/S08/ACCEPTANCE.md)); follow-up with the [observed exchange rate](slices/S08/fx_history/README.md).
 - [S08-GEO geopolitical stress](slices/S08-GEO/README.md): external crises, dollar shortage and reverse stress ([accepted with residuals](slices/S08-GEO/ACCEPTANCE.md)).
+- [S09 hedging and dollar reserve](slices/S09/README.md): the same money as a hedge, dollars or bolivianos ([accepted with residuals](slices/S09/ACCEPTANCE.md)).
 - [S10 measures](slices/S10/README.md): taxes, fuel purchasing and targeted support ([accepted with residuals](slices/S10/ACCEPTANCE.md)).
 
 - [R2-A1 candidate amendment](design/R2-A1/README.md): Chávez benchmark, R40, consolidated evaluation and staging inventories. Read alongside unchanged R2.
