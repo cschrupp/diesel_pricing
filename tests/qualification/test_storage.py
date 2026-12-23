@@ -33,6 +33,7 @@ def edited(change) -> dict:
 
 def small(d: dict) -> None:
     d.update(paths=2500, sizes=[5, 10, 30], variant_sizes=[5, 30], variants=d["variants"][:1])
+    d["credit"].update(limits_musd=[500.0], size_days=[10])
 
 
 @pytest.fixture(scope="module")
@@ -93,6 +94,37 @@ def test_every_day_equals_the_independent_oracle(st, crisis, rule, size, opening
         assert o["money"] == pytest.approx(tr["importer_cash"][i, -1], abs=5)
         lost += o["lost"]
     assert lost > 0
+
+
+@pytest.mark.parametrize("used", [0.0, 0.5, 1.0])
+@pytest.mark.parametrize("halt", [True, False])
+@pytest.mark.parametrize("rule", [Rule.PLAN, Rule.STEADY])
+def test_supplier_credit_equals_the_independent_oracle(st, crisis, used, halt, rule):
+    q, drain, fr, arm, d = crisis
+    limit = 5e8
+    a, tr = kernel.simulate(q, fr, arm, 36, kernel.Stock(rule, 10, 10, st.plan.terms, tank_l=4e8), d, credit=kernel.Credit(limit, limit * used, 120, halt), trace=True)
+    lost = 0
+    for i in range(12):
+        o = oracle.run([int(m) for m in fr.month], list(fr.litres), q.diesel[i], q.logistics[i], q.fx[i], [None if np.isnan(v) else v for v in q.quota[i]], drain[i],
+                       tr["price"][i], want=[10] * MONTHS, opening_days=10, size_days=10, base_landed=st.base_landed, comfort=400, floor=50, full=12e6, opening_musd=776,
+                       seed=1.5e9, cash0=7e8, plan=rule is Rule.PLAN, tank=4e8, credit={"limit": limit, "usual": limit * used, "term": 120, "halt": halt})
+        assert np.abs(np.array(o["sold"]) - tr["sold"][i]).max() < 5
+        assert o["money"] == pytest.approx(tr["importer_cash"][i, -1], abs=100)
+        lost += o["lost"]
+    assert lost > 0 and (a["most_debt_usd"] <= limit + 1).all()
+
+
+def test_an_empty_line_carries_a_short_freeze_and_a_full_one_does_not(st):
+    """No dollars for a month: an empty line ships everything, a full line ships one cargo."""
+    q = ex.batch_paths(st, "BASE", 0, MONTHS).take(np.arange(1))
+    flat = lambda x: np.repeat(x[:, :1], MONTHS, axis=1)
+    quota = np.full((1, MONTHS), np.nan)
+    quota[0, 4] = 0
+    q = replace(q, diesel=flat(q.diesel), fx=flat(q.fx), logistics=flat(q.logistics), quota=quota)
+    fr = exact.frame(st.geo.world(MONTHS))
+    run = lambda used: kernel.simulate(q, fr, st.geo.risk.plan.arms[0], 36, kernel.Stock(Rule.STEADY, 10, 10, st.plan.terms), None, credit=kernel.Credit(5e8, 5e8 * used, 120))[0]
+    assert run(0.0)["unserved_l"][0] == 0
+    assert run(1.0)["unserved_l"][0] > 5 * st.day_l
 
 
 def test_tanks_are_never_overfull_and_dollars_stay_in_the_limit(st, crisis):

@@ -354,6 +354,28 @@ def order_habit(st: Study, batch: int) -> dict[tuple[str, str, int], np.ndarray]
     return out
 
 
+def credit_runs(st: Study, sid: str, batch: int) -> dict[tuple, dict[str, np.ndarray]]:
+    """Both order habits, paid before shipping (S08) and on a supplier credit line. Stock is there from the first day; crises start at the first onset."""
+    p, g, c = st.plan, st.geo, st.plan.credit
+    months = p.months + 1
+    one = replace(st, plan=p.model_copy(update={"onset_months": p.onset_months[:1]}))
+    q, drain, _ = scenario_paths(one, next(s for s in p.scenarios if s.scenario_id == sid), batch_paths(st, p.condition, batch, months), months)
+    frame = exact.frame(g.world(months))
+    d = kernel.Dollars(g.base_map, g.plan.reserves.opening_musd, drain, st.base_landed)
+    arm = next(a for a in g.risk.plan.arms if a.arm_id == p.pricing_rule)
+    lines = [None] + [kernel.Credit(m * 1e6, m * 1e6 * u, c.term_days, h) for m in c.limits_musd for u in c.used_shares for h in (True, False)]
+    out = {}
+    for rule in (Rule.PLAN, Rule.STEADY):
+        for k in c.size_days:
+            for x in lines:
+                a, _ = kernel.simulate(q, frame, arm, p.months, kernel.Stock(rule, k, k, p.terms, tank_l=float(frame.supply.storage_capacity_l)), d, credit=x)
+                key = (sid, rule.value, k, None if x is None else x.limit_usd / 1e6, None if x is None else x.usual_usd / x.limit_usd, None if x is None else x.halt_when_overdue)
+                out[key] = {"unserved_share": a["unserved_l"] / a["requested_l"]}
+                if x is not None:
+                    out[key] |= {j: a[j] for j in ("average_debt_usd", "most_debt_usd", "cut_orders")} | {"ever_overdue": a["overdue_days"] > 0}
+    return out
+
+
 def run_all(st: Study) -> dict[str, Any]:
     p = st.plan
     size = st.geo.risk.plan.monte_carlo.batch
@@ -362,14 +384,21 @@ def run_all(st: Study) -> dict[str, Any]:
         todo = {k: [pool.submit(run_group, st, *k, b) for b in range(p.paths // size)] for k in groups}
         same, trade = pool.submit(agreement, st), pool.submit(trading, st)
         habit = [pool.submit(order_habit, st, b) for b in range(p.paths // size)]
+        lines = {s: [pool.submit(credit_runs, st, s, b) for b in range(p.paths // size)] for s in p.credit.scenarios}
         done = {k: [f.result() for f in v] for k, v in todo.items()}
         out = {"agreement": same.result(), "trading": trade.result()}
         parts = [f.result() for f in habit]
         out["order_habit"] = [{"pricing_rule": a, "orders": r, "size_days": k, "unserved_share": float(np.concatenate([x[a, r, k] for x in parts]).mean())}
                               for a, r, k in parts[0]]
+        out["credit"] = []
+        for v in lines.values():
+            bs = [f.result() for f in v]
+            for key in bs[0]:
+                mean = {k: float(np.concatenate([b[key][k] for b in bs]).mean()) for k in bs[0][key]}
+                out["credit"].append(dict(zip(("scenario", "orders", "size_days", "limit_musd", "used_share", "halt_when_overdue"), key)) | mean)
     got = {j: {k: np.concatenate([b["jobs"][j][k] for b in done[j.variant, j.scenario]]) for k in KEEP} for j in jobs(p)}
     rows = summarize(st, got, {k: np.concatenate([b["onset"] for b in v]) for k, v in done.items()})
     return out | {"path_digests": {"/".join(k): [b["digest"] for b in v] for k, v in done.items()}, "rows": rows, "adoption": adoption(st, rows), "size": size_table(st, rows)}
 
 
-__all__ = ["Job", "Study", "adoption", "agreement", "annuity", "jobs", "moved", "order_habit", "run_all", "run_group", "size_table", "tank_cost", "trading"]
+__all__ = ["Job", "Study", "adoption", "agreement", "annuity", "credit_runs", "jobs", "moved", "order_habit", "run_all", "run_group", "size_table", "tank_cost", "trading"]

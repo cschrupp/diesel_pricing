@@ -8,7 +8,7 @@ import math
 
 
 def run(months, litres, diesel, logistics, fx, own_quota, outflow, price, *, want, opening_days, size_days, base_landed, comfort, floor, full, opening_musd,
-        seed, cash0, local=0.8, keep=0.87, lead=20, cycle=5, lag=7, flexible=0.5, plan=False, tank=None):
+        seed, cash0, local=0.8, keep=0.87, lead=20, cycle=5, lag=7, flexible=0.5, plan=False, tank=None, credit=None):
     day = litres[0]
     n = len(litres)
     net = [math.floor((d + g) * x * 1e6 + local * 1e6 + 0.5 + 1e-6) / 1e6 for d, g, x in zip(diesel, logistics, fx)]
@@ -24,6 +24,9 @@ def run(months, litres, diesel, logistics, fx, own_quota, outflow, price, *, wan
     ordered_position = (opening_days + lead + cycle - 1) * day
     position = stock + day * lead
     bought, sold_all, levels, paid_ages, lost = 0.0, [], [], [], 0.0
+    debts = []  # [usd left, due day]; the line pays oldest first
+    if credit:
+        debts = [[credit["usual"] / credit["term"], k] for k in range(credit["term"])] if credit["usual"] else []
     for t in range(n):
         m = months[t]
         if t == 0 or months[t - 1] != m:
@@ -72,16 +75,37 @@ def run(months, litres, diesel, logistics, fx, own_quota, outflow, price, *, wan
                 gap = round((target_now + lead + cycle - 1) * day - position)
                 order = max(min(max(gap, replace - flexible * normal), replace + flexible * normal), 0)
                 extra = order - replace
+            wanted = position + order
+            if credit:
+                free = max(credit["limit"] - sum(x[0] for x in debts), 0)
+                if credit["halt"] and sum(x[0] for x in debts if x[1] < t) > 1e-4:
+                    free = 0
+                ships = min(order, (1 + flexible) * normal, math.floor(free / usd[m] + 1e-6))
+                extra = extra * ships / max(order, 1) if order else extra
+                order = ships
+                arrivals[t + lead] = arrivals.get(t + lead, 0.0) + order
+                debts.append([order * usd[m], t + credit["term"]])
             position += order
-            ordered_position = position
+            ordered_position = wanted
             since = 0.0
             bought += extra * usd[m]
             extra_month += extra * usd[m]
             money += extra * usd[m] * fx[m]
-            queue.append([order, order * usd[m], t, usd[m]])
+            if not credit:
+                queue.append([order, order * usd[m], t, usd[m]])
         can = max(money / fx[m], 0)
         if limit is not None:
             can = min(can, limit)
+        if credit:
+            usual = min(credit["usual"], max(credit["limit"] - cycle * day * usd[m], 0))
+            pay = min(max(sum(x[0] for x in debts) - usual, sum(x[0] for x in debts if x[1] <= t), 0), can)
+            money -= pay * fx[m]
+            while debts and pay > 0:
+                part = min(pay, debts[0][0])
+                debts[0][0] -= part
+                pay -= part
+                if debts[0][0] <= 1e-9:
+                    debts.pop(0)
         while queue and can > 0 or queue and queue[0][1] <= 1e-4:
             pay = min(queue[0][1], can)
             queue[0][1] -= pay

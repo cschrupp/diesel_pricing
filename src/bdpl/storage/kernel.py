@@ -11,6 +11,10 @@ with ``Rule.PLAN`` the two agree, which the run checks. What is new:
   everything else. S10 took them from outside the model.
 * **Tanks.** Working capacity is the reserve plus one cargo cycle. The rest waits outside.
 
+* **Supplier credit** (optional). Cargoes ship on the order day against a revolving line. The importer keeps
+  its debt at a usual level and lets it grow to the limit when it lacks dollars or bolivianos. What does not
+  fit is refused; it can be asked again later, up to the largest normal order. Bills fall due after the term, and while one is overdue nothing ships, if so chosen.
+
 The opening pipeline is shown as cargoes at sea, not as fuel in tanks as in S06. Sales are the same.
 """
 
@@ -50,6 +54,14 @@ class Stock:
     average: np.ndarray | None = None  # CHEAP: recent average price known at each month, (paths, months)
 
 
+@dataclass(frozen=True)
+class Credit:
+    limit_usd: float
+    usual_usd: float  # debt carried in normal times, and on the first day
+    term_days: int
+    halt_when_overdue: bool = True
+
+
 def recent_average(diesel: np.ndarray, before: np.ndarray, months: int) -> np.ndarray:
     """Mean of the ``months`` months before each month. ``before``: observed prices ahead of the first."""
     x = np.hstack([np.tile(before[-months:], (len(diesel), 1)), diesel])
@@ -76,8 +88,8 @@ def target_days(s: Stock, m: int, now: np.ndarray, p: Paths, level: np.ndarray, 
     return cheap if s.rule is Rule.CHEAP else np.where(warned, full, cheap)
 
 
-def simulate(p: Paths, frame: Frame, arm: Arm, horizon: int, stock_rule: Stock, dollars: Dollars | None, *, trace: bool = False
-             ) -> tuple[dict[str, np.ndarray], dict[str, np.ndarray]]:
+def simulate(p: Paths, frame: Frame, arm: Arm, horizon: int, stock_rule: Stock, dollars: Dollars | None, *, credit: Credit | None = None,
+             trace: bool = False) -> tuple[dict[str, np.ndarray], dict[str, np.ndarray]]:
     """Every path under one pricing rule and one refill rule, to the end of month ``horizon``."""
     supported(arm)
     spec, terms, s = arm.controller, frame.supply, stock_rule
@@ -137,7 +149,16 @@ def simulate(p: Paths, frame: Frame, arm: Arm, horizon: int, stock_rule: Stock, 
     tr = {k: np.empty((n, end + 1)) for k in ("price", "cash", "arrears", "position", "sold", "stock", "importer_cash", "physical", "limit", "bought")} if trace else {}
     lot_of, epoch = {d: i for i, d in enumerate(lots)}, 0
     waited = np.zeros(n)
+    debt_days, most_debt, overdue_days, cut_orders = (np.zeros(n) for _ in range(4))
+    if credit:
+        owed += credit.usual_usd  # opening debt; it falls due evenly over one term
 
+    def matured(t: int) -> np.ndarray:
+        """USD due by the end of day ``t``: the opening debt in equal parts, then each cargo after its term."""
+        old = credit.usual_usd * min(max(t + 1, 0) / credit.term_days, 1)
+        return old + (billed[:, t - credit.term_days] if t >= credit.term_days else 0)
+
+    billed = np.zeros((n, end + 1)) if credit else None  # running total of USD shipped
     for t in range(end + 1):
         m = frame.month[t]
         if t == 0 or frame.month[t - 1] != m:
@@ -221,9 +242,19 @@ def simulate(p: Paths, frame: Frame, arm: Arm, horizon: int, stock_rule: Stock, 
                 room = s.terms.flexible_share * frame.orders[t]
                 order = np.maximum(np.clip(np.rint(up_to(want) - position_l), replace - room, replace + room), 0)
                 extra = order - replace
+            wanted_position = position_l + order
+            if credit:
+                room = np.maximum(credit.limit_usd - (owed - paid_usd), 0)
+                room = np.where((matured(t - 1) - paid_usd > PAID) & credit.halt_when_overdue, 0, room)
+                most = np.minimum(order, (1 + s.terms.flexible_share) * frame.orders[t])
+                fits = np.minimum(most, np.floor(room / usd[:, m] + E))
+                cut_orders += fits < most
+                extra = np.where(order > 0, extra * fits / np.maximum(order, 1), extra)
+                order = fits
+                sea[(t + lead) % (lead + 1)] += order
             size[:, i] = order
             position_l += order
-            after = position_l.copy()
+            after = wanted_position  # a refused order is still wanted next time
             since = np.zeros(n)
             spent = extra * usd[:, m]
             bought += spent
@@ -232,17 +263,27 @@ def simulate(p: Paths, frame: Frame, arm: Arm, horizon: int, stock_rule: Stock, 
             owed += order * usd[:, m]
             due[:, i] = owed
         need = owed - paid_usd
+        if credit:
+            billed[:, t] = owed - credit.usual_usd
+            # pay what is due, and bring the debt back to its usual level with room for the next cargo
+            usual = np.minimum(credit.usual_usd, np.maximum(credit.limit_usd - cycle * day * usd[:, m], 0))
+            need = np.maximum(np.maximum(need - usual, matured(t) - paid_usd), 0)
         by_bob = np.floor(money / rate * 100 + 1e-5) / 100
         buy = np.maximum(np.minimum(np.minimum(need, limit), by_bob), 0)
         money -= buy * rate
         paid_usd += buy
-        while True:
+        while credit is None:
             ready = due[rows, nxt] <= paid_usd + PAID
             if not ready.any():
                 break
             sea[(t + lead) % (lead + 1)] += np.where(ready, size[rows, nxt], 0)
             nxt += ready
 
+        if credit:
+            debt = owed - paid_usd
+            debt_days += debt
+            np.maximum(most_debt, debt, out=most_debt)
+            overdue_days += matured(t) - paid_usd > PAID
         physical = stock + waiting + sea.sum(axis=0)  # paid for
         extra_paid = np.maximum(physical - (up_to(s.opening_days) - since), 0)
         held_usd_days += extra_paid * usd[:, m]
@@ -266,6 +307,8 @@ def simulate(p: Paths, frame: Frame, arm: Arm, horizon: int, stock_rule: Stock, 
                 tr[k][:, t] = v
     # stock still held beyond the opening reserve, at the last price
     left = position_l - (up_to(s.opening_days) - since)
+    if credit:
+        a |= {"average_debt_usd": debt_days / (end + 1), "most_debt_usd": most_debt, "overdue_days": overdue_days, "cut_orders": cut_orders}
     a |= {"trade_usd": left * usd[:, frame.month[end]] - bought, "extra_usd_years": held_usd_days / DAYS_A_YEAR, "extra_l_max": extra_paid_max,
           "waiting_l_days": waited, "lowest_reserves_musd": lowest, "limited_months": limited_months, "extra_l_end": left}
     if trace:
@@ -273,4 +316,4 @@ def simulate(p: Paths, frame: Frame, arm: Arm, horizon: int, stock_rule: Stock, 
     return a, tr
 
 
-__all__ = ["Dollars", "Stock", "recent_average", "simulate", "target_days"]
+__all__ = ["Credit", "Dollars", "Stock", "recent_average", "simulate", "target_days"]

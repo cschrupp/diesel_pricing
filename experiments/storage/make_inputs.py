@@ -33,5 +33,10 @@ plan = {
                             "built at Senkata, which the list does not seem to include. Finance rate as in S10"},
     "adoption": {"at_days": 30, "cheaper_conditions": ["BASE", "MEAN_REVERTING"], "max_extra_unserved": 0.005},
     "size_case": {"years_between_crises": [5, 10, 20, 40], "lost_litre_usd": [0.5, 1.0, 2.0, 5.0], "central_years": 10, "central_usd": 2.0},
+    "credit": {"limits_musd": [300.0, 500.0, 800.0], "used_shares": [0.0, 0.5, 1.0], "term_days": 120, "central_musd": 500.0, "size_days": [10, 30], "scenarios": crisis,
+               "evidence_class": "ASSUMPTION",
+               "source_ref": "Press reports, no contract seen. 500: revolving line of Trafigura with YPFB, some tenders missed because it was in use (El Deber, 17 November 2026). "
+                             "120 days: Hydrocarbons minister, June 2026. 800: about what YPFB's president said was owed to Trafigura and Vitol together (El Post, 31 August "
+                             "2026), diesel share unknown. 300: a smaller diesel share, assumed. No limit for Vitol was found"},
 }
 Path(__file__).with_name("storage.json").write_text(json.dumps(plan, indent=1) + "\n")

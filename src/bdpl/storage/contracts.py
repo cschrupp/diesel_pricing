@@ -101,6 +101,25 @@ class SizeCase(_Frozen):
         return self
 
 
+class CreditCase(_Frozen):
+    """Suppliers ship on credit up to a limit. Orders that do not fit are refused, not queued."""
+
+    limits_musd: tuple[Pos, ...] = Field(min_length=1)
+    used_shares: tuple[Share, ...] = Field(min_length=1)  # debt carried in normal times over the limit; also the opening debt
+    term_days: Annotated[int, Field(ge=1, le=360)]
+    central_musd: Pos
+    size_days: tuple[Days, ...] = Field(min_length=1)
+    scenarios: tuple[Ident, ...] = Field(min_length=1)
+    evidence_class: EvidenceClass
+    source_ref: str = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def _central(self) -> CreditCase:
+        if self.central_musd not in self.limits_musd:
+            raise ValueError("the central limit must be in the grid")
+        return self
+
+
 class StoragePlan(_Frozen):
     schema_version: Literal[1] = 1
     plan_id: Ident
@@ -123,6 +142,7 @@ class StoragePlan(_Frozen):
     costs: StorageCosts
     adoption: AdoptionRule
     size_case: SizeCase
+    credit: CreditCase
 
     @model_validator(mode="after")
     def _refs(self) -> StoragePlan:
@@ -135,6 +155,8 @@ class StoragePlan(_Frozen):
         names = {s.scenario_id for s in self.scenarios}
         if "ORDINARY" not in names or "LINKED" not in names or any(not set(v.scenarios) <= names for v in self.variants):
             raise ValueError("ORDINARY and LINKED are required, and variants use declared scenarios")
+        if not set(self.credit.scenarios) <= names:
+            raise ValueError("credit cases use declared scenarios")
         if not set(self.adoption.cheaper_conditions) <= {self.condition, *(v.condition for v in self.variants if v.condition)}:
             raise ValueError("the adoption rule names a condition that is not run")
         if max(self.onset_months) + self.crisis_months > self.months:
@@ -142,4 +164,4 @@ class StoragePlan(_Frozen):
         return self
 
 
-__all__ = ["AdoptionRule", "Rule", "RuleTerms", "Scenario", "SizeCase", "StorageCosts", "StoragePlan", "Variant"]
+__all__ = ["AdoptionRule", "CreditCase", "Rule", "RuleTerms", "Scenario", "SizeCase", "StorageCosts", "StoragePlan", "Variant"]

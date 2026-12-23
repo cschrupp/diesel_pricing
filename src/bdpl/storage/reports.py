@@ -26,6 +26,8 @@ def checks(rep: dict[str, Any]) -> list[dict[str, Any]]:
     add("NO_RULE_BEATS_PERFECT_FORESIGHT", all(v <= t[p, k, "PERFECT"] + 1e-6 for (p, k, _), v in t.items()), f"{len(t)} results")
     small = rep["plan"]["opening_days"]
     add("NO_STOCK_NO_COST", all(r["yearly_cost_usd"]["mean"] == 0 for r in rep["rows"] if r["size_days"] == small), "the smallest size buys nothing extra")
+    late = [r for r in rep["credit"] if r["limit_musd"] and r["most_debt_usd"] > r["limit_musd"] * M + 1]
+    add("DEBT_NEVER_ABOVE_THE_LIMIT", not late, f"{sum(r['limit_musd'] is not None for r in rep['credit'])} credit cases")
     return out
 
 
@@ -75,6 +77,16 @@ def markdown(rep: dict[str, Any]) -> str:
           "| Pump price rule | Orders | 10 days | 30 days |", "|---|---|---:|---:|"]
     h = {(r["pricing_rule"], r["orders"], r["size_days"]): r["unserved_share"] for r in rep["order_habit"]}
     L += [f"| {a} | {o} | {pct(h[a, o, 10])} | {pct(h[a, o, 30])} |" for a, o in dict.fromkeys((a, o) for a, o, _ in h)]
+    c = p["credit"]
+    L += ["", "## Suppliers' credit limit", "", f"Litres not served. Bills fall due after {c['term_days']} days. PREPAID is the S08 assumption: no cargo leaves before it is paid. "
+          "Line used is the debt carried in normal times. Halt: suppliers ship nothing while a bill is overdue.", "",
+          "| Scenario | Stock, days | Limit, USD M | Line used | Fixed orders, halt | Fixed orders, no halt | Replace what was sold, halt | Replace, no halt |", "|---|---:|---:|---:|---:|---:|---:|---:|"]
+    g = {(r["scenario"], r["orders"], r["size_days"], r["limit_musd"], r["used_share"], r["halt_when_overdue"]): r["unserved_share"] for r in rep["credit"]}
+    for sc in c["scenarios"]:
+        for kk in c["size_days"]:
+            a, b = (pct(g[sc, o, kk, None, None, None]) for o in ("PLAN", "STEADY"))
+            L.append(f"| {sc} | {kk} | PREPAID | | {a} | {a} | {b} | {b} |")
+            L += [f"| {sc} | {kk} | {m:g} | {pct(u, 0)} | " + " | ".join(pct(g[sc, o, kk, m, u, h]) for o in ("PLAN", "STEADY") for h in (True, False)) + " |" for m in c["limits_musd"] for u in c["used_shares"]]
     L += ["", "## One assumption changed", "", "Litres not served, tanks kept full.", "", "| Variant | Scenario | " + " | ".join(f"{x} days" for x in p["variant_sizes"]) + " |", "|---|---|" + "---:|" * len(p["variant_sizes"])]
     for v in [{"variant_id": "BASE", "scenarios": names}, *p["variants"]]:
         L += [f"| {v['variant_id']} | {sc} | " + " | ".join(pct(find(rows, v["variant_id"], sc, x)["unserved_share"]["mean"]) for x in p["variant_sizes"]) + " |" for sc in v["scenarios"]]
