@@ -8,6 +8,8 @@ Bolivia cannot control international diesel prices, but it can evaluate how exte
 
 S08-GEO (external crises, dollar shortage and reverse stress, `uv run python -m bdpl geo run`) is accepted; see [S08-GEO](docs/slices/S08-GEO/README.md) and its [accepted limits](docs/slices/S08-GEO/ACCEPTANCE.md).
 
+S09 (hedging fuel prices and holding dollars, hypothetical quotes only, `uv run python -m bdpl hedge run`) is accepted; see [S09](docs/slices/S09/README.md) and its [accepted limits](docs/slices/S09/ACCEPTANCE.md).
+
 S10 (taxes, fuel purchasing and targeted support, `uv run python -m bdpl measures run`) is accepted; see [S10](docs/slices/S10/README.md) and its [accepted limits](docs/slices/S10/ACCEPTANCE.md). S11 and later slices are not authorized.
 
 ## Getting started

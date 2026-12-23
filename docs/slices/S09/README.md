@@ -1,6 +1,6 @@
 # S09 — Hedging fuel prices and holding dollars
 
-Status: **candidate**, awaiting the owner's merge (authorized 2026-12-22, "yes, proceed with the next step"). Contract in
+Status: **accepted with residuals**, see [ACCEPTANCE.md](ACCEPTANCE.md) (authorized 2026-12-22, "yes, proceed with the next step"). Contract in
 [R2 SLICES.md §S09](../../design/R2/SLICES.md) and R2 §8.1; evaluations E50 to E54, CHV-06, CHV-07 and the hedge parts of
 GEO-08 and GEO-09.
 

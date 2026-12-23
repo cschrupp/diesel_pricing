@@ -1,7 +1,9 @@
 # S09 checkpoint
 
 Updated 2026-12-23. Owner authorized S09 and S10 together on 2026-12-22 ("yes, proceed with the next step"). The standing OK covers
-the acceptance record and the Beads close after merge; the merge needs the owner.
+the acceptance record and the Beads close after merge.
+
+Merged by the owner in PR #24 and accepted with residuals: see [ACCEPTANCE.md](ACCEPTANCE.md).
 
 ## Done
 - `bdpl.hedge`: exact dollar account, hypothetical quotes, observed basis, equal-money comparison, exact replay,
