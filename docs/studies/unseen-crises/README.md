@@ -52,7 +52,7 @@ At 6 billion the fund nearly always pays, but shortages pass the limit: a lower 
 
 The shortages come from dollars, not from the fund: the fund holds bolivianos. In the lasting shocks there are too few dollars for the dearer cargoes.
 
-**Coming down again.** After the 1990 shock the world price is back in month 20. The six-month average is down to BOB 20.5 seven months later. The caps also slow falls: at the end of the three years the price is still 23.5 with the cap of 1.00 and 25.8 with 0.60, against a cost of about 21.
+**Coming down again.** After the 1990 shock the world price is back in month 20. The six-month average is down to BOB 20.5 seven months later. The caps also slow falls: at the end of the three years the price is still 23.5 with the cap of 1.00 and 25.8 with 0.60, against a cost of about 22.
 The fund ends with 5.0, 8.5 and 12.8 billion. The average price paid is 23.2, 24.6 and 25.5.
 
 ## Cargoes lost: the locked test is too mild
