@@ -289,6 +289,20 @@ def test_nothing_depends_on_the_future(x, world, pid):
     assert not np.array_equal(t1["usd_cash"][:, day:], t2["usd_cash"][:, day:])
 
 
+def test_a_purchase_never_costs_more_than_the_cash_there_is(x):
+    """Found by the first full run: a rounding margin let one path in 10,000 buy a contract it was a cent short of."""
+    m = x.programme("CALL_6M_DEAR").mandate
+    plan, spot = np.full(8, 2e8), np.array([0.99])
+    a = {k: np.zeros(1) for k in hk.ACCOUNT}
+    unit = hk.LOT * float(spot[0] * x.quotes.call(6, np.array(x.quotes.forward[6]))) * 1.5 + x.plan.terms.fee_usd_per_contract
+    for short, lots in ((0.001, 9), (0.0, 10)):
+        b = hk._Book(1, 8, m, x.plan.terms, x.quotes, a, 0.0)
+        cost = lambda: float(b.contracts[0, 6]) * unit
+        b.cash = np.array([10 * unit * (1 + 1e-14) - short])
+        b._buy(0, 0, 6, spot, {6: spot * x.quotes.forward[6]}, plan[6:7])
+        assert b.contracts[0, 6] == lots and b.cash[0] >= 0 and cost() > 0
+
+
 def test_covers_only_half_of_the_plan_and_only_whole_contracts(x, world):
     p0, bench, _, mo = world
     _, _, td = simulate(x, world, "PASS_THROUGH", "CALL_6M", p=p0.take(np.array([0]), x.plan.months + 1), bench=bench[[0]], trace=True)

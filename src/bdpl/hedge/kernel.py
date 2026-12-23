@@ -365,6 +365,7 @@ class _Book:
             spare = self.cash - terms.stress_buffer * held
         unit = LOT * (np.maximum(premium, 0) + lock + (terms.stress_buffer * f if self.margined else 0)) + terms.fee_usd_per_contract
         lots = np.maximum(np.minimum(want, np.floor(spare / unit + E)), 0)
+        lots = lots - (lots * unit > np.maximum(spare, 0))  # never a cent more than there is: the exact account refuses such a trade
         lots = np.where(self.failed | (self.unpaid > 0), 0, lots)
         self.a["refused_months"] += (lots < want)
         self.contracts[:, e], self.mark[:, e], self.kc[:, e], self.kp[:, e], self.covered[:, e] = lots, f, kc, kp, lots * LOT
