@@ -1,0 +1,18 @@
+Crisis name,Type,Starts in month,Lasts (months),Diesel price %,Crude oil price %,Freight and supplier premium %,Dollar rate %,Dollars leaving (USD million a month),Fuel need %,Neighbours' pump price %,Cargoes lost %,Cargo delay (days),World prices afterwards,Dollar rate afterwards,Source or note
+H01 1973 oil embargo,1 Crude supply shock,4,12,,207,,,,,,,,All stays,,S01 annual proxy; +207%; see dossier
+H02 Iran oil shock,1 Crude supply shock,9,6,,71,,,,,,,,All stays,,S02 Jul-Dec 1979 mean; price persists
+H03 1986 oil collapse,9 World recession,2,12,-45,,,,,,,,,Half stays,,S03 distillate mean; supply-led decline
+H04 Gulf oil shock,1 Crude supply shock,15,5,66,,,,,,,,,Back to normal,,S03 Aug-Dec 1990 mean; proxy
+H05 Katrina and Rita,5 Refinery loss,5,3,22,,,,,,,,,Back to normal,,S04 diesel proxy Aug-Oct 2005
+H06 Bolivia road blocks,"8 Road, river or port closed",6,1,,,,,,,,,23,,,"S05 23 days; delay proxy, not lost cargo"
+H07 Nepal border crisis,"8 Road, river or port closed",12,5,,,,,,,,50,,,,S06 peak 80% fuel gap; 50% stress
+H08 Sri Lanka FX crisis,10 Dollar shortage,3,10,,,,81,,,,,,,All stays,S07 2021-22 FX +81%; no drain overlap
+H09 Panama drought,3 Longer shipping route,10,8,,,12,,,,,,4,,,S08 31% distance; weighted estimate
+S10 Regional export ban,7 Exporting country bans sales,8,4,,,,,,,,35,,,,S09 example ban; 35% exposure assumed
+S11 Border price jump,14 Diesel leaves over the borders,13,9,,,,,,,50,,,,,S10 price gap evidence; independent +50%
+S12 Durable diesel scarcity,6 Producers cut output,1,24,65,,,,,,,,,All stays,,S11 hypothetical; durable supply cuts
+S13 Maritime and FX shock,11 Several at once,3,4,,75,60,,,,,,21,Half stays,,S12 severe scenario; crude +75%
+S13 Maritime and FX shock,11 Several at once,3,9,,,,60,100,,,,,,All stays,S13 FX; independent external drain
+S14 Back-to-back shocks,12 Second crisis after the first,7,4,,30,,,,,,,,Back to normal,,S12 moderate shock; temporary
+S14 Back-to-back shocks,12 Second crisis after the first,12,3,,,35,,,,,40,,,,S09 sanctions stress; distinct cargo loss
+S15 Local export recession,13 Recession in Bolivia,7,18,,,,,75,-15,,,,,,S13 demand and export-receipt stress

@@ -8,6 +8,7 @@
 - [S10 measures](slices/S10/README.md): taxes, fuel purchasing and targeted support ([accepted with residuals](slices/S10/ACCEPTANCE.md)).
 - [S11 pricing rules on one fund](slices/S11/README.md): how large the starting contribution must be, and when the fund breaks ([accepted with residuals](slices/S11/ACCEPTANCE.md)).
 - [Planning ahead, a recession and the borders](studies/planning/README.md): follow-up to S11.
+- [Unseen crises](studies/unseen-crises/README.md): the locked rules against 15 crises written by the owner.
 
 - [R2-A1 candidate amendment](design/R2-A1/README.md): Chávez benchmark, R40, consolidated evaluation and staging inventories. Read alongside unchanged R2.
 
