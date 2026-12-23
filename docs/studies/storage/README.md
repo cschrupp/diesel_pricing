@@ -57,7 +57,7 @@ Added on 2026-12-23 after the owner pointed to the contracts with Vitol and Traf
 - **Late bills are the danger.** With USD 800M owed, and suppliers that stop everything while any bill is overdue, 78% is not served, against 17% if they keep
   shipping. This is a harsh reading of an unknown contract term.
 
-What is known, all from the press; no contract was seen:
+What is known, from the press and YPFB's accounts; no contract was seen:
 
 | Fact | Source |
 |---|---|
@@ -66,11 +66,13 @@ What is known, all from the press; no contract was seen:
 | Just over USD 500M owed to Vitol and Trafigura in June, paid at 120 days | [eju.tv, June 2026](https://eju.tv/2026/06/vitol-y-trafigura-entregan-combustibles-a-credito-a-bolivia-la-deuda-llega-a-mas-de-us-500-millones/) |
 | Close to USD 800M owed to both in August, according to YPFB's president | [El Post, 31 August 2026](https://elpost.com.bo/2026/08/31/las-deudas-de-ypfb-alcanzan-a-toda-la-cadena-de-combustibles/) |
 | Up to USD 1,056M owed in August according to the hydrocarbons minister: Vitol 583 (462 from 2025), Trafigura 473 (289 from 2025) | [Nueva Presencia, 28 August 2026](https://nuevapresencia.com/ypfb-acumula-deuda-de-us-1-056-millones-con-vitol-y-trafigura/) |
+| Owed at 31 December 2025: Vitol 177, Trafigura 217 (two companies), in USD million | [YPFB, notes to the 2025 accounts, note 13.2](https://www.ypfb.gob.bo/sites/default/files/2026-07/12.%20YPFB%20NOTAS%20A%20LOS%20ESTADOS%20FINANCIEROS%202025.pdf) |
 
 The debt figures cover gasoline, diesel and crude, and differ between sources. They are amounts owed, not limits. The diesel share is not known yet.
-USD 751M dates from 2025, more than 120 days before August. If that debt was already late, suppliers kept shipping anyway, which would favour the "no halt" columns
-of the evidence. That is an inference. In those columns a full line leaves about 17% unserved at every limit tested (300 to 800), so that result does
-not wait for the exact figure.
+**How full the line is remains unknown.** Trafigura's line would be about 95% used on the minister's August figure, and about 43% on the balance in YPFB's
+accounts at the end of 2025. The minister's amounts "from 2025" (751 together) are also far above that balance (394), so his total may count purchases and
+not only unpaid bills. For the same reason it does not show that suppliers kept shipping while bills were late. Read the results as a range, from 12% not
+served with an empty line to 17% with a full one. The 17% holds at every limit tested (300 to 800) if suppliers keep shipping.
 
 No limit for Vitol was found. The interest or premium on this credit is not modelled.
 
