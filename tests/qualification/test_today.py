@@ -104,7 +104,9 @@ def test_the_evidence_is_this_plan_and_this_code(plan):
     rep = json.loads(runs[0].read_text())
     assert rep["run_id"] == runs[0].parent.name == runner.identity(plan, runner.bench(plan)[1])[0]
     assert rep["status"] == "PASS" and len(rep["rows"]) == len(plan.rules) * len(plan.links) * 22
-    assert rep["verdicts"] == json.loads(json.dumps(runner._rounded(experiment.judge(plan, rep["rows"]))))
+    for kept, again in zip(rep["verdicts"], experiment.judge(plan, rep["rows"]), strict=True):
+        assert {k: v for k, v in kept.items() if not isinstance(v, float)} == {k: v for k, v in again.items() if not isinstance(v, float)}
+        assert all(again[k] == pytest.approx(v, abs=1e-6) for k, v in kept.items() if isinstance(v, float))
 
 
 @pytest.mark.skipif("BDPL_TODAY_RUN" not in os.environ, reason="needs a fresh run")

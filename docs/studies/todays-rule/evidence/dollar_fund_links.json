@@ -1,0 +1,3100 @@
+[
+ {
+  "case": "ORDINARY",
+  "link": "RECORDED",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 3,
+   "share": 0.0006,
+   "low": 0.00012375152046925934,
+   "high": 0.0017524436033963474
+  },
+  "unserved_share": 0.051020279741941704,
+  "overdue_share": 0.0182,
+  "big_rises": 0.9074
+ },
+ {
+  "case": "ORDINARY",
+  "link": "RECORDED",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 2,
+   "share": 0.0004,
+   "low": 4.8445527118240374e-05,
+   "high": 0.0014441827958666937
+  },
+  "unserved_share": 0.05082682224232756,
+  "overdue_share": 0.0178,
+  "big_rises": 0.9161333333333334
+ },
+ {
+  "case": "ORDINARY",
+  "link": "RECORDED",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 2,
+   "share": 0.0004,
+   "low": 4.8445527118240374e-05,
+   "high": 0.0014441827958666937
+  },
+  "unserved_share": 0.04412590493721367,
+  "overdue_share": 0.0176,
+  "big_rises": 0.9110666666666667
+ },
+ {
+  "case": "ORDINARY",
+  "link": "RECORDED",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 3,
+   "share": 0.0006,
+   "low": 0.00012375152046925934,
+   "high": 0.0017524436033963474
+  },
+  "unserved_share": 0.04425866757056049,
+  "overdue_share": 0.018,
+  "big_rises": 0.9064
+ },
+ {
+  "case": "ORDINARY",
+  "link": "RECORDED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 3,
+   "share": 0.0006,
+   "low": 0.00012375152046925934,
+   "high": 0.0017524436033963474
+  },
+  "unserved_share": 0.05118934002026895,
+  "overdue_share": 0.0182,
+  "big_rises": 1.4055333333333333
+ },
+ {
+  "case": "ORDINARY",
+  "link": "RECORDED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 3,
+   "share": 0.0006,
+   "low": 0.00012375152046925934,
+   "high": 0.0017524436033963474
+  },
+  "unserved_share": 0.050944257636191086,
+  "overdue_share": 0.0178,
+  "big_rises": 1.4007333333333334
+ },
+ {
+  "case": "ORDINARY",
+  "link": "RECORDED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 2,
+   "share": 0.0004,
+   "low": 4.8445527118240374e-05,
+   "high": 0.0014441827958666937
+  },
+  "unserved_share": 0.04422251206717024,
+  "overdue_share": 0.0176,
+  "big_rises": 1.4002
+ },
+ {
+  "case": "ORDINARY",
+  "link": "RECORDED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 3,
+   "share": 0.0006,
+   "low": 0.00012375152046925934,
+   "high": 0.0017524436033963474
+  },
+  "unserved_share": 0.04441806798791708,
+  "overdue_share": 0.018,
+  "big_rises": 1.4046666666666667
+ },
+ {
+  "case": "ORDINARY",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 3,
+   "share": 0.0006,
+   "low": 0.00012375152046925934,
+   "high": 0.0017524436033963474
+  },
+  "unserved_share": 0.051019699454218685,
+  "overdue_share": 0.0182,
+  "big_rises": 0.9074
+ },
+ {
+  "case": "ORDINARY",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 2,
+   "share": 0.0004,
+   "low": 4.8445527118240374e-05,
+   "high": 0.0014441827958666937
+  },
+  "unserved_share": 0.05082630756643885,
+  "overdue_share": 0.0178,
+  "big_rises": 0.9161333333333334
+ },
+ {
+  "case": "ORDINARY",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 2,
+   "share": 0.0004,
+   "low": 4.8445527118240374e-05,
+   "high": 0.0014441827958666937
+  },
+  "unserved_share": 0.044125162600429674,
+  "overdue_share": 0.0176,
+  "big_rises": 0.911
+ },
+ {
+  "case": "ORDINARY",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 3,
+   "share": 0.0006,
+   "low": 0.00012375152046925934,
+   "high": 0.0017524436033963474
+  },
+  "unserved_share": 0.04425715515012821,
+  "overdue_share": 0.018,
+  "big_rises": 0.9064666666666666
+ },
+ {
+  "case": "ORDINARY",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 3,
+   "share": 0.0006,
+   "low": 0.00012375152046925934,
+   "high": 0.0017524436033963474
+  },
+  "unserved_share": 0.05118878335530127,
+  "overdue_share": 0.0182,
+  "big_rises": 1.4054666666666666
+ },
+ {
+  "case": "ORDINARY",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 3,
+   "share": 0.0006,
+   "low": 0.00012375152046925934,
+   "high": 0.0017524436033963474
+  },
+  "unserved_share": 0.050943641667154045,
+  "overdue_share": 0.0178,
+  "big_rises": 1.4006666666666667
+ },
+ {
+  "case": "ORDINARY",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 2,
+   "share": 0.0004,
+   "low": 4.8445527118240374e-05,
+   "high": 0.0014441827958666937
+  },
+  "unserved_share": 0.04422182395633684,
+  "overdue_share": 0.0176,
+  "big_rises": 1.4001333333333335
+ },
+ {
+  "case": "ORDINARY",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 3,
+   "share": 0.0006,
+   "low": 0.00012375152046925934,
+   "high": 0.0017524436033963474
+  },
+  "unserved_share": 0.044416625811051685,
+  "overdue_share": 0.018,
+  "big_rises": 1.4046
+ },
+ {
+  "case": "ORDINARY",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.30689179984295994,
+  "overdue_share": 0.042,
+  "big_rises": 0.7992
+ },
+ {
+  "case": "ORDINARY",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.2882021688192398,
+  "overdue_share": 0.0412,
+  "big_rises": 0.851
+ },
+ {
+  "case": "ORDINARY",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.2882021688192398,
+  "overdue_share": 0.0412,
+  "big_rises": 0.851
+ },
+ {
+  "case": "ORDINARY",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.30689179984295994,
+  "overdue_share": 0.042,
+  "big_rises": 0.7992
+ },
+ {
+  "case": "ORDINARY",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.3071697736964643,
+  "overdue_share": 0.042,
+  "big_rises": 1.3230666666666666
+ },
+ {
+  "case": "ORDINARY",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.2888761522945918,
+  "overdue_share": 0.0412,
+  "big_rises": 1.3454666666666668
+ },
+ {
+  "case": "ORDINARY",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.2888761522945918,
+  "overdue_share": 0.0412,
+  "big_rises": 1.3454666666666668
+ },
+ {
+  "case": "ORDINARY",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.3071697736964643,
+  "overdue_share": 0.042,
+  "big_rises": 1.3230666666666666
+ },
+ {
+  "case": "ORDINARY",
+  "link": "FREE",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 8,
+   "share": 0.0016,
+   "low": 0.000691011552617827,
+   "high": 0.0031501907630584595
+  },
+  "unserved_share": 0.007481013121392201,
+  "overdue_share": 0.0178,
+  "big_rises": 0.9028666666666667
+ },
+ {
+  "case": "ORDINARY",
+  "link": "FREE",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 4,
+   "share": 0.0008,
+   "low": 0.00021801472424981148,
+   "high": 0.0020470395629207873
+  },
+  "unserved_share": 0.006660943208821303,
+  "overdue_share": 0.0174,
+  "big_rises": 0.9046
+ },
+ {
+  "case": "ORDINARY",
+  "link": "FREE",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 4,
+   "share": 0.0008,
+   "low": 0.00021801472424981148,
+   "high": 0.0020470395629207873
+  },
+  "unserved_share": 0.0066494580360371555,
+  "overdue_share": 0.0174,
+  "big_rises": 0.9044666666666666
+ },
+ {
+  "case": "ORDINARY",
+  "link": "FREE",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 8,
+   "share": 0.0016,
+   "low": 0.000691011552617827,
+   "high": 0.0031501907630584595
+  },
+  "unserved_share": 0.007481013121392201,
+  "overdue_share": 0.0178,
+  "big_rises": 0.9028666666666667
+ },
+ {
+  "case": "ORDINARY",
+  "link": "FREE",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 8,
+   "share": 0.0016,
+   "low": 0.000691011552617827,
+   "high": 0.0031501907630584595
+  },
+  "unserved_share": 0.007497991875789356,
+  "overdue_share": 0.0178,
+  "big_rises": 1.4085999999999999
+ },
+ {
+  "case": "ORDINARY",
+  "link": "FREE",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 4,
+   "share": 0.0008,
+   "low": 0.00021801472424981148,
+   "high": 0.0020470395629207873
+  },
+  "unserved_share": 0.006579749583655578,
+  "overdue_share": 0.0174,
+  "big_rises": 1.4042000000000001
+ },
+ {
+  "case": "ORDINARY",
+  "link": "FREE",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 4,
+   "share": 0.0008,
+   "low": 0.00021801472424981148,
+   "high": 0.0020470395629207873
+  },
+  "unserved_share": 0.0065670991633457855,
+  "overdue_share": 0.0174,
+  "big_rises": 1.4029333333333334
+ },
+ {
+  "case": "ORDINARY",
+  "link": "FREE",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 8,
+   "share": 0.0016,
+   "low": 0.000691011552617827,
+   "high": 0.0031501907630584595
+  },
+  "unserved_share": 0.007497991875789356,
+  "overdue_share": 0.0178,
+  "big_rises": 1.4085999999999999
+ },
+ {
+  "case": "DOLLARS",
+  "link": "RECORDED",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 5,
+   "share": 0.001,
+   "low": 0.0003247744747782422,
+   "high": 0.0023321105911444273
+  },
+  "unserved_share": 0.08431578097604096,
+  "overdue_share": 0.234,
+  "big_rises": 1.3802
+ },
+ {
+  "case": "DOLLARS",
+  "link": "RECORDED",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 4,
+   "share": 0.0008,
+   "low": 0.00021801472424981148,
+   "high": 0.0020470395629207873
+  },
+  "unserved_share": 0.0855045267224076,
+  "overdue_share": 0.2624,
+  "big_rises": 1.3314666666666668
+ },
+ {
+  "case": "DOLLARS",
+  "link": "RECORDED",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 4,
+   "share": 0.0008,
+   "low": 0.00021801472424981148,
+   "high": 0.0020470395629207873
+  },
+  "unserved_share": 0.0708450558259477,
+  "overdue_share": 0.1684,
+  "big_rises": 1.3172666666666666
+ },
+ {
+  "case": "DOLLARS",
+  "link": "RECORDED",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 6,
+   "share": 0.0012,
+   "low": 0.0004405021345271769,
+   "high": 0.0026100513108487443
+  },
+  "unserved_share": 0.07008965411820389,
+  "overdue_share": 0.1482,
+  "big_rises": 1.3755333333333333
+ },
+ {
+  "case": "DOLLARS",
+  "link": "RECORDED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 5,
+   "share": 0.001,
+   "low": 0.0003247744747782422,
+   "high": 0.0023321105911444273
+  },
+  "unserved_share": 0.08456162649806596,
+  "overdue_share": 0.2348,
+  "big_rises": 1.9563333333333333
+ },
+ {
+  "case": "DOLLARS",
+  "link": "RECORDED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 4,
+   "share": 0.0008,
+   "low": 0.00021801472424981148,
+   "high": 0.0020470395629207873
+  },
+  "unserved_share": 0.08576419441561248,
+  "overdue_share": 0.2666,
+  "big_rises": 1.9214666666666667
+ },
+ {
+  "case": "DOLLARS",
+  "link": "RECORDED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 3,
+   "share": 0.0006,
+   "low": 0.00012375152046925934,
+   "high": 0.0017524436033963474
+  },
+  "unserved_share": 0.07117411346363858,
+  "overdue_share": 0.1682,
+  "big_rises": 1.9160000000000001
+ },
+ {
+  "case": "DOLLARS",
+  "link": "RECORDED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 6,
+   "share": 0.0012,
+   "low": 0.0004405021345271769,
+   "high": 0.0026100513108487443
+  },
+  "unserved_share": 0.07032273906395223,
+  "overdue_share": 0.149,
+  "big_rises": 1.9574666666666667
+ },
+ {
+  "case": "DOLLARS",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 5,
+   "share": 0.001,
+   "low": 0.0003247744747782422,
+   "high": 0.0023321105911444273
+  },
+  "unserved_share": 0.08169156394965107,
+  "overdue_share": 0.0208,
+  "big_rises": 1.3750666666666669
+ },
+ {
+  "case": "DOLLARS",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 3,
+   "share": 0.0006,
+   "low": 0.00012375152046925934,
+   "high": 0.0017524436033963474
+  },
+  "unserved_share": 0.08202569865693367,
+  "overdue_share": 0.0206,
+  "big_rises": 1.3287333333333333
+ },
+ {
+  "case": "DOLLARS",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 2,
+   "share": 0.0004,
+   "low": 4.8445527118240374e-05,
+   "high": 0.0014441827958666937
+  },
+  "unserved_share": 0.06939409196432551,
+  "overdue_share": 0.019,
+  "big_rises": 1.3152666666666668
+ },
+ {
+  "case": "DOLLARS",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 5,
+   "share": 0.001,
+   "low": 0.0003247744747782422,
+   "high": 0.0023321105911444273
+  },
+  "unserved_share": 0.06887891660336337,
+  "overdue_share": 0.0196,
+  "big_rises": 1.3744666666666667
+ },
+ {
+  "case": "DOLLARS",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 5,
+   "share": 0.001,
+   "low": 0.0003247744747782422,
+   "high": 0.0023321105911444273
+  },
+  "unserved_share": 0.08193581103769164,
+  "overdue_share": 0.021,
+  "big_rises": 1.9519333333333335
+ },
+ {
+  "case": "DOLLARS",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 3,
+   "share": 0.0006,
+   "low": 0.00012375152046925934,
+   "high": 0.0017524436033963474
+  },
+  "unserved_share": 0.0822263936694656,
+  "overdue_share": 0.0206,
+  "big_rises": 1.9160000000000001
+ },
+ {
+  "case": "DOLLARS",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 2,
+   "share": 0.0004,
+   "low": 4.8445527118240374e-05,
+   "high": 0.0014441827958666937
+  },
+  "unserved_share": 0.06960620067419597,
+  "overdue_share": 0.0192,
+  "big_rises": 1.9109999999999998
+ },
+ {
+  "case": "DOLLARS",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 6,
+   "share": 0.0012,
+   "low": 0.0004405021345271769,
+   "high": 0.0026100513108487443
+  },
+  "unserved_share": 0.06911478462779548,
+  "overdue_share": 0.0196,
+  "big_rises": 1.9536
+ },
+ {
+  "case": "DOLLARS",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.299791324325388,
+  "overdue_share": 0.042,
+  "big_rises": 1.2649333333333332
+ },
+ {
+  "case": "DOLLARS",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.2806967510567858,
+  "overdue_share": 0.0412,
+  "big_rises": 1.3542666666666667
+ },
+ {
+  "case": "DOLLARS",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.2806967510567858,
+  "overdue_share": 0.0412,
+  "big_rises": 1.3542666666666667
+ },
+ {
+  "case": "DOLLARS",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.299791324325388,
+  "overdue_share": 0.042,
+  "big_rises": 1.2649333333333332
+ },
+ {
+  "case": "DOLLARS",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 1,
+   "share": 0.0002,
+   "low": 5.063548777055078e-06,
+   "high": 0.001113819380333839
+  },
+  "unserved_share": 0.30025736701076805,
+  "overdue_share": 0.0418,
+  "big_rises": 1.8830666666666669
+ },
+ {
+  "case": "DOLLARS",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.28134169515119684,
+  "overdue_share": 0.041,
+  "big_rises": 1.9146
+ },
+ {
+  "case": "DOLLARS",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.28134169515119684,
+  "overdue_share": 0.041,
+  "big_rises": 1.9146
+ },
+ {
+  "case": "DOLLARS",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 1,
+   "share": 0.0002,
+   "low": 5.063548777055078e-06,
+   "high": 0.001113819380333839
+  },
+  "unserved_share": 0.30025736701076805,
+  "overdue_share": 0.0418,
+  "big_rises": 1.8830666666666669
+ },
+ {
+  "case": "DOLLARS",
+  "link": "FREE",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 15,
+   "share": 0.003,
+   "low": 0.0016800193749354811,
+   "high": 0.004943224031305388
+  },
+  "unserved_share": 0.0072088053294035144,
+  "overdue_share": 0.0178,
+  "big_rises": 1.3617333333333335
+ },
+ {
+  "case": "DOLLARS",
+  "link": "FREE",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 4,
+   "share": 0.0008,
+   "low": 0.00021801472424981148,
+   "high": 0.0020470395629207873
+  },
+  "unserved_share": 0.006381355317438221,
+  "overdue_share": 0.0172,
+  "big_rises": 1.297
+ },
+ {
+  "case": "DOLLARS",
+  "link": "FREE",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 4,
+   "share": 0.0008,
+   "low": 0.00021801472424981148,
+   "high": 0.0020470395629207873
+  },
+  "unserved_share": 0.006370526746269018,
+  "overdue_share": 0.0172,
+  "big_rises": 1.2959333333333334
+ },
+ {
+  "case": "DOLLARS",
+  "link": "FREE",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 15,
+   "share": 0.003,
+   "low": 0.0016800193749354811,
+   "high": 0.004943224031305388
+  },
+  "unserved_share": 0.0072088053294035144,
+  "overdue_share": 0.0178,
+  "big_rises": 1.3617333333333335
+ },
+ {
+  "case": "DOLLARS",
+  "link": "FREE",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 18,
+   "share": 0.0036,
+   "low": 0.002134940999764172,
+   "high": 0.0056836068732800775
+  },
+  "unserved_share": 0.007235668270226993,
+  "overdue_share": 0.0178,
+  "big_rises": 1.9610666666666667
+ },
+ {
+  "case": "DOLLARS",
+  "link": "FREE",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 4,
+   "share": 0.0008,
+   "low": 0.00021801472424981148,
+   "high": 0.0020470395629207873
+  },
+  "unserved_share": 0.006441593233815344,
+  "overdue_share": 0.0174,
+  "big_rises": 1.9158
+ },
+ {
+  "case": "DOLLARS",
+  "link": "FREE",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 4,
+   "share": 0.0008,
+   "low": 0.00021801472424981148,
+   "high": 0.0020470395629207873
+  },
+  "unserved_share": 0.006428531888768283,
+  "overdue_share": 0.0174,
+  "big_rises": 1.915
+ },
+ {
+  "case": "DOLLARS",
+  "link": "FREE",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 18,
+   "share": 0.0036,
+   "low": 0.002134940999764172,
+   "high": 0.0056836068732800775
+  },
+  "unserved_share": 0.007235668270226993,
+  "overdue_share": 0.0178,
+  "big_rises": 1.9610666666666667
+ },
+ {
+  "case": "BOTH",
+  "link": "RECORDED",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 9,
+   "share": 0.0018,
+   "low": 0.0008233945861216879,
+   "high": 0.0034141984926098668
+  },
+  "unserved_share": 0.10284705413061188,
+  "overdue_share": 0.4416,
+  "big_rises": 1.3031333333333335
+ },
+ {
+  "case": "BOTH",
+  "link": "RECORDED",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 3,
+   "share": 0.0006,
+   "low": 0.00012375152046925934,
+   "high": 0.0017524436033963474
+  },
+  "unserved_share": 0.10517919404815468,
+  "overdue_share": 0.5326,
+  "big_rises": 1.3048
+ },
+ {
+  "case": "BOTH",
+  "link": "RECORDED",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 3,
+   "share": 0.0006,
+   "low": 0.00012375152046925934,
+   "high": 0.0017524436033963474
+  },
+  "unserved_share": 0.08882990636688935,
+  "overdue_share": 0.2904,
+  "big_rises": 1.2792666666666668
+ },
+ {
+  "case": "BOTH",
+  "link": "RECORDED",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 10,
+   "share": 0.002,
+   "low": 0.0009594813177494755,
+   "high": 0.003674985480859072
+  },
+  "unserved_share": 0.08702731490033827,
+  "overdue_share": 0.2436,
+  "big_rises": 1.2798666666666667
+ },
+ {
+  "case": "BOTH",
+  "link": "RECORDED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 14,
+   "share": 0.0028,
+   "low": 0.001531605315410273,
+   "high": 0.004693465989342775
+  },
+  "unserved_share": 0.10355555626527475,
+  "overdue_share": 0.445,
+  "big_rises": 2.087266666666667
+ },
+ {
+  "case": "BOTH",
+  "link": "RECORDED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 5,
+   "share": 0.001,
+   "low": 0.0003247744747782422,
+   "high": 0.0023321105911444273
+  },
+  "unserved_share": 0.10532092935077125,
+  "overdue_share": 0.5266,
+  "big_rises": 2.096
+ },
+ {
+  "case": "BOTH",
+  "link": "RECORDED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 5,
+   "share": 0.001,
+   "low": 0.0003247744747782422,
+   "high": 0.0023321105911444273
+  },
+  "unserved_share": 0.08898118672993009,
+  "overdue_share": 0.2876,
+  "big_rises": 2.0951999999999997
+ },
+ {
+  "case": "BOTH",
+  "link": "RECORDED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 15,
+   "share": 0.003,
+   "low": 0.0016800193749354811,
+   "high": 0.004943224031305388
+  },
+  "unserved_share": 0.08775670016786219,
+  "overdue_share": 0.2444,
+  "big_rises": 2.086
+ },
+ {
+  "case": "BOTH",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 8,
+   "share": 0.0016,
+   "low": 0.000691011552617827,
+   "high": 0.0031501907630584595
+  },
+  "unserved_share": 0.09966938319143119,
+  "overdue_share": 0.0232,
+  "big_rises": 1.2865333333333333
+ },
+ {
+  "case": "BOTH",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 2,
+   "share": 0.0004,
+   "low": 4.8445527118240374e-05,
+   "high": 0.0014441827958666937
+  },
+  "unserved_share": 0.10096129661842604,
+  "overdue_share": 0.0228,
+  "big_rises": 1.2884
+ },
+ {
+  "case": "BOTH",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 2,
+   "share": 0.0004,
+   "low": 4.8445527118240374e-05,
+   "high": 0.0014441827958666937
+  },
+  "unserved_share": 0.08725833684191707,
+  "overdue_share": 0.0212,
+  "big_rises": 1.2694666666666665
+ },
+ {
+  "case": "BOTH",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 9,
+   "share": 0.0018,
+   "low": 0.0008233945861216879,
+   "high": 0.0034141984926098668
+  },
+  "unserved_share": 0.0860296768297227,
+  "overdue_share": 0.0214,
+  "big_rises": 1.2726666666666666
+ },
+ {
+  "case": "BOTH",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 13,
+   "share": 0.0026,
+   "low": 0.0013850942144159714,
+   "high": 0.004441975325561186
+  },
+  "unserved_share": 0.10054487884608258,
+  "overdue_share": 0.023,
+  "big_rises": 2.084
+ },
+ {
+  "case": "BOTH",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 3,
+   "share": 0.0006,
+   "low": 0.00012375152046925934,
+   "high": 0.0017524436033963474
+  },
+  "unserved_share": 0.10140039069300169,
+  "overdue_share": 0.0228,
+  "big_rises": 2.093933333333333
+ },
+ {
+  "case": "BOTH",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 3,
+   "share": 0.0006,
+   "low": 0.00012375152046925934,
+   "high": 0.0017524436033963474
+  },
+  "unserved_share": 0.0875578784193697,
+  "overdue_share": 0.0212,
+  "big_rises": 2.094133333333333
+ },
+ {
+  "case": "BOTH",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 14,
+   "share": 0.0028,
+   "low": 0.001531605315410273,
+   "high": 0.004693465989342775
+  },
+  "unserved_share": 0.08682539098563616,
+  "overdue_share": 0.0212,
+  "big_rises": 2.086
+ },
+ {
+  "case": "BOTH",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.31690379975971167,
+  "overdue_share": 0.0418,
+  "big_rises": 1.2857333333333334
+ },
+ {
+  "case": "BOTH",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.29920858929515143,
+  "overdue_share": 0.0414,
+  "big_rises": 1.3089333333333333
+ },
+ {
+  "case": "BOTH",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.29920858929515143,
+  "overdue_share": 0.0414,
+  "big_rises": 1.3089333333333333
+ },
+ {
+  "case": "BOTH",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.31690379975971167,
+  "overdue_share": 0.0418,
+  "big_rises": 1.2857333333333334
+ },
+ {
+  "case": "BOTH",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.31838205679013537,
+  "overdue_share": 0.042,
+  "big_rises": 2.1277333333333335
+ },
+ {
+  "case": "BOTH",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.30091755434050566,
+  "overdue_share": 0.0416,
+  "big_rises": 2.0935333333333332
+ },
+ {
+  "case": "BOTH",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.30091755434050566,
+  "overdue_share": 0.0416,
+  "big_rises": 2.0935333333333332
+ },
+ {
+  "case": "BOTH",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.31838205679013537,
+  "overdue_share": 0.042,
+  "big_rises": 2.1277333333333335
+ },
+ {
+  "case": "BOTH",
+  "link": "FREE",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 18,
+   "share": 0.0036,
+   "low": 0.002134940999764172,
+   "high": 0.0056836068732800775
+  },
+  "unserved_share": 0.007410072174948961,
+  "overdue_share": 0.0182,
+  "big_rises": 1.2380666666666666
+ },
+ {
+  "case": "BOTH",
+  "link": "FREE",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 2,
+   "share": 0.0004,
+   "low": 4.8445527118240374e-05,
+   "high": 0.0014441827958666937
+  },
+  "unserved_share": 0.006762349779139553,
+  "overdue_share": 0.0178,
+  "big_rises": 1.2266000000000001
+ },
+ {
+  "case": "BOTH",
+  "link": "FREE",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 2,
+   "share": 0.0004,
+   "low": 4.8445527118240374e-05,
+   "high": 0.0014441827958666937
+  },
+  "unserved_share": 0.006749786134362802,
+  "overdue_share": 0.0178,
+  "big_rises": 1.2261333333333333
+ },
+ {
+  "case": "BOTH",
+  "link": "FREE",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 18,
+   "share": 0.0036,
+   "low": 0.002134940999764172,
+   "high": 0.0056836068732800775
+  },
+  "unserved_share": 0.007410072174948961,
+  "overdue_share": 0.0182,
+  "big_rises": 1.2380666666666666
+ },
+ {
+  "case": "BOTH",
+  "link": "FREE",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 24,
+   "share": 0.0048,
+   "low": 0.0030777990425946747,
+   "high": 0.007133653196327772
+  },
+  "unserved_share": 0.007439502181256422,
+  "overdue_share": 0.018,
+  "big_rises": 2.0841333333333334
+ },
+ {
+  "case": "BOTH",
+  "link": "FREE",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 3,
+   "share": 0.0006,
+   "low": 0.00012375152046925934,
+   "high": 0.0017524436033963474
+  },
+  "unserved_share": 0.006811491356178043,
+  "overdue_share": 0.0178,
+  "big_rises": 2.094533333333333
+ },
+ {
+  "case": "BOTH",
+  "link": "FREE",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 3,
+   "share": 0.0006,
+   "low": 0.00012375152046925934,
+   "high": 0.0017524436033963474
+  },
+  "unserved_share": 0.006794683166807016,
+  "overdue_share": 0.0178,
+  "big_rises": 2.0944
+ },
+ {
+  "case": "BOTH",
+  "link": "FREE",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 24,
+   "share": 0.0048,
+   "low": 0.0030777990425946747,
+   "high": 0.007133653196327772
+  },
+  "unserved_share": 0.007439502181256422,
+  "overdue_share": 0.018,
+  "big_rises": 2.0841333333333334
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "RECORDED",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 44,
+   "share": 0.0088,
+   "low": 0.006401167219493353,
+   "high": 0.011795768950462367
+  },
+  "unserved_share": 0.03795769313997533,
+  "overdue_share": 0.0178,
+  "big_rises": 2.1816666666666666
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "RECORDED",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 2,
+   "share": 0.0004,
+   "low": 4.8445527118240374e-05,
+   "high": 0.0014441827958666937
+  },
+  "unserved_share": 0.038322565829473854,
+  "overdue_share": 0.0172,
+  "big_rises": 2.0901333333333336
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "RECORDED",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 2,
+   "share": 0.0004,
+   "low": 4.8445527118240374e-05,
+   "high": 0.0014441827958666937
+  },
+  "unserved_share": 0.032998833582358306,
+  "overdue_share": 0.0172,
+  "big_rises": 2.087333333333333
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "RECORDED",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 46,
+   "share": 0.0092,
+   "low": 0.006743206465192643,
+   "high": 0.012252642411312853
+  },
+  "unserved_share": 0.03273226872555991,
+  "overdue_share": 0.0178,
+  "big_rises": 2.1809333333333334
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "RECORDED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 65,
+   "share": 0.013,
+   "low": 0.01004706550174993,
+   "high": 0.016539936316651044
+  },
+  "unserved_share": 0.038224431183523186,
+  "overdue_share": 0.0178,
+  "big_rises": 3.1246666666666667
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "RECORDED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 5,
+   "share": 0.001,
+   "low": 0.0003247744747782422,
+   "high": 0.0023321105911444273
+  },
+  "unserved_share": 0.0384507301532538,
+  "overdue_share": 0.0174,
+  "big_rises": 3.061666666666667
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "RECORDED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 5,
+   "share": 0.001,
+   "low": 0.0003247744747782422,
+   "high": 0.0023321105911444273
+  },
+  "unserved_share": 0.03311384653742248,
+  "overdue_share": 0.0174,
+  "big_rises": 3.0630666666666664
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "RECORDED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 73,
+   "share": 0.0146,
+   "low": 0.011461064228361625,
+   "high": 0.018322742153995465
+  },
+  "unserved_share": 0.032954927616943144,
+  "overdue_share": 0.0178,
+  "big_rises": 3.1258
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 44,
+   "share": 0.0088,
+   "low": 0.006401167219493353,
+   "high": 0.011795768950462367
+  },
+  "unserved_share": 0.037956664652487496,
+  "overdue_share": 0.0178,
+  "big_rises": 2.1816666666666666
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 2,
+   "share": 0.0004,
+   "low": 4.8445527118240374e-05,
+   "high": 0.0014441827958666937
+  },
+  "unserved_share": 0.03832209545592864,
+  "overdue_share": 0.0172,
+  "big_rises": 2.0901333333333336
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 2,
+   "share": 0.0004,
+   "low": 4.8445527118240374e-05,
+   "high": 0.0014441827958666937
+  },
+  "unserved_share": 0.032997015884309,
+  "overdue_share": 0.0172,
+  "big_rises": 2.087266666666667
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 46,
+   "share": 0.0092,
+   "low": 0.006743206465192643,
+   "high": 0.012252642411312853
+  },
+  "unserved_share": 0.03273108424166854,
+  "overdue_share": 0.0178,
+  "big_rises": 2.1809333333333334
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 65,
+   "share": 0.013,
+   "low": 0.01004706550174993,
+   "high": 0.016539936316651044
+  },
+  "unserved_share": 0.0382231744064377,
+  "overdue_share": 0.0178,
+  "big_rises": 3.1245999999999996
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 5,
+   "share": 0.001,
+   "low": 0.0003247744747782422,
+   "high": 0.0023321105911444273
+  },
+  "unserved_share": 0.038449808241076244,
+  "overdue_share": 0.0174,
+  "big_rises": 3.061666666666667
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 5,
+   "share": 0.001,
+   "low": 0.0003247744747782422,
+   "high": 0.0023321105911444273
+  },
+  "unserved_share": 0.03311226109026779,
+  "overdue_share": 0.0174,
+  "big_rises": 3.063
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 73,
+   "share": 0.0146,
+   "low": 0.011461064228361625,
+   "high": 0.018322742153995465
+  },
+  "unserved_share": 0.032953983873300896,
+  "overdue_share": 0.0178,
+  "big_rises": 3.1258
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 3,
+   "share": 0.0006,
+   "low": 0.00012375152046925934,
+   "high": 0.0017524436033963474
+  },
+  "unserved_share": 0.2808198182909885,
+  "overdue_share": 0.0418,
+  "big_rises": 2.2065333333333332
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.26138770488473617,
+  "overdue_share": 0.0412,
+  "big_rises": 2.2296666666666667
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.26138770488473617,
+  "overdue_share": 0.0412,
+  "big_rises": 2.2296666666666667
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 3,
+   "share": 0.0006,
+   "low": 0.00012375152046925934,
+   "high": 0.0017524436033963474
+  },
+  "unserved_share": 0.2808198182909885,
+  "overdue_share": 0.0418,
+  "big_rises": 2.2065333333333332
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 4,
+   "share": 0.0008,
+   "low": 0.00021801472424981148,
+   "high": 0.0020470395629207873
+  },
+  "unserved_share": 0.2827093541831382,
+  "overdue_share": 0.0424,
+  "big_rises": 3.0831999999999997
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.2630886947920099,
+  "overdue_share": 0.0418,
+  "big_rises": 3.0858666666666665
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.2630886947920099,
+  "overdue_share": 0.0418,
+  "big_rises": 3.0858666666666665
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 4,
+   "share": 0.0008,
+   "low": 0.00021801472424981148,
+   "high": 0.0020470395629207873
+  },
+  "unserved_share": 0.2827093541831382,
+  "overdue_share": 0.0424,
+  "big_rises": 3.0831999999999997
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "FREE",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 72,
+   "share": 0.0144,
+   "low": 0.011283713771655605,
+   "high": 0.01810048007316859
+  },
+  "unserved_share": 0.006639103990263382,
+  "overdue_share": 0.0176,
+  "big_rises": 2.1726
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "FREE",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 6,
+   "share": 0.0012,
+   "low": 0.0004405021345271769,
+   "high": 0.0026100513108487443
+  },
+  "unserved_share": 0.00584726303671538,
+  "overdue_share": 0.017,
+  "big_rises": 2.0782666666666665
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "FREE",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 6,
+   "share": 0.0012,
+   "low": 0.0004405021345271769,
+   "high": 0.0026100513108487443
+  },
+  "unserved_share": 0.0058335262814086285,
+  "overdue_share": 0.017,
+  "big_rises": 2.0770666666666666
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "FREE",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 72,
+   "share": 0.0144,
+   "low": 0.011283713771655605,
+   "high": 0.01810048007316859
+  },
+  "unserved_share": 0.006639103990263382,
+  "overdue_share": 0.0176,
+  "big_rises": 2.1726
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "FREE",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 110,
+   "share": 0.022,
+   "low": 0.018115177798261765,
+   "high": 0.026455844906732716
+  },
+  "unserved_share": 0.006610631092665064,
+  "overdue_share": 0.0176,
+  "big_rises": 3.123466666666667
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "FREE",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 10,
+   "share": 0.002,
+   "low": 0.0009594813177494755,
+   "high": 0.003674985480859072
+  },
+  "unserved_share": 0.005783504716583478,
+  "overdue_share": 0.0172,
+  "big_rises": 3.064
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "FREE",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 10,
+   "share": 0.002,
+   "low": 0.0009594813177494755,
+   "high": 0.003674985480859072
+  },
+  "unserved_share": 0.0057698289391552365,
+  "overdue_share": 0.0172,
+  "big_rises": 3.0636666666666668
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "FREE",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 110,
+   "share": 0.022,
+   "low": 0.018115177798261765,
+   "high": 0.026455844906732716
+  },
+  "unserved_share": 0.006610631092665064,
+  "overdue_share": 0.0176,
+  "big_rises": 3.123466666666667
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "RECORDED",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 70,
+   "share": 0.014,
+   "low": 0.010929509501650433,
+   "high": 0.0176554689251531
+  },
+  "unserved_share": 0.16327381628953466,
+  "overdue_share": 0.0232,
+  "big_rises": 1.6973333333333331
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "RECORDED",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 5,
+   "share": 0.001,
+   "low": 0.0003247744747782422,
+   "high": 0.0023321105911444273
+  },
+  "unserved_share": 0.16632362734004147,
+  "overdue_share": 0.0224,
+  "big_rises": 1.7875333333333332
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "RECORDED",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 6,
+   "share": 0.0012,
+   "low": 0.0004405021345271769,
+   "high": 0.0026100513108487443
+  },
+  "unserved_share": 0.1491811420424841,
+  "overdue_share": 0.0214,
+  "big_rises": 1.7734666666666667
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "RECORDED",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 71,
+   "share": 0.0142,
+   "low": 0.011106527715623274,
+   "high": 0.017878056773578108
+  },
+  "unserved_share": 0.14655292805589729,
+  "overdue_share": 0.0218,
+  "big_rises": 1.6884
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "RECORDED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 85,
+   "share": 0.017,
+   "low": 0.013600985375018668,
+   "high": 0.02097838541106961
+  },
+  "unserved_share": 0.16414443320737052,
+  "overdue_share": 0.0234,
+  "big_rises": 3.054933333333333
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "RECORDED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 6,
+   "share": 0.0012,
+   "low": 0.0004405021345271769,
+   "high": 0.0026100513108487443
+  },
+  "unserved_share": 0.16671217909672797,
+  "overdue_share": 0.0228,
+  "big_rises": 3.1662
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "RECORDED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 6,
+   "share": 0.0012,
+   "low": 0.0004405021345271769,
+   "high": 0.0026100513108487443
+  },
+  "unserved_share": 0.14960582317145313,
+  "overdue_share": 0.0216,
+  "big_rises": 3.1724666666666668
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "RECORDED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 92,
+   "share": 0.0184,
+   "low": 0.014858115856106965,
+   "high": 0.022518816602702267
+  },
+  "unserved_share": 0.14730094340602282,
+  "overdue_share": 0.0218,
+  "big_rises": 3.054733333333333
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 70,
+   "share": 0.014,
+   "low": 0.010929509501650433,
+   "high": 0.0176554689251531
+  },
+  "unserved_share": 0.1632735655610536,
+  "overdue_share": 0.0232,
+  "big_rises": 1.6974
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 5,
+   "share": 0.001,
+   "low": 0.0003247744747782422,
+   "high": 0.0023321105911444273
+  },
+  "unserved_share": 0.166323325044497,
+  "overdue_share": 0.0224,
+  "big_rises": 1.7875333333333332
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 6,
+   "share": 0.0012,
+   "low": 0.0004405021345271769,
+   "high": 0.0026100513108487443
+  },
+  "unserved_share": 0.14918154017051985,
+  "overdue_share": 0.0214,
+  "big_rises": 1.7730666666666668
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 71,
+   "share": 0.0142,
+   "low": 0.011106527715623274,
+   "high": 0.017878056773578108
+  },
+  "unserved_share": 0.14655239155670474,
+  "overdue_share": 0.0218,
+  "big_rises": 1.6884666666666668
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 85,
+   "share": 0.017,
+   "low": 0.013600985375018668,
+   "high": 0.02097838541106961
+  },
+  "unserved_share": 0.16414423286376667,
+  "overdue_share": 0.0234,
+  "big_rises": 3.054866666666667
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 6,
+   "share": 0.0012,
+   "low": 0.0004405021345271769,
+   "high": 0.0026100513108487443
+  },
+  "unserved_share": 0.1667116888103394,
+  "overdue_share": 0.0228,
+  "big_rises": 3.1661333333333332
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 6,
+   "share": 0.0012,
+   "low": 0.0004405021345271769,
+   "high": 0.0026100513108487443
+  },
+  "unserved_share": 0.14960565741320156,
+  "overdue_share": 0.0216,
+  "big_rises": 3.1725333333333334
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 92,
+   "share": 0.0184,
+   "low": 0.014858115856106965,
+   "high": 0.022518816602702267
+  },
+  "unserved_share": 0.1473002892567609,
+  "overdue_share": 0.0218,
+  "big_rises": 3.0546666666666664
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 42,
+   "share": 0.0084,
+   "low": 0.006060495998033955,
+   "high": 0.011337570119463587
+  },
+  "unserved_share": 0.37391046557497876,
+  "overdue_share": 0.0428,
+  "big_rises": 1.6994
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 46,
+   "share": 0.0092,
+   "low": 0.006743206465192643,
+   "high": 0.012252642411312853
+  },
+  "unserved_share": 0.3584283931861257,
+  "overdue_share": 0.0424,
+  "big_rises": 1.7065333333333335
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 46,
+   "share": 0.0092,
+   "low": 0.006743206465192643,
+   "high": 0.012252642411312853
+  },
+  "unserved_share": 0.3584283931861257,
+  "overdue_share": 0.0424,
+  "big_rises": 1.7065333333333335
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 42,
+   "share": 0.0084,
+   "low": 0.006060495998033955,
+   "high": 0.011337570119463587
+  },
+  "unserved_share": 0.37391046557497876,
+  "overdue_share": 0.0428,
+  "big_rises": 1.6994
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 55,
+   "share": 0.011,
+   "low": 0.008297157409985462,
+   "high": 0.01429422166899394
+  },
+  "unserved_share": 0.376561749995452,
+  "overdue_share": 0.0428,
+  "big_rises": 3.0161333333333338
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 47,
+   "share": 0.0094,
+   "low": 0.0069147112982255315,
+   "high": 0.012480608526261983
+  },
+  "unserved_share": 0.3609091646310784,
+  "overdue_share": 0.0424,
+  "big_rises": 3.0226
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 47,
+   "share": 0.0094,
+   "low": 0.0069147112982255315,
+   "high": 0.012480608526261983
+  },
+  "unserved_share": 0.3609091646310784,
+  "overdue_share": 0.0424,
+  "big_rises": 3.0226
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 55,
+   "share": 0.011,
+   "low": 0.008297157409985462,
+   "high": 0.01429422166899394
+  },
+  "unserved_share": 0.376561749995452,
+  "overdue_share": 0.0428,
+  "big_rises": 3.0161333333333338
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "FREE",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 113,
+   "share": 0.0226,
+   "low": 0.018660999839453574,
+   "high": 0.027109077847982423
+  },
+  "unserved_share": 0.03656416093072334,
+  "overdue_share": 0.02,
+  "big_rises": 1.6670666666666667
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "FREE",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 13,
+   "share": 0.0026,
+   "low": 0.0013850942144159714,
+   "high": 0.004441975325561186
+  },
+  "unserved_share": 0.03730876178034733,
+  "overdue_share": 0.019,
+  "big_rises": 1.7421333333333333
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "FREE",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 13,
+   "share": 0.0026,
+   "low": 0.0013850942144159714,
+   "high": 0.004441975325561186
+  },
+  "unserved_share": 0.03725730863440586,
+  "overdue_share": 0.019,
+  "big_rises": 1.7416666666666665
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "FREE",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 113,
+   "share": 0.0226,
+   "low": 0.018660999839453574,
+   "high": 0.027109077847982423
+  },
+  "unserved_share": 0.03656416093072334,
+  "overdue_share": 0.02,
+  "big_rises": 1.6670666666666667
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "FREE",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 172,
+   "share": 0.0344,
+   "low": 0.029521702513705478,
+   "high": 0.03983116955102228
+  },
+  "unserved_share": 0.03646007408325071,
+  "overdue_share": 0.02,
+  "big_rises": 3.0385333333333335
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "FREE",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 17,
+   "share": 0.0034,
+   "low": 0.0019818344214037283,
+   "high": 0.00543816597449048
+  },
+  "unserved_share": 0.037265206170931,
+  "overdue_share": 0.0194,
+  "big_rises": 3.1558666666666664
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "FREE",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 17,
+   "share": 0.0034,
+   "low": 0.0019818344214037283,
+   "high": 0.00543816597449048
+  },
+  "unserved_share": 0.03721963254330297,
+  "overdue_share": 0.0194,
+  "big_rises": 3.155333333333333
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "FREE",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 172,
+   "share": 0.0344,
+   "low": 0.029521702513705478,
+   "high": 0.03983116955102228
+  },
+  "unserved_share": 0.03646007408325071,
+  "overdue_share": 0.02,
+  "big_rises": 3.0385333333333335
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "RECORDED",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 61,
+   "share": 0.0122,
+   "low": 0.009344532689379976,
+   "high": 0.01564416079785861
+  },
+  "unserved_share": 0.28422155447069125,
+  "overdue_share": 0.023,
+  "big_rises": 2.2064
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "RECORDED",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 49,
+   "share": 0.0098,
+   "low": 0.007258640889868932,
+   "high": 0.012935647565969075
+  },
+  "unserved_share": 0.2847984619988121,
+  "overdue_share": 0.023,
+  "big_rises": 2.2272666666666665
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "RECORDED",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 50,
+   "share": 0.01,
+   "low": 0.007431046999407118,
+   "high": 0.013162738260208251
+  },
+  "unserved_share": 0.2714847315590513,
+  "overdue_share": 0.0228,
+  "big_rises": 2.219933333333333
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "RECORDED",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 61,
+   "share": 0.0122,
+   "low": 0.009344532689379976,
+   "high": 0.01564416079785861
+  },
+  "unserved_share": 0.2710147131042701,
+  "overdue_share": 0.0228,
+  "big_rises": 2.2058
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "RECORDED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 75,
+   "share": 0.015,
+   "low": 0.011816245159454671,
+   "high": 0.01876679542418392
+  },
+  "unserved_share": 0.28611347447826196,
+  "overdue_share": 0.0228,
+  "big_rises": 3.215066666666667
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "RECORDED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 53,
+   "share": 0.0106,
+   "low": 0.007949928202905392,
+   "high": 0.013842392748583263
+  },
+  "unserved_share": 0.2863293381596722,
+  "overdue_share": 0.0228,
+  "big_rises": 3.216666666666667
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "RECORDED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 54,
+   "share": 0.0108,
+   "low": 0.00812341681863693,
+   "high": 0.014068429971886301
+  },
+  "unserved_share": 0.27304082498425114,
+  "overdue_share": 0.0226,
+  "big_rises": 3.2171333333333334
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "RECORDED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 75,
+   "share": 0.015,
+   "low": 0.011816245159454671,
+   "high": 0.01876679542418392
+  },
+  "unserved_share": 0.2728868876084543,
+  "overdue_share": 0.0226,
+  "big_rises": 3.2138000000000004
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 61,
+   "share": 0.0122,
+   "low": 0.009344532689379976,
+   "high": 0.01564416079785861
+  },
+  "unserved_share": 0.28427791409914144,
+  "overdue_share": 0.023,
+  "big_rises": 2.2061333333333333
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 49,
+   "share": 0.0098,
+   "low": 0.007258640889868932,
+   "high": 0.012935647565969075
+  },
+  "unserved_share": 0.2847976897623762,
+  "overdue_share": 0.023,
+  "big_rises": 2.226933333333333
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 50,
+   "share": 0.01,
+   "low": 0.007431046999407118,
+   "high": 0.013162738260208251
+  },
+  "unserved_share": 0.27148767874800367,
+  "overdue_share": 0.0228,
+  "big_rises": 2.219533333333333
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 61,
+   "share": 0.0122,
+   "low": 0.009344532689379976,
+   "high": 0.01564416079785861
+  },
+  "unserved_share": 0.2710148170312867,
+  "overdue_share": 0.0228,
+  "big_rises": 2.2058
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 75,
+   "share": 0.015,
+   "low": 0.011816245159454671,
+   "high": 0.01876679542418392
+  },
+  "unserved_share": 0.28611028650448694,
+  "overdue_share": 0.0228,
+  "big_rises": 3.215066666666667
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 53,
+   "share": 0.0106,
+   "low": 0.007949928202905392,
+   "high": 0.013842392748583263
+  },
+  "unserved_share": 0.28639102143030487,
+  "overdue_share": 0.0228,
+  "big_rises": 3.2166
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 54,
+   "share": 0.0108,
+   "low": 0.00812341681863693,
+   "high": 0.014068429971886301
+  },
+  "unserved_share": 0.27304011659557037,
+  "overdue_share": 0.0226,
+  "big_rises": 3.2171333333333334
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 75,
+   "share": 0.015,
+   "low": 0.011816245159454671,
+   "high": 0.01876679542418392
+  },
+  "unserved_share": 0.27288613112507526,
+  "overdue_share": 0.0226,
+  "big_rises": 3.2136666666666667
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 1,
+   "share": 0.0002,
+   "low": 5.063548777055078e-06,
+   "high": 0.001113819380333839
+  },
+  "unserved_share": 0.5075844613481282,
+  "overdue_share": 0.0428,
+  "big_rises": 2.1548666666666665
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 40,
+   "share": 0.008,
+   "low": 0.005721291167770225,
+   "high": 0.010877952697687886
+  },
+  "unserved_share": 0.49178908976044006,
+  "overdue_share": 0.0428,
+  "big_rises": 2.2600000000000002
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 40,
+   "share": 0.008,
+   "low": 0.005721291167770225,
+   "high": 0.010877952697687886
+  },
+  "unserved_share": 0.49178908976044006,
+  "overdue_share": 0.0428,
+  "big_rises": 2.2600000000000002
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 1,
+   "share": 0.0002,
+   "low": 5.063548777055078e-06,
+   "high": 0.001113819380333839
+  },
+  "unserved_share": 0.5075844613481282,
+  "overdue_share": 0.0428,
+  "big_rises": 2.1548666666666665
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 1,
+   "share": 0.0002,
+   "low": 5.063548777055078e-06,
+   "high": 0.001113819380333839
+  },
+  "unserved_share": 0.5098981723376823,
+  "overdue_share": 0.0428,
+  "big_rises": 3.1964
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 43,
+   "share": 0.0086,
+   "low": 0.006230654726236545,
+   "high": 0.011566840783342237
+  },
+  "unserved_share": 0.49402996342407196,
+  "overdue_share": 0.0428,
+  "big_rises": 3.1595999999999997
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 43,
+   "share": 0.0086,
+   "low": 0.006230654726236545,
+   "high": 0.011566840783342237
+  },
+  "unserved_share": 0.49402996342407196,
+  "overdue_share": 0.0428,
+  "big_rises": 3.1595999999999997
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 1,
+   "share": 0.0002,
+   "low": 5.063548777055078e-06,
+   "high": 0.001113819380333839
+  },
+  "unserved_share": 0.5098981723376823,
+  "overdue_share": 0.0428,
+  "big_rises": 3.1964
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "FREE",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 124,
+   "share": 0.0248,
+   "low": 0.020668648181260685,
+   "high": 0.029498040924385877
+  },
+  "unserved_share": 0.028919266811223178,
+  "overdue_share": 0.0224,
+  "big_rises": 2.1664
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "FREE",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 99,
+   "share": 0.0198,
+   "low": 0.0161208637694827,
+   "high": 0.02405371600731672
+  },
+  "unserved_share": 0.028019998417998297,
+  "overdue_share": 0.0222,
+  "big_rises": 2.1755333333333335
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "FREE",
+  "policy": "CAP_100_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 99,
+   "share": 0.0198,
+   "low": 0.0161208637694827,
+   "high": 0.02405371600731672
+  },
+  "unserved_share": 0.027933139716090686,
+  "overdue_share": 0.0222,
+  "big_rises": 2.1736666666666666
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "FREE",
+  "policy": "CAP_100_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 124,
+   "share": 0.0248,
+   "low": 0.020668648181260685,
+   "high": 0.029498040924385877
+  },
+  "unserved_share": 0.028919266811223178,
+  "overdue_share": 0.0224,
+  "big_rises": 2.1664
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "FREE",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB",
+  "broken": {
+   "paths": 5000,
+   "failed": 157,
+   "share": 0.0314,
+   "low": 0.026741305615414865,
+   "high": 0.03661575466716188
+  },
+  "unserved_share": 0.02890945754596463,
+  "overdue_share": 0.0222,
+  "big_rises": 3.216333333333333
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "FREE",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_BCB",
+  "broken": {
+   "paths": 5000,
+   "failed": 125,
+   "share": 0.025,
+   "low": 0.02085162298710687,
+   "high": 0.02971476343175035
+  },
+  "unserved_share": 0.02810090559086514,
+  "overdue_share": 0.0222,
+  "big_rises": 3.220466666666667
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "FREE",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "USD_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 125,
+   "share": 0.025,
+   "low": 0.02085162298710687,
+   "high": 0.02971476343175035
+  },
+  "unserved_share": 0.02804054683550859,
+  "overdue_share": 0.0222,
+  "big_rises": 3.220133333333333
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "FREE",
+  "policy": "AVERAGE_6M_SAFE",
+  "holding": "BOB_NEW",
+  "broken": {
+   "paths": 5000,
+   "failed": 157,
+   "share": 0.0314,
+   "low": 0.026741305615414865,
+   "high": 0.03661575466716188
+  },
+  "unserved_share": 0.02890945754596463,
+  "overdue_share": 0.0222,
+  "big_rises": 3.216333333333333
+ }
+]
