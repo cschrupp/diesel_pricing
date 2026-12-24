@@ -70,7 +70,7 @@ The same under the four readings, dollars from the BCB:
 
 - **If dollars are always scarce, the dollar fund is no safer.** It lends its dollars to the importer and cannot get them back, so it ends up holding bolivianos.
 - **A fund that keeps its dollars for its own payments does not have that problem.** In the six cases checked it misses no payment in that reading, and in the other three it does as well as the main design or better.
-  It leaves up to 0.4 points more diesel missing. This was noticed after seeing the results, so it is a lead to test on new crises, not a finding.
+  It leaves up to 0.3 points more diesel missing. This was noticed after seeing the results, so it is a lead to test on new crises, not a finding.
 
 **2. Whether the dollars reduce shortages depends on the reading.** Diesel not supplied over three years, monthly limit: fund in bolivianos / in dollars from the BCB / in dollars new to the country.
 The six-month average gives the same within 0.2 points.
@@ -89,7 +89,7 @@ The six-month average gives the same within 0.2 points.
 
 **3. The BCB can refill slowly. Whether it should stop during a shortage depends on the reading.**
 
-A limit of USD 25 million a month gives the same missing diesel as no limit, and the same cases passed or nearly the same missed payments, in all four readings. For the rest, compare a fund that keeps its dollars for its own payments,
+A limit of USD 25 million a month gives the same missing diesel (within 0.02 points) and the same missed payments as no limit, in all four readings and the six cases checked. For the rest, compare a fund that keeps its dollars for its own payments,
 dollars from the BCB, monthly limit, when refilling stops in a shortage and when it never stops. Diesel not supplied:
 
 | Case | Recorded: stops / never stops | Fitted | Always scarce | Never limit |
