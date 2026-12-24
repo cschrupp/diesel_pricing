@@ -10,6 +10,7 @@
 - [Planning ahead, a recession and the borders](studies/planning/README.md): follow-up to S11.
 - [Unseen crises](studies/unseen-crises/README.md): the locked rules against 15 crises written by the owner.
 - [S13 dashboard](slices/S13/README.md): the results in Spanish, scenarios and downloads (candidate); [threat model](slices/S13/SECURITY.md).
+- [Today's price rule beside the fund](studies/todays-rule/README.md): the rule in force, on daily prices, and the dollar limit checked against 2022 to 2025.
 
 - [R2-A1 candidate amendment](design/R2-A1/README.md): Chávez benchmark, R40, consolidated evaluation and staging inventories. Read alongside unchanged R2.
 

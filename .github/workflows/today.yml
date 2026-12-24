@@ -1,0 +1,38 @@
+name: Today's rule study
+on:
+  push:
+    branches: [main, claude/project-thread-wqnqx7]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  today:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned uv and Python
+        run: |
+          python3 -m pip install --user uv==0.13.13
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Locked environment, tests of today's rule and evidence run
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv python install "$(cat .python-version)"
+          uv sync --locked
+          uv run --locked python -m bdpl.today run --out today-output
+          # The same plan, history and code must give the committed evidence, field by field.
+          BDPL_TODAY_RUN=today-output uv run --locked pytest -q tests/qualification/test_today.py
+          for d in docs/studies/todays-rule/evidence/*/; do (cd "$d" && sha256sum -c SHA256SUMS); done
+      - name: Upload the run
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: today
+          path: today-output/
+          if-no-files-found: warn
