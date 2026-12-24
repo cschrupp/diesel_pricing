@@ -1,0 +1,39 @@
+name: S13 dashboard
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dashboard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned uv and Python
+        run: |
+          python3 -m pip install --user uv==0.13.13
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Locked environment, dashboard tests and read-only copy
+        shell: bash
+        env:
+          BDPL_REQUIRE_BROWSER: "1"
+        run: |
+          set -euo pipefail
+          uv python install "$(cat .python-version)"
+          uv sync --locked --group ui
+          uv run --locked --group ui playwright install --with-deps chromium
+          uv run --locked --group ui pytest -q tests/unit/test_bootstrap.py tests/qualification/test_s13_dashboard.py tests/ui
+          uv run --locked --group ui python -m bdpl ui build --out s13-output/panel.html
+      - name: Upload read-only dashboard
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: s13
+          path: s13-output/
+          if-no-files-found: warn

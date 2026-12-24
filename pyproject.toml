@@ -8,6 +8,7 @@ dependencies = ["numpy>=2.3,<3", "pydantic>=2.12,<3"]
 
 [dependency-groups]
 dev = ["pytest>=9,<10"]
+ui = ["playwright==1.63.0"]
 legacy = [
     "numpy>=2.3,<3",
     "pandas>=2.3,<4",
@@ -23,6 +24,9 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"bdpl.ui" = ["page/*"]
 
 [tool.pytest.ini_options]
 minversion = "9.0"

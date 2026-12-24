@@ -12,7 +12,7 @@ S09 (hedging fuel prices and holding dollars, hypothetical quotes only, `uv run 
 
 S10 (taxes, fuel purchasing and targeted support, `uv run python -m bdpl measures run`) is accepted; see [S10](docs/slices/S10/README.md) and its [accepted limits](docs/slices/S10/ACCEPTANCE.md).
 
-S11 (pricing rules on one self-sustaining fund and the size of its starting contribution, `uv run python -m bdpl frontier run`) is accepted; see [S11](docs/slices/S11/README.md) and its [accepted limits](docs/slices/S11/ACCEPTANCE.md). S12 and later slices are not authorized.
+S11 (pricing rules on one self-sustaining fund and the size of its starting contribution, `uv run python -m bdpl frontier run`) is accepted; see [S11](docs/slices/S11/README.md) and its [accepted limits](docs/slices/S11/ACCEPTANCE.md). S13 (dashboard in Spanish, `uv run python -m bdpl ui serve`) is a candidate waiting for the owner's review; see [S13](docs/slices/S13/README.md). S12 and S14 are not authorized.
 
 ## Getting started
 
@@ -59,5 +59,7 @@ Planned scientific components include the economic reference model, dual-currenc
 Review the candidate design and decision register before starting scientific implementation. Preserve the original R1/R2 review artifacts and checksums; record changes in successor revisions. Keep proprietary datasets, credentials, restricted contracts and large outputs out of Git. Every policy claim requires evidence and explicit assumptions; a failed policy or infeasible constraint set is a valid research result. The design staging CSV is not a Beads database. No license has been selected yet.
 
 ## Resumen en español
+
+El panel en español se abre con `uv run python -m bdpl ui serve` ([detalles](docs/slices/S13/README.md)).
 
 El Laboratorio de Precios del Diésel de Bolivia evaluará alternativas de estabilización mediante datos históricos, pronósticos probabilísticos, simulación Monte Carlo y optimización. El objetivo no es prometer un precio bajo, sino identificar mecanismos transparentes, previsibles y financieramente sostenibles, con abastecimiento confiable y límites explícitos de protección. El diseño R2 está pendiente de aceptación formal.
