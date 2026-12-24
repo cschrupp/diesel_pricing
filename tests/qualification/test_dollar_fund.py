@@ -166,6 +166,18 @@ def test_evidence_matches_the_code():
     assert rep["status"] == "PASS" and rep["code"] == code_digests() and rep["plan"] == load_plan(DEFAULT_PLAN).model_dump(mode="json")
 
 
+def test_the_check_of_the_dollar_limit_belongs_to_the_recorded_run():
+    check = json.loads((EVIDENCE / "dollar_limit_check.json").read_text())
+    script = runpy.run_path("experiments/dollar/dollar_limit_check.py")
+    assert Path("src/bdpl/dollar/kernel.py").read_text().count(script["LINE"]) == 1
+    assert check["run_id"] == evidence()[-1].parent.name and check["largest_gap_to_the_recorded_run"] == 0
+    cases = {r["case"] for r in check["rows"]}
+    for reading in ("FITTED", "STEADY", "FREE"):
+        for holding in ("BOB", "USD_BCB"):
+            assert {(r["case"], r["policy"]) for r in check["rows"] if r["reading"] == reading and r["holding"] == holding} >= {(c, p) for c in cases for p in RULES}
+    assert len(cases) == 37
+
+
 @pytest.mark.skipif("BDPL_DOLLAR_RUN" not in os.environ, reason="set BDPL_DOLLAR_RUN to a fresh run")
 def test_fresh_run_equals_the_evidence():
     old = json.loads(evidence()[-1].read_text())

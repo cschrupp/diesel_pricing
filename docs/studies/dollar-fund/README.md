@@ -13,20 +13,39 @@ uv run pytest tests/qualification/test_dollar_fund.py     # under a minute
 ```
 
 **Owner's choice, 2026-12-24, after seeing these results:** the first USD 255 million come from the BCB's own reserves. The columns "from the BCB" are therefore the main design, and new
-dollars are the comparison. The fund is protected as well as with new dollars, but shortages do not improve against the fund in bolivianos.
+dollars are the comparison. The fund is protected as well as with new dollars.
+
+**Corrected on 2026-12-24.** A later study found that the way this one assumed dollars are rationed is wrong about 2025, and that the past fits several other ways
+([pull request 33](https://github.com/cschrupp/diesel_pricing/pull/33)). The dollar designs were run again under its four readings ([numbers](evidence/dollar_limit_check.json)). What changed:
+
+- "Only new dollars reduce shortages" is no longer a finding. It holds in two readings of four, and all sizes of the shortage depend on the reading.
+- "Refilling during a shortage makes shortages worse" also holds in only two of the four.
+- The shares of supplier bills paid late (44, 29 and 53%) are **withdrawn**. They came from the part of the assumption that 2025 contradicts. They remain in the recorded run and should not be quoted.
+- The protection when the dollar jumps stands in three readings. If dollars are always scarce, this design adds no protection.
+
+## Four readings of how many dollars the importer can buy
+
+| Reading | What it assumes | Against 2022 to 2025 |
+|---|---|---|
+| **Recorded** (as in S11, used in the run) | The BCB limits dollars when its own fall below USD 400 million, and stops at 50 | Wrong about 2025: allows USD 1.9 million a day, and Bolivia spent 5.1 |
+| **Fitted** | The same, but never below USD 4.5 million a day | Fits within 22% every year |
+| **Always scarce** | USD 4.9 million a day, whatever the reserves | Fits within 22% every year |
+| **Reserves never limit** | The BCB's reserves do not limit what the importer buys | Fits within 22% every year |
+
+The past cannot tell the last three apart. The comparison with the past is from pull request 33.
 
 ## The idea in short
 
 - Diesel is bought abroad in dollars and sold in bolivianos. When the pump price is below the cost, the fund pays the difference. When it is above, the fund collects it.
 - The fund starts with BOB 3 billion, about USD 255 million at 11.75, once. Nobody adds money later.
 - **In dollars**, the fund pays the supplier directly. What it collects is in bolivianos, and waits until the BCB changes it into dollars.
-- When the importer cannot buy enough dollars that day, the fund sells it some of its own, down to USD 106 million kept for the fund's own payments.
+- When the importer cannot buy enough dollars that day, the fund sells it some of its own ("lends"), down to USD 106 million kept for the fund's own payments.
 - Both pricing rules the owner keeps are tested: the **six-month average cost** and the **limit of BOB 1.00 a month**. Both have the safety valve, which lets the price pass the rule when the fund runs low.
 - "Paths" are 5,000 made-up futures for diesel, freight and the dollar. Every design faces the same ones. A "case" adds a crisis, a recession or a border problem to all of them.
 
 ## What was found
 
-**1. Holding the fund in dollars protects it when the dollar jumps.** Share of paths in which the fund misses a payment, 3 billion. The limit is 1%, with statistical margin.
+**1. Holding the fund in dollars protects it when the dollar jumps, unless dollars are always scarce.** Share of paths in which the fund misses a payment, 3 billion, recorded reading. The limit is 1%, with statistical margin.
 
 | Case | Monthly limit: bolivianos | Monthly limit: dollars | Six-month average: bolivianos | Six-month average: dollars |
 |---|---:|---:|---:|---:|
@@ -37,41 +56,59 @@ dollars are the comparison. The fund is protected as well as with new dollars, b
 
 - The 1973 embargo is the one case that still fails, because there oil jumps and not the dollar. With USD 340 million (BOB 4 billion) all 37 pass.
 - Half and half also passes 36, with smaller margins in the worst cases.
-- In a calmer world it makes no difference: the fund pays in more than 99.9% of paths either way.
+- In ordinary years it makes little difference: the fund pays in more than 99.8% of paths either way, in every reading.
 - The gain does not depend on where the dollars come from.
 
-**2. Less diesel goes missing only if the dollars are new to the country.** Diesel not supplied over three years, monthly limit. The six-month average gives the same within 0.1 points in these cases.
+The same under the four readings, dollars from the BCB:
 
-| Case | Fund in bolivianos | In dollars, from the BCB's reserves | In dollars, new to the country | In bolivianos, new dollars given to the BCB |
+| | Recorded | Fitted | Always scarce | Never limit |
 |---|---:|---:|---:|---:|
-| Ordinary years | 5.1% | 5.1% | 4.4% | 4.4% |
-| Dollar shortage | 8.4% | 8.6% | 7.1% | 7.0% |
-| War and dollar shortage | 10.3% | 10.5% | 8.9% | 8.7% |
+| Monthly limit, cases passed of 37: bolivianos / dollars | 34 / 36 | 34 / 36 | 36 / 35 | 32 / 36 |
+| Six-month average, cases passed of 37: bolivianos / dollars | 34 / 36 | 34 / 36 | 36 / 35 | 28 / 36 |
+| Monthly limit, dollar +81%: bolivianos / dollars | 0.88 / 0.04% | 0.88 / 0.04% | 0.06 / 0% | 1.44 / 0.12% |
+| Monthly limit, war and dollar shock: bolivianos / dollars | 1.40 / 0.10% | 1.40 / 0.10% | 0.84 / 0.92% | 2.26 / 0.26% |
 
-- Taking the USD 255 million from the BCB leaves it with 521 of its 776 million. That is close to 400, where this model assumes it starts to limit sales. What the fund gains, the importer loses.
-- The last column shows that **new dollars** do the work, not the currency of the fund. The same dollars in the BCB's hands help as much.
-- Bills to foreign suppliers follow the same pattern. In the war with a dollar shortage some bill is late in 44% of paths with bolivianos, **29% with new dollars, and 53% with dollars from the BCB**.
+- **If dollars are always scarce, the dollar fund is no safer.** It lends its dollars to the importer and cannot get them back, so it ends up holding bolivianos.
+- **A fund that keeps its dollars for its own payments does not have that problem.** In the six cases checked it misses no payment in that reading, and in the other three it does as well as the main design or better.
+  It leaves up to 0.4 points more diesel missing. This was noticed after seeing the results, so it is a lead to test on new crises, not a finding.
 
-**3. The BCB can refill slowly, but should not refill during a shortage.**
+**2. Whether the dollars reduce shortages depends on the reading.** Diesel not supplied over three years, monthly limit: fund in bolivianos / in dollars from the BCB / in dollars new to the country.
+The six-month average gives the same within 0.2 points.
 
-| How the BCB refills the fund (monthly limit, new dollars) | Ordinary years: not supplied | War and dollar shortage: not supplied | Time the fund is at least 90% in dollars, ordinary years |
-|---|---:|---:|---:|
-| No limit, but stops in a shortage | 4.4% | 8.9% | 65% |
-| At most USD 25 million a month, stops in a shortage | 4.4% | 8.9% | 53% |
-| At most USD 10 million a month, stops in a shortage | 4.4% | 8.9% | 39% |
-| Never | 4.4% | 8.8% | 16% |
-| **Always, even in a shortage** (fund keeps its dollars for its own payments) | **5.1%** | **11.2%** | 100% |
+| Case | Recorded | Fitted | Always scarce | Never limit |
+|---|---:|---:|---:|---:|
+| Ordinary years | 5.1 / 5.1 / 4.4% | 5.1 / 5.1 / 4.4% | 30.7 / 28.8 / 28.8% | 0.8 / 0.7 / 0.7% |
+| Dollar shortage | 8.4 / 8.6 / 7.1% | 8.2 / 8.2 / 6.9% | 30.0 / 28.1 / 28.1% | 0.7 / 0.6 / 0.6% |
+| War and dollar shortage | 10.3 / 10.5 / 8.9% | 10.0 / 10.1 / 8.7% | 31.7 / 29.9 / 29.9% | 0.7 / 0.7 / 0.7% |
 
-- With the fund keeping its dollars for its own payments, stopping in a shortage gives 4.4% and 8.9%. So **a fund that is always full costs about 0.7 points of the diesel in ordinary years and 2.2 in the crisis**
-  (0.5 and 1.2 with the six-month average). Every dollar for the fund is one that does not buy fuel. If the dollars came from the BCB, always refilling gives 5.9 and 12.9%.
-- The job is not small. Without a monthly limit the BCB changes about USD 120 million a year, and in one path in ten about USD 300 million or more in a single month, when a shortage ends. A limit of 25 million
-  a month gives the same diesel and the same payments.
+- **How much diesel goes missing is not known.** The readings go from under 1% to about 30% in ordinary years. None of these figures should be published as a finding.
+- **If the BCB rations by its reserves** (first two), only new dollars help. Taking USD 255 million from the BCB leaves it with 521 of its 776 million, and what the fund gains, the importer loses. New dollars
+  in the BCB's hands, with the fund in bolivianos, help as much.
+- **If it does not** (last two), the source makes no difference. When dollars are always scarce either source brings about 2 points more diesel, once, because the fund's dollars add to a fixed daily amount.
+- **In no reading does taking the dollars from the BCB make shortages much worse** than the fund in bolivianos: at most 0.4 points in any of the 37 cases.
+
+**3. The BCB can refill slowly. Whether it should stop during a shortage depends on the reading.**
+
+A limit of USD 25 million a month gives the same missing diesel as no limit, and the same cases passed or nearly the same missed payments, in all four readings. For the rest, compare a fund that keeps its dollars for its own payments,
+dollars from the BCB, monthly limit, when refilling stops in a shortage and when it never stops. Diesel not supplied:
+
+| Case | Recorded: stops / never stops | Fitted | Always scarce | Never limit |
+|---|---:|---:|---:|---:|
+| Ordinary years | 5.1 / 5.9% | 5.1 / 5.9% | 28.8 / 28.7% | 0.6 / 0.6% |
+| War and dollar shortage | 10.7 / 12.9% | 10.2 / 12.3% | 29.6 / 29.2% | 0.7 / 0.6% |
+
+- If the BCB rations by its reserves, a fund that is always full costs 0.8 points of the diesel in ordinary years and about 2 in the crisis. Otherwise it costs nothing.
+- "Stops in a shortage" means that when dollars are always scarce the fund is never refilled. A real rule needs a clear definition of a shortage.
+
+The next figures are from the recorded reading, monthly limit, new dollars:
+
+- The job is not small. Without a monthly limit the BCB changes about USD 120 million a year, and in one path in ten about USD 300 million or more in a single month, when a shortage ends.
 - Waiting has a price. The bolivianos lose value: about USD 20 million over three years in ordinary years and 36 in the crisis. Never refilling costs 28 and 53, and the fund slowly turns into one in bolivianos.
-- In ordinary years the fund is out of dollars at some point in about a third of paths, holding bolivianos instead. "Filled in dollars" is therefore a goal over time, not a daily promise.
+- In ordinary years the fund is at least 90% in dollars 65% of the time, and out of them at some point in about a third of paths. "Filled in dollars" is a goal over time, not a daily promise.
 
-**4. Prices do not change.** Sharp rises (above BOB 1 in a month) stay at 0.9 a year with the monthly limit and 1.4 with the six-month average. Eight six-month budgets in ten still miss by at most 11% and 10%.
+**4. Prices do not change.** Recorded reading. Sharp rises (above BOB 1 in a month) stay at 0.9 a year with the monthly limit and 1.4 with the six-month average. Eight six-month budgets in ten still miss by at most 11% and 10%.
 
-**5. How much money.** Cases in which the fund pays, of 37, and sharp rises a year in ordinary years. Monthly limit.
+**5. How much money.** Cases in which the fund pays, of 37, and sharp rises a year in ordinary years. Monthly limit, recorded reading.
 
 | Starting money | Bolivianos | Dollars | Sharp rises a year |
 |---|---:|---:|---:|
@@ -85,24 +122,27 @@ A smaller fund in dollars pays as reliably as a larger one in bolivianos. The la
 
 ## When it breaks, and what follows
 
+Recorded reading, except where another is named.
+
 - **With the valve, a rise of the dollar alone does not break it.** If the dollar and diesel jump in the same month and stay there, a fund in bolivianos breaks when the dollar doubles and diesel rises 240%. The fund in
   dollars did not break up to the largest tested, dollar +200% with diesel +400%. It survives because the price follows the cost within days, not because it absorbs the shock.
 - **What still breaks it is a sudden jump of oil itself**, as in 1973, in about 1% of paths. The first payment is missed the month the shock starts, the delay is typically 11 to 12 days (20 in bolivianos), and about BOB 60 million is owed (90 in bolivianos).
 - **Without the valve, dollars do not save it.** With the monthly limit alone, 44% of ordinary paths miss a payment, typically first in month 17, with BOB 5 billion owed at the worst moment. In bolivianos it is 45%. In the war with a dollar shortage it is
   87 against 89%, and one fifth of the diesel is missing. If somebody can hold the valve shut, the fund fails in either currency.
+  In the other readings it is 30 to 46% of ordinary paths.
 - **What the BCB's refusal to refill does.** The fund goes on paying, with bolivianos. It loses the protection of point 1 little by little.
 
 ## Does it depend on the assumptions?
 
-The order of the designs stays the same if the BCB starts to limit dollars at 700 or at 250 million instead of 400, if it begins with USD 1,232 million, or if supplier credit is 95% used. New dollars always help most. Dollars from the BCB are
-never better than bolivianos by more than 0.1 points, and with supplier credit nearly full they are worse in the crisis: 17.5% of the diesel missing against 16.1%.
+The four readings above are the main test. Before them, inside the recorded reading, the level at which the BCB starts to limit dollars (250 or 700 million), its opening dollars (USD 1,232 million) and a supplier credit line
+95% used were changed one at a time. The order of the designs stayed the same. That is a weaker test, because all of them keep the assumption that the BCB rations by its reserves.
 
 ## What was assumed
 
 | Input | Value | Source |
 |---|---|---|
 | Rules, valve, need, supplier credit, crises | As in the S11 follow-up, locked there | Same |
-| The BCB's own dollars | USD 776 million; it limits sales below 400 and stops at 50 | Level: BCB, November 2026. **The limits are an assumption** |
+| The BCB's own dollars | USD 776 million; it limits sales below 400 and stops at 50 | Level: BCB, November 2026. **The limits are an assumption, and wrong about 2025.** See the four readings |
 | "The BCB keeps the fund filled" | It changes the fund's bolivianos into dollars at that day's rate. It gives no money | Reading of the owner's design, in line with "no later loans" |
 | Speed of refilling | From nothing to no limit | **Unknown, so a range is tested** |
 | The size the fund aims for, and the floor of the valve | The same number of dollars at all times | Follows from holding dollars |
@@ -110,10 +150,13 @@ never better than bolivianos by more than 0.1 points, and with supplier credit n
 
 ## Limits
 
+- The four readings were run after the recorded results were known. They explain and correct; they are not a new test.
+- Today's price rule is not in this study. Pull request 33 compares it with the fund in bolivianos.
 - **The owner's 15 crises had already been seen** with the fund in bolivianos. They are a fair comparison between designs, not an unseen test of this one. That needs new crises.
 - Not modelled: interest earned on the dollars or paid on a loan that brings them, better credit from suppliers because of the dollars, and the risk that somebody uses the fund for something else.
 - Who bears the loss while bolivianos wait is a choice. Here the fund does. If the BCB took it, the loss would move to the BCB.
 - A refill during a shortage together with lending to the importer is refused by the plan: it would pass the BCB's dollars around the BCB's own limit.
 - The simulator is a copy of the locked one with the dollars added. With a fund in bolivianos both give identical numbers, and a separate recomputation written without the package matches the dollar designs day by day.
 - No accepted code, evidence or dashboard changed.
+- The check of the readings changes one line of the simulator in memory: `uv run python experiments/dollar/dollar_limit_check.py OUT.json`, about 7 minutes on 4 cores. With the recorded reading it repeats the recorded run exactly.
 - Resume: the run above must give the ID `998262da62e0bbdc` while plan, inputs and code are unchanged.
