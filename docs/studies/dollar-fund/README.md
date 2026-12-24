@@ -12,6 +12,9 @@ uv run python -m bdpl.dollar run                          # about 20 minutes on 
 uv run pytest tests/qualification/test_dollar_fund.py     # under a minute
 ```
 
+**Owner's choice, 2026-12-24, after seeing these results:** the first USD 255 million come from the BCB's own reserves. The columns "from the BCB" are therefore the main design, and new
+dollars are the comparison. The fund is protected as well as with new dollars, but shortages do not improve against the fund in bolivianos.
+
 ## The idea in short
 
 - Diesel is bought abroad in dollars and sold in bolivianos. When the pump price is below the cost, the fund pays the difference. When it is above, the fund collects it.
