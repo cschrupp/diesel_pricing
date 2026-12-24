@@ -1,0 +1,97 @@
+{
+ "note": "Reserves: foreign currency held by the BCB at the end of each month, USD million, rounded; 2024 on preliminary. Customs records what arrived, not what was paid that month: suppliers were owed USD 394 million at the end of 2025.",
+ "sources": {
+  "reserves": "BCB, Reservas internacionales por componentes, monthly to November 2026",
+  "spent_2022_2024": "https://www.noticiasfides.com/economia/desde-el-2015-el-estado-destino-mas-de-us-15-000-millones-para-la-importacion-de-gasolina-y-diesel",
+  "spent_2025": "https://ibce.org.bo/documentos/informacion-mercado/2025/Principales_productos_importados_2025.pdf (1,891 million kg, USD 1,846.8 million)",
+  "gulf": "EIA through FRED, DDFUELUSGULF"
+ },
+ "margin_usd_per_l": 0.24,
+ "kg_per_l": 0.85,
+ "periods": [
+  {
+   "period": "2022",
+   "used_to_fit": false,
+   "days": 365,
+   "spent_usd_day": 5726027,
+   "landed_usd_per_l": 1.1649,
+   "reserves_musd": [
+    1423,
+    1203,
+    1336,
+    1416,
+    1439,
+    1425,
+    1312,
+    866,
+    1005,
+    863,
+    823,
+    709
+   ]
+  },
+  {
+   "period": "2023",
+   "used_to_fit": true,
+   "days": 365,
+   "spent_usd_day": 4989041,
+   "landed_usd_per_l": 0.9622,
+   "reserves_musd": [
+    372,
+    361,
+    276,
+    311,
+    295,
+    357,
+    470,
+    438,
+    272,
+    151,
+    151,
+    166
+   ]
+  },
+  {
+   "period": "2024",
+   "used_to_fit": true,
+   "days": 366,
+   "spent_usd_day": 4732240,
+   "landed_usd_per_l": 0.8647,
+   "reserves_musd": [
+    172,
+    157,
+    154,
+    139,
+    316,
+    210,
+    161,
+    153,
+    140,
+    138,
+    147,
+    47
+   ]
+  },
+  {
+   "period": "2025",
+   "used_to_fit": false,
+   "days": 365,
+   "spent_usd_day": 5059726,
+   "landed_usd_per_l": 0.828,
+   "reserves_musd": [
+    57,
+    78,
+    54,
+    165,
+    30,
+    265,
+    67,
+    171,
+    102,
+    73,
+    51,
+    505
+   ]
+  }
+ ]
+}

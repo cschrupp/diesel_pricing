@@ -1,0 +1,141 @@
+{
+ "schema_version": 1,
+ "plan_id": "TODAY_RULE",
+ "title": "Today's price rule beside the fund, with the dollar limit checked against the past",
+ "base_plan": "experiments/planning/planning.json",
+ "crises": "experiments/planning/unseen/crises.csv",
+ "daily_prices": "experiments/today/data/gulf_ulsd_daily.csv",
+ "past_dollars": "experiments/today/data/dollars_2022_2026.json",
+ "seeds": {
+  "root": 20261225
+ },
+ "paths": 5000,
+ "batch": 1000,
+ "valve_every_days": 7,
+ "rules": [
+  {
+   "rule_id": "TODAY",
+   "title": "Today's rule: 7 quotations, 5% band, no fund",
+   "policy": null,
+   "contribution_bob": 0.0
+  },
+  {
+   "rule_id": "TODAY_RATE",
+   "title": "Today's rule, if a move of the dollar alone also changes the price",
+   "policy": null,
+   "contribution_bob": 0.0,
+   "follows_rate": true
+  },
+  {
+   "rule_id": "TODAY_4",
+   "title": "Today's rule with 4 quotations",
+   "policy": null,
+   "contribution_bob": 0.0,
+   "quotations": 4
+  },
+  {
+   "rule_id": "CAP_100_3",
+   "title": "Cap 1.00 a month with the valve, 3 billion",
+   "policy": "CAP_100_SAFE",
+   "contribution_bob": 3000000000.0
+  },
+  {
+   "rule_id": "AVERAGE_6M_3",
+   "title": "Six-month average with the valve, 3 billion",
+   "policy": "AVERAGE_6M_SAFE",
+   "contribution_bob": 3000000000.0
+  },
+  {
+   "rule_id": "CAP_100_1",
+   "title": "Cap 1.00 a month with the valve, 1 billion",
+   "policy": "CAP_100_SAFE",
+   "contribution_bob": 1000000000.0
+  }
+ ],
+ "comparator": "TODAY",
+ "links": [
+  {
+   "link_id": "RECORDED",
+   "title": "As in S11"
+  },
+  {
+   "link_id": "FITTED",
+   "title": "Never below USD 4.5 million a day",
+   "least_usd": 4500000.0
+  },
+  {
+   "link_id": "STEADY",
+   "title": "Always USD 4.9 million a day",
+   "least_usd": 4900000.0,
+   "most_usd": 4900000.0
+  },
+  {
+   "link_id": "FREE",
+   "title": "Reserves never limit",
+   "binds": false
+  }
+ ],
+ "main_link": "FITTED",
+ "cases": [
+  {
+   "case_id": "ORDINARY",
+   "title": "Ordinary years"
+  },
+  {
+   "case_id": "MEAN_REVERTING",
+   "title": "Ordinary years, diesel returns to its past level",
+   "condition": "MEAN_REVERTING"
+  },
+  {
+   "case_id": "NOW",
+   "title": "Ordinary years from the prices of 22 December 2026",
+   "diesel_start": 0.849,
+   "fx_start": 11.71
+  },
+  {
+   "case_id": "REAL_HISTORY",
+   "title": "Real daily diesel prices since 2006, fixed dollar",
+   "kind": "REAL_HISTORY"
+  },
+  {
+   "case_id": "WAR",
+   "title": "War: diesel +30% for six months",
+   "overlay": "WAR_ONLY"
+  },
+  {
+   "case_id": "DOLLARS",
+   "title": "Dollar shortage",
+   "overlay": "SHORTAGE_ONLY"
+  },
+  {
+   "case_id": "BOTH",
+   "title": "War and dollar shortage together",
+   "overlay": "LINKED"
+  },
+  {
+   "case_id": "CRISES",
+   "title": "The owner's 15 crises",
+   "kind": "CRISES"
+  }
+ ],
+ "horizons": [
+  3,
+  6,
+  12
+ ],
+ "broken_share_max": 0.01,
+ "worth": {
+  "fewer_rises": 0.5,
+  "narrower_budget": 0.03,
+  "months": 6,
+  "extra_unserved_max": 0.005
+ },
+ "evidence_class": "ASSUMPTION",
+ "sources": {
+  "today": "ANH, 10 Dec 2026 (reduno.com.bo): mean of the last seven Argus quotations, BCB rate of the same seven dates, new price only outside a 5% band. El Diario (5 Dec 2026) reports a cut to four, without a legal basis; tested beside it",
+  "fitted": "Least squares on 2023 and 2024, in steps of USD 0.1 million: 4.5 million a day at least. 2022 and 2025 were not used to fit",
+  "steady": "Mean spent on imported diesel in 2023 and 2024: USD 4.9 million a day",
+  "now": "EIA Gulf Coast price and BCB rate of 22 Dec 2026"
+ },
+ "note": "Written before the evaluation run. Seen before: a rough test on real prices and the shortages without the reserve limit, both in the review of 24 Dec 2026, and the trials in TUNING.md"
+}
