@@ -1,0 +1,990 @@
+[
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 46,
+   "share": 0.0092,
+   "low": 0.006743206465192643,
+   "high": 0.012252642411312853
+  },
+  "unserved_share": 0.3584283931861257
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.15429045156026847
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.3556714073020203
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.35213082679041197
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 47,
+   "share": 0.0094,
+   "low": 0.0069147112982255315,
+   "high": 0.012480608526261983
+  },
+  "unserved_share": 0.3609091646310784
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.15933177897534748
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.35691687391710614
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.3525331382144333
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 5,
+   "share": 0.001,
+   "low": 0.0003247744747782422,
+   "high": 0.0023321105911444273
+  },
+  "unserved_share": 0.166323325044497
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 1,
+   "share": 0.0002,
+   "low": 5.063548777055078e-06,
+   "high": 0.001113819380333839
+  },
+  "unserved_share": 0.15458290930602103
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 2,
+   "share": 0.0004,
+   "low": 4.8445527118240374e-05,
+   "high": 0.0014441827958666937
+  },
+  "unserved_share": 0.16695483802753705
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.19792805500559058
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 6,
+   "share": 0.0012,
+   "low": 0.0004405021345271769,
+   "high": 0.0026100513108487443
+  },
+  "unserved_share": 0.1667116888103394
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 1,
+   "share": 0.0002,
+   "low": 5.063548777055078e-06,
+   "high": 0.001113819380333839
+  },
+  "unserved_share": 0.15689301122463853
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 2,
+   "share": 0.0004,
+   "low": 4.8445527118240374e-05,
+   "high": 0.0014441827958666937
+  },
+  "unserved_share": 0.16706929098307652
+ },
+ {
+  "case": "S13 Maritime and FX shock",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.18337968584616302
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 40,
+   "share": 0.008,
+   "low": 0.005721291167770225,
+   "high": 0.010877952697687886
+  },
+  "unserved_share": 0.49178908976044006
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 44,
+   "share": 0.0088,
+   "low": 0.006401167219493353,
+   "high": 0.011795768950462367
+  },
+  "unserved_share": 0.2766961314958966
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.4929316631816998
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.49140801489598407
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 43,
+   "share": 0.0086,
+   "low": 0.006230654726236545,
+   "high": 0.011566840783342237
+  },
+  "unserved_share": 0.49402996342407196
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 47,
+   "share": 0.0094,
+   "low": 0.0069147112982255315,
+   "high": 0.012480608526261983
+  },
+  "unserved_share": 0.2810237139089615
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.49423340675598304
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.4915472036575451
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 49,
+   "share": 0.0098,
+   "low": 0.007258640889868932,
+   "high": 0.012935647565969075
+  },
+  "unserved_share": 0.2847976897623762
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 45,
+   "share": 0.009,
+   "low": 0.006572021553954248,
+   "high": 0.012024365928327927
+  },
+  "unserved_share": 0.2765427385407768
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 46,
+   "share": 0.0092,
+   "low": 0.006743206465192643,
+   "high": 0.012252642411312853
+  },
+  "unserved_share": 0.2852763640678847
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 44,
+   "share": 0.0088,
+   "low": 0.006401167219493353,
+   "high": 0.011795768950462367
+  },
+  "unserved_share": 0.3168855227264377
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 53,
+   "share": 0.0106,
+   "low": 0.007949928202905392,
+   "high": 0.013842392748583263
+  },
+  "unserved_share": 0.28639102143030487
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 45,
+   "share": 0.009,
+   "low": 0.006572021553954248,
+   "high": 0.012024365928327927
+  },
+  "unserved_share": 0.27903747243052984
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 51,
+   "share": 0.0102,
+   "low": 0.007603735661459625,
+   "high": 0.013389554190686347
+  },
+  "unserved_share": 0.2865287107992338
+ },
+ {
+  "case": "H01 1973 oil embargo",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 45,
+   "share": 0.009,
+   "low": 0.006572021553954248,
+   "high": 0.012024365928327927
+  },
+  "unserved_share": 0.30421717324370773
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.26138770488473617
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.041329724671958994
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.25907276002768387
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.2570153578918586
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.2630886947920099
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.05074475700323683
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.2600481118197976
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.2572497688638467
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 2,
+   "share": 0.0004,
+   "low": 4.8445527118240374e-05,
+   "high": 0.0014441827958666937
+  },
+  "unserved_share": 0.03832209545592864
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 1,
+   "share": 0.0002,
+   "low": 5.063548777055078e-06,
+   "high": 0.001113819380333839
+  },
+  "unserved_share": 0.03327073675430098
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 2,
+   "share": 0.0004,
+   "low": 4.8445527118240374e-05,
+   "high": 0.0014441827958666937
+  },
+  "unserved_share": 0.0385494177204965
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 1,
+   "share": 0.0002,
+   "low": 5.063548777055078e-06,
+   "high": 0.001113819380333839
+  },
+  "unserved_share": 0.04691131929097687
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 5,
+   "share": 0.001,
+   "low": 0.0003247744747782422,
+   "high": 0.0023321105911444273
+  },
+  "unserved_share": 0.038449808241076244
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 2,
+   "share": 0.0004,
+   "low": 4.8445527118240374e-05,
+   "high": 0.0014441827958666937
+  },
+  "unserved_share": 0.0341567175222788
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 3,
+   "share": 0.0006,
+   "low": 0.00012375152046925934,
+   "high": 0.0017524436033963474
+  },
+  "unserved_share": 0.038555791510298136
+ },
+ {
+  "case": "H08 Sri Lanka FX crisis",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 1,
+   "share": 0.0002,
+   "low": 5.063548777055078e-06,
+   "high": 0.001113819380333839
+  },
+  "unserved_share": 0.043413489680962314
+ },
+ {
+  "case": "BOTH",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.29920858929515143
+ },
+ {
+  "case": "BOTH",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.08425256276043974
+ },
+ {
+  "case": "BOTH",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.29546570459404703
+ },
+ {
+  "case": "BOTH",
+  "link": "STEADY",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.2917455367520563
+ },
+ {
+  "case": "BOTH",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.30091755434050566
+ },
+ {
+  "case": "BOTH",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.08874242858831789
+ },
+ {
+  "case": "BOTH",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.2957118727508637
+ },
+ {
+  "case": "BOTH",
+  "link": "STEADY",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 0,
+   "share": 0.0,
+   "low": 0.0,
+   "high": 0.0007375038011081052,
+   "note": "no failures in 5000 paths is not zero risk: one-sided 95% upper limit 0.0006"
+  },
+  "unserved_share": 0.28966449032113123
+ },
+ {
+  "case": "BOTH",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 2,
+   "share": 0.0004,
+   "low": 4.8445527118240374e-05,
+   "high": 0.0014441827958666937
+  },
+  "unserved_share": 0.10096129661842604
+ },
+ {
+  "case": "BOTH",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 1,
+   "share": 0.0002,
+   "low": 5.063548777055078e-06,
+   "high": 0.001113819380333839
+  },
+  "unserved_share": 0.08534350944827775
+ },
+ {
+  "case": "BOTH",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 1,
+   "share": 0.0002,
+   "low": 5.063548777055078e-06,
+   "high": 0.001113819380333839
+  },
+  "unserved_share": 0.10180896511347041
+ },
+ {
+  "case": "BOTH",
+  "link": "FITTED",
+  "policy": "CAP_100_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 1,
+   "share": 0.0002,
+   "low": 5.063548777055078e-06,
+   "high": 0.001113819380333839
+  },
+  "unserved_share": 0.12330230681872638
+ },
+ {
+  "case": "BOTH",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 3,
+   "share": 0.0006,
+   "low": 0.00012375152046925934,
+   "high": 0.0017524436033963474
+  },
+  "unserved_share": 0.10140039069300169
+ },
+ {
+  "case": "BOTH",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": true,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 1,
+   "share": 0.0002,
+   "low": 5.063548777055078e-06,
+   "high": 0.001113819380333839
+  },
+  "unserved_share": 0.08767133950878485
+ },
+ {
+  "case": "BOTH",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": false,
+  "broken": {
+   "paths": 5000,
+   "failed": 2,
+   "share": 0.0004,
+   "low": 4.8445527118240374e-05,
+   "high": 0.0014441827958666937
+  },
+  "unserved_share": 0.10197575215792197
+ },
+ {
+  "case": "BOTH",
+  "link": "FITTED",
+  "policy": "AVERAGE_6M_SAFE",
+  "lends_dollars": false,
+  "refill_in_shortage": true,
+  "broken": {
+   "paths": 5000,
+   "failed": 1,
+   "share": 0.0002,
+   "low": 5.063548777055078e-06,
+   "high": 0.001113819380333839
+  },
+  "unserved_share": 0.1147515101525861
+ }
+]

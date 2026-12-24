@@ -88,7 +88,9 @@ The assumed link was applied to the reserves of 2022 to 2025 and compared with w
 | Sri Lanka, fund misses a payment: bolivianos / dollars from the BCB | 0.9 / 0.04% | 0.9 / 0.04% | 0.06 / 0% | 1.4 / 0.1% |
 | War with a dollar shock, fund misses a payment: the same two | 1.4 / 0.1% | 1.4 / 0.1% | 0.8 / 0.9% | 2.3 / 0.3% |
 
-- **Stands under three of the four readings:** a fund in dollars is much safer when the dollar jumps. It does not hold if dollars are always scarce, because the fund can then never change its bolivianos back.
+- **Stands under three of the four readings:** a fund in dollars is much safer when the dollar jumps. It does not hold for that design if dollars are always scarce:
+  in the war with a dollar shock 0.9% of paths miss a payment, as with bolivianos. The main reason is that the fund lends its dollars to the importer, and has too few left for its own payments. A fund that keeps them missed none in the
+  four cases checked, without any refill ([numbers](evidence/dollar_fund_lending.json)). This was asked after the results were seen, so it is a lead for a proper test, not a finding. With the fitted link, keeping them changes little.
 - **Depends on the reading:** "only new dollars reduce shortages". It holds with the first two. With the last two the limit does not look at the reserves, so the source makes no difference.
 - **Should be withdrawn:** the late bills of 44, 29 and 53%. They come from the part of the link that 2025 contradicts.
 
