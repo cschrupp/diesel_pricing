@@ -10,11 +10,20 @@ import pytest
 from today_oracle import life
 
 from bdpl.frontier.kernel import LARGEST_ORDER
+from bdpl.planning import experiment as planning
 from bdpl.today import experiment, runner
 from bdpl.today.link import Link, score
 from bdpl.today.paths import Clock, trailing
 
 EVIDENCE = Path("docs/studies/todays-rule/evidence")
+
+
+@pytest.fixture(autouse=True)
+def own_paths():
+    """The planning study keeps its paths by name, not by seed: other tests must not lend theirs, nor borrow ours."""
+    planning._paths.cache_clear()
+    yield
+    planning._paths.cache_clear()
 
 
 @pytest.fixture(scope="module")
