@@ -17,6 +17,7 @@ from bdpl.ui import texts as t
 from bdpl.ui.scenario import ScenarioError, read
 
 PLANNING = Path("docs/studies/planning/evidence/675dabfec8f18f89")
+TODAY = Path("docs/studies/todays-rule/evidence/bed5fa7cb6ba09dd")
 UNSEEN = Path("docs/studies/unseen-crises/evidence/results.json")
 GULF, SHOCK = "H04 Gulf oil shock", "S13 Maritime and FX shock"
 
@@ -71,6 +72,25 @@ def test_every_crisis_is_shown_with_its_failures(shown):
         assert (g["pays"], g["supplies"], g["broken_share"]) == (r["pays"], r["supplies"], r["broken"]["share"])
     passed = {p: sum(r["pays"] and r["supplies"] for k, r in got.items() if k[1:] == (p, 3) and k[0] != t.NO_CRISIS) for p in t.PROPOSALS}
     assert passed == {"AVERAGE_6M_SAFE": 11, "CAP_100_SAFE": 12}
+
+
+def test_todays_rule_is_shown_as_the_study_has_it(shown):
+    with (TODAY / "rules.csv").open() as f:
+        want = {(r["case"].removeprefix("CRISES/"), r["link"], r["rule"]): r for r in csv.DictReader(f)}
+    got = records(shown["today"])
+    assert len(got) == 22 * 3 * 3
+    back = {v: k for k, v in t.TODAY.items()}
+    for r in got:
+        w = want[r["case"], r["link"], back[r["rule"]]]
+        for name in ("unserved_share", "big_rises", "average_price", "broken_share"):
+            assert r[name] == pytest.approx(float(w[name]), rel=1e-8)
+        for months in (3, 6, 12):
+            for q in ("p10", "p90"):
+                assert r[f"plan{months}_{q}"] == pytest.approx(float(w[f"budget_{months}m_informed_{q}"]), rel=1e-8)
+                assert r[f"flat{months}_{q}"] == pytest.approx(float(w[f"budget_{months}m_today_{q}"]), rel=1e-8)
+    assert {r["case"] for r in got} == set(t.MAIN_CASES) | (set(t.CRISES) - {t.NO_CRISIS})
+    useful = lambda rule, main: sum(bool(r["useful"]) for r in got if (r["link"], r["rule"]) == ("FITTED", rule) and (r["case"] in t.MAIN_CASES) == main)
+    assert [useful(k, m) for k in t.PROPOSALS for m in (True, False)] == [2, 0, 7, 10]
 
 
 def test_e75_paths_of_another_study_are_never_borrowed(desk):

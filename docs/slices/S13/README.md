@@ -1,6 +1,6 @@
 # S13 — Dashboard in Spanish and evidence export
 
-Status: **candidate, waiting for the owner's UI review** (started by the owner on 2026-12-24). Contract in [R2 SLICES.md §S13](../../design/R2/SLICES.md) and
+Status: **candidate, corrected after the owner's UI review, waiting for merge** (started by the owner on 2026-12-24). Contract in [R2 SLICES.md §S13](../../design/R2/SLICES.md) and
 [R2 §11.2](../../design/R2/DESIGN_PROPOSAL_R2.md); evaluations E71 to E75 in the [consolidated matrix](../../design/R2-A1/EVALUATION_MATRIX.csv).
 
 Story: somebody who reads Spanish and does not write code can compare the pricing rules, see when they fail, plan a purchase, try a
@@ -29,10 +29,17 @@ The page is written for somebody who knows nothing about the project, after the 
 | Section | For whom | What it does |
 |---|---|---|
 | La historia | Anybody | Eight short chapters: the problem, what a litre is made of (with sliders), the fund, a crisis step by step, planning, what the fund cannot do, the two rules, how sure this is |
-| Las fórmulas | Who wants the arithmetic | Eight formulas in words, each with an example in bolivianos, the symbols of DS 5716, and a twelve-month account to try |
-| Cómo se hizo | Who doubts it | How the futures were made, the two tests, eight studies with question, method and result, every assumption with its source, gaps, glossary |
+| Las fórmulas | Who wants the arithmetic | Nine formulas in words (the last is today's rule), each with an example in bolivianos, the symbols of DS 5716, and a twelve-month account to try |
+| Cómo se hizo | Who doubts it | How the futures were made, the two tests, nine studies with question, method and result, every assumption with its source, gaps, glossary |
 | Explorar | Who wants more | The five tools below |
 | Evidencia | Reviewers | Runs, digests, downloads |
+
+Corrected on 2026-12-24 with the [study of today's rule](../../studies/todays-rule/README.md):
+
+- **Missing diesel is a range.** The same model gives 0.6%, 5% or 30% in ordinary years, by how many dollars are assumed. The page shows the three with the reason, and a range for each crisis.
+  Where only one reading was run ("Comparar"), it shows the difference from the best rule, not a level. The month-by-month chart, the scenarios and "Otros estudios" say that they use one assumption.
+- **Both rules stand beside today's rule**, not beside a monthly copy of the cost.
+- **The price in force is dated** (BOB 17.18 since 24 December) and is the default for a budget. The breakdown and the simulations still start from 30 November, and the page says so. The check with the prices of 22 December is on the page.
 
 Coverage of the R2 workflows:
 
@@ -69,7 +76,7 @@ No S01 to S11 engine file changed, so their run IDs hold.
 |---|---|---|---|
 | E71 | Same run ID in every view and download | **PASS** | `test_e71_*` |
 | E72 | Negative charge, wrong exchange rate, missing sources | **PASS**: a message by field, the old result is removed, nothing is corrected silently | `test_e72_*` |
-| E73 | Failures, proxies and warnings visible; Spanish; keyboard | **PASS** on automated checks. **Open:** the owner's review | `test_e73_*`, `test_the_*` |
+| E73 | Failures, proxies and warnings visible; Spanish; keyboard | **PASS** on automated checks. The owner reviewed the page on 2026-12-24, before the corrections above | `test_e73_*`, `test_the_*`, `test_missing_*` |
 | E74 | No formula, path or oversized run; no restricted data | **PASS** | `test_e74_*` |
 | E75 | Downloads match the engine and can be repeated | **PASS** | `test_e75_*` |
 

@@ -1,9 +1,8 @@
 // ---------------------------------------------------------------- the story, the formulas and the methods: written for a reader who knows nothing about the project
 
 const F = D.formula, L = D.cost.lines.map(l => l.bob), LOCAL = D.cost.lines.find(l => l.id === "MARGIN").bob, ABROAD = L.reduce((a, b) => a + b, 0) - LOCAL, KEEP = 1 - F.vat;
-const GULF = "H04 Gulf oil shock", OIL73 = "H01 1973 oil embargo", COPY = "PASS";
+const GULF = "H04 Gulf oil shock", OIL73 = "H01 1973 oil embargo";
 const normal = id => rows(PLANNING, {case: "ORDINARY", rule: id, fund_bn: D.shown_bn})[0];
-const inCrisis = (c, id) => rows(UNSEEN, {case: c, rule: id, fund_bn: D.shown_bn})[0];
 const ofHundred = x => num(x * 100);
 const chapter = (n, title, ...kids) => h("section.chapter", {}, h("p.count", {ariaHidden: "true"}, String(n)), h("div", {}, h("h2", {}, title), ...kids));
 const wide = (...kids) => h("div.wide", {}, ...kids);
@@ -43,36 +42,40 @@ const caseChart = (id, title, sub, more) => { const col = colours([]); return ch
   series: [...D.proposals.map(r => ({name: rule(r).short, y: D.months[id][r].price, ...col(r)})), {name: "Lo que cuesta el litro", y: D.months[id][A].cost, ...COST}]}); };
 
 function historia() {
-  const a = normal(A), c = normal(B), copy = normal(COPY), loose = normal("CAP_100"), hist = D.history, m = D.months[GULF], last = 20;
-  const calm = rows(UNSEEN, {case: NONE, rule: B, fund_bn: D.shown_bn})[0], oil = inCrisis(OIL73, B), need = D.setting.need_l_per_day, days = D.shown_bn * 1e9 / (need * D.cost.price);
+  const a = normal(A), c = normal(B), now = beside(HOY), sa = beside(A), sc = beside(B), three = [now, sa, sc], loose = normal("CAP_100"), hist = D.history, m = D.months[GULF], last = 20;
+  const need = D.setting.need_l_per_day, days = D.shown_bn * 1e9 / (need * D.price_now.bob);
   const usd = D.shown_bn * 1e9 / D.cost.fx / 1e6, home = D.setting.home_l_per_day / need;
-  const planned = 10000 * D.cost.price, round = x => Math.round(x / 1000) * 1000, reach = r => `entre ${bs(round(planned * (1 + r.plan6_p10)), 0)} y ${num(round(planned * (1 + r.plan6_p90)))}`;
-  const t = {caption: `Las dos reglas con un fondo de ${millions(D.shown_bn)}`, head: ["", "Sin suavizar", ...D.proposals.map(id => rule(id).short)], rows: [
-    ["Alzas de más de Bs 1 en un mes, por año", ...[copy, a, c].map(r => cell(r.big_rises, num(r.big_rises, 1)))],
-    ["La mayor alza mensual en tres años, caso típico", ...[copy, a, c].map(r => cell(r.largest_rise_p50, bs(r.largest_rise_p50)))],
-    ["Precio promedio pagado", ...[copy, a, c].map(r => cell(r.average_price, bs(r.average_price)))],
-    ["Cuánto se aleja el precio de un plan a seis meses", ...[copy, a, c].map(r => cell(r.plan6_p90, `${signed(r.plan6_p10)} a ${signed(r.plan6_p90)}`))],
-    ["Futuros normales en que el fondo se atrasa en pagar", ...[copy, a, c].map(r => cell(r.broken_share, pct(r.broken_share, r.broken_share < .01 ? 2 : 0)))],
-    [`Crisis en que pasa las dos pruebas, de ${COUNT.crises}`, ...[COPY, A, B].map(id => String(passed(UNSEEN, id, D.shown_bn)))],
+  const wins = (id, main) => rows(TODAY, {link: "FITTED", rule: id}).filter(r => D.main_cases.includes(r.case) === main && r.useful).length, late = beside(HOY, "FITTED", "NOW"), later = D.proposals.map(id => beside(id, "FITTED", "NOW"));
+  const planned = 10000 * D.price_now.bob, round = x => Math.round(x / 1000) * 1000, reach = r => `entre ${bs(round(planned * (1 + r.plan6_p10)), 0)} y ${num(round(planned * (1 + r.plan6_p90)))}`;
+  const t = {caption: `La regla de hoy y las dos con un fondo de ${millions(D.shown_bn)}, en años normales`, head: ["", "Regla de hoy", ...D.proposals.map(id => rule(id).short)], rows: [
+    ["Alzas de más de Bs 1 en un mes, por año", ...three.map(r => cell(r.big_rises, num(r.big_rises, 1)))],
+    ["La mayor alza mensual en tres años, caso típico", ...three.map(r => cell(r.largest_rise_p50, bs(r.largest_rise_p50)))],
+    ["Precio promedio pagado, por litro", ...three.map(r => cell(r.average_price, bs(r.average_price)))],
+    ["Cuánto se aleja el precio de un plan a seis meses", ...three.map(r => cell(r.plan6_p90, `${signed(r.plan6_p10)} a ${signed(r.plan6_p90)}`))],
+    ["Futuros normales en que el fondo se atrasa en pagar", "No hay fondo", ...[sa, sc].map(r => cell(r.broken_share, pct(r.broken_share, 2)))],
+    [lab(`Crisis en que pasa las dos pruebas, de ${COUNT.crises}`, "El fondo paga a tiempo y no falta mucho más diésel que con otras reglas"), "No hay fondo", ...D.proposals.map(id => String(passed(UNSEEN, id, D.shown_bn)))],
+    [lab(`Situaciones en que mejora lo suficiente a la regla de hoy, de ${D.main_cases.length}`, "Quita al menos la mitad de las alzas bruscas, permite un presupuesto más certero y un fondo que paga"), "—", ...D.proposals.map(id => String(wins(id, true)))],
+    [`Lo mismo en las ${COUNT.crises} crisis`, "—", ...D.proposals.map(id => String(wins(id, false)))],
   ]};
   return [
     h("div.hero", {}, h("h1", {tabIndex: -1}, "¿Se puede evitar que el diésel suba de golpe?"),
       h("p.lead", {}, "Bolivia dejó de subsidiar el diésel y ahora su precio se mueve con el mundo. Este trabajo estudia una idea: un fondo que haga esos cambios más lentos y más fáciles de prever. Aquí se cuenta, desde cero, cómo funcionaría, qué lograría y qué no."),
       h("div.three.facts", {}, h("div", {}, h("h3", {}, "El problema"), say2("El precio puede subir varios bolivianos de un mes a otro. Quien siembra, transporta o construye no sabe cuánto va a gastar.")),
         h("div", {}, h("h3", {}, "La idea"), say2(`Poner ${millions(D.shown_bn)} una sola vez en un fondo. Cuando el costo salta, el fondo paga una parte. Cuando el costo baja, se vuelve a llenar.`)),
-        h("div", {}, h("h3", {}, "Lo que se encontró"), say2(`En años normales habría menos alzas bruscas: de ${num(copy.big_rises, 1)} al año a ${num(a.big_rises, 1)} o ${num(c.big_rises, 1)}, según la regla. En una crisis grave el precio sube igual.`)))),
+        h("div", {}, h("h3", {}, "Lo que se encontró"), say2(`En años normales habría menos alzas bruscas: de ${num(now.big_rises, 1)} al año con la regla de hoy a ${num(sa.big_rises, 1)} o ${num(sc.big_rises, 1)}, según cómo se use el fondo. En una crisis grave el precio sube igual.`)))),
 
     chapter(1, "El problema: un precio difícil de prever",
       say2(`Bolivia compra en el exterior más de ${num(Math.floor((1 - home) * 10))} de cada 10 litros de diésel que usa, y los paga en dólares. Durante unos veinte años el litro costó casi lo mismo, porque el Estado pagaba la diferencia. Eso terminó en diciembre de 2025.`),
-      wide(h("figure", {}, h("figcaption", {}, h("strong", {}, "Precio del diésel en el surtidor"), "Bs por litro"), bars(hist.map(q => [q.when, q.bob, num(q.bob, 2)])), h("p.note", {}, "Fuentes: ", D.press.map(([name, url], i) => [i ? ", " : "", h("a", {href: url, rel: "noopener"}, name)]), "."))),
-      say2("Además del precio, cambió la forma de calcularlo. En septiembre se usaba la cotización internacional de un día. En octubre, el promedio de 7. En noviembre se pasó a 100 y pocos días después otra vez a una semana. Promediar más o menos días da precios distintos, aunque el mercado sea el mismo."),
+      wide(h("figure", {}, h("figcaption", {}, h("strong", {}, "Precio del diésel en el surtidor"), `Bs por litro. El último cambio es del ${day(D.price_now.date)}`), bars(hist.map(q => [q.when, q.bob, num(q.bob, 2)])), h("p.note", {}, "Fuentes: ", D.press.map(([name, url], i) => [i ? ", " : "", h("a", {href: url, rel: "noopener"}, name)]), "."))),
+      say2("Además del precio, cambió la forma de calcularlo. En septiembre se usaba la cotización internacional de un día. En octubre, el promedio de 7. En noviembre se pasó a 100 y pocos días después otra vez a 7. Promediar más o menos días da precios distintos, aunque el mercado sea el mismo."),
+      say2(b("La regla de hoy "), "promedia las últimas siete cotizaciones del diésel. Si ese promedio se mueve 5% o más, el precio cambia al día siguiente. Es una regla clara, pero sigue muy de cerca al mercado: en las simulaciones, el precio sube más de Bs 1 en un mes ", `${num(now.big_rises, 1)} veces al año.`),
       say2(b("Para planificar hace falta una regla que todos conozcan de antemano."), " El fondo da el dinero para que esa regla pueda cumplirse.")),
 
     chapter(2, `De qué está hecho un litro de ${bs(D.cost.price)}`,
-      say2(`El ${day(D.cost.date)} el Gobierno publicó este desglose. De cada Bs 10, unos 6 son el diésel mismo, al precio de Estados Unidos.`),
+      say2(`Es el precio del ${day(D.cost.date)}, el último con un desglose completo en este estudio. El del ${day(D.price_now.date)} es más bajo, ${bs(D.price_now.bob)}, pero se arma igual. De cada Bs 10, unos 6 son el diésel mismo, al precio de Estados Unidos.`),
       wide(calculator()),
       say2(`Todo, menos los márgenes y el impuesto, se paga en dólares. Por eso el precio sube si sube el diésel en el mundo y también si sube el dólar. Con las dos cosas a la vez, el golpe se multiplica.`),
-      h("p.note", {}, "Falta el impuesto especial a los hidrocarburos (IEHD), cuyo monto no se conoce. No es el precio de hoy."),
+      h("p.note", {}, "Falta el impuesto especial a los hidrocarburos (IEHD), cuyo monto no se conoce."),
       say2(h("a", {href: "#formulas"}, "Ver la cuenta paso a paso"))),
 
     chapter(3, "La idea: un fondo que paga cuando sube y guarda cuando baja",
@@ -95,22 +98,29 @@ function historia() {
       say2(`Se probaron ${COUNT.crises} crisis así. Con el fondo, el país gana tiempo y paga sus cuentas, pero `, b("si el diésel se encarece mucho y para siempre, el precio termina subiendo"), ". ", h("a", {href: "#crisis"}, "Ver las quince crisis"))),
 
     chapter(5, "Qué gana quien tiene que planificar",
-      say2(`Una productora de soya calcula hoy el diésel de su cosecha: 10.000 litros dentro de seis meses. Si espera pagar ${bs(D.cost.price)}, aparta ${bs(planned, 0)}. ¿Cuánto puede equivocarse?`),
-      wide(h("div.cards", {}, [[copy, "Sin suavizar"], [a, rule(A).short], [c, rule(B).short]].map(([r, name], i) => { const lo = -.16, hi = .16, X = v => (v - lo) / (hi - lo) * 100; return h("div", {}, h("h3", {}, name),
+      say2(`Una productora de soya calcula hoy el diésel de su cosecha: 10.000 litros dentro de seis meses. Si espera pagar ${bs(D.price_now.bob)}, aparta ${bs(planned, 0)}. ¿Cuánto puede equivocarse?`),
+      wide(h("div.cards", {}, [[now, "Regla de hoy"], [sa, rule(A).short], [sc, rule(B).short]].map(([r, name], i) => { const lo = -.16, hi = .16, X = v => (v - lo) / (hi - lo) * 100; return h("div", {}, h("h3", {}, name),
         h("div.range", {role: "img", ariaLabel: `${name}: ${signed(r.plan6_p10)} a ${signed(r.plan6_p90)}`}, h("i", {css: {"--c": i ? `var(--s${i})` : "var(--soft)", left: X(r.plan6_p10) + "%", width: X(r.plan6_p90) - X(r.plan6_p10) + "%"}}), h("u", {css: {left: X(0) + "%"}}), h("span", {css: {left: X(r.plan6_p10) + "%"}}, signed(r.plan6_p10)), h("span", {css: {left: X(r.plan6_p90) + "%"}}, signed(r.plan6_p90))), h("p", {}, `Gastará ${reach(r)}.`)); }))),
-      h("p.note", {}, "En ocho de cada diez futuros normales el gasto cae dentro de la barra. La línea vertical es lo que se planeó. “Sin suavizar” quiere decir que el precio copia el costo de cada mes."),
-      say2("La mejora es real pero moderada. A tres y seis meses la regla ayuda. A un año casi no hay diferencia, porque en ese tiempo el costo mismo ya cambió. ", h("a", {href: "#planificar"}, "Hacer mi propio presupuesto"))),
+      h("p.note", {}, "En ocho de cada diez futuros normales el gasto cae dentro de la barra. La línea vertical es lo que se planeó."),
+      say2("La mejora es real pero moderada. A tres y seis meses la regla ayuda. A un año casi no hay diferencia, porque en ese tiempo el costo mismo ya cambió."),
+      say2(b("Hay una condición. "), `Alguien tiene que publicar cada mes un precio previsto, hecho con la regla, el costo y el dinero del fondo. Quien solo supone que el precio de hoy seguirá igual casi no gana nada: se equivoca entre ${signed(now.flat6_p10)} y ${signed(now.flat6_p90)} con la regla de hoy, y entre ${signed(sa.flat6_p10)} y ${signed(sa.flat6_p90)} o entre ${signed(sc.flat6_p10)} y ${signed(sc.flat6_p90)} con el fondo. `, h("a", {href: "#planificar"}, "Hacer mi propio presupuesto"))),
 
     chapter(6, "Lo que el fondo no puede hacer",
-      h("ul.limits", {}, h("li", {}, b("No trae dólares. "), `El fondo guarda bolivianos y el diésel se compra en dólares. Si el país no los tiene, falta diésel con cualquier regla. En el modelo falta cerca de ${pct(calm.unserved_share, 0)} del diésel aun sin crisis, y ${pct(oil.unserved_share, 0)} si se repite el embargo petrolero de 1973.`),
-        h("li", {}, b("No abarata el diésel. "), `Solo reparte el costo en el tiempo. En promedio se paga un poco más: ${bs(a.average_price)} o ${bs(c.average_price)} por litro, contra ${bs(copy.average_price)} si el precio copia el costo. La diferencia sirve para mantener el fondo.`),
+      h("ul.limits", {}, h("li", {}, b("No trae dólares. "), `El fondo guarda bolivianos y el diésel se compra en dólares. Si el país no los tiene, falta diésel con cualquier regla, también con la de hoy. Cuánto faltaría no se sabe; abajo se explica.`),
+        h("li", {}, b("No abarata el diésel. "), `Con el fondo se paga en promedio un poco más: ${bs(sa.average_price)} o ${bs(sc.average_price)} por litro, contra ${bs(now.average_price)} con la regla de hoy. La mayor parte no se pierde. Con la regla de hoy, a quien importa el diésel le faltan unos ${millions(Math.round(-now.end_gap_mean / 1e8) / 10)} en tres años, porque el precio reacciona tarde. Con el fondo ese costo se cubre.`),
         h("li", {}, b("No aguanta todo. "), `Ninguna de las dos reglas pasó todas las ${COUNT.crises} crisis. El promedio de seis meses pasó ${passed(UNSEEN, A, D.shown_bn)} y el tope de Bs 1 pasó ${passed(UNSEEN, B, D.shown_bn)}. Cuando el fondo falla, se atrasa en pagar unas semanas o unos meses, y casi siempre se pone al día.`),
-        h("li", {}, b("No funciona si alguien frena la válvula. "), "Si el precio se congela por decisión política, el fondo se vacía."))),
+        h("li", {}, b("No funciona si alguien frena la válvula. "), "Si el precio se congela por decisión política, el fondo se vacía.")),
+      h("h3", {}, "¿Cuánto diésel faltaría?"),
+      say2("Depende de cuántos dólares haya para comprarlo, y eso nadie lo sabe. El mismo modelo, con los mismos años normales, da tres respuestas muy distintas:"),
+      wide(h("figure", {id: "cuanto-falta"}, h("figcaption", {}, h("strong", {}, "Diésel que faltaría en años normales, según los dólares que haya"), "Parte de lo que el país pide en tres años"), bars(D.links.map(l => { const v = beside(B, l.id).unserved_share; return [l.short, v, small(v)]; })))),
+      say2("Se comparó cada supuesto con lo que Bolivia gastó en diésel de 2022 a 2025. Los tres se parecen a lo que pasó, así que el pasado no dice cuál es el correcto. ", b("Ninguna de estas cifras es un pronóstico."), ` Si se repite el embargo petrolero de 1973, el rango va de ${missingText(OIL73)}. `, h("a", {href: "#metodo"}, "Cómo se comparó"))),
 
     chapter(7, "Las dos reglas, lado a lado",
-      say2("Ninguna está elegida ni recomendada. Con el promedio de seis meses se planifica algo mejor y el precio baja antes después de una crisis. Con el tope de Bs 1 hay menos alzas bruscas y el fondo queda más lleno. Las dos suavizan muchos cambios pequeños, pero cuando se abre la válvula el salto puede ser grande."),
-      wide(table(t)), h("p.note", {}, `${origin("PLANNING")} Crisis: mismas reglas, corrida ${run("UNSEEN")}. Las dos pruebas se explican en “Cómo se hizo”.`),
-      actions(["Descargar informe", () => report("informe-propuestas", {title: "Dos reglas para el precio del diésel", origin: `${origin("PLANNING")} ${origin("UNSEEN")}`, tables: [t]}), "informe-resumen"])),
+      say2("Ninguna está elegida ni recomendada. Frente a la regla de hoy, las dos tienen menos alzas bruscas y permiten planificar mejor, y las dos cuestan un poco más. Con el promedio de seis meses se planifica algo mejor y el precio baja antes después de una crisis. Con el tope de Bs 1 hay menos alzas bruscas y el fondo queda más lleno. Las dos suavizan muchos cambios pequeños, pero cuando se abre la válvula el salto puede ser grande: con el promedio, la mayor alza típica es incluso más alta que con la regla de hoy."),
+      wide(table(t)), say2(`El límite para decir que una regla “mejora lo suficiente” se fijó antes de calcular: quitar al menos la mitad de las alzas bruscas. El tope quita ${pct(1 - sc.big_rises / now.big_rises, 0)} y el promedio ${pct(1 - sa.big_rises / now.big_rises, 0)}, casi la mitad. Por eso el promedio pasa en pocas situaciones, aunque planifique mejor.`),
+      say2(`Estas cifras parten de los costos del ${day(D.cost.date)}. Con los precios del 22 de diciembre el orden es el mismo: ${num(late.big_rises, 1)} alzas bruscas al año con la regla de hoy, ${num(later[0].big_rises, 1)} con el promedio y ${num(later[1].big_rises, 1)} con el tope. El diésel que faltaría iría de ${missingText("NOW")}.`),
+      h("p.note", {}, `${origin("TODAY")} Las dos pruebas en las crisis: corrida ${run("UNSEEN")}. Se explican en “Cómo se hizo”.`),
+      actions(["Descargar informe", () => report("informe-propuestas", {title: "Dos reglas para el precio del diésel", origin: `${origin("TODAY")} ${origin("UNSEEN")}`, tables: [t]}), "informe-resumen"])),
 
     chapter(8, "¿Qué tan seguro es todo esto?",
       say2(`Nadie sabe cuánto costará el diésel. Por eso no se hizo un pronóstico: se simularon ${num(D.paths)} futuros posibles y se vio cómo le va a cada regla en todos. Los resultados valen dentro de ese modelo.`),
@@ -171,7 +181,7 @@ function formulas() {
   const sells = x => D.setting.need_l_per_day * (x / start) ** -D.setting.elasticity;
   const poor = 2.4e9, target = 3e9, per = (target - poor) / KEEP / (D.setting.need_l_per_day * 30 - D.setting.home_l_per_day * 30), charge = Math.min(F.levy_max, per, Math.max(F.levy_min, per / F.recovery_months));
   const have = 1.5e9, high = 30, low = 26, needed = high + (F.floor_bn * 1e9 - have) / (litres * KEEP);
-  return [h("h1", {tabIndex: -1}, "Las fórmulas, en palabras"), h("p.lead", {}, "Todo el estudio se apoya en ocho cuentas. Son sumas, restas, multiplicaciones y promedios. Cada una trae un ejemplo con bolivianos."),
+  return [h("h1", {tabIndex: -1}, "Las fórmulas, en palabras"), h("p.lead", {}, "Todo el estudio se apoya en nueve cuentas. Son sumas, restas, multiplicaciones y promedios. Cada una trae un ejemplo con bolivianos."),
 
     law(1, "Cuánto cuesta traer un litro", "Se suman todos los gastos en dólares, se pasan a bolivianos y se agregan los márgenes de quienes almacenan y venden.",
       formula("Costo", "(diésel + prima + flete + gastos de importación) × dólar + márgenes"),
@@ -209,6 +219,10 @@ function formulas() {
       formula("Litros por día", `${num(D.setting.need_l_per_day / 1e6, 1)} millones × `, {over: ["precio", p(start)]}, h("sup", {}, "−" + num(D.setting.elasticity, 1))),
       example("Si el precio se duplicara", account([[`Con ${bs(start)}`, `${num(D.setting.need_l_per_day / 1e6, 1)} millones de litros al día`], [`Con ${bs(start * 2)}`, `${num(sells(start * 2) / 1e6, 2)} millones, ${pct(1 - sells(start * 2) / D.setting.need_l_per_day, 0)} menos`, true]]))),
 
+    law(9, "La regla de hoy, para comparar", "Se promedian las últimas siete cotizaciones del diésel. El precio solo cambia si ese promedio se aleja 5% o más del que se usó para el precio vigente. Entonces se calcula de nuevo con las fórmulas 1 y 2. No hay fondo.",
+      formula("Cambio", {over: ["promedio de 7 cotizaciones − promedio del precio vigente", "promedio del precio vigente"]}),
+      example("El precio vigente se calculó con USD 0,80 por litro", account([["El promedio pasa a 0,83: sube 3,8%", "el precio no cambia"], ["El promedio pasa a 0,85: sube 6,3%", "el precio sube", true]]), h("p", {}, "Fuente: explicación de la ANH del 10 de diciembre de 2026."))),
+
     h("section.law", {}, h("h2", {}, "Haz la cuenta tú"), h("p", {}, "Elige cuánto sube el costo y por cuánto tiempo. Verás cómo se mueven el precio y el fondo con las fórmulas 2, 3, 4, 6 y 7."), workshop())];
 }
 
@@ -219,13 +233,16 @@ function metodo() {
   const studies = [
     ["S02", "¿De qué está hecho el precio?", "Se rehízo la suma del desglose del Gobierno y la de la propuesta del gobernador de Santa Cruz, línea por línea.", "La suma del Gobierno da Bs 18,86. No se pudo repetir su cálculo desde el origen, porque faltan las cotizaciones y las hojas de cálculo."],
     ["S07", "¿Se puede adivinar el precio del diésel?", "Se tomó cada mes del pasado, se ocultó lo que vino después y se pidió a varios métodos que lo adivinaran.", `Ninguno superó claramente a suponer que nada cambia. A un año, ese supuesto se equivoca en USD ${num(f.forecast.find(x => x.months === 12).miss_usd, 2)} por litro en promedio.`],
-    ["S08-GEO", "¿Qué hacen una guerra y una falta de dólares?", `Se añadió cada golpe a 10.000 futuros y se comparó con los mismos futuros sin el golpe.`, `Juntas dañan más que por separado. Con un fondo y un crédito más chicos que los de aquí, faltaría ${pct(f.geo.find(x => x.event === "LINKED" && x.rule === "PASS_THROUGH").unserved, 0)} del diésel.`],
+    ["S08-GEO", "¿Qué hacen una guerra y una falta de dólares?", `Se añadió cada golpe a 10.000 futuros y se comparó con los mismos futuros sin el golpe.`, `Juntas dañan más que por separado. Cuánto diésel faltaría depende de los dólares que haya, y eso no se pudo comprobar.`],
     ["S09", "¿Conviene comprar seguros contra el alza?", "Se usaron los mismos USD 128 millones de siete maneras: seguros financieros con precios inventados, dólares guardados o más dinero en el fondo.", `Ningún seguro fue mejor en todo. Guardar dólares fue lo más estable: el fondo se atrasa en ${pct(pr("USD_RESERVE").missed, 0)} de los futuros, contra ${pct(pr("NONE").missed, 0)} sin ese dinero.`],
     ["S10", "¿Sirven otras medidas?", "Se compararon formas de comprar, de cobrar impuestos y de ayudar a quienes más lo necesitan, con ofertas y grupos inventados.", "Más diésel en tanques es lo que más ayuda en una crisis. Bajar el IVA alivia, pero el precio salta cuando el impuesto vuelve."],
     ["S11", "¿Cuánto dinero necesita el fondo?", "Se probaron 25 reglas con hasta 13 montos, en 17 situaciones.", "Lo que decide no es el monto sino la válvula. Sin ella, ni Bs 16.000 millones alcanzan para mantener un tope fijo."],
     ["PLANNING", "¿Ayuda a planificar? ¿Y si hay recesión o contrabando?", `Se probaron ${D.rules.length} reglas y ${D.amounts.length} montos en ${COUNT.cases} situaciones, con futuros nuevos.`, `Con ${millions(3)}, el promedio de seis meses pasa las dos pruebas en ${passed(PLANNING, A, 3)} situaciones y el tope de Bs 1 en ${passed(PLANNING, B, 3)}. El fondo ayuda a planificar a tres y seis meses, casi nada a un año.`],
     ["UNSEEN", "¿Aguantan crisis que nadie había probado?", `El dueño del proyecto escribió ${COUNT.crises} crisis cuando las reglas ya no podían cambiarse.`, `Ninguna de las dos reglas pasó todas: ${passed(UNSEEN, A, 3)} y ${passed(UNSEEN, B, 3)} de ${COUNT.crises}.`],
+    ["TODAY", "¿Es mejor que la regla de hoy?", `Se siguió la regla de la ANH con precios diarios, junto a las dos reglas con fondo, en ${D.main_cases.length} situaciones y las ${COUNT.crises} crisis. Los límites se fijaron antes.`, `Las dos dan un precio más estable y cuestan unos centavos más. Con el tope, las alzas bruscas bajan de ${num(beside(HOY).big_rises, 1)} a ${num(beside(B).big_rises, 1)} al año; con el promedio, a ${num(beside(A).big_rises, 1)}. El fondo no trae más diésel.`],
   ];
+  const usd = x => num(x / 1e6, 1), dollars = {caption: "Dólares al día para importar diésel, en millones de USD, y diésel que faltaría en años normales", head: ["Supuesto", ...D.dollars.years, "Faltaría"], rows: [
+    [{v: "gasto", t: "Lo que Bolivia gastó"}, ...D.dollars.spent.map(x => cell(x, usd(x))), "—"], ...D.dollars.readings.map(r => [r.name, ...r.allowed.map(x => cell(x, usd(x))), cell(r.missing, small(r.missing))])]};
   const step = (title, ...kids) => h("li", {}, h("h3", {}, title), ...kids);
   const assumed = {caption: "Lo que se supuso y de dónde salió", head: ["Supuesto", "Valor", "De dónde salió"], rows: D.assumptions, words: true};
   return [h("h1", {tabIndex: -1}, "Cómo se hicieron los estudios"), h("p.lead", {}, "La idea es la de un simulador de vuelo: antes de poner una regla en el país, se la hace volar por miles de futuros inventados, buenos y malos, para ver cuándo se cae."),
@@ -235,11 +252,15 @@ function metodo() {
       step("Se vivió cada futuro día por día", h("p", {}, "Cada día el simulador vende diésel, paga o cobra al fondo, pide barcos, espera su llegada, paga a los proveedores a 120 días y revisa cuántos dólares se pueden comprar. Cada mes la regla fija el precio con lo que se sabía ese día, sin mirar el futuro. Todas las reglas pasan por los mismos futuros, para que la comparación sea justa.")),
       step("Se tomaron dos pruebas a cada regla", h("div.half", {},
         h("div.card", {}, h("h4", {}, "¿El fondo paga a tiempo?"), h("p", {}, `Se atrasa si debe más de Bs 10 millones después de la fecha. Aprueba si eso pasa en menos de 1 de cada 100 futuros. Se exige un margen, por si las ${num(D.paths)} pruebas tuvieron suerte.`)),
-        h("div.card", {}, h("h4", {}, "¿Falta más diésel que con las otras?"), h("p", {}, "Se compara con la regla que deja menos diésel sin entregar en la misma situación. Aprueba si la diferencia es de medio punto porcentual o menos. Aprobar no quiere decir que alcance el diésel: a veces falta con todas.")))),
+        h("div.card", {}, h("h4", {}, "¿Falta más diésel que con las otras?"), h("p", {}, "Se compara con la regla que deja menos diésel sin entregar en la misma situación. Aprueba si la diferencia es de medio punto porcentual o menos. Aprobar no quiere decir que alcance el diésel: a veces falta con todas. Esta prueba usa un solo supuesto sobre los dólares.")))),
       step("Se escribieron las reglas del juego antes de jugar", h("p", {}, "Las reglas, los montos y los límites se guardaron con fecha en un repositorio público antes de correr la prueba final. Así nadie puede acomodarlos para que salgan bien. Después el dueño del proyecto escribió 15 crisis nuevas y se corrieron sin cambiar nada. Se muestran todos los resultados, también los malos.")),
       step("Se revisó la cuenta", h("p", {}, "Los resultados se guardan con una huella digital que cambia si se toca una sola cifra, y esta página la comprueba antes de abrir. Partes del cálculo se repitieron con un segundo programa, escrito aparte. Cualquiera puede descargar el código y repetirlo. ", b("Lo que falta: "), "que lo revise un especialista ajeno al proyecto."))),
-    h("h2", {}, "Los ocho estudios, en una línea cada uno"),
+    h("h2", {}, "Los nueve estudios, en pocas líneas"),
     h("div.studies", {}, studies.map(([id, ask, how, found]) => h("article", {}, h("h3", {}, ask), h("p", {}, b("Cómo: "), how), h("p", {}, b("Resultado: "), found), h("p.note", {}, h("a", {href: REPO + byId(D.sources, id).path, rel: "noopener"}, `Evidencia: corrida ${run(id)}`))))),
+    h("h2", {}, "Cuánto diésel faltaría: por qué no se sabe"),
+    h("p", {}, "Los primeros estudios suponían que, cuando bajan las reservas del Banco Central, se pueden comprar menos dólares para diésel. Al comparar ese supuesto con el pasado, falló en 2025: permitía mucho menos de lo que Bolivia gastó. Se probaron entonces otros tres."),
+    table(dollars), h("p", {}, "Los tres nuevos se acercan a lo que pasó, pero dan respuestas muy distintas para el futuro. Por eso esta página muestra un rango y no una cifra. Para comparar reglas importa menos: con los cuatro supuestos el fondo casi no cambia el diésel que falta."),
+    h("p.note", {}, `${origin("TODAY")} Los de USD 4,5 y 4,9 millones se calcularon con datos de 2023 y 2024. Parte del gasto fue a crédito.`),
     h("h2", {}, "Lo que se supuso"), h("p", {}, "Un modelo es tan bueno como sus supuestos. Si uno de estos números está mal, los resultados cambian."), table(assumed),
     h("h2", {}, "Lo que falta"), h("dl", {}, D.gaps.map(([x, y]) => [h("dt", {}, x), h("dd", {}, y)])),
     h("h2", {}, "Palabras que se usan aquí"), h("dl", {}, D.glossary.map(([x, y]) => [h("dt", {}, x), h("dd", {}, y)]))];

@@ -95,6 +95,32 @@ def _unseen(rep: dict[str, Any]) -> dict[str, Any]:
     return _table(("case", "rule", "fund_bn", "broken_share", "broken_high", *RULE_FIELDS, "first_missed_month", "missed_days", "owed_most", "owing_at_the_end", "peak_price"), rows)
 
 
+def _today(rep: dict[str, Any]) -> dict[str, Any]:
+    """Today's rule beside the two proposals, under each reading of the dollars there are for diesel."""
+    plan, table = rep["plan"], []
+    funds = {r["rule_id"]: (r["policy"], r["contribution_bob"]) for r in plan["rules"]}
+    if plan["main_link"] != "FITTED" or any(funds[k] != ((v, 3e9) if k != "TODAY" else (None, 0.0)) for k, v in t.TODAY.items()):
+        raise EvidenceError("el estudio de la regla de hoy no usa las reglas de esta página")
+    useful = {(v["case"], v["link"], v["rule"]): v["useful"] for v in rep["verdicts"]}
+    for r in rep["rows"]:
+        if r["rule"] not in t.TODAY or r["link"] not in t.LINKS:
+            continue
+        plans = {x["months_ahead"]: x for x in r["budget"]}
+        table.append([r["case"].removeprefix("CRISES/"), r["link"], t.TODAY[r["rule"]], *(r[k] for k in ("unserved_share", "big_rises", "largest_rise_p50", "average_price", "end_gap_mean", "end_position_p50")), r["broken"]["share"],
+                      useful.get((r["case"], r["link"], r["rule"])), *(plans[h][how][q] for how in ("informed", "today") for h in HORIZONS for q in ("p10", "p90"))])
+    return _table(("case", "link", "rule", "unserved_share", "big_rises", "largest_rise_p50", "average_price", "end_gap_mean", "end_position_p50", "broken_share", "useful",
+                   *(f"{how}{h}_{q}" for how in ("plan", "flat") for h in HORIZONS for q in ("p10", "p90"))), table)
+
+
+def _dollars(rep: dict[str, Any]) -> dict[str, Any]:
+    """USD a day for imported diesel: what was spent and what each reading would have allowed."""
+    spent = {p["period"]: p["observed_usd_day"] for p in rep["past"]}
+    missing = {r["link"]: r["unserved_share"] for r in rep["rows"] if r["case"] == "ORDINARY" and r["rule"] == "TODAY"}
+    allowed = {k: {p["period"]: p["predicted_usd_day"] for p in rep["past"] if p["link"] == k} for k in missing}
+    return {"years": list(spent), "spent": list(spent.values()),
+            "readings": [{"id": k, "name": name, "allowed": [allowed[k][y] for y in spent], "missing": missing[k]} for k, name in (("RECORDED", t.RECORDED_LINK), *((k, v[0]) for k, v in t.LINKS.items()))]}
+
+
 def _breaks(rep: dict[str, Any]) -> list[dict[str, Any]]:
     """What a fund without a valve goes through at BOB 3 billion, from S11."""
     out = []
@@ -155,6 +181,7 @@ def bundle(root: Path = Path()) -> dict[str, Any]:
         "cases": [{"id": k, "name": v} for k, v in t.CASES.items()],
         "crises": [{"id": k, "name": n, "what": w, "events": [{f: v for f, v in e.items() if f != "type"} for e in events.get(k, [])]} for k, (n, w) in t.CRISES.items()],
         "planning": _planning(rep["PLANNING"]), "unseen": _unseen(rep["UNSEEN"]), "months": rep["UNSEEN"]["months"], "breaks": _breaks(rep["S11"]),
+        "today": _today(rep["TODAY"]), "dollars": _dollars(rep["TODAY"]), "links": [{"id": k, "name": n, "short": s} for k, (n, s) in t.LINKS.items()], "main_cases": t.MAIN_CASES, "price_now": t.PRICE_NOW,
         "cost": {"date": "2026-11-30", "price": float(now["gross_rounded"]), "claim": now["claim"], "fx": float(rep["S11"]["start_fx"]), "lines": [{"id": k, "name": n, "bob": float(now["by_category"][k])} for k, n in t.COSTS.items()],
                  "vat": float(now["gross_unrounded"]) - float(now["net_bob_per_l"]), "proxy_price": float(proxy["gross_rounded"])},
         "history": [{"when": w, "bob": b} for w, b in t.HISTORY], "press": t.PRESS, "symbols": t.SYMBOLS, "assumptions": t.ASSUMPTIONS, "formula": _formula(plan),

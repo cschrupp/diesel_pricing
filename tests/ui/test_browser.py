@@ -169,11 +169,31 @@ def test_the_story_explains_before_it_shows_tables(tab):
     assert len(heads) == 8 and heads[0].startswith("El problema") and "no puede hacer" in heads[5]
     before = plain(tab.inner_text("main")).split("Las dos reglas, lado a lado")[0]
     assert not re.search(r"[0-9a-f]{16}|percentil|P50|ORDINARY|IC 95", before)
-    rows = {(r[0], r[1], r[2]): r for r in evidence.bundle()["planning"]["rows"]}
-    cols = evidence.bundle()["planning"]["columns"]
-    for rule in ("PASS", "AVERAGE_6M_SAFE", "CAP_100_SAFE"):
-        rises = dict(zip(cols, rows["ORDINARY", rule, 3.0], strict=True))["big_rises"]
-        assert f"{rises:.1f}".replace(".", ",") in tab.inner_text(".hero")
+    for rule in ("TODAY", "AVERAGE_6M_SAFE", "CAP_100_SAFE"):
+        assert f"{beside('ORDINARY', 'FITTED', rule)['big_rises']:.1f}".replace(".", ",") in tab.inner_text(".hero")
+
+
+def beside(case, link, rule):
+    table = evidence.bundle()["today"]
+    return next(r for r in (dict(zip(table["columns"], x, strict=True)) for x in table["rows"]) if (r["case"], r["link"], r["rule"]) == (case, link, rule))
+
+
+def test_missing_diesel_is_a_range_with_its_reason(tab):
+    """The share depends on the dollars assumed, so the page never gives one number alone."""
+    shown = tab.inner_text("#cuanto-falta")
+    assert all(x in shown for x in ("0,6%", "5%", "30%"))
+    main = plain(tab.inner_text("main"))
+    assert "Ninguna de estas cifras es un pronóstico" in main and "Sin suavizar" not in main and "aun sin crisis" not in main
+    go(tab, "crisis")
+    got = [beside("H01 1973 oil embargo", link, rule)["unserved_share"] for link in ("FREE", "FITTED", "STEADY") for rule in ("AVERAGE_6M_SAFE", "CAP_100_SAFE")]
+    assert f"de {min(got):.0%} a {max(got):.0%} del diésel" in plain(tab.inner_text("#en-palabras"))
+
+
+def test_the_price_in_force_is_dated_and_used_for_budgets(tab):
+    now = evidence.bundle()["price_now"]
+    assert now["bob"] == evidence.bundle()["history"][-1]["bob"]
+    go(tab, "planificar")
+    assert float(tab.input_value("#precio-plan")) == now["bob"] and "24/12/2026" in tab.inner_text("main")
 
 
 def test_the_litre_calculator_is_the_price_formula(tab):

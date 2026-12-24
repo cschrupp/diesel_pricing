@@ -9,8 +9,12 @@ Updated 2026-12-24. The owner authorized S13 on 2026-12-24 03:00 UTC. S12 is ski
 - First owner review, 2026-12-24 04:03 UTC: the numbers are good, but the page was too cryptic for the public, with no formulas and no account of the studies.
   The page was rebuilt around a story, formulas with examples and methods.
 
+- Second owner review, 2026-12-24 04:29 UTC: "much better now", ready for independent review.
+- After it, the page was corrected with the study of today's rule (`docs/studies/todays-rule/`): missing diesel as a range, today's rule as the comparison, the price in force.
+  That study is pull request 33 and is merged into this branch.
+
 ## Open (needs a person)
-- The owner's second review. R2 asks for a joint UI review before the design is accepted.
+- The owner's merge.
 - A policy user and a UI/QA reviewer who are not the author.
 - Whether and where to host the read-only copy (D12).
 
