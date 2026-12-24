@@ -10,7 +10,8 @@ from pathlib import Path
 import pytest
 
 from bdpl.__main__ import main
-from bdpl.planning import kernel
+from bdpl.planning import experiment, kernel
+from bdpl.planning.runner import bench
 from bdpl.ui import evidence, scenario, server
 from bdpl.ui import texts as t
 from bdpl.ui.scenario import ScenarioError, read
@@ -72,6 +73,15 @@ def test_every_crisis_is_shown_with_its_failures(shown):
     assert passed == {"AVERAGE_6M_SAFE": 11, "CAP_100_SAFE": 12}
 
 
+def test_e75_paths_of_another_study_are_never_borrowed(desk):
+    plan = desk.bench.plan
+    other, _ = bench(plan.model_copy(update={"paths": 60}))
+    experiment._start(other)
+    experiment._paths.cache_clear()
+    assert len(experiment._paths(plan.cases[0].condition, "ORDINARY", False)[0]) == 60
+    assert scenario.run(desk, read(json.dumps({"rules": ["CAP_100_SAFE"]})))["paths"] == plan.paths == 5000
+
+
 def test_e75_a_recorded_crisis_asked_for_again_gives_the_recorded_numbers(desk):
     recorded = json.loads(UNSEEN.read_text())
     whole = ("start", "lasts")
@@ -81,7 +91,7 @@ def test_e75_a_recorded_crisis_asked_for_again_gives_the_recorded_numbers(desk):
     for r in got["rows"]:
         want = next(x for x in recorded["locked"] if (x["case"], x["policy"], x["contribution"]) == (SHOCK, r["rule"], 3e9))
         same = set(want) & set(r)
-        assert len(same) >= 13 and all(r[k] == want[k] for k in same)
+        assert len(same) >= 13 and {k: (r[k], want[k]) for k in same if r[k] != want[k]} == {}
         d, m = want["details"], recorded["months"][SHOCK][r["rule"]]
         assert (r["first_missed_month"], r["missed_days"], r["owed_most"], r["peak_price"]) == (d["first_missed_month"][1], d["missed_days_p50"][0], d["owed_most_p50"][0], d["peak_price_p50"][0])
         assert r["months"]["price"]["p50"] == pytest.approx(m["price"], abs=0.00501)

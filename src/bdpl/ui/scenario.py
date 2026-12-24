@@ -186,6 +186,9 @@ def run(desk: Desk, s: Scenario) -> dict[str, Any]:
     """Every rule of the scenario on the same paths."""
     policies = {r: _policy(desk.bench, r, s) for r in s.rules}
     b = replace(desk.bench, plan=desk.bench.plan.model_copy(update={"policies": tuple(policies.values())}))
+    last = e._bench
+    if last is None or last.lab is not b.lab or last.tuning is not b.tuning:
+        e._paths.cache_clear()  # the simulator remembers paths by case only, so another study in this process would lend us its own
     e._start(b)
     p, _, _ = e._paths(b.plan.cases[0].condition, "ORDINARY", False)
     world = unseen.apply(b, [x.model_dump() for x in s.events], p)
