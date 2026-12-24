@@ -122,5 +122,21 @@ def test_the_evidence_is_this_plan_and_this_code(plan):
 def test_a_fresh_run_gives_the_same_numbers():
     fresh = json.loads(next(Path(os.environ["BDPL_TODAY_RUN"]).glob("*/report.json")).read_text())
     kept = json.loads(next(EVIDENCE.glob("*/report.json")).read_text())
+
+    def same(a, b, where):  # the last digits differ between processors; counts, verdicts and texts may not
+        assert type(a) is type(b), where
+        if isinstance(a, dict):
+            assert a.keys() == b.keys(), where
+            for k in a:
+                same(a[k], b[k], f"{where}/{k}")
+        elif isinstance(a, list):
+            assert len(a) == len(b), where
+            for i, (x, y) in enumerate(zip(a, b, strict=True)):
+                same(x, y, f"{where}/{i}")
+        elif isinstance(a, float):
+            assert a == pytest.approx(b, rel=1e-6, abs=1e-9), where
+        else:
+            assert a == b, where
+
     for k in ("run_id", "rows", "verdicts", "past", "checks"):
-        assert fresh[k] == kept[k], k
+        same(fresh[k], kept[k], k)
