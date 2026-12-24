@@ -46,7 +46,7 @@ CASES = {
 
 NO_CRISIS = "NO CRISIS"
 CRISES = {
-    NO_CRISIS: ("Sin crisis", "Los mismos caminos de precios, sin ningún evento añadido."),
+    NO_CRISIS: ("Sin crisis", "Los mismos futuros, sin ningún golpe añadido."),
     "H01 1973 oil embargo": ("Embargo petrolero de 1973", "El petróleo sube 207% y ya no baja."),
     "H02 Iran oil shock": ("Crisis de Irán de 1979", "El petróleo sube 71% y ya no baja."),
     "H03 1986 oil collapse": ("Caída del petróleo de 1986", "El diésel baja 45% por un año; después queda la mitad de la baja."),
@@ -64,7 +64,23 @@ CRISES = {
     "S15 Local export recession": ("Recesión y menos exportaciones", "Se usa 15% menos diésel y salen USD 75 millones más al mes por 18 meses."),
 }
 
-COSTS = {"BENCHMARK": "Diésel internacional (referencia)", "PREMIUM": "Prima del proveedor", "FREIGHT": "Flete", "IMPORT_COSTS": "Gastos de importación", "MARGIN": "Márgenes"}
+COSTS = {"BENCHMARK": "Diésel en Estados Unidos", "PREMIUM": "Prima del proveedor", "FREIGHT": "Transporte hasta Bolivia", "IMPORT_COSTS": "Otros gastos de importación", "MARGIN": "Márgenes de venta y almacenaje"}
+HISTORY = (("Hasta diciembre de 2025", 3.72), ("Diciembre de 2025", 9.80), ("18 de septiembre de 2026", 17.95), ("24 de noviembre de 2026", 20.57), ("30 de noviembre de 2026", 18.86))  # press, below
+PRESS = (("Economy, 19/9/2026", "https://www.economy.com.bo/articulo/economia/menos-ano-precio-diesel-aumento-mas-triple-pasar-bs-372-bs-1795-litro/20260919114929024132.html"),
+         ("El País, 1/12/2026", "https://elpais.bo/nacional/20261201_crece-desconfianza-por-formula-cambiante-de-calculo-de-diesel.html"))
+SYMBOLS = (("PR", "Precio de referencia: la cotización Argus del diésel en Houston", "BENCHMARK"), ("Premio", "Lo que cobra el proveedor por encima de la cotización", "PREMIUM"), ("CTrans", "Transporte internacional y nacional", "FREIGHT"),
+           ("CAlm", "Almacenaje", None), ("CInsp", "Inspección", None), ("CFin", "Costo financiero", None), ("CAd", "Aduana", None), ("OCL", "Otros costos de logística", None))
+ASSUMPTIONS = (
+    ("Diésel que necesita el país", "6,5 millones de litros al día; 0,5 se producen aquí", "Entregas de YPFB en 2025: 6,56 millones, 91% importado"),
+    ("Cuánto baja la compra si sube el precio", "0,1% por cada 1%", "Despachos y precios desde 2025"),
+    ("Crédito de los proveedores", "USD 500 millones, 43% ya usado, a 120 días", "Prensa y cuentas de YPFB de 2025. No se vio un contrato"),
+    ("Dólares del país al empezar", "USD 776 millones en divisas", "Banco Central, noviembre de 2026, preliminar"),
+    ("Dólares para diésel cuando escasean", "Hasta USD 12 millones al día, y nada si quedan USD 50 millones", "Supuesto propio, comparado con la escasez de 2023 a 2025"),
+    ("Saltos del dólar", "Cuatro estados: calma, tensión, crisis y congelamiento", "Supuesto propio"),
+    ("Diésel en tanques", "10 días", "Supuesto propio"),
+    ("Viaje de cada carga", "20 días, con una carga cada 5", "Supuesto propio"),
+    ("Precio en países vecinos", "USD 1,56 por litro", "Prensa, 24 de noviembre de 2026, promedio de cinco países"),
+)
 
 SOURCES = {
     "S11": ("Reglas de precio con un solo fondo", "docs/slices/S11/evidence/77ec183a326d4bcf"),
@@ -91,7 +107,7 @@ SERIES = {"V01_EIA_GULF_ULSD_M_TRANSCRIBED": "Diésel del Golfo de EE. UU., mens
 
 CAVEATS = (
     "Son resultados de un modelo bajo supuestos. No son probabilidades para Bolivia ni un pronóstico.",
-    "Ninguna regla está recomendada ni aprobada. El panel muestra dos propuestas lado a lado, sin elegir.",
+    "Ninguna regla está recomendada ni aprobada. La página muestra dos lado a lado, sin elegir.",
     "El fondo guarda bolivianos. No crea dólares: si faltan dólares para importar, falta diésel con cualquier regla.",
     "En una crisis grave el fondo sobrevive porque el precio sube, no porque absorba el golpe.",
     "La válvula debe actuar de forma automática. No se verificó si la ley lo permite.",
@@ -111,10 +127,10 @@ GLOSSARY = (
     ("Fondo de estabilización", "Dinero que paga la diferencia cuando el precio está por debajo del costo y que se recupera cuando está por encima."),
     ("Aporte inicial", "El único dinero público que entra al fondo, el primer día. Después no hay préstamos."),
     ("Válvula de seguridad", "Si el fondo va a terminar el mes con menos de Bs 1.250 millones, el precio puede pasar el tope, con siete días de aviso, hasta el costo más Bs 1."),
-    ("El fondo falla", "Debe más de Bs 10 millones después de la fecha de pago. El límite es menos de 1% de los caminos simulados, con margen estadístico."),
-    ("Camino simulado", "Una historia posible de 36 meses del diésel y del dólar. Cada resultado usa 5.000 caminos, iguales para todas las reglas."),
-    ("Diésel no entregado", "Parte de los litros pedidos que los surtidores no pueden vender por falta de producto."),
-    ("Abastece", "La regla deja sin entregar a lo sumo 0,5 puntos más que la mejor regla en el mismo caso. No significa que alcance el diésel."),
+    ("El fondo se atrasa", "Debe más de Bs 10 millones después de la fecha de pago. El límite es menos de 1% de los futuros simulados, con margen estadístico."),
+    ("Futuro simulado", "Una historia posible de 36 meses del diésel y del dólar. Cada resultado usa 5.000 futuros, iguales para todas las reglas."),
+    ("Diésel que falta", "Parte de los litros pedidos que los surtidores no pueden vender por falta de producto."),
+    ("Prueba de abastecimiento", "La regla deja sin entregar a lo sumo 0,5 puntos más que la mejor regla en el mismo caso. No significa que alcance el diésel."),
     ("Alza brusca", "Una subida de más de Bs 1 por litro de un mes a otro."),
     ("Rango de ocho de cada diez", "Ocho de cada diez casos simulados caen dentro del rango; uno queda por debajo y uno por encima."),
     ("Aproximación (proxy)", "Un dato parecido al que haría falta, usado porque el exacto no está disponible."),

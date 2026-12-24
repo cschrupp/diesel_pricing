@@ -23,9 +23,22 @@ Exit codes: `0` ok, `2` invalid input or missing evidence, `3` the output file a
 
 ## What it shows
 
+The page is written for somebody who knows nothing about the project, after the owner's first review (2026-12-24: impressive numbers, but a stakeholder
+"would not understand a thing"). It opens with a story. Tables and tools come after it.
+
+| Section | For whom | What it does |
+|---|---|---|
+| La historia | Anybody | Eight short chapters: the problem, what a litre is made of (with sliders), the fund, a crisis step by step, planning, what the fund cannot do, the two rules, how sure this is |
+| Las fórmulas | Who wants the arithmetic | Eight formulas in words, each with an example in bolivianos, the symbols of DS 5716, and a twelve-month account to try |
+| Cómo se hizo | Who doubts it | How the futures were made, the two tests, eight studies with question, method and result, every assumption with its source, gaps, glossary |
+| Explorar | Who wants more | The five tools below |
+| Evidencia | Reviewers | Runs, digests, downloads |
+
+Coverage of the R2 workflows:
+
 | R2 §11.2 workflow | Section | Notes |
 |---|---|---|
-| 1 Executive overview | Resumen | Two proposals, cost breakdown of the reported price with its date, a proxy reference, what the fund cannot fix |
+| 1 Executive overview | La historia | Two proposals, cost breakdown of the reported price with its date, what the fund cannot fix |
 | 2 Policy studio | Comparar, Probar un escenario | 14 recorded rules, a cap of one's own, fund size, largest charge |
 | 3 Risk lab | Probar un escenario | Up to three events on the 5,000 recorded paths; bands of eight in ten |
 | 3a Stress atlas | Crisis, Otros estudios | 15 crises month by month; war and dollar shortage from S08-GEO |
@@ -41,7 +54,10 @@ Exit codes: `0` ok, `2` invalid input or missing evidence, `3` the output file a
   stops the page. The bundle's ID is a digest of its content, and every view and download carries it.
 - `ui/scenario.py` runs a scenario on the locked simulator of the [planning study](../../studies/planning/README.md), with its paths and seeds. A recorded crisis asked for again gives
   the recorded numbers exactly. Results are marked exploratory.
-- `ui/page/` is one page of plain HTML, CSS and JavaScript with no library and no outside request. It formats and divides; it does no science.
+- `ui/page/` is one page of plain HTML, CSS and JavaScript with no library and no outside request. The story, formulas and methods are in `relato.js`.
+  Results are only formatted. Three things are calculated in the page: the price of a litre, budgets, and the twelve-month account. The last is a simplified teaching
+  example and says so; a test repeats the litre and the account with separate code.
+- The price history and the changes in averaging come from the press, with links. They are the only figures not taken from a recorded run or plan, apart from the sources of the assumptions.
 - `ui/server.py` uses Python's standard library. See [SECURITY.md](SECURITY.md).
 
 This settles D08 with fewer parts than the candidate (Dash or Bokeh): no runtime dependency was added, and the same page works with and without a server.
@@ -53,7 +69,7 @@ No S01 to S11 engine file changed, so their run IDs hold.
 |---|---|---|---|
 | E71 | Same run ID in every view and download | **PASS** | `test_e71_*` |
 | E72 | Negative charge, wrong exchange rate, missing sources | **PASS**: a message by field, the old result is removed, nothing is corrected silently | `test_e72_*` |
-| E73 | Failures, proxies and warnings visible; Spanish; keyboard | **PASS** on automated checks. **Open:** the owner's review | `test_e73_*` |
+| E73 | Failures, proxies and warnings visible; Spanish; keyboard | **PASS** on automated checks. **Open:** the owner's review | `test_e73_*`, `test_the_*` |
 | E74 | No formula, path or oversized run; no restricted data | **PASS** | `test_e74_*` |
 | E75 | Downloads match the engine and can be repeated | **PASS** | `test_e75_*` |
 

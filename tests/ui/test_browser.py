@@ -19,7 +19,8 @@ if os.environ.get("BDPL_REQUIRE_BROWSER"):
 else:
     pw = pytest.importorskip("playwright.sync_api")
 
-VIEWS = ("resumen", "comparar", "crisis", "planificar", "escenario", "estudios", "evidencia")
+TOOLS = ("planificar", "crisis", "escenario", "comparar", "estudios")
+VIEWS = ("historia", "formulas", "metodo", "explorar", "evidencia", *TOOLS)
 
 
 @pytest.fixture(scope="module")
@@ -62,7 +63,13 @@ def tab(browser, url):
 
 
 def go(page, view):
-    page.click(f'nav a[href="#{view}"]')
+    """By the menu, as a visitor would: the tools are one level down."""
+    if view in TOOLS:
+        page.click('header a[href="#explorar"]')
+        page.wait_for_selector("#v-explorar")
+        page.click(f'main a[href="#{view}"]')
+    else:
+        page.click(f'header a[href="#{view}"]')
     page.wait_for_selector(f"#v-{view}")
 
 
@@ -77,9 +84,10 @@ def test_e71_every_view_and_download_carries_the_same_id(tab):
     for view in VIEWS:
         go(tab, view)
         assert panel in tab.inner_text("#panel-id")
-        assert tab.locator("nav a[aria-current]").get_attribute("href") == "#" + view
+        assert tab.locator("header a[aria-current]").get_attribute("href") == "#" + ("explorar" if view in TOOLS else view)
+        assert view not in TOOLS or tab.locator("nav.sub a[aria-current]").get_attribute("href") == "#" + view
         assert not re.search(r"\b(undefined|NaN|null|false|true|Infinity)\b", tab.inner_text("main"))
-    for view, button in (("resumen", "informe-resumen"), ("comparar", "csv-comparar"), ("comparar", "informe-comparar"), ("crisis", "csv-crisis"), ("crisis", "informe-crisis"),
+    for view, button in (("historia", "informe-resumen"), ("comparar", "csv-comparar"), ("comparar", "informe-comparar"), ("crisis", "csv-crisis"), ("crisis", "informe-crisis"),
                          ("planificar", "informe-plan"), ("evidencia", "csv-resultados-casos"), ("evidencia", "csv-resultados-crisis"), ("evidencia", "json-panel")):
         go(tab, view)
         assert panel in saved(tab, button)[1], button
@@ -88,6 +96,7 @@ def test_e71_every_view_and_download_carries_the_same_id(tab):
 def test_e71_e75_a_scenario_from_the_form_to_the_file(tab, desk):
     go(tab, "escenario")
     tab.fill("#e0-diesel", "40")
+    tab.click("text=Cambiar las reglas y el aporte al fondo")
     tab.check("#regla-e-OWN_CAP_SAFE")
     tab.fill("#tope-propio", "0.8")
     tab.click("#calcular")
@@ -108,6 +117,8 @@ def test_e72_wrong_values_give_a_message_and_no_result(tab):
     tab.click("#calcular")
     tab.wait_for_selector("#resultado", timeout=60_000)
     for field, value, said in (("aporte", "-1", "entre 0 y 1"), ("e0-fx", "-90", "entre −50 y 400"), ("fondo-propio", "", "Escribe un número")):
+        if field == "aporte":
+            tab.click("text=Cambiar las reglas y el aporte al fondo")
         before = tab.input_value("#" + field)
         tab.fill("#" + field, value)
         tab.click("#calcular")
@@ -129,18 +140,71 @@ def test_e73_failures_gaps_and_warnings_are_visible(tab):
     assert "No es el precio de hoy" in tab.inner_text("main") and "Ninguna regla está recomendada" in tab.inner_text("main")
     go(tab, "comparar")
     main = tab.inner_text("main")
-    assert main.count("No paga ni abastece") == 2 and "Tope de Bs 0,60 al mes, sin válvula" in main
+    assert main.count("Falla las dos") == 2 and "Tope de Bs 0,60 al mes, sin válvula" in main
     tab.select_option("#caso", "u:H08 Sri Lanka FX crisis")
-    assert "No paga a tiempo" in tab.inner_text("main table >> nth=0")
+    assert "El fondo se atrasa" in tab.inner_text("main table >> nth=0")
+    tab.click("text=Comparar con otras reglas")
     for rule in ("PASS", "CAP_100"):
         tab.check("#regla-" + rule)
     tab.locator("#regla-CAP_060").click()
     assert not tab.is_checked("#regla-CAP_060") and "hasta 4 reglas" in tab.inner_text("main")
     go(tab, "crisis")
-    assert "No abastece" in tab.inner_text("main")
+    assert "Falla las dos" in tab.inner_text("main")
     go(tab, "evidencia")
     main = tab.inner_text("main")
     assert "Aproximación" in main and "No está en el repositorio" in main and "revisión independiente" in main
+
+
+def plain(text):
+    return text.replace("\u00a0", " ")
+
+
+def number(text):
+    return float(re.search(r"[−-]?[\d.]+(?:,\d+)?", text).group().replace("−", "-").replace(".", "").replace(",", "."))
+
+
+def test_the_story_explains_before_it_shows_tables(tab):
+    """A first visit meets the problem, the idea, a crisis and the limits in words, and no run ID or unexplained verdict."""
+    heads = tab.locator("main h2").all_inner_texts()
+    assert len(heads) == 8 and heads[0].startswith("El problema") and "no puede hacer" in heads[5]
+    before = plain(tab.inner_text("main")).split("Las dos reglas, lado a lado")[0]
+    assert not re.search(r"[0-9a-f]{16}|percentil|P50|ORDINARY|IC 95", before)
+    rows = {(r[0], r[1], r[2]): r for r in evidence.bundle()["planning"]["rows"]}
+    cols = evidence.bundle()["planning"]["columns"]
+    for rule in ("PASS", "AVERAGE_6M_SAFE", "CAP_100_SAFE"):
+        rises = dict(zip(cols, rows["ORDINARY", rule, 3.0], strict=True))["big_rises"]
+        assert f"{rises:.1f}".replace(".", ",") in tab.inner_text(".hero")
+
+
+def test_the_litre_calculator_is_the_price_formula(tab):
+    lines = {x["id"]: x["bob"] for x in evidence.bundle()["cost"]["lines"]}
+    assert "18,86" in tab.inner_text("#precio-litro")
+    for name, value in (("diesel", 30), ("dollar", 20)):
+        tab.locator("#mover-" + name).fill(str(value))
+    abroad = lines["BENCHMARK"] * 1.3 + lines["PREMIUM"] + lines["FREIGHT"] + lines["IMPORT_COSTS"]
+    assert number(tab.inner_text("#precio-litro strong")) == pytest.approx((abroad * 1.2 + lines["MARGIN"]) / 0.87, abs=0.0051)
+
+
+@pytest.mark.parametrize(("rise", "lasts"), [(4, 6), (11, 12), (0, 1)])
+def test_the_worked_account_follows_the_rules(tab, rise, lasts):
+    """The monthly account on the page against the same rules written again here."""
+    go(tab, "formulas")
+    tab.fill("#alza", str(rise))
+    tab.fill("#dura", str(lasts))
+    tab.click("text=Ver la cuenta mes a mes")
+    month = 6.0 * 30 * 0.87  # BOB million for each boliviano of gap
+    for k in range(2):
+        shown = [[number(c) for c in r.locator("td").all_inner_texts()] for r in tab.locator("details:has(> summary:text('Ver la cuenta mes a mes')) table").nth(k).locator("tbody tr").all()]
+        assert len(shown) == 12
+        known, price, fund = [18.86] * 6, 18.86, 3000.0
+        for i, (cost, got, _, left) in enumerate(shown):
+            now = 18.86 + rise * (i < lasts)
+            price = sum(known[-6:]) / 6 if k == 0 else max(price - 1, min(price + 1, known[-1]))
+            if fund + month * (price - now) < 1250:
+                price = max(price, min(now + 1, now + (1250 - fund) / month))
+            fund += month * (price - now)
+            known.append(now)
+            assert (cost, got) == (pytest.approx(now, abs=0.006), pytest.approx(price, abs=0.006)) and left == pytest.approx(fund, abs=0.6)
 
 
 def test_e73_no_rule_passes_is_said_plainly(tab):
@@ -148,15 +212,18 @@ def test_e73_no_rule_passes_is_said_plainly(tab):
     go(tab, "comparar")
     tab.select_option("#caso", "c:BOTH")
     tab.select_option("#fondo", "0.5")
-    assert "Ninguna regla cumple los dos límites" in tab.inner_text("main")
+    assert "Ninguna regla pasa las dos pruebas" in tab.inner_text("main")
 
 
 def test_e73_keyboard_alone_is_enough(tab):
     tab.keyboard.press("Tab")
     assert tab.evaluate("document.activeElement.className") == "skip"
-    tab.keyboard.press("Tab")
-    tab.keyboard.press("Tab")
-    tab.keyboard.press("Tab")
+    for _ in range(4):
+        tab.keyboard.press("Tab")
+    tab.keyboard.press("Enter")
+    tab.wait_for_selector("#v-explorar")
+    for _ in range(3):  # past the link to the story
+        tab.keyboard.press("Tab")
     tab.keyboard.press("Enter")
     tab.wait_for_selector("#v-crisis")
     assert tab.evaluate("document.activeElement.tagName") == "H1"

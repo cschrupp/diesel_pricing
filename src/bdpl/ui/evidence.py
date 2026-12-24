@@ -123,6 +123,16 @@ def _studies(rep: dict[str, dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def _formula(plan: dict[str, Any]) -> dict[str, Any]:
+    """The constants of the two proposals, as the plan has them. The page explains the formulas with these."""
+    average, cap = (next(p for p in plan["policies"] if p["policy_id"] == k) for k in t.PROPOSALS)
+    if average["valve"] != cap["valve"] or average["controller"]["reserve"] != cap["controller"]["reserve"]:
+        raise EvidenceError("las dos propuestas ya no comparten válvula y aporte")
+    valve, reserve = cap["valve"], cap["controller"]["reserve"]
+    return {"vat": 0.13, "average_months": average["average_months"], "cap": float(cap["controller"]["cap"]["up_abs"]), "floor_bn": valve["floor_bob"] / 1e9, "surcharge": valve["surcharge_max"],
+            "notice_days": valve["notice_days"], "recovery_months": reserve["recovery_months"], **{k: float(reserve[k]) for k in ("levy_min", "levy_max", "refund_max")}}
+
+
 def _data_status(rep: dict[str, Any]) -> list[dict[str, Any]]:
     return [{"id": q["series_id"], "evidence_class": q["evidence_class"], "observations": q["observations"], "first": q["first_period"], "last": q["last_period"]} for q in rep["quality"]["series"]]
 
@@ -145,8 +155,9 @@ def bundle(root: Path = Path()) -> dict[str, Any]:
         "cases": [{"id": k, "name": v} for k, v in t.CASES.items()],
         "crises": [{"id": k, "name": n, "what": w, "events": [{f: v for f, v in e.items() if f != "type"} for e in events.get(k, [])]} for k, (n, w) in t.CRISES.items()],
         "planning": _planning(rep["PLANNING"]), "unseen": _unseen(rep["UNSEEN"]), "months": rep["UNSEEN"]["months"], "breaks": _breaks(rep["S11"]),
-        "cost": {"date": "2026-11-30", "price": float(now["gross_rounded"]), "claim": now["claim"], "lines": [{"name": n, "bob": float(now["by_category"][k])} for k, n in t.COSTS.items()],
+        "cost": {"date": "2026-11-30", "price": float(now["gross_rounded"]), "claim": now["claim"], "fx": float(rep["S11"]["start_fx"]), "lines": [{"id": k, "name": n, "bob": float(now["by_category"][k])} for k, n in t.COSTS.items()],
                  "vat": float(now["gross_unrounded"]) - float(now["net_bob_per_l"]), "proxy_price": float(proxy["gross_rounded"])},
+        "history": [{"when": w, "bob": b} for w, b in t.HISTORY], "press": t.PRESS, "symbols": t.SYMBOLS, "assumptions": t.ASSUMPTIONS, "formula": _formula(plan),
         "studies": _studies(rep), "names": {"hedge": t.HEDGES, "purchase": t.PURCHASES, "support": t.SUPPORT, "event": t.EVENTS, "controller": t.CONTROLLERS, "series": t.SERIES},
         "data": _data_status(rep["S01"]), "blocked": [x["target_id"] for x in rep["S01"]["legal_completeness"] if x["status"] == "BLOCKED"],
         "caveats": t.CAVEATS, "gaps": t.GAPS, "glossary": t.GLOSSARY,

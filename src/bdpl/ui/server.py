@@ -29,7 +29,8 @@ def _inline(data: Any) -> str:
 
 def page(live: bool, root: Path = Path()) -> tuple[bytes, str]:
     """(HTML, content security policy). ``live`` turns on the scenario form; without it the page is read-only."""
-    parts = {n: (PAGE / n).read_text(encoding="utf-8") for n in ("index.html", "style.css", "app.js")}
+    parts = {n: (PAGE / n).read_text(encoding="utf-8") for n in ("index.html", "style.css", "app.js", "relato.js")}
+    parts["app.js"] = parts["app.js"].replace("/*RELATO*/", parts["relato.js"])
     choices = {"own_cap": scenario.OWN_CAP, "limits": {k: list(v) for k, v in scenario._LIMITS.items()}, "max_events": scenario.MAX_EVENTS, "max_rules": scenario.MAX_RULES}
     html = parts["index.html"].replace("/*STYLE*/", parts["style.css"]).replace("/*APP*/", parts["app.js"])
     html = html.replace("/*DATA*/", _inline(evidence.bundle(root))).replace("/*CONFIG*/", _inline({"live": live, "api": API, **choices}))
