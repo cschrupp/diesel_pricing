@@ -1,4 +1,4 @@
-"""BDPL command line: ``status`` (default), ``reproduce`` (S00), ``data`` (S01), ``price`` (S02), ``ledger`` (S03), ``supply`` (S04), ``replay`` (S05), ``control`` (S06), ``forecast`` (S07), ``risk`` (S08), ``geo`` (S08-GEO), ``hedge`` (S09) and ``measures`` (S10)."""
+"""BDPL command line: ``status`` (default), ``reproduce`` (S00), ``data`` (S01), ``price`` (S02), ``ledger`` (S03), ``supply`` (S04), ``replay`` (S05), ``control`` (S06), ``forecast`` (S07), ``risk`` (S08), ``geo`` (S08-GEO), ``hedge`` (S09), ``measures`` (S10), ``frontier`` (S11) and ``ui`` (S13)."""
 
 from __future__ import annotations
 
@@ -260,6 +260,17 @@ def _add_frontier(sub: argparse._SubParsersAction) -> None:
     rn.add_argument("--release", type=Path, default=None, help="reviewer's release file for a CHALLENGE plan; the secret is read from stdin")
 
 
+def _add_ui(sub: argparse._SubParsersAction) -> None:
+    ui = sub.add_parser("ui", help="S13: the Spanish dashboard")
+    usub = ui.add_subparsers(dest="ui_command", required=True)
+    sv = usub.add_parser("serve", help="open the dashboard on this computer, with scenarios")
+    sv.add_argument("--port", type=int, default=8713)
+    bd = usub.add_parser("build", help="write the read-only dashboard as one HTML file (never overwritten)")
+    bd.add_argument("--out", type=Path, default=Path("outputs/panel.html"))
+    sc = usub.add_parser("scenario", help="run a scenario file downloaded from the dashboard (JSON, nothing written)")
+    sc.add_argument("file", type=Path)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="bdpl", description=__doc__)
     sub = parser.add_subparsers(dest="command")
@@ -280,6 +291,7 @@ def main(argv: list[str] | None = None) -> int:
     _add_hedge(sub)
     _add_measures(sub)
     _add_frontier(sub)
+    _add_ui(sub)
     args = parser.parse_args(argv)
     if args.command == "reproduce":
         return _reproduce(args)
@@ -329,6 +341,10 @@ def main(argv: list[str] | None = None) -> int:
         from bdpl.frontier import cli as frontier_cli
 
         return frontier_cli.run(args)
+    if args.command == "ui":
+        from bdpl.ui import cli as ui_cli
+
+        return ui_cli.run(args)
     print(ProjectStatus().model_dump_json(indent=2))
     return 0
 
