@@ -1,0 +1,17 @@
+{
+ "schema_version": 1,
+ "plan_id": "TODAY_DOLLAR",
+ "title": "The fund held in dollars beside today's price rule",
+ "today_plan": "experiments/today/today.json",
+ "dollar_plan": "experiments/dollar/dollar.json",
+ "recorded": "docs/studies/todays-rule/evidence/bed5fa7cb6ba09dd/report.json",
+ "funds": [
+  {"rule_id": "CAP_BOB", "title": "Cap 1.00 a month, fund in bolivianos", "like": "CAP_100_3", "holding": "BOB"},
+  {"rule_id": "CAP_USD", "title": "Cap 1.00 a month, fund in dollars from the central bank", "like": "CAP_100_3", "holding": "USD_BCB"},
+  {"rule_id": "AVERAGE_BOB", "title": "Six-month average, fund in bolivianos", "like": "AVERAGE_6M_3", "holding": "BOB"},
+  {"rule_id": "AVERAGE_USD", "title": "Six-month average, fund in dollars from the central bank", "like": "AVERAGE_6M_3", "holding": "USD_BCB"}
+ ],
+ "pairs": [["CAP_BOB", "CAP_USD"], ["AVERAGE_BOB", "AVERAGE_USD"]],
+ "evidence_class": "ASSUMPTION",
+ "note": "Written before the evaluation run. Futures, cases, readings and limits are those of the study of today's rule and were not touched. Its results for the fund in bolivianos, and the results of the monthly study of the fund in dollars, had been seen."
+}
