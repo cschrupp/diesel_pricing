@@ -10,7 +10,12 @@ from typing import Any
 import numpy as np
 
 from bdpl import __version__
-from bdpl.baseline.custody import canonical_json, sha256_bytes, sha256_file, write_immutable
+from bdpl.baseline.custody import (
+    canonical_json,
+    sha256_bytes,
+    sha256_file,
+    write_immutable,
+)
 from bdpl.dollar import kernel as dollar_kernel
 from bdpl.dollar import runner as dollar_runner
 from bdpl.frontier.kernel import Fund
@@ -87,7 +92,7 @@ def equals_the_recorded(plan: Plan, rows: list[dict[str, Any]]) -> tuple[float, 
     like, gap, n = {f.rule_id: f.like for f in plan.funds}, 0.0, 0
 
     def flat(x: Any) -> list[float]:
-        return [z for v in (x.values() if isinstance(x, dict) else x) for z in flat(v)] if isinstance(x, (dict, list)) else [float(x)] if isinstance(x, (int, float)) else []
+        return [z for v in ([x[k] for k in sorted(x)] if isinstance(x, dict) else x) for z in flat(v)] if isinstance(x, (dict, list)) else [float(x)] if isinstance(x, (int, float)) else []
 
     for r in rows:
         if "dollars" not in r:
