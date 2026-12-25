@@ -1,6 +1,6 @@
 # S13 — Dashboard in Spanish and evidence export
 
-Status: **candidate, corrected after the owner's UI review, waiting for merge** (started by the owner on 2026-12-24). Contract in [R2 SLICES.md §S13](../../design/R2/SLICES.md) and
+Status: **accepted with residuals** on 2026-12-25 ([record](ACCEPTANCE.md)). Contract in [R2 SLICES.md §S13](../../design/R2/SLICES.md) and
 [R2 §11.2](../../design/R2/DESIGN_PROPOSAL_R2.md); evaluations E71 to E75 in the [consolidated matrix](../../design/R2-A1/EVALUATION_MATRIX.csv).
 
 Story: somebody who reads Spanish and does not write code can compare the pricing rules, see when they fail, plan a purchase, try a
