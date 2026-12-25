@@ -10,14 +10,17 @@ from pathlib import Path
 import pytest
 
 from bdpl.__main__ import main
-from bdpl.planning import experiment, kernel
+from bdpl.dollar import kernel
+from bdpl.planning import experiment
 from bdpl.planning.runner import bench
 from bdpl.ui import evidence, scenario, server
 from bdpl.ui import texts as t
 from bdpl.ui.scenario import ScenarioError, read
 
 PLANNING = Path("docs/studies/planning/evidence/675dabfec8f18f89")
-TODAY = Path("docs/studies/todays-rule/evidence/bed5fa7cb6ba09dd")
+TODAY = Path("docs/studies/todays-rule-dollar/evidence/3a5f9a95661fdbaf")
+DOLLAR = Path("docs/studies/dollar-fund/evidence/998262da62e0bbdc")
+CHECK = Path("docs/studies/dollar-fund/evidence/dollar_limit_check.json")
 UNSEEN = Path("docs/studies/unseen-crises/evidence/results.json")
 GULF, SHOCK = "H04 Gulf oil shock", "S13 Maritime and FX shock"
 
@@ -74,11 +77,54 @@ def test_every_crisis_is_shown_with_its_failures(shown):
     assert passed == {"AVERAGE_6M_SAFE": 11, "CAP_100_SAFE": 12}
 
 
+def test_the_fund_in_dollars_is_shown_as_the_study_has_it(shown):
+    """The owner's design (dollars from the central bank) and the fund in bolivianos, every case and amount."""
+    want = {(r["case"], r["policy"], r["holding"], r["contribution"] / 1e9): r for r in json.loads((DOLLAR / "report.json").read_text())["rows"]}
+    got = {(r["case"], r["rule"], r["held"], r["fund_bn"]): r for r in records(shown["dollar"])}
+    from_bank = {"USD": "USD_BCB", "BOB": "BOB"}
+    assert {(c, p, from_bank[h], bn) for c, p, h, bn in got} == {k for k in want if k[2] in from_bank.values()}
+    for (case, rule, held, bn), r in got.items():
+        w = want[case, rule, from_bank[held], bn]
+        assert (r["pays"], r["broken_share"]) == (w["pays"], w["broken"]["share"])
+        for name in ("big_rises", "average_price", "end_position_usd_p50", "filled_time"):
+            assert r[name] == pytest.approx(w[name], rel=1e-8)
+        for months in (3, 6, 12):
+            assert (r[f"plan{months}_p90"] is not None) == (case == "ORDINARY")
+            if case == "ORDINARY":
+                assert r[f"plan{months}_p90"] == pytest.approx(w["planning"][str(months)]["p90"], rel=1e-8)
+    crises = set(t.CRISES) - {t.NO_CRISIS}
+    paid = lambda rule, held, only=None: sum(r["pays"] for k, r in got.items() if k[1:] == (rule, held, 3) and (only is None or k[0] in only))
+    assert [(paid(p, "USD"), paid(p, "BOB"), paid(p, "USD", crises)) for p in t.PROPOSALS] == [(36, 34, 14), (36, 34, 14)]
+    assert shown["bank"] == {"start_musd": 776.0, "keeps_musd": 106.0}
+
+
+def test_the_four_readings_are_those_of_the_check(shown):
+    got = {(r["reading"], r["case"], r["rule"], r["held"]): r for r in records(shown["readings"])}
+    assert len(got) == 4 * 37 * 2 * 2
+    held = {"USD_BCB": "USD", "BOB": "BOB"}
+    for w in json.loads(CHECK.read_text())["rows"]:
+        if w["holding"] in held and w["policy"] in t.PROPOSALS:
+            r = got[w["reading"], w["case"], w["policy"], held[w["holding"]]]
+            assert (r["unserved_share"], r["broken_share"]) == pytest.approx((w["unserved_share"], w["broken_share"]), rel=1e-8)
+            assert r["pays"] == (w["broken_high"] < 0.01)
+    paid = {x: [sum(r["pays"] for k, r in got.items() if k[0] == x and k[2:] == (p, h)) for p in t.PROPOSALS for h in ("BOB", "USD")] for x in ("RECORDED", *t.LINKS)}
+    assert paid == {"RECORDED": [34, 36, 34, 36], "FITTED": [34, 36, 34, 36], "STEADY": [36, 35, 36, 35], "FREE": [28, 36, 32, 36]}
+
+
+def test_what_was_not_run_in_dollars_is_said(shown):
+    """The other rules and the supply test exist only for the fund in bolivianos, and no withdrawn share is on the page."""
+    assert "Con el fondo en dólares se probaron solo dos reglas" in [g[0] for g in shown["gaps"]]
+    pages = "".join(Path("src/bdpl/ui/page", x).read_text() for x in ("relato.js", "app.js"))
+    assert "Estos resultados son del estudio anterior, con el fondo guardado en bolivianos" in pages and "Falta repetir" not in pages
+    for withdrawn in ("44%", "29%", "53%"):
+        assert withdrawn not in pages
+
+
 def test_todays_rule_is_shown_as_the_study_has_it(shown):
     with (TODAY / "rules.csv").open() as f:
         want = {(r["case"].removeprefix("CRISES/"), r["link"], r["rule"]): r for r in csv.DictReader(f)}
     got = records(shown["today"])
-    assert len(got) == 22 * 3 * 3
+    assert len(got) == 22 * 4 * 3
     back = {v: k for k, v in t.TODAY.items()}
     for r in got:
         w = want[r["case"], r["link"], back[r["rule"]]]
@@ -90,11 +136,11 @@ def test_todays_rule_is_shown_as_the_study_has_it(shown):
                 assert r[f"flat{months}_{q}"] == pytest.approx(float(w[f"budget_{months}m_today_{q}"]), rel=1e-8)
     assert {r["case"] for r in got} == set(t.MAIN_CASES) | (set(t.CRISES) - {t.NO_CRISIS})
     useful = lambda rule, main: sum(bool(r["useful"]) for r in got if (r["link"], r["rule"]) == ("FITTED", rule) and (r["case"] in t.MAIN_CASES) == main)
-    assert [useful(k, m) for k in t.PROPOSALS for m in (True, False)] == [2, 0, 7, 10]
+    assert [useful(k, m) for k in t.PROPOSALS for m in (True, False)] == [2, 0, 7, 12]
 
 
 def test_e75_paths_of_another_study_are_never_borrowed(desk):
-    plan = desk.bench.plan
+    plan = desk.bench.old.plan
     other, _ = bench(plan.model_copy(update={"paths": 60}))
     experiment._start(other)
     experiment._paths.cache_clear()
@@ -103,24 +149,25 @@ def test_e75_paths_of_another_study_are_never_borrowed(desk):
 
 
 def test_e75_a_recorded_crisis_asked_for_again_gives_the_recorded_numbers(desk):
-    recorded = json.loads(UNSEEN.read_text())
+    recorded, form = json.loads((DOLLAR / "report.json").read_text()), json.loads(UNSEEN.read_text())
     whole = ("start", "lasts")
-    events = [{k: int(v) if k in whole else v for k, v in e.items() if k != "type"} for e in recorded["crises"][SHOCK]]
+    events = [{k: int(v) if k in whole else v for k, v in e.items() if k != "type"} for e in form["crises"][SHOCK]]
     got = scenario.run(desk, read(json.dumps({"events": events})))
-    assert got["locked_run_id"] == recorded["locked_run_id"] and [r["rule"] for r in got["rows"]] == list(t.PROPOSALS)
+    assert got["locked_run_id"] == recorded["run_id"] and [r["rule"] for r in got["rows"]] == list(t.PROPOSALS)
+    names = {"peak_price": "peak_price_p50", "first_missed_month": "first_break_month_p50", "missed_days": "broken_days_p50", "owed_most": "owed_most_p50"}
+    same = ("unserved_share", "big_rises", "largest_rise_p50", "average_price", "end_position_usd_p50", "end_fund_usd_p50", "filled_time", "owing_at_the_end")
     for r in got["rows"]:
-        want = next(x for x in recorded["locked"] if (x["case"], x["policy"], x["contribution"]) == (SHOCK, r["rule"], 3e9))
-        same = set(want) & set(r)
-        assert len(same) >= 13 and {k: (r[k], want[k]) for k in same if r[k] != want[k]} == {}
-        d, m = want["details"], recorded["months"][SHOCK][r["rule"]]
-        assert (r["first_missed_month"], r["missed_days"], r["owed_most"], r["peak_price"]) == (d["first_missed_month"][1], d["missed_days_p50"][0], d["owed_most_p50"][0], d["peak_price_p50"][0])
-        assert r["months"]["price"]["p50"] == pytest.approx(m["price"], abs=0.00501)
-        assert r["months"]["imports_unserved"] == pytest.approx(m["imports_unserved"], abs=0.0000501)
+        want = next(x for x in recorded["rows"] if (x["case"], x["policy"], x["holding"], x["contribution"]) == (SHOCK, r["rule"], "USD_BCB", 3e9))
+        assert r["broken"]["share"] == want["broken"]["share"] and r["pays"] == want["pays"]
+        for mine, theirs in {**{k: k for k in same}, **names}.items():
+            assert r[mine] == pytest.approx(want[theirs], rel=1e-8), mine
+        for mine, theirs, unit in (("price", "price", 1), ("cost", "cost", 1), ("fund_musd", "fund_usd", 1e6), ("waiting_mbob", "waiting", 1e6)):
+            assert r["months"][mine]["p50"] == pytest.approx([x / unit for x in want["months"][theirs]], rel=1e-6, abs=1e-3), mine
 
 
 def test_own_cap_and_charge_change_only_what_they_name(desk):
     own = scenario._policy(desk.bench, scenario.OWN_CAP, read('{"rules":["OWN_CAP_SAFE"],"own_cap":1}'))
-    same = desk.bench.plan.policy("CAP_100_SAFE")
+    same = desk.bench.old.plan.policy("CAP_100_SAFE")
     assert own.controller == same.controller and own.valve == same.valve
     none = scenario._policy(desk.bench, "CAP_100_SAFE", read('{"levy_max":0.05}')).controller.reserve
     assert (none.levy_min, none.levy_max) == (none.levy_max, none.levy_max) and float(none.levy_max) == 0.05
@@ -138,7 +185,7 @@ def test_e71_the_run_id_names_the_scenario(desk):
     ('{"levy_max":-0.1}', "levy_max"), ('{"fund_bn":0}', "fund_bn"), ('{"fund_bn":60}', "fund_bn"), ('{"fund_bn":true}', "fund_bn"), ('{"fund_bn":"3"}', "fund_bn"),
     ('{"events":[{"start":1,"lasts":2,"fx":-90}]}', "events.0.fx"), ('{"events":[{"start":1.5,"lasts":2,"fx":9}]}', "events.0.start"), ('{"events":[{"start":1,"fx":9}]}', "events.0.lasts"),
     ('{"events":[{"start":1,"lasts":2}]}', "events.0"), ('{"rules":["../../etc/passwd"]}', "rules.0"), ('{"rules":[]}', "rules"), ('{"rules":["PASS","PASS"]}', ""), ('{"own_cap":1}', ""),
-    ('{"formula":"__import__(1)"}', "formula"), ('{"fund_bn":NaN}', ""), ('{"fund_bn":1e999}', "fund_bn"), ("[]", ""), ("", ""), ("[" * 5000, ""),
+    ('{"formula":"__import__(1)"}', "formula"), ('{"fund_bn":NaN}', ""), ('{"fund_bn":1e999}', "fund_bn"), ('{"rules":["CORRIDOR_SAFE"]}', "rules.0"), ('{"schema_version":1}', "schema_version"), ("[]", ""), ("", ""), ("[" * 5000, ""),
     (json.dumps({"events": [{"start": 1, "lasts": 1, "fx": 1}] * 4}), "events"), (json.dumps({"rules": ["PASS", "CAP_060", "CAP_100", "PASS_SAFE", "CORRIDOR_SAFE"]}), "rules"),
 ])
 def test_e72_wrong_scenarios_are_refused_by_field(data, field):
@@ -216,7 +263,7 @@ def test_e74_nothing_private_is_in_the_page(shown):
 
 
 def test_locked_code_is_untouched(desk):
-    assert desk.locked_run_id == "675dabfec8f18f89" and kernel.simulate.__module__ == "bdpl.planning.kernel"
+    assert desk.locked_run_id == "998262da62e0bbdc" and kernel.simulate.__module__ == "bdpl.dollar.kernel"
 
 
 def test_cli_writes_once_and_repeats_a_scenario(tmp_path, capsys, desk):

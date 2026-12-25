@@ -1,6 +1,6 @@
-"""One bounded scenario on the locked simulator, asked for from the page or from a file.
+"""One bounded scenario on the simulator of the fund in dollars, asked for from the page or from a file.
 
-The paths, seeds, rules and settings are those of the planning study; the visitor chooses rules, the size of the fund, the largest
+The paths, seeds and settings are those of the dollar fund study, with the owner's design (all dollars, from the central bank); the visitor chooses rules, the size of the fund, the largest
 charge and up to three events. A recorded crisis asked for with the recorded settings gives the recorded numbers. Nothing the
 visitor sends is a formula, a path or code: every field is a number or a choice with fixed limits.
 """
@@ -19,17 +19,21 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, create_model
 
 from bdpl import __version__
 from bdpl.baseline.custody import canonical_json, sha256_bytes, sha256_file
+from bdpl.dollar import experiment as d
+from bdpl.dollar.runner import DEFAULT_PLAN, bench, identity, load_plan
 from bdpl.frontier.contracts import Policy
 from bdpl.planning import experiment as e
 from bdpl.planning import unseen
 from bdpl.planning.kernel import Around
-from bdpl.planning.runner import DEFAULT_PLAN, bench, identity, load_plan
 from bdpl.ui import texts as t
 
-SCHEMA = 1
+SCHEMA = 2  # 1 ran a fund in bolivianos
+HOLDING = "USD_BCB"
 OWN_CAP = "OWN_CAP_SAFE"
 CHUNK = 1000  # paths at a time, so that memory stays small
 MAX_EVENTS, MAX_RULES = 3, 4
+
+RULES = tuple(k for k in t.RULES if k != "CORRIDOR_SAFE")  # the dollar simulator has no corridor
 
 _CLOSED = ConfigDict(extra="forbid", frozen=True, strict=True, allow_inf_nan=False)
 _LIMITS = {key: (low, high) for key, low, high in unseen.NUMBERS.values()}
@@ -58,9 +62,9 @@ Event = create_model(
 class Scenario(BaseModel):
     model_config = _CLOSED
 
-    schema_version: Literal[1] = 1
+    schema_version: Literal[2] = 2
     fund_bn: Annotated[float, Field(ge=0.5, le=6)] = 3.0
-    rules: Annotated[list[Literal[(*t.RULES, OWN_CAP)]], Field(min_length=1, max_length=MAX_RULES)] = list(t.PROPOSALS)
+    rules: Annotated[list[Literal[(*RULES, OWN_CAP)]], Field(min_length=1, max_length=MAX_RULES)] = list(t.PROPOSALS)
     own_cap: Annotated[float, Field(ge=0.1, le=5)] | None = None
     levy_max: Annotated[float, Field(ge=0, le=1)] = 0.25
     events: Annotated[list[Event], Field(max_length=MAX_EVENTS)] = []
@@ -118,7 +122,7 @@ def read(data: bytes | str) -> Scenario:
 class Desk:
     """The locked study, loaded once."""
 
-    bench: e.Bench
+    bench: d.Bench
     locked_run_id: str
 
     @classmethod
@@ -132,8 +136,8 @@ class Desk:
         return sha256_bytes(canonical_json(payload))[:16]
 
 
-def _policy(b: e.Bench, rule: str, s: Scenario) -> Policy:
-    p = b.plan.policy("CAP_100_SAFE" if rule == OWN_CAP else rule)
+def _policy(b: d.Bench, rule: str, s: Scenario) -> Policy:
+    p = b.old.plan.policy("CAP_100_SAFE" if rule == OWN_CAP else rule)
     c = p.controller
     if rule == OWN_CAP:
         step = Decimal(str(s.own_cap))
@@ -144,30 +148,28 @@ def _policy(b: e.Bench, rule: str, s: Scenario) -> Policy:
     return Policy.model_validate(p.model_dump() | {"policy_id": rule, "controller": c.model_dump()})
 
 
-def _one(b: e.Bench, rule: str, amount: float, world: tuple[Any, np.ndarray, Around]) -> dict[str, Any]:
+def _one(b: d.Bench, rule: str, amount: float, world: tuple[Any, np.ndarray, Around]) -> dict[str, Any]:
     q, outflow, around = world
-    month = np.array(b.lab.frame.month)
+    month, h = np.array(b.old.lab.frame.month), b.plan.holding(HOLDING)
     per_path, per_month, unserved, asked = [], [], [], []
     for i in range(0, len(q), CHUNK):
         rows = np.arange(i, min(i + CHUNK, len(q)))
         here = Around(around.need[rows], around.neighbour_usd[rows], around.lost[rows], around.delay_days[rows], around.border)
-        a, m, tr = e.run(b, q.take(rows, None), outflow[rows], here, rule, amount, trace=True)
+        a, m, tr = d.run(b, q.take(rows, None), outflow[rows], here, rule, h, amount, trace=True)
         first = np.flatnonzero(np.diff(month[: tr["ask"].shape[1]], prepend=-1))
         asked.append(np.add.reduceat(tr["ask"], first, axis=1).sum(axis=0))
         unserved.append(np.add.reduceat(tr["ask"] - tr["sold"], first, axis=1).sum(axis=0))
         per_path.append(a)
         per_month.append(m)
     a, m = ({k: np.concatenate([x[k] for x in xs]) for k in xs[0]} for xs in (per_path, per_month))
-    out = e.summarize(b, a, amount)
-    hit = a["first_break"] >= 0
-    mid = lambda x: float(np.median(x)) if len(x) else None
+    full = d.summarize(b, a, m, amount)
+    out = {k: full[k] for k in ("broken", "unserved_share", "big_rises", "largest_rise_p50", "average_price", "end_position_usd_p50", "end_fund_usd_p50", "filled_time")}
     q3 = lambda x: {f"p{p}": np.quantile(x, p / 100, axis=0).tolist() for p in (10, 50, 90)}
-    coef = e.fit(b, rule, amount)
-    return {"rule": rule, **out, "pays": out["broken"]["high"] < b.plan.limits.broken_share_max, "peak_price": float(np.median(a["peak_price"])),
-            "first_missed_month": mid(month[a["first_break"][hit].astype(int)]), "missed_days": mid(a["broken_days"][hit]), "owed_most": mid(a["max_arrears"][hit]),
-            "owing_at_the_end": float((a["end_arrears"] > b.lab.frame.material_bob).mean()),
-            "months": {"price": q3(m["price"]), "cost": q3(m["cost"]), "fund_bn": q3(m["position"] / 1e9), "imports_unserved": (sum(unserved) / sum(asked)).tolist()},
-            "planning": [{"months_ahead": x["months_ahead"], **{k: x["informed"][k] for k in ("p10", "p90", "over_10")}} for x in e.planning(b, m, q.fx, coef, amount) if x["what"] == "average"]}
+    ahead = d.ahead(b, m, q.fx, d.fit(b, rule, h, amount), amount)
+    return {"rule": rule, **out, "pays": out["broken"]["high"] < b.old.plan.limits.broken_share_max, "peak_price": full["peak_price_p50"],
+            "first_missed_month": full["first_break_month_p50"], "missed_days": full["broken_days_p50"], "owed_most": full["owed_most_p50"], "owing_at_the_end": full["owing_at_the_end"],
+            "months": {"price": q3(m["price"]), "cost": q3(m["cost"]), "fund_musd": q3(m["fund_usd"] / 1e6), "waiting_mbob": q3(m["waiting"] / 1e6), "imports_unserved": (sum(unserved) / sum(asked)).tolist()},
+            "planning": [{"months_ahead": int(k), **{q: x[q] for q in ("p10", "p90", "over_10")}} for k, x in ahead.items()]}
 
 
 def _rounded(x: Any) -> Any:
@@ -185,14 +187,15 @@ def _rounded(x: Any) -> Any:
 def run(desk: Desk, s: Scenario) -> dict[str, Any]:
     """Every rule of the scenario on the same paths."""
     policies = {r: _policy(desk.bench, r, s) for r in s.rules}
-    b = replace(desk.bench, plan=desk.bench.plan.model_copy(update={"policies": tuple(policies.values())}))
+    old = replace(desk.bench.old, plan=desk.bench.old.plan.model_copy(update={"policies": tuple(policies.values())}))
+    b = replace(desk.bench, old=old)
     last = e._bench
-    if last is None or last.lab is not b.lab or last.tuning is not b.tuning:
+    if last is None or last.lab is not old.lab or last.tuning is not old.tuning:
         e._paths.cache_clear()  # the simulator remembers paths by case only, so another study in this process would lend us its own
-    e._start(b)
-    p, _, _ = e._paths(b.plan.cases[0].condition, "ORDINARY", False)
-    world = unseen.apply(b, [x.model_dump() for x in s.events], p)
-    return {"schema": SCHEMA, "run_id": desk.run_id(s), "status": "EXPLORATORY", "locked_run_id": desk.locked_run_id, "bdpl_version": __version__, "paths": len(p), "seed": b.plan.seeds.root,
+    e._start(old)
+    p, _, _ = e._paths(old.plan.cases[0].condition, "ORDINARY", False)
+    world = unseen.apply(old, [x.model_dump() for x in s.events], p)
+    return {"schema": SCHEMA, "run_id": desk.run_id(s), "status": "EXPLORATORY", "locked_run_id": desk.locked_run_id, "bdpl_version": __version__, "paths": len(p), "seed": b.plan.seeds.root, "held": HOLDING,
             "scenario": s.model_dump(mode="json"), "rows": _rounded([_one(b, r, s.fund_bn * 1e9, world) for r in s.rules])}
 
 

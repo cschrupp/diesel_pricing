@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-from bdpl.planning.runner import PlanningError
+from bdpl.dollar.runner import DollarError
 from bdpl.ui import scenario, server
 from bdpl.ui.evidence import EvidenceError, bundle
 
@@ -35,7 +35,7 @@ def run(args: argparse.Namespace) -> int:
     except scenario.ScenarioError as exc:
         print(json.dumps({"status": "INVALID_INPUT", "problems": exc.problems}, indent=2, ensure_ascii=False), file=sys.stderr)
         return 2
-    except (EvidenceError, PlanningError, OSError) as exc:
+    except (EvidenceError, DollarError, OSError) as exc:
         print(json.dumps({"status": "INVALID_INPUT", "error": str(exc)}, indent=2, ensure_ascii=False), file=sys.stderr)
         return 2
     return 0

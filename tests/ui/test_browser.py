@@ -88,7 +88,7 @@ def test_e71_every_view_and_download_carries_the_same_id(tab):
         assert view not in TOOLS or tab.locator("nav.sub a[aria-current]").get_attribute("href") == "#" + view
         assert not re.search(r"\b(undefined|NaN|null|false|true|Infinity)\b", tab.inner_text("main"))
     for view, button in (("historia", "informe-resumen"), ("comparar", "csv-comparar"), ("comparar", "informe-comparar"), ("crisis", "csv-crisis"), ("crisis", "informe-crisis"),
-                         ("planificar", "informe-plan"), ("evidencia", "csv-resultados-casos"), ("evidencia", "csv-resultados-crisis"), ("evidencia", "json-panel")):
+                         ("planificar", "informe-plan"), ("evidencia", "csv-resultados-dolares"), ("evidencia", "csv-resultados-regla-de-hoy"), ("evidencia", "csv-resultados-supuestos"), ("evidencia", "csv-resultados-casos"), ("evidencia", "csv-resultados-crisis"), ("evidencia", "json-panel")):
         go(tab, view)
         assert panel in saved(tab, button)[1], button
 
@@ -139,7 +139,13 @@ def test_e73_failures_gaps_and_warnings_are_visible(tab):
     assert "no probabilidades" in warning and "recomendaciones" in warning
     assert "No es el precio de hoy" in tab.inner_text("main") and "Ninguna regla está recomendada" in tab.inner_text("main")
     go(tab, "comparar")
+    tab.select_option("#caso", "u:H08 Sri Lanka FX crisis")
+    first = tab.inner_text("main table >> nth=0")
+    assert first.count("Paga a tiempo") == 2 and first.count("Se atrasa") == 2  # in dollars it pays; in bolivianos it does not
+    tab.select_option("#caso", "c:ORDINARY")
+    tab.select_option("#moneda", "BOB")
     main = tab.inner_text("main")
+    assert "con el fondo guardado en bolivianos" in main
     assert main.count("Falla las dos") == 2 and "Tope de Bs 0,60 al mes, sin válvula" in main
     tab.select_option("#caso", "u:H08 Sri Lanka FX crisis")
     assert "El fondo se atrasa" in tab.inner_text("main table >> nth=0")
@@ -149,7 +155,7 @@ def test_e73_failures_gaps_and_warnings_are_visible(tab):
     tab.locator("#regla-CAP_060").click()
     assert not tab.is_checked("#regla-CAP_060") and "hasta 4 reglas" in tab.inner_text("main")
     go(tab, "crisis")
-    assert "Falla las dos" in tab.inner_text("main")
+    assert "✕ Se atrasa" in tab.inner_text("main")
     go(tab, "evidencia")
     main = tab.inner_text("main")
     assert "Aproximación" in main and "No está en el repositorio" in main and "revisión independiente" in main
@@ -178,10 +184,17 @@ def beside(case, link, rule):
     return next(r for r in (dict(zip(table["columns"], x, strict=True)) for x in table["rows"]) if (r["case"], r["link"], r["rule"]) == (case, link, rule))
 
 
+def test_the_story_is_the_fund_in_dollars_from_the_central_bank(tab):
+    main = plain(tab.inner_text("main"))
+    assert "USD 255 millones una sola vez" in main and "776 millones en divisas y se quedaría con 521" in main and "No regala dinero" in main
+    assert all(x in tab.inner_text("#por-que-dolares") for x in ("1,30%", "0,10%", "0,88%", "0,04%"))
+    assert "tres de los cuatro supuestos" in main and "Falta repetirla" not in main
+
+
 def test_missing_diesel_is_a_range_with_its_reason(tab):
     """The share depends on the dollars assumed, so the page never gives one number alone."""
     shown = tab.inner_text("#cuanto-falta")
-    assert all(x in shown for x in ("0,6%", "5%", "30%"))
+    assert all(x in shown for x in ("0,5%", "5%", "28%"))
     main = plain(tab.inner_text("main"))
     assert "Ninguna de estas cifras es un pronóstico" in main and "Sin suavizar" not in main and "aun sin crisis" not in main
     go(tab, "crisis")
@@ -194,6 +207,15 @@ def test_the_price_in_force_is_dated_and_used_for_budgets(tab):
     assert now["bob"] == evidence.bundle()["history"][-1]["bob"]
     go(tab, "planificar")
     assert float(tab.input_value("#precio-plan")) == now["bob"] and "24/12/2026" in tab.inner_text("main")
+
+
+def test_budgets_in_a_crisis_are_the_studys(tab):
+    go(tab, "planificar")
+    tab.select_option("#situacion-plan", "H08 Sri Lanka FX crisis")
+    shown = plain(tab.inner_text("main table >> nth=1"))
+    for rule in ("TODAY", "AVERAGE_6M_SAFE", "CAP_100_SAFE"):
+        r = beside("H08 Sri Lanka FX crisis", "FITTED", rule)
+        assert f"{r['plan6_p90']:+.0%}" in shown
 
 
 def test_the_litre_calculator_is_the_price_formula(tab):
@@ -212,7 +234,7 @@ def test_the_worked_account_follows_the_rules(tab, rise, lasts):
     tab.fill("#alza", str(rise))
     tab.fill("#dura", str(lasts))
     tab.click("text=Ver la cuenta mes a mes")
-    month = 6.0 * 30 * 0.87  # BOB million for each boliviano of gap
+    month, fx = 6.0 * 30 * 0.87, 11.75  # BOB million for each boliviano of gap; the page shows the fund in USD million
     for k in range(2):
         shown = [[number(c) for c in r.locator("td").all_inner_texts()] for r in tab.locator("details:has(> summary:text('Ver la cuenta mes a mes')) table").nth(k).locator("tbody tr").all()]
         assert len(shown) == 12
@@ -224,12 +246,13 @@ def test_the_worked_account_follows_the_rules(tab, rise, lasts):
                 price = max(price, min(now + 1, now + (1250 - fund) / month))
             fund += month * (price - now)
             known.append(now)
-            assert (cost, got) == (pytest.approx(now, abs=0.006), pytest.approx(price, abs=0.006)) and left == pytest.approx(fund, abs=0.6)
+            assert (cost, got) == (pytest.approx(now, abs=0.006), pytest.approx(price, abs=0.006)) and left == pytest.approx(fund / fx, abs=0.06)
 
 
 def test_e73_no_rule_passes_is_said_plainly(tab):
     """With the smallest fund and a war plus a dollar shortage, every rule breaks a limit."""
     go(tab, "comparar")
+    tab.select_option("#moneda", "BOB")
     tab.select_option("#caso", "c:BOTH")
     tab.select_option("#fondo", "0.5")
     assert "Ninguna regla pasa las dos pruebas" in tab.inner_text("main")

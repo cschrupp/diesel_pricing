@@ -12,7 +12,7 @@ S09 (hedging fuel prices and holding dollars, hypothetical quotes only, `uv run 
 
 S10 (taxes, fuel purchasing and targeted support, `uv run python -m bdpl measures run`) is accepted; see [S10](docs/slices/S10/README.md) and its [accepted limits](docs/slices/S10/ACCEPTANCE.md).
 
-S11 (pricing rules on one self-sustaining fund and the size of its starting contribution, `uv run python -m bdpl frontier run`) is accepted; see [S11](docs/slices/S11/README.md) and its [accepted limits](docs/slices/S11/ACCEPTANCE.md). S13 (dashboard in Spanish, `uv run python -m bdpl ui serve`) is a candidate waiting for the owner's review; see [S13](docs/slices/S13/README.md). S12 and S14 are not authorized.
+S11 (pricing rules on one self-sustaining fund and the size of its starting contribution, `uv run python -m bdpl frontier run`) is accepted; see [S11](docs/slices/S11/README.md) and its [accepted limits](docs/slices/S11/ACCEPTANCE.md). S13 (dashboard in Spanish, `uv run python -m bdpl ui serve`) is accepted; see [S13](docs/slices/S13/README.md) and its [accepted limits](docs/slices/S13/ACCEPTANCE.md). S12 and S14 are not authorized.
 
 ## Getting started
 
