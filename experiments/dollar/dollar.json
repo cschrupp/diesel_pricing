@@ -1,0 +1,369 @@
+{
+ "schema_version": 1,
+ "plan_id": "DOLLAR_FUND",
+ "title": "The stabilization fund held in dollars",
+ "planning_plan": "experiments/planning/planning.json",
+ "crises_file": "experiments/planning/unseen/crises.csv",
+ "seeds": {
+  "root": 20261225
+ },
+ "namespace": "DESIGN",
+ "paths": 5000,
+ "policies": [
+  "AVERAGE_6M_SAFE",
+  "CAP_100_SAFE"
+ ],
+ "reference": "BOB",
+ "main": [
+  "USD_NEW",
+  "USD_BCB"
+ ],
+ "main_bob": 3000000000.0,
+ "holdings": [
+  {
+   "holding_id": "BOB",
+   "title": "All bolivianos (already studied)",
+   "usd_share": 0.0,
+   "reserves_change": 0.0,
+   "refill_musd_month": null,
+   "refill_in_shortage": false,
+   "lends_dollars": true,
+   "keeps_musd": 0.0
+  },
+  {
+   "holding_id": "BOB_NEW",
+   "title": "All bolivianos; new dollars go to the central bank",
+   "usd_share": 0.0,
+   "reserves_change": 1.0,
+   "refill_musd_month": null,
+   "refill_in_shortage": false,
+   "lends_dollars": true,
+   "keeps_musd": 0.0
+  },
+  {
+   "holding_id": "HALF_NEW",
+   "title": "Half and half, new dollars",
+   "usd_share": 0.5,
+   "reserves_change": 0.0,
+   "refill_musd_month": null,
+   "refill_in_shortage": false,
+   "lends_dollars": true,
+   "keeps_musd": 53.0
+  },
+  {
+   "holding_id": "HALF_BCB",
+   "title": "Half and half, dollars from the central bank",
+   "usd_share": 0.5,
+   "reserves_change": -0.5,
+   "refill_musd_month": null,
+   "refill_in_shortage": false,
+   "lends_dollars": true,
+   "keeps_musd": 53.0
+  },
+  {
+   "holding_id": "USD_NEW",
+   "title": "All dollars, new to the country",
+   "usd_share": 1.0,
+   "reserves_change": 0.0,
+   "refill_musd_month": null,
+   "refill_in_shortage": false,
+   "lends_dollars": true,
+   "keeps_musd": 106.0
+  },
+  {
+   "holding_id": "USD_BCB",
+   "title": "All dollars, taken from the central bank",
+   "usd_share": 1.0,
+   "reserves_change": -1.0,
+   "refill_musd_month": null,
+   "refill_in_shortage": false,
+   "lends_dollars": true,
+   "keeps_musd": 106.0
+  },
+  {
+   "holding_id": "USD_NEW_25M",
+   "title": "New dollars; at most USD 25 million changed a month",
+   "usd_share": 1.0,
+   "reserves_change": 0.0,
+   "refill_musd_month": 25.0,
+   "refill_in_shortage": false,
+   "lends_dollars": true,
+   "keeps_musd": 106.0
+  },
+  {
+   "holding_id": "USD_NEW_10M",
+   "title": "New dollars; at most USD 10 million changed a month",
+   "usd_share": 1.0,
+   "reserves_change": 0.0,
+   "refill_musd_month": 10.0,
+   "refill_in_shortage": false,
+   "lends_dollars": true,
+   "keeps_musd": 106.0
+  },
+  {
+   "holding_id": "USD_NEW_NEVER",
+   "title": "New dollars; never changed back",
+   "usd_share": 1.0,
+   "reserves_change": 0.0,
+   "refill_musd_month": 0.0,
+   "refill_in_shortage": false,
+   "lends_dollars": true,
+   "keeps_musd": 106.0
+  },
+  {
+   "holding_id": "USD_NEW_ALWAYS",
+   "title": "New dollars; only its own payments, changed back even in a shortage",
+   "usd_share": 1.0,
+   "reserves_change": 0.0,
+   "refill_musd_month": null,
+   "refill_in_shortage": true,
+   "lends_dollars": false,
+   "keeps_musd": 0.0
+  },
+  {
+   "holding_id": "USD_BCB_25M",
+   "title": "From the central bank; at most USD 25 million a month",
+   "usd_share": 1.0,
+   "reserves_change": -1.0,
+   "refill_musd_month": 25.0,
+   "refill_in_shortage": false,
+   "lends_dollars": true,
+   "keeps_musd": 106.0
+  },
+  {
+   "holding_id": "USD_BCB_NEVER",
+   "title": "From the central bank; never changed back",
+   "usd_share": 1.0,
+   "reserves_change": -1.0,
+   "refill_musd_month": 0.0,
+   "refill_in_shortage": false,
+   "lends_dollars": true,
+   "keeps_musd": 106.0
+  },
+  {
+   "holding_id": "USD_BCB_ALWAYS",
+   "title": "From the central bank; only its own payments, changed back even in a shortage",
+   "usd_share": 1.0,
+   "reserves_change": -1.0,
+   "refill_musd_month": null,
+   "refill_in_shortage": true,
+   "lends_dollars": false,
+   "keeps_musd": 0.0
+  },
+  {
+   "holding_id": "USD_NEW_OWN_USE",
+   "title": "New dollars; only for the fund's own payments",
+   "usd_share": 1.0,
+   "reserves_change": 0.0,
+   "refill_musd_month": null,
+   "refill_in_shortage": false,
+   "lends_dollars": false,
+   "keeps_musd": 0.0
+  },
+  {
+   "holding_id": "USD_BCB_OWN_USE",
+   "title": "From the central bank; only for the fund's own payments",
+   "usd_share": 1.0,
+   "reserves_change": -1.0,
+   "refill_musd_month": null,
+   "refill_in_shortage": false,
+   "lends_dollars": false,
+   "keeps_musd": 0.0
+  },
+  {
+   "holding_id": "USD_NEW_LEND_ALL",
+   "title": "New dollars; may lend the importer all of them",
+   "usd_share": 1.0,
+   "reserves_change": 0.0,
+   "refill_musd_month": null,
+   "refill_in_shortage": false,
+   "lends_dollars": true,
+   "keeps_musd": 0.0
+  }
+ ],
+ "runs": [
+  {
+   "holdings": [
+    "BOB",
+    "BOB_NEW",
+    "HALF_NEW",
+    "HALF_BCB",
+    "USD_NEW",
+    "USD_BCB",
+    "USD_NEW_25M",
+    "USD_NEW_10M",
+    "USD_NEW_NEVER",
+    "USD_NEW_ALWAYS",
+    "USD_BCB_25M",
+    "USD_BCB_NEVER",
+    "USD_BCB_ALWAYS",
+    "USD_NEW_OWN_USE",
+    "USD_BCB_OWN_USE",
+    "USD_NEW_LEND_ALL"
+   ],
+   "contributions_bob": [
+    3000000000.0
+   ]
+  },
+  {
+   "holdings": [
+    "BOB",
+    "USD_NEW",
+    "USD_BCB"
+   ],
+   "contributions_bob": [
+    1000000000.0,
+    2000000000.0,
+    4000000000.0,
+    6000000000.0
+   ]
+  },
+  {
+   "policies": [
+    "CAP_100"
+   ],
+   "holdings": [
+    "BOB",
+    "USD_NEW",
+    "USD_BCB"
+   ],
+   "contributions_bob": [
+    3000000000.0
+   ]
+  }
+ ],
+ "long_shortages": [
+  {
+   "case_id": "LONG_12",
+   "title": "Dollar shortage of 12 months, USD 100 million a month",
+   "start": 3,
+   "months": 12,
+   "outflow_musd": 100.0,
+   "fx_rise": 0.2
+  },
+  {
+   "case_id": "LONG_24",
+   "title": "Dollar shortage of 24 months, USD 50 million a month",
+   "start": 3,
+   "months": 24,
+   "outflow_musd": 50.0,
+   "fx_rise": 0.2
+  },
+  {
+   "case_id": "LONG_24_DEEP",
+   "title": "Dollar shortage of 24 months, USD 100 million a month",
+   "start": 3,
+   "months": 24,
+   "outflow_musd": 100.0,
+   "fx_rise": 0.2
+  }
+ ],
+ "surroundings": [
+  {
+   "surrounding_id": "EARLY_LIMITS",
+   "title": "The central bank limits dollars from USD 700 million",
+   "comfort_musd": 700.0,
+   "floor_musd": 100.0
+  },
+  {
+   "surrounding_id": "LATE_LIMITS",
+   "title": "The central bank limits dollars only from USD 250 million",
+   "comfort_musd": 250.0,
+   "floor_musd": 0.0
+  },
+  {
+   "surrounding_id": "MORE_RESERVES",
+   "title": "The central bank starts with USD 1,232 million",
+   "opening_musd": 1232.0
+  },
+  {
+   "surrounding_id": "CREDIT_NEARLY_FULL",
+   "title": "Supplier credit 95% used",
+   "credit_used": 0.95
+  }
+ ],
+ "surrounding_holdings": [
+  "BOB",
+  "BOB_NEW",
+  "USD_NEW",
+  "USD_BCB"
+ ],
+ "surrounding_cases": [
+  "ORDINARY",
+  "BOTH"
+ ],
+ "reverse": {
+  "fx_levels": [
+   0.0,
+   0.25,
+   0.5,
+   0.8,
+   1.0,
+   1.5,
+   2.0
+  ],
+  "diesel_levels": [
+   0.0,
+   0.1,
+   0.2,
+   0.3,
+   0.4,
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.9,
+   1.0,
+   1.1,
+   1.2,
+   1.3,
+   1.4,
+   1.5,
+   1.6,
+   1.7,
+   1.8,
+   1.9,
+   2.0,
+   2.1,
+   2.2,
+   2.3,
+   2.4,
+   2.5,
+   2.6,
+   2.7,
+   2.8,
+   2.9,
+   3.0,
+   3.1,
+   3.2,
+   3.3,
+   3.4,
+   3.5,
+   3.6,
+   3.7,
+   3.8,
+   3.9,
+   4.0
+  ],
+  "onset_month": 6
+ },
+ "reverse_policies": [
+  "AVERAGE_6M_SAFE",
+  "CAP_100_SAFE",
+  "CAP_100"
+ ],
+ "reverse_holdings": [
+  "BOB",
+  "HALF_NEW",
+  "USD_NEW",
+  "USD_BCB",
+  "USD_NEW_NEVER"
+ ],
+ "evidence_class": "ASSUMPTION",
+ "sources": {
+  "design": "Owner, 2026-12-24: the fund fully in dollars; daily pump sales cover local costs in bolivianos; the central bank keeps the fund filled in dollars",
+  "rules": "The two rules the owner keeps: six-month average and BOB 1.00 a month, both with the safety valve",
+  "reserves": "S08-GEO: USD 776 million of foreign currency at the end of November 2026 (BCB); limits start at 400 and sales stop at 50, an assumption",
+  "refill": "No published figure for what the central bank could change each month. Tested from nothing to no limit"
+ }
+}
