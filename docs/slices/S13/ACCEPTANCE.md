@@ -30,9 +30,9 @@ The switch is in PR #34, with this record. It is accepted when the owner merges 
 |---|---|---|---|
 | Nobody new to the project has tried the page. R2 asks for a policy user and a UI/QA reviewer who are not the author. | Carlos | Before the page is shown to the public | "Understandable to anybody" |
 | Not checked with a screen reader. Keyboard, phone width and dark mode are tested automatically. | Carlos | Before the page is shown to the public | Accessibility |
-| How much diesel would be missing is not known: 0.7%, 5% or 29% in ordinary years with the fund in dollars, by the dollars assumed. The supply test of the older studies uses one assumption. | Carlos | Before any published figure | Shares of missing diesel, "passes" |
+| How much diesel would be missing is not known: 0.5%, 5% or 28% in ordinary years with the fund in dollars, by the dollars assumed. The supply test of the older studies uses one assumption. | Carlos | Before any published figure | Shares of missing diesel, "passes" |
 | The breakdown and the simulations start from 30 November 2026 (BOB 18.86). The price in force and the price history are typed in from the press and do not update themselves. | Carlos | Before the page is shown to the public | Prices called current |
-| The fund in dollars was not compared with today's rule. That comparison is with the fund in bolivianos, and the page says so. | Carlos | Before a proposal is written | "Better than today's rule" |
+| With the fund in dollars only two rules were run, without the supply test. The other 12 are with the fund in bolivianos, and the page says so. | Carlos | Before a proposal is written | "Comparar", other rules |
 | The 15 crises had been seen before the fund in dollars was designed. | Carlos | Before G4 qualification | Crises passed in dollars |
 | Decree 5792 (18 December 2026) is not modelled. | Carlos | Before a proposal is written | Today's rule |
 | "Otros estudios" comes from earlier simulators with other assumptions. | Carlos | Before those figures are quoted | Hedges, purchases, support |

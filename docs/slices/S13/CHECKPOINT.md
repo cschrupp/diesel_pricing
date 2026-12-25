@@ -16,7 +16,7 @@ Updated 2026-12-25. S13 is merged (PR #31) and [accepted with residuals](ACCEPTA
 - Switched to the fund held in dollars, from the central bank's reserves (`docs/studies/dollar-fund/`), approved by the owner on 2026-12-25 05:35 UTC, before the independent review. Pull request 34.
 
 ## Open (needs a run)
-- Today's rule beside the fund in dollars, also with the December prices; budgets in crises and other rules in dollars.
+- The other 12 rules and the supply test, with the fund in dollars. Today's rule beside it was done on 2026-12-25 (`docs/studies/todays-rule-dollar/`, pull request 35, to be merged before 34).
 
 ## Open (needs a person)
 - A policy user and a UI/QA reviewer who are not the author.

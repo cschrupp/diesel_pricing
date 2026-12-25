@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 PROPOSALS = ("AVERAGE_6M_SAFE", "CAP_100_SAFE")  # shown side by side; the owner has not chosen between them
-TODAY = {"TODAY": "TODAY", "AVERAGE_6M_3": "AVERAGE_6M_SAFE", "CAP_100_3": "CAP_100_SAFE"}  # rules of the study of today's rule -> rules of the page
+TODAY = {"TODAY": "TODAY", "AVERAGE_USD": "AVERAGE_6M_SAFE", "CAP_USD": "CAP_100_SAFE"}  # rules of the study of today's rule -> rules of the page
 HELD = {"USD_BCB": "USD", "BOB": "BOB"}  # the owner's design (2026-12-24): all in dollars, from the central bank's reserves; beside it, the fund in bolivianos
 MAIN_CASES = ("ORDINARY", "MEAN_REVERTING", "NOW", "REAL_HISTORY", "WAR", "DOLLARS", "BOTH")
 LINKS = {  # how many dollars there are for diesel: (what is assumed, short name)
@@ -59,6 +59,12 @@ LONG_CASES = {  # only in the study of the fund in dollars
     "LONG_24_DEEP": "Escasez de dólares de dos años, USD 100 millones al mes",
 }
 
+TODAY_CASES = {  # the main cases of the study of today's rule that the others do not have
+    "MEAN_REVERTING": "Años normales, si el diésel vuelve a su precio de antes",
+    "NOW": "Años normales, desde los precios del 22 de diciembre",
+    "REAL_HISTORY": "Precios diarios reales desde 2006, con el dólar fijo",
+}
+
 NO_CRISIS = "NO CRISIS"
 CRISES = {
     NO_CRISIS: ("Sin crisis", "Los mismos futuros, sin ningún golpe añadido."),
@@ -107,7 +113,8 @@ SOURCES = {
     "DOLLAR": ("El fondo guardado en dólares", "docs/studies/dollar-fund/evidence/998262da62e0bbdc"),
     "S11": ("Reglas de precio con un solo fondo", "docs/slices/S11/evidence/77ec183a326d4bcf"),
     "PLANNING": ("Planificar, recesión y fronteras", "docs/studies/planning/evidence/675dabfec8f18f89"),
-    "TODAY": ("La regla de hoy junto al fondo", "docs/studies/todays-rule/evidence/bed5fa7cb6ba09dd"),
+    "TODAY_DOLLAR": ("La regla de hoy junto al fondo en dólares", "docs/studies/todays-rule-dollar/evidence/3a5f9a95661fdbaf"),
+    "TODAY": ("La regla de hoy junto al fondo en bolivianos", "docs/studies/todays-rule/evidence/bed5fa7cb6ba09dd"),
     "S02": ("Costo y precio por litro", "docs/slices/S02/evidence/b1564d6649806ecc"),
     "S07": ("Pronósticos del diésel", "docs/slices/S07/evidence/c84668ae7a1998b2"),
     "S08-GEO": ("Crisis externas y escasez de dólares", "docs/slices/S08-GEO/evidence/d1790b544ec1cfca"),
@@ -133,16 +140,14 @@ CAVEATS = (
     "Son resultados de un modelo bajo supuestos. No son probabilidades para Bolivia ni un pronóstico.",
     "Ninguna regla está recomendada ni aprobada. La página muestra dos lado a lado, sin elegir.",
     "El fondo guarda dólares que salen de las reservas del Banco Central. No crea dólares nuevos: si faltan para importar, falta diésel con cualquier regla.",
-    "La comparación con la regla de hoy se hizo con el mismo fondo guardado en bolivianos. Falta repetirla con el fondo en dólares.",
     "En una crisis grave el fondo sobrevive porque el precio sube, no porque absorba el golpe.",
     "La válvula debe actuar de forma automática. No se verificó si la ley lo permite.",
     "No se sabe cuánto diésel faltaría. El mismo modelo da desde menos de 1% hasta cerca de 30% en años normales, según cuántos dólares se suponga que hay.",
     "Las simulaciones parten de los costos del 30 de noviembre de 2026, cuando el litro valía Bs 18,86. No es el precio de hoy. Con los precios del 22 de diciembre, el orden de las reglas es el mismo.",
 )
 GAPS = (
-    ("El fondo en dólares no se comparó con la regla de hoy", "Esa comparación existe solo con el fondo en bolivianos. El precio casi no cambia entre uno y otro, pero falta hacer la prueba."),
     ("El fondo en dólares no tuvo crisis nuevas", "Las quince crisis ya se conocían cuando se diseñó. Sirven para comparar, no como prueba a ciegas."),
-    ("Con el fondo en dólares se probaron solo dos reglas", "Las otras doce, y el presupuesto en situaciones de crisis, están calculados solo con el fondo en bolivianos."),
+    ("Con el fondo en dólares se probaron solo dos reglas", "Las otras doce están calculadas solo con el fondo en bolivianos. Tampoco se hizo en dólares la prueba que compara con la regla que deja menos diésel sin entregar."),
     ("Prestar o no los dólares del fondo", "Si los dólares siempre escasean, el fondo los presta al importador y no los recupera. Guardarlos solo para sus pagos parece más seguro, pero se vio después de los resultados y falta probarlo."),
     ("No se sabe cuántos dólares habrá para diésel", "Los datos de 2022 a 2025 no permiten decidir entre los supuestos probados, y desde junio de 2026 el dólar flota. Por eso el diésel que faltaría se muestra como un rango."),
     ("La regla de hoy está simplificada", "Se usa el precio público del Golfo de EE. UU. El Decreto 5792, del 18 de diciembre, permite cambiar también otros costos dentro de la banda. Eso no está incluido."),

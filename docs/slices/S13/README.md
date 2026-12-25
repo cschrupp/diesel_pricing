@@ -36,7 +36,7 @@ The page is written for somebody who knows nothing about the project, after the 
 
 Corrected on 2026-12-24 with the [study of today's rule](../../studies/todays-rule/README.md):
 
-- **Missing diesel is a range.** The same model gives 0.7%, 5% or 29% in ordinary years, by how many dollars are assumed. The page shows the three with the reason, and a range for each crisis.
+- **Missing diesel is a range.** The same model gives 0.5%, 5% or 28% in ordinary years, by how many dollars are assumed. The page shows the three with the reason, and a range for each crisis.
   Where only one reading was run ("Comparar", in bolivianos), it shows the difference from the best rule, not a level. The scenarios and "Otros estudios" say that they use one assumption.
 - **Both rules stand beside today's rule**, not beside a monthly copy of the cost.
 - **The price in force is dated** (BOB 17.18 since 24 December) and is the default for a budget. The breakdown and the simulations still start from 30 November, and the page says so. The check with the prices of 22 December is on the page.
@@ -45,7 +45,8 @@ Switched on 2026-12-25 to the [fund held in dollars](../../studies/dollar-fund/R
 
 - **The story, formulas, crises, budgets and live scenarios use the fund in dollars.** The central bank changes the fund's bolivianos and gives no money. The fund in bolivianos stays beside it as a comparison.
 - **The added protection is shown with its limit.** It holds in three of the four readings of how dollars are rationed. If dollars are always scarce there is none.
-- **Figures that exist only for the fund in bolivianos are labelled so, never carried over.** They are: the comparison with today's rule (also with the prices of 22 December), the other 12 rules, budgets in a crisis, and the supply test.
+- **Figures that exist only for the fund in bolivianos are labelled so, never carried over.** They are the other 12 rules and the supply test.
+- The comparison with today's rule, the ranges of missing diesel and the budgets in a crisis come from the [same comparison made in dollars](../../studies/todays-rule-dollar/README.md).
   The month-by-month chart of missing diesel was removed, because the dollar study did not record it.
 - The withdrawn shares of late supplier bills are not on the page.
 
@@ -91,7 +92,7 @@ No S01 to S11 or study engine file changed, so their run IDs hold.
 ## Known limits
 
 - A scenario says whether the fund pays, not whether the rule "supplies". That limit was only set for the fund in bolivianos.
-- The fund in dollars was never compared with today's rule, and its 15 crises had already been seen.
+- The 15 crises had already been seen when the fund in dollars was designed.
 - A scenario takes a few seconds per rule and cannot be cancelled. One runs at a time.
 - Seeds and paths cannot be changed from the page. Lost cargoes are ordered again after five days, as in the locked simulator; the page says so.
 - "Otros estudios" comes from earlier simulators with other assumptions. The page warns against comparing those figures with the rest.

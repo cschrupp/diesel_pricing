@@ -105,13 +105,14 @@ def _unseen(rep: dict[str, Any]) -> dict[str, Any]:
 
 def _today(rep: dict[str, Any]) -> dict[str, Any]:
     """Today's rule beside the two proposals, under each reading of the dollars there are for diesel."""
-    plan, table = rep["plan"], []
-    funds = {r["rule_id"]: (r["policy"], r["contribution_bob"]) for r in plan["rules"]}
-    if plan["main_link"] != "FITTED" or any(funds[k] != ((v, 3e9) if k != "TODAY" else (None, 0.0)) for k, v in t.TODAY.items()):
+    table: list[list[Any]] = []
+    held = {f["rule_id"]: f["holding"] for f in rep["plan"]["funds"]}
+    funds = {r["rule_id"]: (held.get(r["rule_id"]), r["policy"], r["contribution_bob"]) for r in rep["today"]["rules"]}
+    if rep["today"]["main_link"] != "FITTED" or any(funds[k] != ("USD_BCB", v, 3e9) for k, v in t.TODAY.items() if k != "TODAY"):
         raise EvidenceError("el estudio de la regla de hoy no usa las reglas de esta página")
     useful = {(v["case"], v["link"], v["rule"]): v["useful"] for v in rep["verdicts"]}
     for r in rep["rows"]:
-        if r["rule"] not in t.TODAY or r["link"] not in t.LINKS:
+        if r["rule"] not in t.TODAY or r["link"] not in ("RECORDED", *t.LINKS):
             continue
         plans = {x["months_ahead"]: x for x in r["budget"]}
         table.append([r["case"].removeprefix("CRISES/"), r["link"], t.TODAY[r["rule"]], *(r[k] for k in ("unserved_share", "big_rises", "largest_rise_p50", "average_price", "end_gap_mean", "end_position_p50")), r["broken"]["share"],
@@ -220,11 +221,12 @@ def bundle(root: Path = Path()) -> dict[str, Any]:
         "limits": {k: plan["limits"][k] for k in ("broken_share_max", "extra_unserved_max")}, "setting": plan["setting"],
         "rules": [{"id": k, "name": n, "short": s, "how": h, "valve": valves[k]} for k, (n, s, h) in t.RULES.items()],
         "cases": [{"id": k, "name": v} for k, v in t.CASES.items()],
+        "today_cases": [{"id": k, "name": v} for k, v in t.TODAY_CASES.items()],
         "long_cases": [{"id": k, "name": v} for k, v in t.LONG_CASES.items()],
         "crises": [{"id": k, "name": n, "what": w, "events": [{f: v for f, v in e.items() if f != "type"} for e in events.get(k, [])]} for k, (n, w) in t.CRISES.items()],
         "planning": _planning(rep["PLANNING"]), "unseen": _unseen(rep["UNSEEN"]), "dollar": _dollar(rep["DOLLAR"]), "dollar_months": _dollar_months(rep["DOLLAR"]), "readings": _readings(rep["DOLLAR"], rep["DOLLAR_LIMIT"], plan["limits"]["broken_share_max"]),
         "bank": {"start_musd": _opening(rep["DOLLAR"]), "keeps_musd": next(x["keeps_musd"] for x in dollar["holdings"] if x["holding_id"] == "USD_BCB")},
-        "today": _today(rep["TODAY"]), "dollars": _dollars(rep["TODAY"]), "links": [{"id": k, "name": n, "short": s} for k, (n, s) in t.LINKS.items()], "main_cases": t.MAIN_CASES, "price_now": t.PRICE_NOW,
+        "today": _today(rep["TODAY_DOLLAR"]), "dollars": _dollars(rep["TODAY"]), "links": [{"id": k, "name": n, "short": s} for k, (n, s) in t.LINKS.items()], "main_cases": t.MAIN_CASES, "price_now": t.PRICE_NOW,
         "cost": {"date": "2026-11-30", "price": float(now["gross_rounded"]), "claim": now["claim"], "fx": float(rep["S11"]["start_fx"]), "lines": [{"id": k, "name": n, "bob": float(now["by_category"][k])} for k, n in t.COSTS.items()],
                  "vat": float(now["gross_unrounded"]) - float(now["net_bob_per_l"]), "proxy_price": float(proxy["gross_rounded"])},
         "history": [{"when": w, "bob": b} for w, b in t.HISTORY], "press": t.PRESS, "symbols": t.SYMBOLS, "assumptions": t.ASSUMPTIONS, "formula": _formula(plan),

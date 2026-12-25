@@ -18,7 +18,7 @@ from bdpl.ui import texts as t
 from bdpl.ui.scenario import ScenarioError, read
 
 PLANNING = Path("docs/studies/planning/evidence/675dabfec8f18f89")
-TODAY = Path("docs/studies/todays-rule/evidence/bed5fa7cb6ba09dd")
+TODAY = Path("docs/studies/todays-rule-dollar/evidence/3a5f9a95661fdbaf")
 DOLLAR = Path("docs/studies/dollar-fund/evidence/998262da62e0bbdc")
 CHECK = Path("docs/studies/dollar-fund/evidence/dollar_limit_check.json")
 UNSEEN = Path("docs/studies/unseen-crises/evidence/results.json")
@@ -111,21 +111,20 @@ def test_the_four_readings_are_those_of_the_check(shown):
     assert paid == {"RECORDED": [34, 36, 34, 36], "FITTED": [34, 36, 34, 36], "STEADY": [36, 35, 36, 35], "FREE": [28, 36, 32, 36]}
 
 
-def test_the_story_never_passes_a_figure_of_the_other_fund_as_its_own():
-    """Today's rule was compared only with the fund in bolivianos, and the page says so wherever it uses that comparison."""
-    story = Path("src/bdpl/ui/page/relato.js").read_text()
-    for said in ("Esta comparación se hizo con el fondo guardado en bolivianos", "Solo se comparó con el fondo en bolivianos", "En la prueba con el fondo en bolivianos se paga", "según una prueba hecha con el mismo fondo en bolivianos"):
-        assert said in story
-    assert "Falta repetirla con el fondo en dólares" in " ".join(t.CAVEATS)
+def test_what_was_not_run_in_dollars_is_said(shown):
+    """The other rules and the supply test exist only for the fund in bolivianos, and no withdrawn share is on the page."""
+    assert "Con el fondo en dólares se probaron solo dos reglas" in [g[0] for g in shown["gaps"]]
+    pages = "".join(Path("src/bdpl/ui/page", x).read_text() for x in ("relato.js", "app.js"))
+    assert "Estos resultados son del estudio anterior, con el fondo guardado en bolivianos" in pages and "Falta repetir" not in pages
     for withdrawn in ("44%", "29%", "53%"):
-        assert withdrawn not in story
+        assert withdrawn not in pages
 
 
 def test_todays_rule_is_shown_as_the_study_has_it(shown):
     with (TODAY / "rules.csv").open() as f:
         want = {(r["case"].removeprefix("CRISES/"), r["link"], r["rule"]): r for r in csv.DictReader(f)}
     got = records(shown["today"])
-    assert len(got) == 22 * 3 * 3
+    assert len(got) == 22 * 4 * 3
     back = {v: k for k, v in t.TODAY.items()}
     for r in got:
         w = want[r["case"], r["link"], back[r["rule"]]]
@@ -137,7 +136,7 @@ def test_todays_rule_is_shown_as_the_study_has_it(shown):
                 assert r[f"flat{months}_{q}"] == pytest.approx(float(w[f"budget_{months}m_today_{q}"]), rel=1e-8)
     assert {r["case"] for r in got} == set(t.MAIN_CASES) | (set(t.CRISES) - {t.NO_CRISIS})
     useful = lambda rule, main: sum(bool(r["useful"]) for r in got if (r["link"], r["rule"]) == ("FITTED", rule) and (r["case"] in t.MAIN_CASES) == main)
-    assert [useful(k, m) for k in t.PROPOSALS for m in (True, False)] == [2, 0, 7, 10]
+    assert [useful(k, m) for k in t.PROPOSALS for m in (True, False)] == [2, 0, 7, 12]
 
 
 def test_e75_paths_of_another_study_are_never_borrowed(desk):

@@ -88,7 +88,7 @@ def test_e71_every_view_and_download_carries_the_same_id(tab):
         assert view not in TOOLS or tab.locator("nav.sub a[aria-current]").get_attribute("href") == "#" + view
         assert not re.search(r"\b(undefined|NaN|null|false|true|Infinity)\b", tab.inner_text("main"))
     for view, button in (("historia", "informe-resumen"), ("comparar", "csv-comparar"), ("comparar", "informe-comparar"), ("crisis", "csv-crisis"), ("crisis", "informe-crisis"),
-                         ("planificar", "informe-plan"), ("evidencia", "csv-resultados-dolares"), ("evidencia", "csv-resultados-supuestos"), ("evidencia", "csv-resultados-casos"), ("evidencia", "csv-resultados-crisis"), ("evidencia", "json-panel")):
+                         ("planificar", "informe-plan"), ("evidencia", "csv-resultados-dolares"), ("evidencia", "csv-resultados-regla-de-hoy"), ("evidencia", "csv-resultados-supuestos"), ("evidencia", "csv-resultados-casos"), ("evidencia", "csv-resultados-crisis"), ("evidencia", "json-panel")):
         go(tab, view)
         assert panel in saved(tab, button)[1], button
 
@@ -184,26 +184,21 @@ def beside(case, link, rule):
     return next(r for r in (dict(zip(table["columns"], x, strict=True)) for x in table["rows"]) if (r["case"], r["link"], r["rule"]) == (case, link, rule))
 
 
-def in_dollars(case, reading, rule):
-    table = evidence.bundle()["readings"]
-    return next(r for r in (dict(zip(table["columns"], x, strict=True)) for x in table["rows"]) if (r["case"], r["reading"], r["rule"], r["held"]) == (case, reading, rule, "USD"))
-
-
 def test_the_story_is_the_fund_in_dollars_from_the_central_bank(tab):
     main = plain(tab.inner_text("main"))
     assert "USD 255 millones una sola vez" in main and "776 millones en divisas y se quedaría con 521" in main and "No regala dinero" in main
     assert all(x in tab.inner_text("#por-que-dolares") for x in ("1,30%", "0,10%", "0,88%", "0,04%"))
-    assert "tres de los cuatro supuestos" in main and "Esta comparación se hizo con el fondo guardado en bolivianos" in main
+    assert "tres de los cuatro supuestos" in main and "Falta repetirla" not in main
 
 
 def test_missing_diesel_is_a_range_with_its_reason(tab):
     """The share depends on the dollars assumed, so the page never gives one number alone."""
     shown = tab.inner_text("#cuanto-falta")
-    assert all(x in shown for x in ("0,7%", "5%", "29%"))
+    assert all(x in shown for x in ("0,5%", "5%", "28%"))
     main = plain(tab.inner_text("main"))
     assert "Ninguna de estas cifras es un pronóstico" in main and "Sin suavizar" not in main and "aun sin crisis" not in main
     go(tab, "crisis")
-    got = [in_dollars("H01 1973 oil embargo", link, rule)["unserved_share"] for link in ("FREE", "FITTED", "STEADY") for rule in ("AVERAGE_6M_SAFE", "CAP_100_SAFE")]
+    got = [beside("H01 1973 oil embargo", link, rule)["unserved_share"] for link in ("FREE", "FITTED", "STEADY") for rule in ("AVERAGE_6M_SAFE", "CAP_100_SAFE")]
     assert f"de {min(got):.0%} a {max(got):.0%} del diésel" in plain(tab.inner_text("#en-palabras"))
 
 
@@ -212,6 +207,15 @@ def test_the_price_in_force_is_dated_and_used_for_budgets(tab):
     assert now["bob"] == evidence.bundle()["history"][-1]["bob"]
     go(tab, "planificar")
     assert float(tab.input_value("#precio-plan")) == now["bob"] and "24/12/2026" in tab.inner_text("main")
+
+
+def test_budgets_in_a_crisis_are_the_studys(tab):
+    go(tab, "planificar")
+    tab.select_option("#situacion-plan", "H08 Sri Lanka FX crisis")
+    shown = plain(tab.inner_text("main table >> nth=1"))
+    for rule in ("TODAY", "AVERAGE_6M_SAFE", "CAP_100_SAFE"):
+        r = beside("H08 Sri Lanka FX crisis", "FITTED", rule)
+        assert f"{r['plan6_p90']:+.0%}" in shown
 
 
 def test_the_litre_calculator_is_the_price_formula(tab):
