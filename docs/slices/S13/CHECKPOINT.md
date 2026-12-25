@@ -13,6 +13,11 @@ Updated 2026-12-25. S13 is merged (PR #31) and [accepted with residuals](ACCEPTA
 - After it, the page was corrected with the study of today's rule (`docs/studies/todays-rule/`): missing diesel as a range, today's rule as the comparison, the price in force.
   That study is pull request 33, merged just before.
 
+- Switched to the fund held in dollars, from the central bank's reserves (`docs/studies/dollar-fund/`), approved by the owner on 2026-12-25 05:35 UTC, before the independent review. Pull request 34.
+
+## Open (needs a run)
+- Today's rule beside the fund in dollars, also with the December prices; budgets in crises and other rules in dollars.
+
 ## Open (needs a person)
 - A policy user and a UI/QA reviewer who are not the author.
 - Whether and where to host the read-only copy (D12).

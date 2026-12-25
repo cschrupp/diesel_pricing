@@ -35,7 +35,7 @@ const day = iso => { const [y, m, d] = iso.split("-"); return `${+d}/${+m}/${y}`
 const byId = (list, id) => list.find(x => x.id === id);
 const records = t => t.rows.map(r => Object.fromEntries(t.columns.map((c, i) => [c, r[i]])));
 
-const PLANNING = records(D.planning), UNSEEN = records(D.unseen), TODAY = records(D.today);
+const PLANNING = records(D.planning), UNSEEN = records(D.unseen), TODAY = records(D.today), DOLLAR = records(D.dollar), READINGS = records(D.readings);
 const rows = (table, q) => table.filter(r => Object.entries(q).every(([k, v]) => r[k] === v));
 const ownName = cap => `Tope propio de Bs ${num(cap, 2)} al mes, con válvula`;
 const rule = id => byId(D.rules, id) ?? {id, name: "Tope propio, con válvula", short: "Tope propio", how: "", valve: true};
@@ -43,9 +43,15 @@ const [A, B] = D.proposals;
 const NONE = "NO CRISIS";
 // The study of today's rule: the two proposals beside the rule in force, under one reading of the dollars there are.
 const HOY = "TODAY", beside = (id, link = "FITTED", c = "ORDINARY") => rows(TODAY, {case: c === NONE ? "ORDINARY" : c, link, rule: id})[0];
+// The fund in dollars, from the central bank, is the owner's design. "BOB" is the same fund in bolivianos, on the same paths.
+const real = c => c === NONE ? "ORDINARY" : c;
+const fund = (id, c = "ORDINARY", {bn = D.shown_bn, held = "USD"} = {}) => rows(DOLLAR, {case: real(c), rule: id, held, fund_bn: bn})[0];
+const reading1 = (id, link, c = "ORDINARY", held = "USD") => rows(READINGS, {case: real(c), rule: id, held, reading: link})[0];
+const usdm = x => "USD\u00a0" + num(x) + "\u00a0millones", inUsd = bn => bn * 1000 / D.cost.fx;
+const DOLLAR_AMOUNTS = [...new Set(DOLLAR.map(r => r.fund_bn))].sort((a, b) => a - b);
 const small = x => pct(x, x < .0095 ? 1 : 0);
 // Missing diesel is never one number: it goes from the reading with most dollars to the one with fewest.
-const missing = c => { const all = D.links.flatMap(l => D.proposals.map(id => beside(id, l.id, c).unserved_share)); return [Math.min(...all), Math.max(...all)]; };
+const missing = c => { const all = D.links.flatMap(l => D.proposals.map(id => reading1(id, l.id, c).unserved_share)); return [Math.min(...all), Math.max(...all)]; };
 const missingText = c => missing(c).map(small).join(" a ");
 const run = id => byId(D.sources, id).run_id;
 
@@ -219,16 +225,23 @@ function ruleChecks(ids, chosen, onchange, extra) {
     onchange();
   }}), rule(id).name))), note);
 }
-const AMOUNTS = D.amounts.map(x => [String(x), millions(x)]);
+const both = bn => `${millions(bn)} (USD\u00a0${num(inUsd(bn))}\u00a0millones)`;
+const AMOUNTS = D.amounts.map(x => [String(x), millions(x)]), AMOUNTS_USD = DOLLAR_AMOUNTS.map(x => [String(x), both(x)]);
+const DOLLAR_CASES = [["Casos del estudio", [...D.cases, ...D.long_cases].map(c => ["c:" + c.id, c.name])], ["Crisis reales e hipotéticas", D.crises.filter(c => c.id !== NONE).map(c => ["u:" + c.id, c.name])]];
 const CASES = [["Casos del estudio", D.cases.map(c => ["c:" + c.id, c.name])], ["Crisis reales e hipotéticas", D.crises.filter(c => c.id !== NONE).map(c => ["u:" + c.id, c.name])]];
-const caseName = v => byId(v[0] === "c" ? D.cases : D.crises, v.slice(2)).name;
+const caseName = v => byId(v[0] === "c" ? [...D.cases, ...D.long_cases] : D.crises, v.slice(2)).name;
 const caseRows = v => rows(v[0] === "c" ? PLANNING : UNSEEN, {case: v.slice(2)});
 const caseRun = v => v[0] === "c" ? "PLANNING" : "UNSEEN";
 const origin = id => { const q = byId(D.sources, id); return `Resultado registrado: ${q.title.toLowerCase()}, corrida ${q.run_id}.`; };
 const feasible = r => r.pays && r.supplies;
 const why = r => feasible(r) ? "Pasa" : !r.pays && !r.supplies ? "Falla las dos" : r.pays ? "Falta más diésel" : "El fondo se atrasa";
 const passed = (t, id, bn) => rows(t, {rule: id, fund_bn: bn}).filter(r => r.case !== NONE && feasible(r)).length;
-const COUNT = {cases: D.cases.length, crises: D.crises.length - 1}, REAL = D.crises.filter(c => /^H\d/.test(c.id)).length;
+const isCrisis = c => D.crises.some(q => q.id === c && q.id !== NONE);
+// Cases in which the fund in dollars pays on time, of all or of the crises only.
+const paid = (id, {bn = D.shown_bn, held = "USD", crises = false} = {}) => rows(DOLLAR, {rule: id, held, fund_bn: bn}).filter(r => r.pays && (!crises || isCrisis(r.case))).length;
+const paidIn = (id, link, held = "USD", crises = false) => rows(READINGS, {rule: id, held, reading: link}).filter(r => r.pays && (!crises || isCrisis(r.case))).length;
+const pays = r => verdict(r.pays, "Paga a tiempo", "Se atrasa");
+const COUNT = {all: new Set(DOLLAR.map(r => r.case)).size, cases: D.cases.length, crises: D.crises.length - 1}, REAL = D.crises.filter(c => /^H\d/.test(c.id)).length;
 
 // ---------------------------------------------------------------- views
 
@@ -239,17 +252,40 @@ function crisisCharts(series, cost, shade, sub) {
   return [
     chart({...base, title: "Precio en el surtidor y costo", sub: "Bs por litro. " + sub, fmt: v => num(v, 1), series: [...series.map(q => ({...q, y: q.price, band: q.priceBand})), {name: "Costo del litro", y: cost, ...COST}], height: 300}),
     h("div.half", {},
-      chart({...base, title: "Dinero en el fondo", sub: "Miles de millones de Bs", fmt: v => num(v, 1), zero: true, series: series.map(q => ({...q, y: q.fund})), height: 220}),
-      chart({...base, title: "En qué meses falta más diésel", sub: "Parte de lo importado, con un solo supuesto sobre los dólares. Sirve para ver cuándo, no cuánto.", fmt: v => pct(v, 0), zero: true, least: .1, series: series.map(q => ({...q, y: q.short})), height: 220})),
+      chart({...base, title: "Dólares en el fondo", sub: "Millones de USD", fmt: v => num(v), zero: true, series: series.map(q => ({...q, y: q.fund})), height: 220}),
+      chart({...base, title: "Bolivianos que esperan cambio", sub: "Millones de Bs que el fondo cobró y el Banco Central todavía no cambió por dólares", fmt: v => num(v), zero: true, least: 100, series: series.map(q => ({...q, y: q.waiting})), height: 220})),
   ];
 }
-const recorded = (id, ids) => { const col = colours(ids); return ids.map(r => { const m = D.months[id][r]; return {name: rule(r).short, ...col(r), price: m.price, fund: m.fund_bn, short: m.imports_unserved}; }); };
+const recorded = (c, ids) => { const col = colours(ids); return ids.map(r => { const m = D.dollar_months[real(c)][r]; return {name: rule(r).short, ...col(r), price: m.price, fund: m.fund_musd, waiting: m.waiting_mbob}; }); };
 
-const pick = {case: "c:ORDINARY", fund: D.shown_bn, rules: [...D.proposals]};
+const pick = {held: "USD", case: "c:ORDINARY", fund: D.shown_bn, rules: [...D.proposals]};
 const RAW = ["case", "rule", "fund_bn", "broken_share", "broken_high", "unserved_share", "big_rises", "largest_rise_p50", "average_price", "end_position_p50", "pays", "supplies"];
+const RAW_USD = ["case", "rule", "held", "fund_bn", "broken_share", "broken_high", "big_rises", "largest_rise_p50", "average_price", "end_position_usd_p50", "filled_time", "pays"];
+function compareDollars() {
+  const id = pick.case.slice(2), now = D.proposals.map(r => fund(r, id, {bn: pick.fund})), old = D.proposals.map(r => fund(r, id, {bn: pick.fund, held: "BOB"})), four = [...now, ...old], col = colours([]);
+  const line = (name, f) => [name, ...four.map(f)];
+  const t = {caption: `${caseName(pick.case)}, fondo de ${both(pick.fund)}`, head: ["", ...D.proposals.map(r => rule(r).short + ", en dólares"), ...D.proposals.map(r => rule(r).short + ", en bolivianos")], rows: [
+    line("¿El fondo paga a tiempo?", pays),
+    line(lab("Veces que el fondo se atrasa", "De todos los futuros simulados, en cuántos debe después de la fecha"), r => cell(r.broken_share, pct(r.broken_share, 2))),
+    line(lab("Alzas bruscas por año", "Subidas de más de Bs 1 de un mes a otro"), r => cell(r.big_rises, num(r.big_rises, 2))),
+    line(lab("La mayor alza en un mes", "Caso típico en tres años"), r => cell(r.largest_rise_p50, bs(r.largest_rise_p50))),
+    line("Precio promedio pagado, por litro", r => cell(r.average_price, bs(r.average_price))),
+    line(lab("Lo que vale el fondo a los tres años", "Caso típico. Suma los dólares y los bolivianos por cambiar"), r => cell(r.end_position_usd_p50, usdm(r.end_position_usd_p50))),
+    line(lab("Tiempo en que está casi todo en dólares", "Al menos 90% del fondo"), r => r.held === "USD" ? cell(r.filled_time, pct(r.filled_time, 0)) : "—"),
+  ]};
+  const every = [...D.cases, ...D.long_cases, ...D.crises.filter(c => c.id !== NONE)];
+  const all = {caption: `Las ${COUNT.all} situaciones con ${both(pick.fund)}: ¿el fondo paga a tiempo?`, head: ["Situación", ...t.head.slice(1)], rows: every.map(c => [c.name, ...["USD", "BOB"].flatMap(held => D.proposals.map(r => { const q = fund(r, c.id, {bn: pick.fund, held}); return {...pays(q), t: `${q.pays ? "Paga" : "Se atrasa"} (${pct(q.broken_share, 2)})`}; }))])};
+  const by = (title, sub, k, fmt, more) => chart({title, sub, x: DOLLAR_AMOUNTS, xName: "Fondo", xText: v => num(v), xAxis: "Fondo inicial, miles de millones de Bs", fmt, dots: true, height: 220, ...more, series: D.proposals.map(r => ({name: rule(r).short, ...col(r), y: DOLLAR_AMOUNTS.map(bn => fund(r, id, {bn})[k])}))});
+  return [table(t), h("h2", {}, "Qué cambia con un fondo más grande, en dólares"), h("div.half", {}, by("Alzas bruscas", "De más de Bs 1 en un mes, por año", "big_rises", v => num(v, 1), {zero: true}), by("Precio promedio", "Bs por litro", "average_price", v => num(v, 1))),
+    h("h2", {}, "Todas las situaciones"), h("p", {}, `En dólares, el fondo paga a tiempo en ${paid(A, {bn: pick.fund})} y ${paid(B, {bn: pick.fund})} de ${COUNT.all} (promedio y tope). En bolivianos, en ${paid(A, {bn: pick.fund, held: "BOB"})} y ${paid(B, {bn: pick.fund, held: "BOB"})}.`), table(all),
+    h("p.note", {}, `${origin("DOLLAR")} Paga a tiempo si se atrasa en menos de ${pct(D.limits.broken_share_max, 0)} de los futuros, con 95% de confianza. Esta corrida usa un solo supuesto sobre los dólares; con otros tres cambia un poco: `, h("a", {href: "#metodo"}, "ver los cuatro"), "."),
+    actions(["Descargar tabla (CSV)", () => saveCsv("comparacion", ["panel", "corrida", ...RAW_USD], rows(DOLLAR, {case: id}).map(r => [D.id, run("DOLLAR"), ...RAW_USD.map(k => r[k])])), "csv-comparar"],
+      ["Descargar informe", () => report("informe-comparacion", {title: `Fondo en dólares y en bolivianos: ${caseName(pick.case)}`, origin: origin("DOLLAR"), tables: [t, all]}), "informe-comparar"])];
+}
 function comparar() {
-  const out = h("div", {ariaLive: "polite"});
+  const out = h("div", {ariaLive: "polite"}), controls = h("div");
   const draw = () => {
+    if (pick.held === "USD") return out.replaceChildren(...compareDollars());
     const here = caseRows(pick.case), now = pick.rules.map(id => here.find(r => r.rule === id && r.fund_bn === pick.fund)), col = colours(pick.rules);
     const least = Math.min(...here.map(r => r.unserved_share)), more = r => "+" + num((r.unserved_share - least) * 100, 1);
     const line = (name, f) => [name, ...now.map(f)];
@@ -277,57 +313,66 @@ function comparar() {
       h("h2", {}, "Todas las reglas"), table(all),
       h("p.note", {}, `${origin(caseRun(pick.case))} Primera prueba: el fondo se atrasa en menos de ${pct(D.limits.broken_share_max, 0)} de los futuros, con 95% de confianza. Segunda: falta a lo sumo ${num(D.limits.extra_unserved_max * 100, 1)} puntos más de diésel que con la mejor regla. El orden de la lista no es una recomendación.`),
       actions(["Descargar tabla (CSV)", () => saveCsv("comparacion", ["panel", "corrida", ...RAW], here.map(r => [D.id, run(caseRun(pick.case)), ...RAW.map(k => r[k])])), "csv-comparar"],
-        ["Descargar informe", () => report("informe-comparacion", {title: `Comparación de reglas: ${caseName(pick.case)}`, origin: origin(caseRun(pick.case)), tables: [t, all]}), "informe-comparar"]));
+        ["Descargar informe", () => report("informe-comparacion", {title: `Comparación de reglas, fondo en bolivianos: ${caseName(pick.case)}`, origin: origin(caseRun(pick.case)), tables: [t, all]}), "informe-comparar"]));
   };
+  const setup = () => {
+    const usd = pick.held === "USD", amounts = usd ? AMOUNTS_USD : AMOUNTS, cases = usd ? DOLLAR_CASES : CASES;
+    if (!amounts.some(([v]) => +v === pick.fund)) pick.fund = D.shown_bn;
+    if (!cases.some(([, list]) => list.some(([v]) => v === pick.case))) pick.case = "c:ORDINARY";
+    controls.replaceChildren(h("div.controls", {}, field("El fondo guarda", select("moneda", [["USD", "Dólares: dos reglas"], ["BOB", `Bolivianos: ${D.rules.length} reglas`]], pick.held, ev => { pick.held = ev.target.value; setup(); draw(); document.getElementById("moneda").focus(); })),
+      field("Caso", select("caso", cases, pick.case, ev => { pick.case = ev.target.value; draw(); })), field("Fondo inicial", select("fondo", amounts, String(pick.fund), ev => { pick.fund = +ev.target.value; draw(); })),
+      !usd && h("details.more", {}, h("summary", {}, "Comparar con otras reglas"), ruleChecks(D.rules.map(r => r.id), pick.rules, draw))),
+      usd ? "" : h("div.box", {}, "Estos resultados son del estudio anterior, con el fondo guardado en bolivianos. Sirven para comparar reglas entre sí. Con el fondo en dólares solo se probaron dos."));
+  };
+  setup();
   draw();
-  return [h("h1", {tabIndex: -1}, "Comparar reglas"), h("p.lead", {}, "¿Qué regla aguanta mejor, y con cuánto dinero? Todas enfrentan los mismos 5.000 futuros simulados. Empieza con las dos en estudio y cambia la situación o el tamaño del fondo. La regla de hoy se compara en ", h("a", {href: "#historia"}, "la historia"), "."),
-    h("div.controls", {}, field("Caso", select("caso", CASES, pick.case, ev => { pick.case = ev.target.value; draw(); })), field("Fondo inicial", select("fondo", AMOUNTS, String(pick.fund), ev => { pick.fund = +ev.target.value; draw(); })),
-      h("details.more", {}, h("summary", {}, "Comparar con otras reglas"), ruleChecks(D.rules.map(r => r.id), pick.rules, draw))), reading(["La primera fila dice si la regla pasa las dos pruebas: el fondo paga a tiempo, y no falta mucho más diésel que con la mejor regla.", "Pasar no quiere decir que alcance el diésel. Aquí solo se ve si una regla deja más diésel sin entregar que otra. Cuánto faltaría en total depende de los dólares y no se sabe.", "Las otras filas dicen cuánto se nota en el surtidor: alzas bruscas y precio promedio."]), out];
+  return [h("h1", {tabIndex: -1}, "Comparar"), h("p.lead", {}, "¿Qué aguanta mejor, y con cuánto dinero? En cada estudio, todas las opciones enfrentan los mismos 5.000 futuros simulados. La regla de hoy se compara en ", h("a", {href: "#historia"}, "la historia"), "."),
+    controls, reading(["Primero se ve si el fondo paga a tiempo a los proveedores.", "Las otras filas dicen cuánto se nota en el surtidor: alzas bruscas y precio promedio.", "Pagar a tiempo no quiere decir que alcance el diésel. Cuánto faltaría depende de los dólares y no se sabe."]), out];
 }
 
 const reading = list => h("details.reading", {}, h("summary", {}, "Cómo leer esta página"), h("ul", {}, list.map(x => h("li", {}, x))));
 let crisisNow = "H01 1973 oil embargo";
 const time = d => d >= 60 ? `${num(d / 30.44)} meses` : `${num(d)} días`;
 function crisis() {
-  const out = h("div", {ariaLive: "polite"}), ids = [...D.proposals, "CAP_060_SAFE"];
-  const find = (id, r) => rows(UNSEEN, {case: id, rule: r, fund_bn: D.shown_bn})[0];
-  const all = {caption: `Las ${COUNT.crises} crisis con un fondo de ${millions(D.shown_bn)}`, head: ["Crisis", ...D.proposals.flatMap(r => [rule(r).short, "Precio más alto"]), "Diésel que faltaría, según los dólares"],
-    rows: D.crises.map(c => [c.name, ...D.proposals.flatMap(r => { const q = find(c.id, r); return [verdict(feasible(q), why(q), why(q)), cell(q.peak_price, bs(q.peak_price, 0))]; }), missingText(c.id)])};
+  const out = h("div", {ariaLive: "polite"});
+  const all = {caption: `Las ${COUNT.crises} crisis con un fondo de ${both(D.shown_bn)}`, head: ["Crisis", ...D.proposals.flatMap(r => [rule(r).short, "Precio más alto"]), "Diésel que faltaría, según los dólares"],
+    rows: D.crises.map(c => [c.name, ...D.proposals.flatMap(r => { const q = fund(r, c.id); return [pays(q), cell(q.peak_price_p50, bs(q.peak_price_p50, 0))]; }), missingText(c.id)])};
   const draw = () => {
-    const c = byId(D.crises, crisisNow), series = recorded(c.id, D.proposals);
-    const t = {caption: `${c.name}: qué pasa con cada regla`, head: ["", ...ids.map(r => rule(r).short)], rows: [
-      ["Resultado", ...ids.map(r => { const q = find(c.id, r); return verdict(feasible(q), why(q), why(q)); })],
-      [lab("Veces que el fondo se atrasa", "De todos los futuros simulados, en cuántos debe después de la fecha"), ...ids.map(r => { const q = find(c.id, r); return cell(q.broken_share, pct(q.broken_share, 2)); })],
-      ["Primer pago atrasado, si falla", ...ids.map(r => { const q = find(c.id, r); return q.first_missed_month === null ? "Nunca falla" : cell(q.first_missed_month, `mes ${num(q.first_missed_month)}`); })],
-      ["Tiempo con deuda, si falla", ...ids.map(r => { const q = find(c.id, r); return q.missed_days === null ? "—" : cell(q.missed_days, time(q.missed_days)); })],
-      ["Lo más que debe, si falla", ...ids.map(r => { const q = find(c.id, r); return q.owed_most === null ? "—" : cell(q.owed_most, millions(q.owed_most / 1e9)); })],
-      ["Sigue debiendo a los tres años", ...ids.map(r => { const q = find(c.id, r); return cell(q.owing_at_the_end, pct(q.owing_at_the_end, 2)); })],
-      ["Precio más alto, caso típico", ...ids.map(r => { const q = find(c.id, r); return cell(q.peak_price, bs(q.peak_price)); })],
+    const c = byId(D.crises, crisisNow), series = recorded(c.id, D.proposals), four = ["USD", "BOB"].flatMap(held => D.proposals.map(r => [r, held])), got = four.map(([r, held]) => fund(r, c.id, {held}));
+    const head = four.map(([r, held]) => `${rule(r).short}, en ${held === "USD" ? "dólares" : "bolivianos"}`), line = (name, f) => [name, ...got.map(f)], failed = (q, x, text) => q.broken_share ? cell(x, text(x)) : "Nunca falla";
+    const t = {caption: `${c.name}: el fondo en dólares, y el mismo fondo en bolivianos`, head: ["", ...head], rows: [
+      line("¿El fondo paga a tiempo?", pays),
+      line(lab("Veces que el fondo se atrasa", "De todos los futuros simulados, en cuántos debe después de la fecha"), q => cell(q.broken_share, pct(q.broken_share, 2))),
+      line("Primer pago atrasado, si falla", q => failed(q, q.first_break_month_p50, x => `mes ${num(x)}`)),
+      line("Tiempo con deuda, si falla", q => failed(q, q.broken_days_p50, time)),
+      line("Lo más que debe, si falla", q => failed(q, q.owed_most_p50, x => millions(x / 1e9))),
+      line("Sigue debiendo a los tres años", q => cell(q.owing_at_the_end, pct(q.owing_at_the_end, 2))),
+      line("Precio más alto, caso típico", q => cell(q.peak_price_p50, bs(q.peak_price_p50))),
     ]};
-    const dry = {caption: `${c.name}: cuánto diésel faltaría, según cuántos dólares haya`, head: ["Supuesto sobre los dólares", "Regla de hoy", ...D.proposals.map(r => rule(r).short)], rows: D.links.map(l => [l.name, ...[HOY, ...D.proposals].map(r => { const v = beside(r, l.id, c.id).unserved_share; return cell(v, small(v)); })])};
+    const dry = {caption: `${c.name}: cuánto diésel faltaría, según cuántos dólares haya`, head: ["Supuesto sobre los dólares", ...head], rows: D.links.map(l => [l.name, ...four.map(([r, held]) => { const v = reading1(r, l.id, c.id, held).unserved_share; return cell(v, small(v)); })])};
     const lost = c.events.some(e => e.lost > 0);
-    const cost = D.months[c.id][A].cost, late = D.proposals.map(r => find(c.id, r).broken_share), two = (xs, f) => f(Math.min(...xs)) === f(Math.max(...xs)) ? f(xs[0]) : `${f(xs[0])} o ${f(xs[1])}`;
-    const words = `En palabras: el costo típico de un litro empieza en ${bs(cost[0], 0)} y llega a ${bs(Math.max(...cost), 0)}. Con las dos reglas (promedio y tope, en ese orden) el precio típico llega a ${two(series.map(q => Math.max(...q.price)), v => bs(v, 0))}. El fondo se atrasa en pagar en ${two(late, v => pct(v, 1))} de los futuros. En tres años faltaría de ${missingText(c.id)} del diésel, según cuántos dólares haya para comprarlo.`;
-    out.replaceChildren(h("p.lead", {}, c.what), h("p", {id: "en-palabras"}, words), ...(lost ? [h("div.box", {}, "El simulador repone la carga perdida cinco días después. En la realidad este cierre dolería más: sin reposición, faltarían entre 1 y 2 puntos más de diésel.")] : []),
-      ...crisisCharts(series, D.months[c.id][A].cost, eventShade(c.events), "Mitad de los casos por encima y mitad por debajo; la franja marca la crisis."),
-      table(t), table(dry), h("p.note", {}, `${origin("TODAY")} Con el fondo falta casi lo mismo que con la regla de hoy. `, h("a", {href: "#metodo"}, "Por qué no se sabe cuánto"), "."),
-      actions(["Descargar mes a mes (CSV)", () => saveCsv("crisis-mes-a-mes", ["panel", "corrida", "crisis", "regla", "mes", "precio_bs", "costo_bs", "fondo_miles_de_millones_bs", "importado_no_entregado_un_supuesto"], ids.flatMap(r => MONTHS.map(m => { const q = D.months[c.id][r]; return [D.id, run("UNSEEN"), c.id, r, m, q.price[m], q.cost[m], q.fund_bn[m], q.imports_unserved[m]]; }))), "csv-crisis"],
-        ["Descargar informe", () => report("informe-crisis", {title: `Crisis: ${c.name}`, origin: `${origin("UNSEEN")} ${origin("TODAY")} ${c.what}`, tables: [t, dry, all]}), "informe-crisis"]));
+    const cost = D.dollar_months[real(c.id)][A].cost, late = D.proposals.map(r => fund(r, c.id).broken_share), two = (xs, f) => f(Math.min(...xs)) === f(Math.max(...xs)) ? f(xs[0]) : `${f(xs[0])} o ${f(xs[1])}`;
+    const words = `En palabras: el costo típico de un litro empieza en ${bs(cost[0], 0)} y llega a ${bs(Math.max(...cost), 0)}. Con las dos reglas (promedio y tope, en ese orden) el precio típico llega a ${two(series.map(q => Math.max(...q.price)), v => bs(v, 0))}. El fondo en dólares se atrasa en pagar en ${two(late, v => pct(v, 1))} de los futuros. En tres años faltaría de ${missingText(c.id)} del diésel, según cuántos dólares haya para comprarlo.`;
+    out.replaceChildren(h("p.lead", {}, c.what), h("p", {id: "en-palabras"}, words), ...(lost ? [h("div.box", {}, "El simulador repone la carga perdida cinco días después. En la realidad este cierre dolería más.")] : []),
+      ...crisisCharts(series, cost, eventShade(c.events), "Mitad de los casos por encima y mitad por debajo; la franja marca la crisis."),
+      table(t), table(dry), h("p.note", {}, `${origin("DOLLAR")} El diésel que faltaría sale de repetirla con otros supuestos. `, h("a", {href: "#metodo"}, "Por qué no se sabe cuánto"), "."),
+      actions(["Descargar mes a mes (CSV)", () => saveCsv("crisis-mes-a-mes", ["panel", "corrida", "crisis", "regla", "mes", "precio_bs", "costo_bs", "fondo_millones_usd", "por_cambiar_millones_bs"], D.proposals.flatMap(r => MONTHS.map(m => { const q = D.dollar_months[real(c.id)][r]; return [D.id, run("DOLLAR"), c.id, r, m, q.price[m], q.cost[m], q.fund_musd[m], q.waiting_mbob[m]]; }))), "csv-crisis"],
+        ["Descargar informe", () => report("informe-crisis", {title: `Crisis: ${c.name}`, origin: `${origin("DOLLAR")} ${c.what}`, tables: [t, dry, all]}), "informe-crisis"]));
   };
   draw();
-  const word = {ORDINARY: "Años normales", WAR_AND_DOLLARS: "Guerra y escasez de dólares"};
-  const breaks = {caption: `Sin válvula, el fondo de ${millions(3)} se atrasa a menudo`, head: ["Regla y caso", "Se atrasa en", "Mes típico", "Llega a deber", "Meses con deuda", "Días extra sin diésel"],
-    rows: D.breaks.map(b => [`${b.rule === "CAP_100_SAFE" ? "Tope Bs 1, con válvula" : rule(b.rule).short}. ${word[b.case]}`, cell(b.share, pct(b.share, b.share < .01 ? 2 : 0)), cell(b.month_p50, num(b.month_p50)), cell(b.peak_arrears_p50, millions(b.peak_arrears_p50 / 1e9)), cell(b.months_owing_p50, num(b.months_owing_p50)), cell(b.extra_days_without_fuel_mean, num(Math.abs(b.extra_days_without_fuel_mean)))])};
-  return [h("h1", {tabIndex: -1}, "Quince crisis, mes a mes"), h("p.lead", {}, `¿Qué pasaría con el precio, el fondo y el abastecimiento? ${REAL} crisis se inspiran en hechos reales y ${COUNT.crises - REAL} son hipotéticas. Las reglas quedaron fijadas antes de probarlas y no se cambiaron después.`),
-    h("div.controls", {}, field("Crisis", select("crisis-elegida", D.crises.map(c => [c.id, c.name]), crisisNow, ev => { crisisNow = ev.target.value; draw(); }))), reading(["La línea punteada es lo que cuesta el litro. Cuando el precio va por debajo, el fondo paga. Cuando va por encima, el fondo cobra.", "Las líneas muestran el caso típico: en la mitad de los futuros salió más y en la otra mitad menos.", "La franja marca los meses de la crisis."]), out,
-    h("h2", {}, "Las quince crisis"), h("p", {}, `Ninguna de las dos las pasa todas. Más dinero no lo arregla: con ${millions(6)} pasan ${passed(UNSEEN, A, 6)} y ${passed(UNSEEN, B, 6)}, porque el precio se mantiene bajo más tiempo y se gastan más dólares.`), table(all), h("p.note", {}, `${origin("UNSEEN")} Diésel que faltaría: ${origin("TODAY").toLowerCase()} “Falta más diésel” quiere decir más que con la mejor regla, con un solo supuesto sobre los dólares.`),
+  const word = {ORDINARY: "Años normales", BOTH: "Guerra y escasez de dólares"}, loose = Object.keys(word).flatMap(c => ["CAP_100", B].map(r => [c, r, fund(r, c)]));
+  const breaks = {caption: `Tope Bs 1 con ${both(D.shown_bn)}: sin válvula se atrasa a menudo`, head: ["Situación", "Se atrasa en", "Primer mes, caso típico", "Llega a deber", "Tiempo con deuda"],
+    rows: loose.map(([c, r, q]) => [`${word[c]}, ${r === B ? "con" : "sin"} válvula`, cell(q.broken_share, pct(q.broken_share, q.broken_share < .01 ? 2 : 0)), cell(q.first_break_month_p50, num(q.first_break_month_p50)), cell(q.owed_most_p50, millions(q.owed_most_p50 / 1e9)), cell(q.broken_days_p50, time(q.broken_days_p50))])};
+  return [h("h1", {tabIndex: -1}, "Quince crisis, mes a mes"), h("p.lead", {}, `¿Qué pasaría con el precio, el fondo y el abastecimiento? ${REAL} crisis se inspiran en hechos reales y ${COUNT.crises - REAL} son hipotéticas. Las reglas de precio quedaron fijadas antes de probarlas. El fondo en dólares se diseñó después, cuando estas crisis ya se conocían.`),
+    h("div.controls", {}, field("Crisis", select("crisis-elegida", D.crises.map(c => [c.id, c.name]), crisisNow, ev => { crisisNow = ev.target.value; draw(); }))), reading(["La línea punteada es lo que cuesta el litro. Cuando el precio va por debajo, el fondo paga. Cuando va por encima, el fondo cobra.", "El fondo cobra en bolivianos. Mientras faltan dólares el Banco Central no los cambia, y se acumulan.", "Las líneas muestran el caso típico: en la mitad de los futuros salió más y en la otra mitad menos.", "La franja marca los meses de la crisis.", "Los dólares del fondo dependen de cuántos tenga el país. Los gráficos usan un solo supuesto; la segunda tabla muestra tres."]), out,
+    h("h2", {}, "Las quince crisis"), h("p", {}, `Con ${usdm(inUsd(D.shown_bn))}, el fondo en dólares paga a tiempo en ${paid(A, {crises: true})} y ${paid(B, {crises: true})} de ${COUNT.crises} (promedio y tope). En bolivianos, en ${paid(A, {crises: true, held: "BOB"})} y ${paid(B, {crises: true, held: "BOB"})}. Con ${usdm(inUsd(4))} paga en ${paid(A, {crises: true, bn: 4})} y ${paid(B, {crises: true, bn: 4})}. Si los dólares siempre escasean, el fondo de ${num(inUsd(D.shown_bn))} pasa ${paidIn(A, "STEADY", "USD", true)}.`), table(all), h("p.note", {}, `${origin("DOLLAR")} El límite es 1% de los futuros, con un margen por si la prueba tuvo suerte: por eso 0,98% no alcanza. Que pague no quiere decir que alcance el diésel.`),
     h("h2", {}, "Cuándo falla el fondo y qué pasa después"),
     h("p", {}, "Con la válvula, se atrasa en pocos casos: cuando el costo salta en un solo mes y el precio tarda siete días en seguirlo. Hasta entonces el fondo paga la diferencia. Casi siempre termina de pagar en semanas o en pocos meses."),
-    h("p", {}, "Sin válvula, la deuda dura más de un año, los proveedores dejan de despachar y los surtidores se quedan sin diésel."),
-    table(breaks), h("p.note", {}, `${origin("S11")} Los días extra son promedios de los futuros en que el fondo se atrasa.`)];
+    h("p", {}, "Sin válvula, la deuda dura más de un año y los proveedores dejan de despachar. Guardar dólares no lo salva."),
+    table(breaks), h("p.note", {}, origin("DOLLAR"))];
 }
 
-const plan = {case: "ORDINARY", fund: D.shown_bn, price: D.price_now.bob, litres: 10000};
+const plan = {fund: D.shown_bn, price: D.price_now.bob, litres: 10000};
 function planificar() {
   const out = h("div", {ariaLive: "polite"});
   const price = number("precio-plan", plan.price, 5, 100), litres = number("litros", plan.litres, 1, 100000000);
@@ -335,7 +380,7 @@ function planificar() {
     const p = check(price), l = check(litres);
     if (p === null || l === null) return out.replaceChildren(h("div.box.no", {}, "Corrige los datos marcados para ver el presupuesto."));
     plan.price = p; plan.litres = l;
-    const col = colours([]), now = D.proposals.map(id => rows(PLANNING, {case: plan.case, rule: id, fund_bn: plan.fund})[0]);
+    const col = colours([]), now = D.proposals.map(id => fund(id, "ORDINARY", {bn: plan.fund}));
     const lo = p * (1 + Math.min(...now.map(r => r.plan12_p10), 0)), hi = p * (1 + Math.max(...now.map(r => r.plan12_p90), 0)), X = v => 4 + (v - lo) / (hi - lo) * 92;
     const t = {caption: `Presupuesto para ${num(l)} litros, si el plan prevé ${bs(p)} por litro`, head: ["Plazo y regla", "Precio, ocho de cada diez casos", "Presupuesto", "Planes que se quedan cortos por más de 10%"],
       rows: [3, 6, 12].flatMap(m => now.map(r => { const a = p * (1 + r[`plan${m}_p10`]), b = p * (1 + r[`plan${m}_p90`]); return [`${m} meses. ${rule(r.rule).short}`, `${bs(a)} a ${num(b, 2)}`, `${bs(a * l, 0)} a ${num(b * l)}`, cell(r[`plan${m}_over_10`], pct(r[`plan${m}_over_10`], 0))]; }))};
@@ -344,16 +389,16 @@ function planificar() {
         h("div.range", {role: "img", ariaLabel: `${rule(r.rule).short}, ${m} meses: de ${bs(a)} a ${bs(b)}`}, h("i", {css: {"--c": col(r.rule).c, left: X(a) + "%", width: X(b) - X(a) + "%"}}), h("u", {css: {left: X(p) + "%"}}), h("span", {css: {left: Math.max(X(a), 8) + "%"}}, num(a, 1)), h("span", {css: {left: Math.min(X(b), 92) + "%"}}, num(b, 1)))); })))),
       h("p.note", {}, "Bs por litro, promedio pagado durante el plazo. La barra cubre ocho de cada diez casos; la línea vertical es el precio del plan."),
       table(t),
-      h("p.note", {}, `${origin("PLANNING")} Caso: ${byId(D.cases, plan.case).name.toLowerCase()}. Fondo: ${millions(plan.fund)}.`),
-      actions(["Descargar informe", () => report("informe-planificacion", {title: "Presupuesto de diésel", origin: `${origin("PLANNING")} Caso: ${byId(D.cases, plan.case).name}. Fondo: ${millions(plan.fund)}.`, tables: [t], notes: ["El rango supone que el precio del plan se calculó con el costo publicado y el tamaño del fondo, no con el precio de hoy."]}), "informe-plan"]));
+      h("p.note", {}, `${origin("DOLLAR")} Años normales, fondo de ${both(plan.fund)}. Para una crisis todavía no se calculó.`),
+      actions(["Descargar informe", () => report("informe-planificacion", {title: "Presupuesto de diésel", origin: `${origin("DOLLAR")} Años normales. Fondo en dólares: ${both(plan.fund)}.`, tables: [t], notes: ["El rango supone que el precio del plan se calculó con el costo publicado y el tamaño del fondo, no con el precio de hoy."]}), "informe-plan"]));
   };
   price.oninput = litres.oninput = draw;
   queueMicrotask(draw);
-  const versus = {caption: `Las dos reglas y la de hoy: cuánto se aleja el precio de lo previsto, en años normales y con ${millions(D.shown_bn)}`, head: ["Plazo", "Regla de hoy", ...D.proposals.map(r => rule(r).short)], rows: [3, 6, 12].map(m => [`${m} meses`, ...[HOY, ...D.proposals].map(r => { const q = beside(r); return `${signed(q[`plan${m}_p10`])} a ${signed(q[`plan${m}_p90`])}`; })])};
+  const versus = {caption: `Prueba con el fondo en bolivianos: cuánto se aleja el precio de lo previsto, en años normales y con ${millions(D.shown_bn)}`, head: ["Plazo", "Regla de hoy", ...D.proposals.map(r => rule(r).short)], rows: [3, 6, 12].map(m => [`${m} meses`, ...[HOY, ...D.proposals].map(r => { const q = beside(r); return `${signed(q[`plan${m}_p10`])} a ${signed(q[`plan${m}_p90`])}`; })])};
   return [h("h1", {tabIndex: -1}, "Planificar una compra de diésel"), h("p.lead", {}, "Para quien fija hoy el costo de una cosecha, un viaje o una obra: cuánto puede alejarse el precio de lo previsto."),
     h("form", {onsubmit: ev => ev.preventDefault()}, field("Precio que prevé el plan (Bs por litro)", price, `Desde el ${day(D.price_now.date)} es ${bs(D.price_now.bob)}`), field("Litros que comprarás", litres),
-      field("Caso", select("caso-plan", D.cases.map(c => [c.id, c.name]), plan.case, ev => { plan.case = ev.target.value; draw(); })), field("Fondo inicial", select("fondo-plan", AMOUNTS, String(plan.fund), ev => { plan.fund = +ev.target.value; draw(); }))), out,
-    h("h2", {}, "Comparado con la regla de hoy"), table(versus), h("p.note", {}, `${origin("TODAY")} En ocho de cada diez casos el precio cae dentro del rango. Este estudio usa precios diarios, por eso difiere un poco de la tabla de arriba.`),
+      field("Fondo inicial, en dólares", select("fondo-plan", AMOUNTS_USD, String(plan.fund), ev => { plan.fund = +ev.target.value; draw(); }))), out,
+    h("h2", {}, "Comparado con la regla de hoy"), h("p", {}, "La regla de hoy solo se comparó con el fondo guardado en bolivianos. Falta repetir la prueba en dólares, aunque el precio casi no cambia entre uno y otro."), table(versus), h("p.note", {}, `${origin("TODAY")} En ocho de cada diez casos el precio cae dentro del rango. Este estudio usa precios diarios, por eso difiere un poco de la tabla de arriba.`),
     h("h2", {}, "Cómo leerlo"), h("ul", {}, h("li", {}, "El precio del plan debe salir del costo publicado y del estado del fondo, no del precio de hoy. Quien supone que el precio de hoy se mantiene casi no gana nada con el fondo."),
       h("li", {}, "La regla ayuda a tres y seis meses. A un año casi no hay diferencia, porque el costo mismo ya cambió."), h("li", {}, "Los rangos salen del modelo. No son una garantía ni un pronóstico."))];
 }
@@ -384,7 +429,7 @@ function escenario() {
     let good = true;
     const need = v => { if (v === null) good = false; return v; };
     problems.replaceChildren();
-    const s = {schema_version: 1, fund_bn: need(check(form.fund)), rules: [...ask.rules], levy_max: need(check(form.levy)), events: form.events.map(f => ({start: need(check(f.start, {whole: true})), lasts: need(check(f.lasts, {whole: true})), stays: +f.stays.value, fx_stays: +f.fx_stays.value,
+    const s = {schema_version: 2, fund_bn: need(check(form.fund)), rules: [...ask.rules], levy_max: need(check(form.levy)), events: form.events.map(f => ({start: need(check(f.start, {whole: true})), lasts: need(check(f.lasts, {whole: true})), stays: +f.stays.value, fx_stays: +f.fx_stays.value,
       ...Object.fromEntries(FIELDS.map(([k]) => [k, need(check(f[k], {empty: 0}))]))}))};
     if (ask.rules.includes(C.own_cap)) s.own_cap = need(check(form.cap)); else fault(form.cap, "");
     const idle = s.events.findIndex(e => FIELDS.every(([k]) => !e[k]));
@@ -417,7 +462,7 @@ function escenario() {
   const show = () => {
     const r = result, ids = r.rows.map(q => q.rule), col = colours(ids), name = id => id === C.own_cap ? `Tope propio ${num(r.scenario.own_cap, 2)}` : rule(id).short, best = Math.min(...r.rows.map(q => q.unserved_share));
     const line = (label, f) => [label, ...r.rows.map(f)];
-    const t = {caption: `Tu escenario, fondo de ${millions(r.scenario.fund_bn)}`, head: ["", ...ids.map(name)], rows: [
+    const t = {caption: `Tu escenario, fondo de ${both(r.scenario.fund_bn)}`, head: ["", ...ids.map(name)], rows: [
       line("¿El fondo paga a tiempo?", q => verdict(q.pays, "Paga a tiempo", "Se atrasa")),
       line(lab("Veces que el fondo se atrasa", "De todos los futuros simulados, en cuántos debe después de la fecha"), q => cell(q.broken.share, pct(q.broken.share, 2))),
       line("Primer pago atrasado, si falla", q => q.first_missed_month === null ? "Nunca falla" : cell(q.first_missed_month, `mes ${num(q.first_missed_month)}`)),
@@ -427,17 +472,18 @@ function escenario() {
       line(lab("Alzas bruscas por año", "Subidas de más de Bs 1 de un mes a otro"), q => cell(q.big_rises, num(q.big_rises, 2))),
       line("Precio más alto, caso típico", q => cell(q.peak_price, bs(q.peak_price))),
       line("Precio promedio pagado, por litro", q => cell(q.average_price, bs(q.average_price))),
-      line("Fondo al final, caso típico", q => cell(q.end_position_p50, millions(q.end_position_p50 / 1e9))),
+      line(lab("Lo que vale el fondo al final", "Caso típico. Suma los dólares y los bolivianos por cambiar"), q => cell(q.end_position_usd_p50, usdm(q.end_position_usd_p50))),
+      line(lab("Tiempo en que está casi todo en dólares", "Al menos 90% del fondo"), q => cell(q.filled_time, pct(q.filled_time, 0))),
       ...[3, 6, 12].map((m, i) => line(`Error al planificar ${m} meses, ocho de cada diez planes`, q => cell(q.planning[i].p90, `${signed(q.planning[i].p10)} a ${signed(q.planning[i].p90)}`))),
     ]};
     out.replaceChildren(h("h2", {id: "resultado", tabIndex: -1}, "Resultado de tu escenario"),
       h("p", {}, h("span.tag.mid", {}, "Exploratorio"), " ", h("span", {id: "corrida"}, `Corrida ${r.run_id}`), `, con el simulador fijado ${r.locked_run_id}. No forma parte de la evidencia registrada.`),
-      ...crisisCharts(r.rows.map(q => ({name: name(q.rule), ...col(q.rule), price: q.months.price.p50, priceBand: [q.months.price.p10, q.months.price.p90], fund: q.months.fund_bn.p50, short: q.months.imports_unserved})), r.rows[0].months.cost.p50, eventShade(r.scenario.events), "Línea: caso típico. Franja de color: ocho de cada diez casos."),
+      ...crisisCharts(r.rows.map(q => ({name: name(q.rule), ...col(q.rule), price: q.months.price.p50, priceBand: [q.months.price.p10, q.months.price.p90], fund: q.months.fund_musd.p50, waiting: q.months.waiting_mbob.p50})), r.rows[0].months.cost.p50, eventShade(r.scenario.events), "Línea: caso típico. Franja de color: ocho de cada diez casos."),
       table(t),
-      h("p.note", {}, "No se dice si la regla pasa la segunda prueba (que no falte mucho más diésel): esa prueba compara las catorce reglas y los siete fondos, y aquí solo están las que elegiste."),
+      h("p.note", {}, "Que el fondo pague a tiempo no quiere decir que alcance el diésel."),
       actions(["Descargar escenario (JSON)", () => saveJson(`escenario-${r.run_id}`, r.scenario), "json-escenario"], ["Descargar resultado (JSON)", () => saveJson(`resultado-${r.run_id}`, r), "json-resultado"],
-        ["Descargar mes a mes (CSV)", () => saveCsv(`escenario-${r.run_id}`, ["corrida", "simulador", "regla", "mes", "precio_p10", "precio_p50", "precio_p90", "costo_p50", "fondo_p10", "fondo_p50", "fondo_p90", "importado_no_entregado_un_supuesto"],
-          r.rows.flatMap(q => MONTHS.map(m => { const x = q.months; return [r.run_id, r.locked_run_id, q.rule, m, x.price.p10[m], x.price.p50[m], x.price.p90[m], x.cost.p50[m], x.fund_bn.p10[m], x.fund_bn.p50[m], x.fund_bn.p90[m], x.imports_unserved[m]]; }))), "csv-escenario"],
+        ["Descargar mes a mes (CSV)", () => saveCsv(`escenario-${r.run_id}`, ["corrida", "simulador", "regla", "mes", "precio_p10", "precio_p50", "precio_p90", "costo_p50", "fondo_musd_p10", "fondo_musd_p50", "fondo_musd_p90", "por_cambiar_mbob_p50", "importado_no_entregado_un_supuesto"],
+          r.rows.flatMap(q => MONTHS.map(m => { const x = q.months; return [r.run_id, r.locked_run_id, q.rule, m, x.price.p10[m], x.price.p50[m], x.price.p90[m], x.cost.p50[m], x.fund_musd.p10[m], x.fund_musd.p50[m], x.fund_musd.p90[m], x.waiting_mbob.p50[m], x.imports_unserved[m]]; }))), "csv-escenario"],
         ["Descargar informe", () => report(`informe-${r.run_id}`, {title: "Escenario exploratorio", origin: `Corrida ${r.run_id}, con el simulador fijado ${r.locked_run_id}. Exploratorio: no forma parte de la evidencia registrada.`, tables: [t], notes: ["Escenario: " + JSON.stringify(r.scenario)]}), "informe-escenario"]));
     document.getElementById("resultado")?.focus();
   };
@@ -445,10 +491,10 @@ function escenario() {
   drawEvents();
   if (result) queueMicrotask(show);
   const preset = select("ejemplo", D.crises.map(c => [c.id, c.name]), "H04 Gulf oil shock", ev => { ask.events = byId(D.crises, ev.target.value).events.map(e => ({...e})); drawEvents(); });
-  return [h("h1", {tabIndex: -1}, "Probar un escenario"), h("p.lead", {}, "Arma tu propia crisis y mira qué hace cada regla. Los futuros y el simulador son los mismos de los demás resultados."),
+  return [h("h1", {tabIndex: -1}, "Probar un escenario"), h("p.lead", {}, "Arma tu propia crisis y mira qué hace cada regla. Los futuros y el simulador son los mismos del estudio del fondo en dólares."),
     !C.live && h("div.box", {id: "solo-lectura"}, h("strong", {}, "Esta copia es de solo lectura. "), "Puedes armar el escenario y descargarlo, pero no calcularlo aquí. Para calcular hace falta el programa local: ", h("code", {}, "uv run python -m bdpl ui serve"), ". Las quince crisis ya calculadas están en ", h("a", {href: "#crisis"}, "Crisis"), "."),
-    h("form", {id: "form-escenario", noValidate: true, onsubmit: go}, field("Empezar desde", preset, "Copia los golpes de una crisis ya calculada"), field("Fondo inicial, miles de millones de Bs", form.fund, "Entre 0,5 y 6"), h("fieldset", {}, h("legend", {}, `Golpes (hasta ${C.max_events})`), events),
-      h("details.more", {}, h("summary", {}, "Cambiar las reglas y el aporte al fondo"), h("div.grid", {}, field("Aporte máximo al fondo, Bs por litro", form.levy, "Entre 0 y 1; lo normal es 0,25"), field("Tope propio, Bs por litro al mes", form.cap, "Solo si eliges la regla de tope propio")), ruleChecks([...D.rules.map(r => r.id), C.own_cap], ask.rules, () => {}, "e-")), problems,
+    h("form", {id: "form-escenario", noValidate: true, onsubmit: go}, field("Empezar desde", preset, "Copia los golpes de una crisis ya calculada"), field("Fondo inicial, miles de millones de Bs", form.fund, `Entre 0,5 y 6. Se guarda en dólares: 3 son ${usdm(inUsd(3))}`), h("fieldset", {}, h("legend", {}, `Golpes (hasta ${C.max_events})`), events),
+      h("details.more", {}, h("summary", {}, "Cambiar las reglas y el aporte al fondo"), h("div.grid", {}, field("Aporte máximo al fondo, Bs por litro", form.levy, "Entre 0 y 1; lo normal es 0,25"), field("Tope propio, Bs por litro al mes", form.cap, "Solo si eliges la regla de tope propio")), ruleChecks([...C.rules, C.own_cap], ask.rules, () => {}, "e-")), problems,
       h("div.actions", {}, button, h("button", {type: "button", id: "bajar-escenario", onclick: () => { const s = read(); if (s) saveJson("escenario", s); }}, "Descargar este escenario"))), out];
 }
 
@@ -472,15 +518,15 @@ function estudios() {
 function evidencia() {
   const status = {caption: "Datos y su estado", head: ["Serie", "Tipo", "Datos", "Período"], rows: D.data.map(q => [D.names.series[q.id], q.observations ? {v: q.evidence_class, t: q.evidence_class === "PROXY" ? "Aproximación" : "Observación"} : verdict(false, "", "No está en el repositorio"), num(q.observations), q.first ? `${day(q.first)} a ${day(q.last)}` : "—"])};
   const src = {caption: "Corridas que alimentan este panel", head: ["Estudio", "Corrida", "Huella del archivo (SHA-256)"], rows: D.sources.map(q => [q.title, q.run_id, q.sha256.slice(0, 16) + "…"])};
-  const flat = (t, name, id) => [`${name} (CSV)`, () => saveCsv(id, ["panel", "corrida", ...t.columns], t.rows.map(r => [D.id, run(id === "resultados-casos" ? "PLANNING" : "UNSEEN"), ...r])), "csv-" + id];
+  const flat = (t, name, id) => [`${name} (CSV)`, () => saveCsv(id, ["panel", "corrida", ...t.columns], t.rows.map(r => [D.id, run({"resultados-dolares": "DOLLAR", "resultados-supuestos": "DOLLAR_LIMIT", "resultados-casos": "PLANNING", "resultados-crisis": "UNSEEN"}[id]), ...r])), "csv-" + id];
   return [h("h1", {tabIndex: -1}, "Evidencia y descargas"), h("p.lead", {}, "Cada cifra del panel sale de una corrida guardada en el repositorio público. El panel comprueba las huellas de los archivos antes de abrir."),
-    h("h2", {}, "Descargar"), actions(flat(D.planning, "Todas las reglas y casos", "resultados-casos"), flat(D.unseen, "Todas las reglas y crisis", "resultados-crisis"), ["Todo el contenido del panel (JSON)", () => saveJson(`panel-${D.id}`, D), "json-panel"]),
+    h("h2", {}, "Descargar"), actions(flat(D.dollar, "Fondo en dólares y en bolivianos, 37 situaciones", "resultados-dolares"), flat(D.readings, "Los cuatro supuestos sobre los dólares", "resultados-supuestos"), flat(D.planning, "En bolivianos: todas las reglas y casos", "resultados-casos"), flat(D.unseen, "En bolivianos: todas las reglas y crisis", "resultados-crisis"), ["Todo el contenido del panel (JSON)", () => saveJson(`panel-${D.id}`, D), "json-panel"]),
     table(src), h("ul", {}, D.sources.map(q => h("li", {}, h("a", {href: REPO + q.path, rel: "noopener"}, q.title)))),
     h("h2", {}, "Datos usados"), table(status), h("p", {}, "La réplica exacta del precio oficial y la de la propuesta de Chávez están bloqueadas: faltan datos y textos legales. Por eso todo precio de este panel es un escenario."),
     h("h2", {}, "Lo que falta para poder publicar"), h("dl", {}, D.gaps.map(([a, b]) => [h("dt", {}, a), h("dd", {}, b)])),
     h("h2", {}, "Supuestos principales"), h("ul", {}, h("li", {}, `El país necesita ${num(D.setting.need_l_per_day / 1e6, 1)} millones de litros al día y produce ${num(D.setting.home_l_per_day / 1e6, 1)}.`), h("li", {}, `Los proveedores dan crédito por USD ${num(D.setting.credit_limit_usd / 1e6)} millones a ${D.setting.credit_term_days} días.`), h("li", {}, `Hay ${D.setting.stock_days} días de reserva en tanques.`), h("li", {}, `${num(D.paths)} futuros de 36 meses, semilla ${D.seed}.`)),
     h("h2", {}, "Repetir los resultados"), h("p", {}, "Con el repositorio descargado:"),
-    h("pre", {tabIndex: 0}, "uv sync --locked\nuv run python -m bdpl.planning run          # casos del estudio, unos 15 minutos\nuv run python -m bdpl.planning unseen experiments/planning/unseen/crises.csv\nuv run python -m bdpl ui serve              # este panel, con escenarios\nuv run python -m bdpl ui scenario escenario.json"),
+    h("pre", {tabIndex: 0}, "uv sync --locked\nuv run python -m bdpl.dollar run            # el fondo en dólares, unos 20 minutos\nuv run python -m bdpl.planning run          # casos del estudio, unos 15 minutos\nuv run python -m bdpl.planning unseen experiments/planning/unseen/crises.csv\nuv run python -m bdpl ui serve              # este panel, con escenarios\nuv run python -m bdpl ui scenario escenario.json"),
     h("h2", {}, "Glosario"), h("dl", {}, D.glossary.map(([a, b]) => [h("dt", {}, a), h("dd", {}, b)]))];
 }
 

@@ -66,7 +66,15 @@ def _load(root: Path) -> tuple[dict[str, dict[str, Any]], list[dict[str, Any]]]:
     unseen = reports["UNSEEN"] = json.loads(data)
     if unseen["locked_run_id"] != reports["PLANNING"]["run_id"] or unseen["form_sha256"] != form:
         raise EvidenceError("las quince crisis no corresponden a las reglas fijadas")
-    sources.insert(2, {"id": "UNSEEN", "title": title, "run_id": unseen["locked_run_id"], "path": where, "sha256": sha256_bytes(data)})
+    title, where = t.DOLLAR_LIMIT
+    try:
+        data_check = (root / where).read_bytes()
+    except OSError as exc:
+        raise EvidenceError(f"falta la evidencia {where}: {exc}") from exc
+    reports["DOLLAR_LIMIT"] = json.loads(data_check)
+    sources.insert(1, {"id": "DOLLAR_LIMIT", "title": title, "run_id": reports["DOLLAR_LIMIT"]["run_id"], "path": where, "sha256": sha256_bytes(data_check)})
+    title, where = t.UNSEEN
+    sources.insert(4, {"id": "UNSEEN", "title": title, "run_id": unseen["locked_run_id"], "path": where, "sha256": sha256_bytes(data)})
     return reports, sources
 
 
@@ -115,21 +123,44 @@ def _today(rep: dict[str, Any]) -> dict[str, Any]:
 def _dollars(rep: dict[str, Any]) -> dict[str, Any]:
     """USD a day for imported diesel: what was spent and what each reading would have allowed."""
     spent = {p["period"]: p["observed_usd_day"] for p in rep["past"]}
-    missing = {r["link"]: r["unserved_share"] for r in rep["rows"] if r["case"] == "ORDINARY" and r["rule"] == "TODAY"}
-    allowed = {k: {p["period"]: p["predicted_usd_day"] for p in rep["past"] if p["link"] == k} for k in missing}
+    allowed = {k: {p["period"]: p["predicted_usd_day"] for p in rep["past"] if p["link"] == k} for k in ("RECORDED", *t.LINKS)}
     return {"years": list(spent), "spent": list(spent.values()),
-            "readings": [{"id": k, "name": name, "allowed": [allowed[k][y] for y in spent], "missing": missing[k]} for k, name in (("RECORDED", t.RECORDED_LINK), *((k, v[0]) for k, v in t.LINKS.items()))]}
+            "readings": [{"id": k, "name": name, "allowed": [allowed[k][y] for y in spent]} for k, name in (("RECORDED", t.RECORDED_LINK), *((k, v[0]) for k, v in t.LINKS.items()))]}
 
 
-def _breaks(rep: dict[str, Any]) -> list[dict[str, Any]]:
-    """What a fund without a valve goes through at BOB 3 billion, from S11."""
-    out = []
+DOLLAR_FIELDS = ("unserved_change", "big_rises", "largest_rise_p50", "average_price", "end_position_usd_p50", "end_fund_usd_p50", "first_break_month_p50", "broken_days_p50", "owed_most_p50", "owing_at_the_end",
+                 "peak_price_p50", "filled_time", "waiting_loss_musd", "refilled_musd_year", "pays")
+
+
+def _dollar(rep: dict[str, Any]) -> dict[str, Any]:
+    """The owner's fund in dollars beside the same fund in bolivianos, on the same paths. Levels of missing diesel are in :func:`_readings`."""
+    rows = []
     for r in rep["rows"]:
-        if r["variant"] == "MAIN" and r["world"] in ("ORDINARY", "WAR_AND_DOLLARS") and r["contribution"] == 3e9 and r["policy"] in ("CAP_060", "CAP_100", "PASS", "CAP_100_SAFE"):
-            b = r["break_study"]
-            out.append({"case": r["world"], "rule": r["policy"], "share": b["broken"] / b["paths"], **{k: b.get(k) for k in (
-                "month_p50", "peak_arrears_p50", "months_owing_p50", "extra_days_without_fuel_mean", "warning_days_p50")}})
+        if r["holding"] in t.HELD:
+            plans = r.get("planning", {})
+            rows.append([r["case"], r["policy"], t.HELD[r["holding"]], r["contribution"] / 1e9, r["broken"]["share"], r["broken"]["high"], *(r[k] for k in DOLLAR_FIELDS), *(plans.get(str(h), {}).get(q) for h in HORIZONS for q in ("p10", "p90", "over_10"))])
+    return _table(("case", "rule", "held", "fund_bn", "broken_share", "broken_high", *DOLLAR_FIELDS, *(f"plan{h}_{q}" for h in HORIZONS for q in ("p10", "p90", "over_10"))), rows)
+
+
+def _dollar_months(rep: dict[str, Any]) -> dict[str, Any]:
+    """Medians month by month of the fund in dollars, for ordinary years and the crises."""
+    out: dict[str, Any] = {}
+    for r in rep["rows"]:
+        if r["holding"] == "USD_BCB" and r["contribution"] == rep["plan"]["main_bob"] and r["policy"] in t.PROPOSALS and (r["case"] in t.CRISES or r["case"] == "ORDINARY"):
+            m = r["months"]
+            out.setdefault(r["case"], {})[r["policy"]] = {k: [round(x, 2) for x in m[k]] for k in ("price", "cost")} | {"fund_musd": [round(x / 1e6, 1) for x in m["fund_usd"]], "waiting_mbob": [round(x / 1e6, 1) for x in m["waiting"]]}
     return out
+
+
+def _readings(rep: dict[str, Any], check: dict[str, Any], most: float) -> dict[str, Any]:
+    """Both ways of holding the fund under each reading of the dollars there are. The first reading is the recorded run itself."""
+    if check["run_id"] != rep["run_id"] or check["largest_gap_to_the_recorded_run"] != 0 or not set(t.LINKS) <= set(check["readings"]):
+        raise EvidenceError("la prueba de los cuatro supuestos no corresponde al estudio del fondo en dólares")
+    recorded = [{"reading": "RECORDED", **{k: r[k] for k in ("case", "policy", "holding", "unserved_share", "filled_time")}, "broken_share": r["broken"]["share"], "broken_high": r["broken"]["high"]}
+                for r in rep["rows"] if r["contribution"] == rep["plan"]["main_bob"]]
+    rows = [[r["reading"], r["case"], r["policy"], t.HELD[r["holding"]], r["unserved_share"], r["broken_share"], r["broken_high"] < most, r["filled_time"]]
+            for r in recorded + [x for x in check["rows"] if x["reading"] != "RECORDED"] if r["holding"] in t.HELD and r["policy"] in t.PROPOSALS]
+    return _table(("reading", "case", "rule", "held", "unserved_share", "broken_share", "pays", "filled_time"), rows)
 
 
 def _studies(rep: dict[str, dict[str, Any]]) -> dict[str, Any]:
@@ -163,12 +194,22 @@ def _data_status(rep: dict[str, Any]) -> list[dict[str, Any]]:
     return [{"id": q["series_id"], "evidence_class": q["evidence_class"], "observations": q["observations"], "first": q["first_period"], "last": q["last_period"]} for q in rep["quality"]["series"]]
 
 
+def _opening(rep: dict[str, Any]) -> float:
+    """The central bank's dollars before the fund takes its share, as the run has them: USD million."""
+    first = next(r["months"]["reserves"][0] for r in rep["rows"] if (r["case"], r["policy"], r["holding"], r["contribution"]) == ("ORDINARY", "CAP_100_SAFE", "BOB", 3e9))
+    return round(first, 1)
+
+
 @cache
 def bundle(root: Path = Path()) -> dict[str, Any]:
     rep, sources = _load(root)
     plan = rep["PLANNING"]["plan"]
     _named({p["policy_id"] for p in plan["policies"]}, t.RULES, "reglas")
+    dollar = rep["DOLLAR"]["plan"]
     _named({c["case_id"] for c in plan["cases"]}, t.CASES, "casos")
+    _named({c["case_id"] for c in dollar["long_shortages"]}, t.LONG_CASES, "casos largos")
+    if dollar["main_bob"] != 3e9 or rep["DOLLAR"]["start_fx"] != float(rep["S11"]["start_fx"]) or set(dollar["policies"]) != set(t.PROPOSALS):
+        raise EvidenceError("el estudio del fondo en dólares no usa las reglas o el dinero de esta página")
     _named(set(rep["UNSEEN"]["crises"]) | {t.NO_CRISIS}, t.CRISES, "crisis")
     valves = {p["policy_id"]: p["valve"] is not None for p in plan["policies"]}
     sheets = {s["sheet_id"]: s for s in rep["S02"]["sheets"]}
@@ -179,8 +220,10 @@ def bundle(root: Path = Path()) -> dict[str, Any]:
         "limits": {k: plan["limits"][k] for k in ("broken_share_max", "extra_unserved_max")}, "setting": plan["setting"],
         "rules": [{"id": k, "name": n, "short": s, "how": h, "valve": valves[k]} for k, (n, s, h) in t.RULES.items()],
         "cases": [{"id": k, "name": v} for k, v in t.CASES.items()],
+        "long_cases": [{"id": k, "name": v} for k, v in t.LONG_CASES.items()],
         "crises": [{"id": k, "name": n, "what": w, "events": [{f: v for f, v in e.items() if f != "type"} for e in events.get(k, [])]} for k, (n, w) in t.CRISES.items()],
-        "planning": _planning(rep["PLANNING"]), "unseen": _unseen(rep["UNSEEN"]), "months": rep["UNSEEN"]["months"], "breaks": _breaks(rep["S11"]),
+        "planning": _planning(rep["PLANNING"]), "unseen": _unseen(rep["UNSEEN"]), "dollar": _dollar(rep["DOLLAR"]), "dollar_months": _dollar_months(rep["DOLLAR"]), "readings": _readings(rep["DOLLAR"], rep["DOLLAR_LIMIT"], plan["limits"]["broken_share_max"]),
+        "bank": {"start_musd": _opening(rep["DOLLAR"]), "keeps_musd": next(x["keeps_musd"] for x in dollar["holdings"] if x["holding_id"] == "USD_BCB")},
         "today": _today(rep["TODAY"]), "dollars": _dollars(rep["TODAY"]), "links": [{"id": k, "name": n, "short": s} for k, (n, s) in t.LINKS.items()], "main_cases": t.MAIN_CASES, "price_now": t.PRICE_NOW,
         "cost": {"date": "2026-11-30", "price": float(now["gross_rounded"]), "claim": now["claim"], "fx": float(rep["S11"]["start_fx"]), "lines": [{"id": k, "name": n, "bob": float(now["by_category"][k])} for k, n in t.COSTS.items()],
                  "vat": float(now["gross_unrounded"]) - float(now["net_bob_per_l"]), "proxy_price": float(proxy["gross_rounded"])},

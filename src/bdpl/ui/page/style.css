@@ -130,9 +130,9 @@ figure.hundred figcaption strong{font-size:22px}
 .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:10px 0 16px}.price strong{font-size:40px;line-height:1.1;font-variant-numeric:tabular-nums}
 .law{border-top:1px solid var(--line);padding:32px 0 12px;max-width:860px}.law h2{margin-top:0}
 .formula{font-size:clamp(17px,1.9vw,20px);line-height:1.9;margin:16px 0;padding-left:16px;border-left:4px solid var(--link);max-width:none}
-.over{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.35}.over span:last-child{border-top:2px solid var(--ink);padding:2px 6px 0}.over span:first-child{padding:0 6px 2px}
+.over{position:relative;max-width:100%;display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.35}.over span:last-child{border-top:2px solid var(--ink);padding:2px 6px 0}.over span:first-child{padding:0 6px 2px}
 .hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.account{margin:0 0 8px;max-width:620px}.account div{display:flex;justify-content:space-between;gap:20px;padding:5px 0;border-bottom:1px solid var(--line)}.account dt{margin:0;font-weight:400}.account dd{font-variant-numeric:tabular-nums;white-space:nowrap}.account .total{border-bottom:0;font-weight:700}.account .total dt{font-weight:700}
+.account{margin:0 0 8px;max-width:620px}.account dt{min-width:0}.account dd{min-width:min-content;flex:0 0 auto;max-width:60%}.account div{display:flex;justify-content:space-between;gap:20px;padding:5px 0;border-bottom:1px solid var(--line)}.account dt{margin:0;font-weight:400}.account dd{font-variant-numeric:tabular-nums;white-space:nowrap}.account .total{border-bottom:0;font-weight:700}.account .total dt{font-weight:700}
 .method{padding-left:26px;max-width:900px}.method>li{max-width:none;margin-bottom:26px}.method h3{margin:0 0 6px;font-size:20px}h4{margin:0 0 6px;font-size:16px}
 .studies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 48px}.studies article{border-top:1px solid var(--line);padding-top:4px}
 th small{display:block;font-weight:400;color:var(--soft);font-size:13px;max-width:44ch}
