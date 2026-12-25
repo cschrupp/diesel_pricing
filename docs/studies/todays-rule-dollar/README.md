@@ -40,7 +40,7 @@ Ordinary years. "Sharp rise": more than BOB 1 in a month. "Budget": how far the 
 | | Today's rule | Limit of BOB 1.00, bolivianos | Limit of BOB 1.00, dollars | Six-month average, bolivianos | Six-month average, dollars |
 |---|---:|---:|---:|---:|---:|
 | Sharp rises a year | 2.40 | 0.76 | 0.76 | 1.27 | 1.26 |
-| Six-month budget | -13 to +14% | -10 to +10% | -10 to +10% | -7 to +8% | -7 to +8% |
+| Six-month budget | -14 to +14% | -10 to +10% | -10 to +10% | -7 to +8% | -7 to +8% |
 | Average price, BOB a litre | 19.11 | 19.34 | 19.36 | 19.29 | 19.30 |
 | Fund misses a payment | no fund | 0.02% | 0.02% | 0.06% | 0.02% |
 
